@@ -162,6 +162,17 @@ import {
   type RaidState,
 } from './game/raid';
 import { buildRaid } from './scene/raid';
+import { CAMP_GOALS, CAMP_KITS, GARAGE_COST, STASH_LABEL, type GoalId, type KitId } from './data/camp';
+import {
+  applyRaidResult,
+  buildMecha,
+  canBuildMecha,
+  createCampState,
+  kitById,
+  parseCampState,
+  takeMecha,
+  type CampState,
+} from './game/camp';
 
 function el<T extends HTMLElement>(sel: string): T {
   const node = document.querySelector<T>(sel);
@@ -202,16 +213,40 @@ const shopOverlay = el<HTMLDivElement>('#shopOverlay');
 const shopCard = el<HTMLDivElement>('#shopCard');
 const handoffOverlay = el<HTMLDivElement>('#handoffOverlay');
 const handoffCard = el<HTMLDivElement>('#handoffCard');
+const campOverlay = el<HTMLDivElement>('#campOverlay');
+const campCard = el<HTMLDivElement>('#campCard');
+const campBtn = el<HTMLButtonElement>('#campBtn');
 const partyEl = el<HTMLDivElement>('#party');
 const partyCount = el<HTMLSpanElement>('#partyCount');
 const labHud = el<HTMLDivElement>('#labHud');
 const applauseHint = el<HTMLSpanElement>('#applauseHint');
 const loadingEl = document.querySelector<HTMLDivElement>('#loading');
 
+function loadCamp(): CampState {
+  try {
+    const raw = localStorage.getItem('breachline-camp-v1');
+    if (raw) return parseCampState(JSON.parse(raw));
+  } catch {
+    /* no storage or bad JSON: fresh camp */
+  }
+  return createCampState();
+}
+
+function saveCamp(): void {
+  try {
+    localStorage.setItem('breachline-camp-v1', JSON.stringify(state.camp));
+  } catch {
+    /* storage off: camp stays for this tab only */
+  }
+}
+
 const state = {
   zone: 'modern' as Zone,
   inHinge: true, // true = Hinge Hall interior; false = town
   raid: null as RaidState | null, // active raid slice, or null in town / Hinge
+  camp: loadCamp(), // crawler camp: kit, goal, stash and garage (step 4)
+  campOpen: false,
+  crawlerGuest: null as string | null, // friend tab whose crawler you joined
   dialZone: 'modern' as Zone, // Room Dial setting (H4)
   elapsed: 30, // game minutes since start of day 1 (Day 1 starts at 30:00)
   speed: 1,
@@ -488,6 +523,8 @@ interface PeerInfo {
   elapsed: number;
   speed: number;
   paused: boolean;
+  crawlerOpen: boolean;
+  crawlerGuest: string | null;
   seen: number;
 }
 
@@ -535,6 +572,8 @@ function sendPresence(reply = false): void {
     elapsed: state.elapsed,
     speed: state.speed,
     paused: state.paused,
+    crawlerOpen: state.campOpen && !state.crawlerGuest,
+    crawlerGuest: state.crawlerGuest,
     ts: Date.now(),
   });
 }
@@ -585,6 +624,8 @@ function onPartyMessage(ev: MessageEvent): void {
       elapsed: Number(m.elapsed) || 0,
       speed: Number(m.speed) || 1,
       paused: !!m.paused,
+      crawlerOpen: !!m.crawlerOpen,
+      crawlerGuest: typeof m.crawlerGuest === 'string' ? m.crawlerGuest : null,
       seen: Date.now(),
     };
     peers.set(from, p);
@@ -608,6 +649,7 @@ function onPartyMessage(ev: MessageEvent): void {
       uiDirty = true;
     }
     if (state.handoffOpen && (!prev || prev.zone !== p.zone || prev.gateId !== p.gateId)) refreshHud();
+    if (state.campOpen && (!prev || prev.crawlerOpen !== p.crawlerOpen)) refreshCampCard();
   } else if (m.type === 'bye') {
     const prev = peers.get(from);
     if (!prev) return;
@@ -2617,6 +2659,9 @@ let raidHoldTime = 0;
 let raidMoving = false;
 let raidStartMode: MoveMode = 'foot';
 let raidStartSpawn = 0;
+let raidFromCamp = false; // started from the crawler camp: kit, goal and stash apply
+let raidGoal: GoalId = 'any';
+let raidStashApplied = false; // the camp stash took this raid's result once
 
 function raidWalkable(x: number, z: number): boolean {
   const rs = state.raid;
@@ -2657,9 +2702,11 @@ function applyRaidSky(): void {
   lastSkyKey = 'raid';
 }
 
-function enterRaid(mode: MoveMode, spawnIndex = 0): void {
+function enterRaid(mode: MoveMode, spawnIndex = 0, fromCamp = false): void {
   closeShop();
   closeHandoff();
+  state.campOpen = false;
+  campOverlay.classList.add('hidden');
   state.channel = null;
   state.hazardHit = null;
   state.downed = null;
@@ -2669,6 +2716,16 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   state.inHinge = false;
   state.room = 'hall';
   const rs = createRaidState(mode);
+  raidFromCamp = fromCamp;
+  raidStashApplied = false;
+  raidGoal = fromCamp ? state.camp.goal : 'any';
+  if (fromCamp) {
+    // Kit stats from the camp prepare screen.
+    const kit = kitById(state.camp.kit);
+    rs.bagSmallMax = RAID_PROPS.bagSmallOnFoot + kit.bagSmallBonus;
+    rs.maxHealth = mode === 'mecha' ? RAID_AI.mechaHp : kit.footHp;
+    rs.health = rs.maxHealth;
+  }
   state.raid = rs;
   raidStartMode = mode;
   raidStartSpawn = spawnIndex;
@@ -2702,7 +2759,106 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
 }
 
 function restartRaid(): void {
-  enterRaid(raidStartMode, raidStartSpawn);
+  enterRaid(raidStartMode, raidStartSpawn, raidFromCamp);
+}
+
+// ----- Crawler camp (build order step 4) -----
+
+function toggleCamp(open?: boolean): void {
+  if (!state.raid) return;
+  state.campOpen = open ?? !state.campOpen;
+  campOverlay.classList.toggle('hidden', !state.campOpen);
+  if (state.campOpen) {
+    refreshCampCard();
+    sendPresence();
+  }
+}
+
+function refreshCampCard(): void {
+  const c = state.camp;
+  const kit = kitById(c.kit);
+  const stashCells = (Object.keys(STASH_LABEL) as Array<keyof typeof STASH_LABEL>)
+    .map((k) => `<div class="camp-cell"><div class="camp-num">${c.stash[k]}</div><div class="camp-lab">${STASH_LABEL[k]}</div></div>`)
+    .join('');
+  const kitChips = CAMP_KITS.map(
+    (k) => `<button class="btn camp-chip${k.id === c.kit ? ' active' : ''}" data-action="kit" data-id="${k.id}">${k.name}</button>`,
+  ).join('');
+  const goalChips = CAMP_GOALS.map(
+    (g) => `<button class="btn camp-chip${g.id === c.goal ? ' active' : ''}" data-action="goal" data-id="${g.id}">${g.name}</button>`,
+  ).join('');
+  const friends = [...peers.values()].filter((p) => p.crawlerOpen);
+  const friendRows = friends.length
+    ? friends
+        .map(
+          (p) =>
+            `<div class="gate-row${state.crawlerGuest === p.id ? ' open' : ''}"><div><strong>Friend's crawler</strong> · tab ${p.id.slice(0, 4)}</div><div class="gate-state">${
+              state.crawlerGuest === p.id ? 'joined as guest · your loot goes to your own stash' : 'open'
+            }</div><button class="btn" data-action="${state.crawlerGuest === p.id ? 'leave' : 'join'}" data-id="${p.id}">${
+              state.crawlerGuest === p.id ? 'Leave' : 'Join'
+            }</button></div>`,
+        )
+        .join('')
+    : `<p class="shop-note">No friend crawler open. Open a second tab, press C in a raid, and it will show here. Your crawler is ${state.crawlerGuest ? 'behind you as a guest' : 'open'}.</p>`;
+  const mechaCount = c.stash.mecha;
+  campCard.innerHTML = `
+    <div class="shop-head">
+      <div>
+        <div class="shop-tag">CRAWLER CAMP · BUILD ORDER STEP 4</div>
+        <h2>Crawler</h2>
+        <div class="shop-meta">Raids: ${c.raids} · escaped: ${c.escaped} · goals done: ${c.goalDone}</div>
+      </div>
+      <button class="close-btn" data-action="close" aria-label="Close">×</button>
+    </div>
+    <section class="shop-sec">
+      <h3>Stash</h3>
+      <div class="camp-grid">${stashCells}</div>
+    </section>
+    <section class="shop-sec">
+      <h3>Garage</h3>
+      <p class="shop-note">Mechas in the Garage: <strong>${mechaCount}</strong>. A mecha you bring in is lost if you leave it in the depot or go down. Build one mecha for ${GARAGE_COST.heavy} heavy parts, ${GARAGE_COST.rare} rare parts and ${GARAGE_COST.fuel} fuel cell.</p>
+      <button class="btn" data-action="build" ${canBuildMecha(c) ? '' : 'disabled'}>Build mecha</button>
+    </section>
+    <section class="shop-sec">
+      <h3>Prepare · kit</h3>
+      <div class="camp-chips">${kitChips}</div>
+      <p class="shop-note">${kit.blurb}</p>
+      <h3>Prepare · goal</h3>
+      <div class="camp-chips">${goalChips}</div>
+      <p class="shop-note">${CAMP_GOALS.find((g) => g.id === c.goal)?.blurb ?? ''}</p>
+    </section>
+    <section class="shop-sec">
+      <h3>Friends' crawlers</h3>
+      ${friendRows}
+    </section>
+    <div class="shop-actions">
+      <button class="btn primary" data-action="start-foot">Start raid on foot</button>
+      <button class="btn" data-action="start-mecha" ${mechaCount > 0 ? '' : 'disabled'}>Start raid in a mecha (uses 1)</button>
+    </div>
+    <p class="shop-note">The camp pauses the raid. Press C to close it and go back.</p>
+  `;
+}
+
+function startRaidFromCamp(mode: MoveMode): void {
+  if (mode === 'mecha') {
+    if (!takeMecha(state.camp)) {
+      addLog('The Garage is empty. Build a mecha from heavy, rare and fuel parts first.');
+      refreshCampCard();
+      return;
+    }
+  }
+  saveCamp();
+  enterRaid(mode, 0, true);
+  addLog(`Camp: ${kitById(state.camp.kit).name}, goal “${CAMP_GOALS.find((g) => g.id === state.camp.goal)?.name}”${state.crawlerGuest ? ' · guest in a friend\'s crawler' : ''}.`);
+  sendPresence();
+}
+
+function settleRaidOnce(rs: RaidState): void {
+  if (raidStashApplied || rs.phase === 'active' || !raidFromCamp) return;
+  raidStashApplied = true;
+  const res = applyRaidResult(state.camp, rs.phase === 'escaped', rs.result, raidGoal);
+  saveCamp();
+  for (const line of res.lines) addLog(line);
+  refreshCampCard();
 }
 
 function resultSummary(rs: RaidState): string {
@@ -2720,7 +2876,7 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
         addLog(
           rs.mode === 'mecha'
             ? `Picked up ${meta?.name ?? 'loot'} (heavy bag ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha}).`
-            : `Picked up ${meta?.name ?? 'loot'} (small bag ${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot}).`,
+            : `Picked up ${meta?.name ?? 'loot'} (small bag ${rs.small.length} / ${rs.bagSmallMax}).`,
         );
       }
       break;
@@ -2767,12 +2923,19 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
 
 function stepRaid(dt: number, input: { forward: number; strafe: number }): void {
   const rs = state.raid!;
-  if (rs.phase !== 'active') {
+  if (state.campOpen) {
     raidMoving = false;
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
+  if (rs.phase !== 'active') {
+    raidMoving = false;
+    settleRaidOnce(rs);
+    player.update(dt, { forward: 0, strafe: 0 }, 0);
+    return;
+  }
   tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
+  if ((rs.phase as RaidState['phase']) === 'lost') settleRaidOnce(rs);
   if ((rs.phase as RaidState['phase']) === 'lost') {
     resetRaidHold();
     raidMoving = false;
@@ -2830,6 +2993,7 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
       const exitId = rs.call.exitId;
       if (raidEscape(rs, exitId)) {
         const exit = RAID_EXITS.find((e) => e.id === exitId);
+        settleRaidOnce(rs);
         addLog(`Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} Press R to restart.`);
         resetRaidHold();
         uiDirty = true;
@@ -2842,7 +3006,8 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
-  const speed = rs.mode === 'mecha' ? RAID_PROPS.mechaSpeed : RAID_PROPS.footSpeed;
+  const kitBonus = raidFromCamp ? kitById(state.camp.kit).footSpeedBonus : 0;
+  const speed = rs.mode === 'mecha' ? RAID_PROPS.mechaSpeed : RAID_PROPS.footSpeed + kitBonus;
   raidMoving = !busy && (input.forward !== 0 || input.strafe !== 0);
   player.update(dt, busy ? { forward: 0, strafe: 0 } : input, speed);
 }
@@ -2875,9 +3040,9 @@ function raidPrompt(): Prompt | null {
 function refreshRaidHud(): void {
   const rs = state.raid!;
   if (!rs) return;
-  bagCount.textContent = `${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot} small · ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha} heavy`;
+  bagCount.textContent = `${rs.small.length} / ${rs.bagSmallMax} small · ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha} heavy`;
   const slots: string[] = [];
-  for (let i = 0; i < RAID_PROPS.bagSmallOnFoot; i++) {
+  for (let i = 0; i < rs.bagSmallMax; i++) {
     const k = rs.small[i];
     slots.push(
       k
@@ -2995,6 +3160,8 @@ window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyE') keys.add('KeyE');
     else if (e.code === 'KeyR') restartRaid();
     else if (e.code === 'KeyV') toggleView();
+    else if (e.code === 'KeyC') toggleCamp();
+    else if (e.code === 'Escape' && state.campOpen) toggleCamp(false);
     return;
   }
   if (e.code === 'Escape') {
@@ -3029,6 +3196,45 @@ function toggleView(): void {
 }
 
 viewBtn.addEventListener('click', toggleView);
+campBtn.addEventListener('click', () => toggleCamp());
+campOverlay.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  const target = t.closest<HTMLElement>('[data-action]');
+  if (!target) {
+    if (e.target === campOverlay) toggleCamp(false);
+    return;
+  }
+  const action = target.dataset.action;
+  const id = target.dataset.id ?? '';
+  if (action === 'close') toggleCamp(false);
+  else if (action === 'kit' && CAMP_KITS.some((k) => k.id === id)) {
+    state.camp.kit = id as KitId;
+    saveCamp();
+    refreshCampCard();
+  } else if (action === 'goal' && CAMP_GOALS.some((g) => g.id === id)) {
+    state.camp.goal = id as GoalId;
+    saveCamp();
+    refreshCampCard();
+  } else if (action === 'build') {
+    if (buildMecha(state.camp)) {
+      saveCamp();
+      addLog(`Garage: built a mecha (${state.camp.stash.mecha} in the Garage).`);
+      refreshCampCard();
+    }
+  } else if (action === 'start-foot') startRaidFromCamp('foot');
+  else if (action === 'start-mecha') startRaidFromCamp('mecha');
+  else if (action === 'join') {
+    state.crawlerGuest = id;
+    addLog(`Joined a friend's crawler as a guest. Your loot still goes to your own stash.`);
+    sendPresence();
+    refreshCampCard();
+  } else if (action === 'leave') {
+    state.crawlerGuest = null;
+    addLog('Left the friend crawler. Your crawler is yours again.');
+    sendPresence();
+    refreshCampCard();
+  }
+});
 
 const dom = renderer.domElement;
 let dragging = false;
@@ -3084,8 +3290,12 @@ const requestedZone = new URLSearchParams(location.search).get('zone');
 const startZone: Zone | null =
   requestedZone === 'modern' || requestedZone === 'scifi' || requestedZone === 'fantasy' ? requestedZone : null;
 const raidParam = new URLSearchParams(location.search).get('raid');
+const campParam = new URLSearchParams(location.search).get('camp');
 if (raidParam === '1' || raidParam === 'mecha') {
   enterRaid(raidParam === 'mecha' ? 'mecha' : 'foot');
+} else if (campParam === '1') {
+  enterRaid('foot');
+  toggleCamp(true);
 } else if (startZone) {
   applyZone(startZone);
   player.placeAt(SPAWN.x, SPAWN.z);
@@ -3267,6 +3477,14 @@ if (import.meta.env.DEV) {
         raidDevHold = !!down;
       },
       restart: () => restartRaid(),
+      camp: () => state.camp,
+      toggleCamp: (open?: boolean) => toggleCamp(open),
+      startFromCamp: (mode: MoveMode = 'foot') => startRaidFromCamp(mode),
+      resetCamp: () => {
+        state.camp = createCampState();
+        saveCamp();
+        refreshCampCard();
+      },
       noise: (x: number, z: number, radius: number) => {
         if (state.raid) raidMakeNoise(state.raid, x, z, radius, 'gate');
       },

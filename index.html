@@ -49,6 +49,7 @@
             <button class="chip-btn" data-speed="4">4x</button>
             <button class="chip-btn" id="pauseBtn">Pause</button>
             <button class="chip-btn" id="viewBtn" title="Switch to first-person view (V)">3rd</button>
+            <button class="chip-btn" id="campBtn" title="Open the crawler camp (C)">Camp</button>
           </div>
         </header>
 
@@ -94,6 +95,10 @@
 
     <div id="handoffOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Hand-off through breach">
       <div class="shop-card" id="handoffCard"></div>
+    </div>
+
+    <div id="campOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Crawler camp">
+      <div class="shop-card" id="campCard"></div>
     </div>
 
     <div id="loading" class="loading">Building the city…</div>

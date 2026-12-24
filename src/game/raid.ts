@@ -43,6 +43,7 @@ export interface RaidState {
   call: { exitId: string; progress: number } | null;
   result: RaidResult | null;
   // Step 3: health, noise circles and enemy AI
+  bagSmallMax: number; // foot bag slots (kit may add slots)
   health: number;
   maxHealth: number;
   lossReason: 'time' | 'downed' | null;
@@ -76,6 +77,7 @@ export function createRaidState(mode: MoveMode): RaidState {
     parked: null,
     call: null,
     result: null,
+    bagSmallMax: RAID_PROPS.bagSmallOnFoot,
     health: maxHealth,
     maxHealth,
     lossReason: null,
@@ -339,14 +341,14 @@ export function raidActionAt(rs: RaidState, x: number, z: number): RaidAction | 
       }
       // Small loot cannot be taken from a mecha: skip it, so the leave-mecha action stays available.
     } else if (meta.bag === 'small') {
-      const full = rs.small.length >= RAID_PROPS.bagSmallOnFoot;
+      const full = rs.small.length >= rs.bagSmallMax;
       add(d, {
         kind: 'pickup',
         key: `loot:${l.id}`,
         targetId: l.id,
         seconds: RAID_PROPS.pickupSeconds,
         label: `Hold E — Pick up ${meta.name} (${RAID_PROPS.pickupSeconds} s)`,
-        blocked: full ? `Small bag is full (${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot})` : undefined,
+        blocked: full ? `Small bag is full (${rs.small.length} / ${rs.bagSmallMax})` : undefined,
       });
     } else {
       add(d, {
@@ -486,7 +488,7 @@ export function raidTakeLoot(rs: RaidState, lootId: string): boolean {
     if (meta.bag !== 'heavy' || rs.heavy.length >= RAID_PROPS.bagHeavyInMecha) return false;
     rs.heavy.push(loot.kind);
   } else {
-    if (meta.bag !== 'small' || rs.small.length >= RAID_PROPS.bagSmallOnFoot) return false;
+    if (meta.bag !== 'small' || rs.small.length >= rs.bagSmallMax) return false;
     rs.small.push(loot.kind);
   }
   rs.taken[lootId] = true;
