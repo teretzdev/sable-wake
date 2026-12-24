@@ -64,6 +64,9 @@ export interface RaidState {
   noises: RaidNoise[];
   shots: RaidShot[];
   stepTimer: number; // movement noise timer
+  // Host only: true while a shared session raid still has an active human, even after the host's
+  // own character has escaped or is downed. Keeps noise, the old mecha and other shared rules alive.
+  sharedRunning: boolean;
 }
 
 export interface RaidAction {
@@ -113,6 +116,7 @@ export function createRaidState(mode: MoveMode): RaidState {
     noises: [],
     shots: [],
     stepTimer: 0,
+    sharedRunning: false,
   };
 }
 
@@ -166,7 +170,7 @@ function clearLine(x1: number, z1: number, x2: number, z2: number): boolean {
 
 // Make a noise at (x, z). Every enemy inside the radius hears it.
 export function raidMakeNoise(rs: RaidState, x: number, z: number, radius: number, kind: RaidNoise['kind']): void {
-  if (rs.phase !== 'active') return;
+  if (rs.phase !== 'active' && !rs.sharedRunning) return;
   const ttl = kind === 'mecha' || kind === 'foot' ? 0.55 : RAID_AI.noiseCircleSeconds;
   rs.noises.push({ x, z, radius, ttl, max: ttl, kind });
   if (rs.noises.length > 24) rs.noises.splice(0, rs.noises.length - 24);
@@ -216,29 +220,31 @@ function moveEnemy(e: RaidEnemy, tx: number, tz: number, speed: number, dt: numb
   return d;
 }
 
-function tickEnemies(rs: RaidState, dt: number, px: number, pz: number, moving: boolean): void {
-  // Movement noise: quiet on foot, loud in a mecha.
-  if (moving) {
-    rs.stepTimer += dt;
-    const interval = rs.mode === 'mecha' ? RAID_AI.mechaStepIntervalSeconds : 0.45;
-    if (rs.stepTimer >= interval) {
-      rs.stepTimer = 0;
-      if (rs.mode === 'mecha') raidMakeNoise(rs, px, pz, RAID_AI.mechaStepRadius, 'mecha');
-      else raidMakeNoise(rs, px, pz, RAID_AI.footStepRadius, 'foot');
+// One human the guards can react to (solo, the host's own character, or a guest).
+export interface RaidHuman {
+  id: string;
+  x: number;
+  z: number;
+  mode: MoveMode;
+}
+
+// Multi-human guard tick (a shared session has up to 6 humans). Guards wake for any human, see and
+// chase the nearest human they have a clear line to, keep chasing the last spot they saw, and attack
+// the human in contact range. Returns, per human id, how many chasing guards are in attack range this tick.
+export function tickGuardsMulti(rs: RaidState, dt: number, humans: RaidHuman[]): Record<string, number> {
+  const hits: Record<string, number> = {};
+  for (const e of rs.enemies) e.active = false;
+  if (humans.length === 0) return hits;
+
+  // Active set: for each human, the closest RAID_AI.maxActive guards inside activeRadius.
+  for (const h of humans) {
+    const sorted = [...rs.enemies].sort((a, b) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(b.x - h.x, b.z - h.z));
+    for (let i = 0; i < sorted.length && i < RAID_AI.maxActive; i++) {
+      const e = sorted[i];
+      if (Math.hypot(e.x - h.x, e.z - h.z) > RAID_AI.activeRadius) break;
+      e.active = true;
     }
-  } else {
-    rs.stepTimer = 0;
   }
-
-  // Active set: the closest RAID_AI.maxActive enemies inside activeRadius.
-  const sorted = [...rs.enemies].sort((a, b) => Math.hypot(a.x - px, a.z - pz) - Math.hypot(b.x - px, b.z - pz));
-  for (const e of sorted) {
-    const d = Math.hypot(e.x - px, e.z - pz);
-    e.active = d <= RAID_AI.activeRadius && sorted.indexOf(e) < RAID_AI.maxActive;
-  }
-
-  const vision = rs.mode === 'mecha' ? RAID_AI.visionRangeMecha : RAID_AI.visionRangeFoot;
-  const dps = rs.mode === 'mecha' ? RAID_AI.attackDpsMecha : RAID_AI.attackDpsFoot;
 
   for (const e of rs.enemies) {
     if (!e.active) {
@@ -250,24 +256,31 @@ function tickEnemies(rs: RaidState, dt: number, px: number, pz: number, moving: 
       continue;
     }
     e.stateTime += dt;
-    const dx = px - e.x;
-    const dz = pz - e.z;
-    const dist = Math.hypot(dx, dz);
 
-    // Senses: sight in a cone (all round at close range), unless a wall or high cover is in the way.
-    let sees = false;
-    if (dist <= vision) {
+    // Senses: the nearest human within vision range, in the sight cone (all round at close range),
+    // with a clear line (no wall or high cover in the way). Vision range depends on that human's mode.
+    let target: RaidHuman | null = null;
+    let targetDist = Infinity;
+    for (const h of humans) {
+      const dx = h.x - e.x;
+      const dz = h.z - e.z;
+      const dist = Math.hypot(dx, dz);
+      const vision = h.mode === 'mecha' ? RAID_AI.visionRangeMecha : RAID_AI.visionRangeFoot;
+      if (dist > vision || dist >= targetDist) continue;
       const inCone = dist <= 2.6 || e.state !== 'patrol' || (dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw)) / Math.max(dist, 0.001) >= RAID_AI.viewHalfAngleCos;
-      if (inCone && clearLine(e.x, e.z, px, pz)) sees = true;
+      if (inCone && clearLine(e.x, e.z, h.x, h.z)) {
+        target = h;
+        targetDist = dist;
+      }
     }
-    e.seen = sees;
-    if (sees && e.state !== 'chase') {
-      e.state = 'chase';
-      e.stateTime = 0;
-    }
-    if (sees) {
-      e.lastSeenX = px;
-      e.lastSeenZ = pz;
+    e.seen = !!target;
+    if (target) {
+      if (e.state !== 'chase') {
+        e.state = 'chase';
+        e.stateTime = 0;
+      }
+      e.lastSeenX = target.x;
+      e.lastSeenZ = target.z;
     }
 
     if (e.state === 'patrol') {
@@ -282,15 +295,38 @@ function tickEnemies(rs: RaidState, dt: number, px: number, pz: number, moving: 
         e.stateTime = 0;
       }
     } else {
-      if (!sees && e.stateTime > RAID_AI.loseSightSeconds) {
+      if (!target && e.stateTime > RAID_AI.loseSightSeconds) {
         e.state = 'investigate';
         e.stateTime = 0;
-      } else if (dist <= RAID_AI.attackRange) {
-        rs.health = Math.max(0, rs.health - dps * dt);
+      } else if (target && targetDist <= RAID_AI.attackRange) {
+        hits[target.id] = (hits[target.id] ?? 0) + 1;
       } else {
         moveEnemy(e, e.lastSeenX, e.lastSeenZ, RAID_AI.chaseSpeed, dt);
       }
     }
+  }
+  return hits;
+}
+
+// Solo guard tick: movement noise for the one player, then guards, then contact damage to rs.health.
+function tickEnemies(rs: RaidState, dt: number, px: number, pz: number, moving: boolean): void {
+  // Movement noise: quiet on foot, loud in a mecha.
+  if (moving) {
+    rs.stepTimer += dt;
+    const interval = rs.mode === 'mecha' ? RAID_AI.mechaStepIntervalSeconds : 0.45;
+    if (rs.stepTimer >= interval) {
+      rs.stepTimer = 0;
+      if (rs.mode === 'mecha') raidMakeNoise(rs, px, pz, RAID_AI.mechaStepRadius, 'mecha');
+      else raidMakeNoise(rs, px, pz, RAID_AI.footStepRadius, 'foot');
+    }
+  } else {
+    rs.stepTimer = 0;
+  }
+  const hits = tickGuardsMulti(rs, dt, [{ id: 'me', x: px, z: pz, mode: rs.mode }]);
+  const n = hits['me'] ?? 0;
+  if (n > 0) {
+    const dps = rs.mode === 'mecha' ? RAID_AI.attackDpsMecha : RAID_AI.attackDpsFoot;
+    rs.health = Math.max(0, rs.health - dps * dt * n);
   }
 }
 
@@ -521,7 +557,7 @@ export function raidTakeLoot(rs: RaidState, lootId: string): boolean {
 }
 
 export function raidStartOld(rs: RaidState): boolean {
-  if (rs.phase !== 'active' || rs.oldMecha.started) return false;
+  if ((rs.phase !== 'active' && !rs.sharedRunning) || rs.oldMecha.started) return false;
   rs.oldMecha.started = true;
   return true;
 }

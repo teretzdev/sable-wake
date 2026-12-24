@@ -29,12 +29,15 @@ import {
   type RaidNoise,
 } from '../data/raid';
 import {
+  HEAVY_EXIT_ID,
   heavyExitState,
   raidAddShot,
   raidLootById,
   raidMakeNoise,
   raidStartOld,
+  tickGuardsMulti,
   type MechaKind,
+  type RaidHuman,
   type RaidPhase,
   type RaidResult,
   type RaidState,
@@ -581,4 +584,129 @@ export function hostApplyShot(
     hp,
     note: `${shooter.name} shot ${target.name} for ${WEAPON.damage} (${Math.ceil(hp)} HP).${downed ? ` ${target.name} went down.` : ''}`,
   };
+}
+
+// ----- Shared raid tick for the host (all humans in one session) -----
+
+// Advance the shared raid for every human still in it: one clock, noise and tracer fades, guards that
+// react to all active humans, guard contact damage for each of them, and the timer.
+// The host's own character lives in rs (health, mode, phase, result); guests live in their player records.
+// When the host's own character has escaped or is downed (rs.phase !== 'active'), this still runs for the
+// guests as long as one of them is active. Returns log lines for the host.
+export function hostStepRaid(rs: RaidState, dt: number, players: NetRaidPlayer[], hostId: string): string[] {
+  const notes: string[] = [];
+  const me = players.find((p) => p.id === hostId);
+  const hostActive = !!me && me.phase === 'active';
+  const guests = players.filter((p) => p.id !== hostId && p.phase === 'active');
+  if (!hostActive && guests.length === 0) {
+    rs.sharedRunning = false;
+    return notes;
+  }
+  rs.sharedRunning = true;
+  rs.time += dt;
+
+  // Noise circles and shot tracers fade.
+  for (const n of rs.noises) n.ttl -= dt;
+  if (rs.noises.length && rs.noises[0].ttl <= 0) rs.noises = rs.noises.filter((n) => n.ttl > 0);
+  for (const s of rs.shots) s.ttl -= dt;
+  if (rs.shots.length && rs.shots[0].ttl <= 0) rs.shots = rs.shots.filter((s) => s.ttl > 0);
+  // The storm closes the heavy exit: any heavy call in progress is dropped.
+  if (heavyExitState(rs) === 'storm' && rs.call?.exitId === HEAVY_EXIT_ID) rs.call = null;
+
+  // Timer at 0: everyone still inside loses.
+  if (rs.time >= RAID_PROPS.raidSecondsFirstTest) {
+    rs.time = RAID_PROPS.raidSecondsFirstTest;
+    if (hostActive && me) {
+      rs.phase = 'lost';
+      rs.lossReason = 'time';
+      rs.call = null;
+      rs.noises = [];
+      rs.shots = [];
+      rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
+      me.phase = 'lost';
+      me.lossReason = 'time';
+      me.result = rs.result;
+    }
+    for (const p of guests) {
+      if (p.phase !== 'active') continue;
+      p.phase = 'lost';
+      p.lossReason = 'time';
+      p.result = null;
+      notes.push(`${p.name} ran out of time.`);
+    }
+    rs.sharedRunning = false;
+    return notes;
+  }
+
+  // Movement noise: the host's own steps (quiet on foot, loud in a mecha) and each moving guest's steps.
+  if (hostActive && me) {
+    if (me.moving) {
+      rs.stepTimer += dt;
+      const interval = rs.mode === 'mecha' ? RAID_AI.mechaStepIntervalSeconds : 0.45;
+      if (rs.stepTimer >= interval) {
+        rs.stepTimer = 0;
+        if (rs.mode === 'mecha') raidMakeNoise(rs, me.x, me.z, RAID_AI.mechaStepRadius, 'mecha');
+        else raidMakeNoise(rs, me.x, me.z, RAID_AI.footStepRadius, 'foot');
+      }
+    } else {
+      rs.stepTimer = 0;
+    }
+  }
+  for (const p of guests) {
+    if (!p.moving) {
+      p.stepTimer = 0;
+      continue;
+    }
+    p.stepTimer -= dt;
+    if (p.stepTimer <= 0) {
+      p.stepTimer = RAID_AI.mechaStepIntervalSeconds;
+      const inMecha = p.mode === 'mecha';
+      raidMakeNoise(rs, p.x, p.z, inMecha ? RAID_AI.mechaStepRadius : RAID_AI.footStepRadius, inMecha ? 'mecha' : 'foot');
+    }
+  }
+
+  // One guard tick for every active human: guards see and chase any of them.
+  const humans: RaidHuman[] = [];
+  if (hostActive && me) humans.push({ id: hostId, x: me.x, z: me.z, mode: rs.mode });
+  for (const p of guests) humans.push({ id: p.id, x: p.x, z: p.z, mode: p.mode });
+  const hits = tickGuardsMulti(rs, dt, humans);
+
+  // Guard contact damage: the host's own health is rs.health; a guest's health is on its record.
+  if (hostActive) {
+    const n = hits[hostId] ?? 0;
+    if (n > 0) {
+      const dps = rs.mode === 'mecha' ? RAID_AI.attackDpsMecha : RAID_AI.attackDpsFoot;
+      rs.health = Math.max(0, rs.health - dps * dt * n);
+      if (rs.health <= 0) {
+        rs.health = 0;
+        rs.phase = 'lost';
+        rs.lossReason = 'downed';
+        rs.call = null;
+        rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
+        if (me) {
+          me.health = 0;
+          me.phase = 'lost';
+          me.lossReason = 'downed';
+          me.result = rs.result;
+        }
+        notes.push(guests.length > 0 ? 'You went down. The host server keeps the raid running for the guests.' : 'You went down.');
+      }
+    }
+  }
+  for (const p of guests) {
+    if (p.phase !== 'active') continue;
+    const n = hits[p.id] ?? 0;
+    if (n <= 0) continue;
+    const dps = p.mode === 'mecha' ? RAID_AI.attackDpsMecha : RAID_AI.attackDpsFoot;
+    p.health = Math.max(0, p.health - dps * dt * n);
+    if (p.health <= 0) {
+      p.health = 0;
+      p.phase = 'lost';
+      p.lossReason = 'downed';
+      p.result = null;
+      notes.push(`${p.name} went down.`);
+    }
+  }
+  if (!hostActive && !players.some((p) => p.id !== hostId && p.phase === 'active')) rs.sharedRunning = false;
+  return notes;
 }

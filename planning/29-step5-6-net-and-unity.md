@@ -174,8 +174,47 @@ Previous work is in `28-phase1-raid-material.md`.
     `lost`. No console errors on either tab.
 - Limits: shots only hit humans (guards have no health yet, so shooting does not hurt them; it only makes
   noise). A guest's shot is applied by the host on the next host frame; tracers for a guest appear on the
-  next snapshot. If the host's own character goes down, the existing step 5 rule ends the raid for guests
-  too (`hostTimeoutPlayer`). The Unity scene has no weapon or network yet.
+  next snapshot. The Unity scene has no weapon or network yet.
+
+## Guards for all players and the raid after the host leaves
+
+- `tickGuardsMulti(rs, dt, humans)` in `src/game/raid.ts` replaces the one-player guard tick. A shared
+  raid passes every active human (host and guests). Each human wakes the closest `maxActive` guards inside
+  `activeRadius`; a guard takes the nearest human it can see (vision range by that human's mode, sight
+  cone, clear line of sight), chases the last spot it saw, attacks the human in contact range, and goes back
+  to investigate or patrol as before. It returns how many chasing guards are in attack range per human id.
+  The solo tick now calls the same function with one human, so solo behaves as before.
+- `hostStepRaid(rs, dt, players, hostId)` in `src/game/net.ts` is the one shared tick on the host server:
+  clock, noise and tracer fade, storm call reset, timer loss for everyone still inside, movement noise for
+  the host and each moving guest, one guard tick over all active humans, and guard contact damage to the
+  host (`rs.health`) or to a guest's record. The host record (`me`) stays in step with `rs`; its `moving`
+  flag now drives host step noise.
+- After the host's own character leaves or goes down: `rs.phase` keeps the host's own outcome (`escaped`,
+  `lost`), the host record copies it once, and the shared tick keeps running while at least one guest is
+  active. Timer at 0 loses the active guests and leaves the host's escaped state alone. `RaidState` has a
+  `sharedRunning` flag: while it is on, `raidMakeNoise` and `raidStartOld` still work, so guests can pick
+  up loot, start the old mecha and call exits with the host as a spectator. The clock stops only when no
+  human is active.
+- Host escape now goes through `hostApplyRequest(rs, me, { type: 'exit', exitId })` and is mirrored into
+  `rs`, so the host's `escaped` result is recorded without ending the guest raid. `stepRaid` no longer runs
+  `tickRaid` for the host in a session (the shared tick does it once). `hostDamagePlayer` and
+  `hostTimeoutPlayer` are no longer used by the host loop.
+- Checked:
+  - Engine-free rule test (esbuild + node): 23 checks, `ALL PASS` — solo guard sight/damage; a guard chases
+    a guest 60 m from the host while the host takes no damage; a guard near the guest hears guest noise;
+    guards chase the nearer human; host escape -> clock, guards, noise, old-mecha start and guard damage all
+    keep working for the guest; host downed -> guest not ended, clock and guards go on; timer at 0 loses a
+    guest still inside, keeps an escaped guest's result and does not overwrite an escaped host; clock stops
+    when nobody is active.
+  - Live two-tab run over the free PeerJS broker (PvPvE, depot): guest at a guard post with the host 34 m+
+    away -> guard chased the guest, guest 100 -> 83.5 HP, host stayed 100. Host escaped through the west
+    small exit (`escaped` on both the state and the host record); the next 1.5 s advanced the host clock by
+    1.48 s and the guest's snapshot clock by 1.40 s with the guest still `active`. Guest then went to
+    another guard post: chased again, 67.9 HP. Guest escaped through the east small exit; the host record
+    showed `escaped`; the clock then stopped (0 s advance once both were out). No console errors.
+- Limits: if the host closes the tab or leaves the session, the server is gone and the guest goes back to
+  solo (existing P2P limit; there is no dedicated server). The HUD "guards chasing you" count shows guards
+  chasing any human in the session, not only you.
 
 ### Not done (step 6 limits)
 

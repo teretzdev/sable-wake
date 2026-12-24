@@ -185,8 +185,7 @@ import {
   cleanName,
   hostApplyRequest,
   hostApplyShot,
-  hostDamagePlayer,
-  hostTimeoutPlayer,
+  hostStepRaid,
   makeHandoff,
   newNetRaidPlayer,
   newRoom,
@@ -3440,7 +3439,8 @@ function guestStartRaid(mode: MoveMode): void {
   refreshCampCard();
 }
 
-// Host: step guests (noise, guard contact damage, clock loss) and send the shared snapshot.
+// Host: advance the shared raid for every active human (guards react to all of them, and the raid
+// keeps running for guests after the host's own character leaves), then send the shared snapshot.
 function stepNetHost(dt: number): void {
   const c = state.net.client;
   const rs = state.raid;
@@ -3450,36 +3450,35 @@ function stepNetHost(dt: number): void {
     me.x = Math.round(player.x * 100) / 100;
     me.z = Math.round(player.z * 100) / 100;
     me.facing = Math.round(player.facing * 100) / 100;
-    me.mode = rs.mode;
-    me.mechaKind = rs.mechaKind;
-    me.health = rs.health;
-    me.maxHealth = rs.maxHealth;
-    me.bagSmallMax = rs.bagSmallMax;
-    me.small = [...rs.small];
-    me.heavy = [...rs.heavy];
+    me.moving = rs.phase === 'active' && raidMoving;
+    if (me.phase === 'active') {
+      me.mode = rs.mode;
+      me.mechaKind = rs.mechaKind;
+      me.health = rs.health;
+      me.maxHealth = rs.maxHealth;
+      me.bagSmallMax = rs.bagSmallMax;
+      me.small = [...rs.small];
+      me.heavy = [...rs.heavy];
+      // The host's own character ended its raid (escape, downed or timer): copy that to its record.
+      if (rs.phase !== 'active') {
+        me.phase = rs.phase;
+        me.lossReason = rs.lossReason;
+        me.result = rs.result;
+      }
+    }
+  }
+  // One shared tick: clock, noise fade, guards for the host and every active guest, guard damage.
+  for (const line of hostStepRaid(rs, dt, state.net.raidPlayers, c.selfId)) addLog(line);
+  if (me && me.phase === 'active' && rs.phase !== 'active') {
     me.phase = rs.phase;
     me.lossReason = rs.lossReason;
     me.result = rs.result;
   }
-  for (const p of state.net.raidPlayers) {
-    if (p.id === c.selfId || p.phase !== 'active') continue;
-    if (p.moving) {
-      p.stepTimer -= dt;
-      if (p.stepTimer <= 0) {
-        p.stepTimer = RAID_AI.mechaStepIntervalSeconds;
-        const inMecha = p.mode === 'mecha';
-        raidMakeNoise(rs, p.x, p.z, inMecha ? RAID_AI.mechaStepRadius : RAID_AI.footStepRadius, inMecha ? 'mecha' : 'foot');
-      }
-    }
-    for (const e of rs.enemies) {
-      if (!e.active || e.state !== 'chase') continue;
-      if (Math.hypot(e.x - p.x, e.z - p.z) <= RAID_AI.attackRange) {
-        hostDamagePlayer(p, dt);
-        if (p.phase !== 'active') addLog(`${p.name} went down.`);
-        break;
-      }
-    }
-    if (rs.phase === 'lost') hostTimeoutPlayer(rs, p);
+  if (me && me.phase === 'active' && rs.phase === 'active') {
+    me.health = rs.health;
+    me.maxHealth = rs.maxHealth;
+    me.mode = rs.mode;
+    me.mechaKind = rs.mechaKind;
   }
   if (performance.now() - state.net.lastSnapAt >= NET.snapshotMs) {
     state.net.lastSnapAt = performance.now();
@@ -3661,8 +3660,9 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
-  // Guards run on the host server in a session; a guest gets them from the snapshot.
-  if (!(state.net.inNetRaid && state.net.client?.role === 'guest')) tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
+  // Guards and the clock: solo runs them here; in a session the host server ticks them once for
+  // every human in stepNetHost (and the raid keeps running for guests after the host leaves).
+  if (!(state.net.inNetRaid && state.net.client)) tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
   if ((rs.phase as RaidState['phase']) === 'lost') settleRaidOnce(rs);
   if ((rs.phase as RaidState['phase']) === 'lost') {
     resetRaidHold();
@@ -3725,6 +3725,24 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
         rs.call = null;
         resetRaidHold();
         addLog('Exit call sent to the host server. Wait for the answer.');
+        uiDirty = true;
+      } else if (state.net.inNetRaid && state.net.client?.role === 'host') {
+        // Host: record the host's own escape on its player record, then mirror it into the raid state.
+        // The shared raid (clock, guards) keeps running for the guests in stepNetHost.
+        const meRec = state.net.raidPlayers.find((p) => p.id === state.net.client!.selfId);
+        if (meRec && hostApplyRequest(rs, meRec, { type: 'exit', exitId }).ok) {
+          rs.phase = meRec.phase;
+          rs.result = meRec.result;
+          rs.call = null;
+          rs.noises = [];
+          rs.shots = [];
+          settleRaidOnce(rs);
+          const exit = RAID_EXITS.find((e) => e.id === exitId);
+          addLog(
+            `Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} The host server keeps the raid running for the guests.`,
+          );
+        }
+        resetRaidHold();
         uiDirty = true;
       } else if (raidEscape(rs, exitId)) {
         const exit = RAID_EXITS.find((e) => e.id === exitId);
