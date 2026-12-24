@@ -80,6 +80,14 @@ Add all models again, because `provider add` replaces the list. Use
   reset over time; check with a one-line `OK` test through `http://127.0.0.1:20128/v1`.
   Long briefs also time out at 120 s on this lane; keep briefs short and use `--effort off`.
 
+## Checked on Dec 24, 2026 (later)
+
+- The 9Router home install was gone after a restore. Reinstalled it with the
+  `npm install -g --prefix "$HOME/.local" 9router` command below and started it again.
+- The free lane works again. `oc/deepseek-v4.1-flash-free` answered `OK` (finish
+  `stop`), and `oc/big-pickle` returned a reply. No 429. The live OpenCode list
+  still shows 10 free models.
+
 ## After a restore
 
 Processes and home installs do not stay after an archive restore. Run these
