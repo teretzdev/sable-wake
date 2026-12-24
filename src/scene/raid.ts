@@ -9,6 +9,7 @@ import {
   LOOT_META,
   RAID_COVER,
   RAID_DOORS,
+  RAID_ENEMY_SPAWNS,
   RAID_EXITS,
   RAID_GATES,
   RAID_LOOT,
@@ -628,6 +629,60 @@ export function buildRaid(): RaidScene {
     footAvatar.visible = false;
     group.add(footAvatar);
 
+    // Depot guards (enemy AI): one small figure per spawn post, colour shows the alert state.
+    interface EnemyVisual {
+      id: string;
+      group: THREE.Group;
+      body: THREE.MeshStandardMaterial;
+    }
+    const ENEMY_COLOURS = { patrol: '#9aa3ab', investigate: '#ffd24a', chase: '#ff4d3d' };
+    const enemyVisuals: EnemyVisual[] = RAID_ENEMY_SPAWNS.map((e) => {
+      const eg = new THREE.Group();
+      const body = std(ENEMY_COLOURS.patrol, { roughness: 0.6, metalness: 0.2, emissive: '#000000', emissiveIntensity: 0 });
+      const dark = std('#33383e', { roughness: 0.7, metalness: 0.25 });
+      box(eg, 0.5, 0.72, 0.34, body, 0, 1.05, 0);
+      box(eg, 0.56, 0.2, 0.4, dark, 0, 1.42, 0);
+      box(eg, 0.2, 0.62, 0.24, dark, -0.15, 0.34, 0);
+      box(eg, 0.2, 0.62, 0.24, dark, 0.15, 0.34, 0);
+      box(eg, 0.14, 0.62, 0.18, dark, -0.34, 1.0, 0);
+      box(eg, 0.14, 0.62, 0.18, dark, 0.34, 1.0, 0);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), dark);
+      head.position.set(0, 1.68, 0);
+      head.castShadow = true;
+      eg.add(head);
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.08), body);
+      visor.position.set(0, 1.7, 0.19);
+      eg.add(visor);
+      eg.position.set(e.x, 0, e.z);
+      eg.visible = false;
+      group.add(eg);
+      return { id: e.id, group: eg, body };
+    });
+
+    // Noise circles: one ring per live noise event (mecha steps, pickups, the old mecha start, exit calls).
+    interface NoiseVisual {
+      mesh: THREE.Mesh;
+      mat: THREE.MeshBasicMaterial;
+    }
+    const NOISE_COLOURS: Record<string, string> = {
+      foot: '#7fa6c9',
+      mecha: '#ff8a3d',
+      pickup: '#e8c547',
+      gate: '#ffb347',
+      old: '#ff4d3d',
+      exit: '#35d07a',
+    };
+    const noiseVisuals: NoiseVisual[] = [];
+    for (let i = 0; i < 24; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 40), mat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.06;
+      ring.visible = false;
+      group.add(ring);
+      noiseVisuals.push({ mesh: ring, mat });
+    }
+
     let walk = 0;
 
     updateFn = (timeSec: number, dt: number, view: RaidView): void => {
@@ -686,6 +741,39 @@ export function buildRaid(): RaidScene {
         if (!on) continue;
         lv.mesh.position.y = lv.baseY + Math.sin(timeSec * 2.2 + lv.phase) * 0.09;
         lv.mesh.rotation.y = timeSec * 0.8 + lv.phase;
+      }
+
+      // Enemies: position, facing, alert colour
+      const enemiesById = new Map(rs.enemies.map((e) => [e.id, e]));
+      for (const ev of enemyVisuals) {
+        const e = enemiesById.get(ev.id);
+        if (!e) continue;
+        ev.group.visible = active;
+        if (!active) continue;
+        ev.group.position.set(e.x, 0, e.z);
+        ev.group.rotation.y = e.yaw;
+        const colour = ENEMY_COLOURS[e.state];
+        ev.body.color.set(colour);
+        ev.body.emissive.set(colour);
+        ev.body.emissiveIntensity = e.state === 'chase' ? 0.4 + 0.2 * Math.sin(timeSec * 10) : e.state === 'investigate' ? 0.15 : 0;
+      }
+
+      // Noise circles expand and fade
+      const noises = active ? rs.noises : [];
+      for (let i = 0; i < noiseVisuals.length; i++) {
+        const nv = noiseVisuals[i];
+        const n = noises[i];
+        if (!n) {
+          nv.mesh.visible = false;
+          continue;
+        }
+        const k = Math.max(0, Math.min(1, 1 - n.ttl / n.max));
+        nv.mesh.visible = true;
+        nv.mesh.position.set(n.x, 0.06, n.z);
+        const s = Math.max(0.1, n.radius * (0.3 + 0.7 * k));
+        nv.mesh.scale.set(s, s, 1);
+        nv.mat.color.set(NOISE_COLOURS[n.kind] ?? '#ffffff');
+        nv.mat.opacity = 0.65 * Math.max(0, n.ttl / n.max);
       }
 
       // Reactor pulse

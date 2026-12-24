@@ -538,3 +538,105 @@ function generateLoot(): RaidLootDef[] {
 }
 
 export const RAID_LOOT: RaidLootDef[] = generateLoot();
+
+// ----- Enemy AI and noise (step 3: planning/23-raid-basis.md, VerdantAI patterns) -----
+// Values marked guess are first-test values.
+export type EnemyAlertState = 'patrol' | 'investigate' | 'chase';
+
+export interface RaidEnemySpawnDef {
+  id: string;
+  x: number;
+  z: number;
+  zone: RaidZoneId;
+}
+
+export interface RaidNoise {
+  x: number;
+  z: number;
+  radius: number;
+  ttl: number; // seconds left for the view circle
+  max: number; // seconds the circle lives
+  kind: 'foot' | 'mecha' | 'pickup' | 'gate' | 'old' | 'exit';
+}
+
+export interface RaidEnemy {
+  id: string;
+  x: number;
+  z: number;
+  hx: number; // home spot
+  hz: number;
+  yaw: number;
+  state: EnemyAlertState;
+  stateTime: number; // seconds in the current state
+  lastSeenX: number;
+  lastSeenZ: number;
+  phase: number; // patrol offset
+  active: boolean;
+  seen: boolean;
+}
+
+export const RAID_AI = {
+  // Counts (23-raid-basis: 24 enemy AI, about 12 active at once)
+  maxTotal: 24,
+  maxActive: 12,
+  activeRadius: 46, // metres from the player (guess)
+
+  // Health: the depot guards hurt you on contact; at 0 the raid is lost.
+  footHp: 100,
+  mechaHp: 400,
+  attackRange: 2.2,
+  attackDpsFoot: 14, // guess
+  attackDpsMecha: 5, // guess: armour holds longer
+
+  // Senses (guess)
+  visionRangeFoot: 24,
+  visionRangeMecha: 30,
+  viewHalfAngleCos: 0.34, // cos of the half cone (~70 degrees)
+  footStepRadius: 3.2, // quiet walking
+  mechaStepRadius: 11, // loud walking
+  pickupNoiseRadius: 4,
+  gateNoiseRadius: 14,
+  oldMechaNoiseRadius: 28,
+  smallExitNoiseRadius: 5,
+  heavyExitNoiseRadius: 18,
+  mechaStepIntervalSeconds: 0.4,
+
+  // Movement and alert (guess)
+  enemyRadius: 0.4,
+  patrolRadius: 4.0,
+  patrolSpeed: 2.1,
+  investigateSpeed: 3.3,
+  chaseSpeed: 4.4,
+  closeAlertRadius: 6.0, // a noise this close makes the enemy chase at once
+  loseSightSeconds: 4.0,
+  searchSeconds: 2.5,
+  noiseCircleSeconds: 1.1,
+} as const;
+
+// 24 enemy posts: outer 4, hangars 5, old bay 3, reactor 4, yard 6, small rooms 2.
+export const RAID_ENEMY_SPAWNS: RaidEnemySpawnDef[] = [
+  { id: 'e01', x: -52, z: -20, zone: 'outer' },
+  { id: 'e02', x: 52, z: -20, zone: 'outer' },
+  { id: 'e03', x: -52, z: 38, zone: 'outer' },
+  { id: 'e04', x: 52, z: 38, zone: 'outer' },
+  { id: 'e05', x: -24, z: -27, zone: 'hangars' },
+  { id: 'e06', x: -33, z: -10, zone: 'hangars' },
+  { id: 'e07', x: -34, z: 10, zone: 'hangars' },
+  { id: 'e08', x: -25, z: 18.5, zone: 'hangars' },
+  { id: 'e09', x: -34, z: -30, zone: 'hangars' },
+  { id: 'e10', x: 24, z: -13, zone: 'oldbay' },
+  { id: 'e11', x: 32, z: -27, zone: 'oldbay' },
+  { id: 'e12', x: 22, z: -26, zone: 'oldbay' },
+  { id: 'e13', x: 22, z: 20, zone: 'reactor' },
+  { id: 'e14', x: 32, z: 27, zone: 'reactor' },
+  { id: 'e15', x: 31, z: 17, zone: 'reactor' },
+  { id: 'e16', x: 22, z: 26, zone: 'reactor' },
+  { id: 'e17', x: -14, z: -28, zone: 'yard' },
+  { id: 'e18', x: 14, z: -32, zone: 'yard' },
+  { id: 'e19', x: -13, z: 26, zone: 'yard' },
+  { id: 'e20', x: 13, z: 30, zone: 'yard' },
+  { id: 'e21', x: 0, z: 0, zone: 'yard' },
+  { id: 'e22', x: 28, z: 2, zone: 'yard' },
+  { id: 'e23', x: -32.5, z: 27.5, zone: 'rooms' },
+  { id: 'e24', x: -22.5, z: 28.5, zone: 'rooms' },
+];

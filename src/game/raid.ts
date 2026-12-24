@@ -3,13 +3,19 @@
 
 import {
   LOOT_META,
+  RAID_AI,
+  RAID_ENEMY_SPAWNS,
   RAID_EXITS,
   RAID_LOOT,
   RAID_OLD_MECHA,
   RAID_PROPS,
+  raidBlocked,
+  type EnemyAlertState,
   type LootKind,
   type MoveMode,
+  type RaidEnemy,
   type RaidLootDef,
+  type RaidNoise,
 } from '../data/raid';
 import { formatMMSS } from './clock';
 
@@ -36,6 +42,13 @@ export interface RaidState {
   parked: { x: number; z: number; rot: number; kind: ParkedMechaKind } | null;
   call: { exitId: string; progress: number } | null;
   result: RaidResult | null;
+  // Step 3: health, noise circles and enemy AI
+  health: number;
+  maxHealth: number;
+  lossReason: 'time' | 'downed' | null;
+  enemies: RaidEnemy[];
+  noises: RaidNoise[];
+  stepTimer: number; // movement noise timer
 }
 
 export interface RaidAction {
@@ -50,6 +63,7 @@ export interface RaidAction {
 export const HEAVY_EXIT_ID = 'heavy';
 
 export function createRaidState(mode: MoveMode): RaidState {
+  const maxHealth = mode === 'mecha' ? RAID_AI.mechaHp : RAID_AI.footHp;
   return {
     time: 0,
     phase: 'active',
@@ -62,6 +76,26 @@ export function createRaidState(mode: MoveMode): RaidState {
     parked: null,
     call: null,
     result: null,
+    health: maxHealth,
+    maxHealth,
+    lossReason: null,
+    enemies: RAID_ENEMY_SPAWNS.map((s, i) => ({
+      id: s.id,
+      x: s.x,
+      z: s.z,
+      hx: s.x,
+      hz: s.z,
+      yaw: (i * 1.7) % (Math.PI * 2),
+      state: 'patrol' as EnemyAlertState,
+      stateTime: 0,
+      lastSeenX: s.x,
+      lastSeenZ: s.z,
+      phase: i * 1.3,
+      active: false,
+      seen: false,
+    })),
+    noises: [],
+    stepTimer: 0,
   };
 }
 
@@ -91,18 +125,187 @@ export function raidLootById(id: string): RaidLootDef | undefined {
   return RAID_LOOT.find((l) => l.id === id);
 }
 
-// ----- Tick -----
+// ----- Noise and enemy AI (step 3) -----
 
-export function tickRaid(rs: RaidState, dt: number): void {
+// Line of sight: sample the straight line and stop at any wall or high cover.
+function clearLine(x1: number, z1: number, x2: number, z2: number): boolean {
+  const dx = x2 - x1;
+  const dz = z2 - z1;
+  const len = Math.hypot(dx, dz);
+  if (len < 0.01) return true;
+  const steps = Math.ceil(len / 1.2);
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps;
+    if (raidBlocked(x1 + dx * t, z1 + dz * t, 0.3, 'foot')) return false;
+  }
+  return true;
+}
+
+// Make a noise at (x, z). Every enemy inside the radius hears it.
+export function raidMakeNoise(rs: RaidState, x: number, z: number, radius: number, kind: RaidNoise['kind']): void {
+  if (rs.phase !== 'active') return;
+  const ttl = kind === 'mecha' || kind === 'foot' ? 0.55 : RAID_AI.noiseCircleSeconds;
+  rs.noises.push({ x, z, radius, ttl, max: ttl, kind });
+  if (rs.noises.length > 24) rs.noises.splice(0, rs.noises.length - 24);
+  for (const e of rs.enemies) {
+    if (!e.active) continue;
+    const d = Math.hypot(x - e.x, z - e.z);
+    if (d > radius) continue;
+    const close = d <= RAID_AI.closeAlertRadius;
+    if (e.state === 'chase') {
+      if (close) {
+        e.lastSeenX = x;
+        e.lastSeenZ = z;
+      }
+      continue;
+    }
+    if (close) {
+      e.state = 'chase';
+      e.stateTime = 0;
+      e.lastSeenX = x;
+      e.lastSeenZ = z;
+    } else if (e.state !== 'investigate' || Math.hypot(x - e.lastSeenX, z - e.lastSeenZ) > 1) {
+      e.state = 'investigate';
+      e.stateTime = 0;
+      e.lastSeenX = x;
+      e.lastSeenZ = z;
+    }
+  }
+}
+
+function moveEnemy(e: RaidEnemy, tx: number, tz: number, speed: number, dt: number): number {
+  const dx = tx - e.x;
+  const dz = tz - e.z;
+  const d = Math.hypot(dx, dz);
+  if (d < 0.05) return 0;
+  e.yaw = Math.atan2(dx, dz);
+  const step = Math.min(d, speed * dt);
+  const nx = e.x + (dx / d) * step;
+  const nz = e.z + (dz / d) * step;
+  if (!raidBlocked(nx, nz, RAID_AI.enemyRadius, 'foot')) {
+    e.x = nx;
+    e.z = nz;
+  } else if (!raidBlocked(nx, e.z, RAID_AI.enemyRadius, 'foot')) {
+    e.x = nx;
+  } else if (!raidBlocked(e.x, nz, RAID_AI.enemyRadius, 'foot')) {
+    e.z = nz;
+  }
+  return d;
+}
+
+function tickEnemies(rs: RaidState, dt: number, px: number, pz: number, moving: boolean): void {
+  // Movement noise: quiet on foot, loud in a mecha.
+  if (moving) {
+    rs.stepTimer += dt;
+    const interval = rs.mode === 'mecha' ? RAID_AI.mechaStepIntervalSeconds : 0.45;
+    if (rs.stepTimer >= interval) {
+      rs.stepTimer = 0;
+      if (rs.mode === 'mecha') raidMakeNoise(rs, px, pz, RAID_AI.mechaStepRadius, 'mecha');
+      else raidMakeNoise(rs, px, pz, RAID_AI.footStepRadius, 'foot');
+    }
+  } else {
+    rs.stepTimer = 0;
+  }
+
+  // Active set: the closest RAID_AI.maxActive enemies inside activeRadius.
+  const sorted = [...rs.enemies].sort((a, b) => Math.hypot(a.x - px, a.z - pz) - Math.hypot(b.x - px, b.z - pz));
+  for (const e of sorted) {
+    const d = Math.hypot(e.x - px, e.z - pz);
+    e.active = d <= RAID_AI.activeRadius && sorted.indexOf(e) < RAID_AI.maxActive;
+  }
+
+  const vision = rs.mode === 'mecha' ? RAID_AI.visionRangeMecha : RAID_AI.visionRangeFoot;
+  const dps = rs.mode === 'mecha' ? RAID_AI.attackDpsMecha : RAID_AI.attackDpsFoot;
+
+  for (const e of rs.enemies) {
+    if (!e.active) {
+      e.seen = false;
+      if (e.state !== 'patrol') {
+        e.state = 'patrol';
+        e.stateTime = 0;
+      }
+      continue;
+    }
+    e.stateTime += dt;
+    const dx = px - e.x;
+    const dz = pz - e.z;
+    const dist = Math.hypot(dx, dz);
+
+    // Senses: sight in a cone (all round at close range), unless a wall or high cover is in the way.
+    let sees = false;
+    if (dist <= vision) {
+      const inCone = dist <= 2.6 || e.state !== 'patrol' || (dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw)) / Math.max(dist, 0.001) >= RAID_AI.viewHalfAngleCos;
+      if (inCone && clearLine(e.x, e.z, px, pz)) sees = true;
+    }
+    e.seen = sees;
+    if (sees && e.state !== 'chase') {
+      e.state = 'chase';
+      e.stateTime = 0;
+    }
+    if (sees) {
+      e.lastSeenX = px;
+      e.lastSeenZ = pz;
+    }
+
+    if (e.state === 'patrol') {
+      e.phase += dt * 0.3;
+      const tx = e.hx + Math.cos(e.phase) * RAID_AI.patrolRadius;
+      const tz = e.hz + Math.sin(e.phase) * RAID_AI.patrolRadius;
+      moveEnemy(e, tx, tz, RAID_AI.patrolSpeed, dt);
+    } else if (e.state === 'investigate') {
+      const left = moveEnemy(e, e.lastSeenX, e.lastSeenZ, RAID_AI.investigateSpeed, dt);
+      if (left < 1.2 && e.stateTime > RAID_AI.searchSeconds) {
+        e.state = 'patrol';
+        e.stateTime = 0;
+      }
+    } else {
+      if (!sees && e.stateTime > RAID_AI.loseSightSeconds) {
+        e.state = 'investigate';
+        e.stateTime = 0;
+      } else if (dist <= RAID_AI.attackRange) {
+        rs.health = Math.max(0, rs.health - dps * dt);
+      } else {
+        moveEnemy(e, e.lastSeenX, e.lastSeenZ, RAID_AI.chaseSpeed, dt);
+      }
+    }
+  }
+}
+
+// Enemies chasing the player right now (for the HUD).
+export function raidChasers(rs: RaidState): number {
+  let n = 0;
+  for (const e of rs.enemies) if (e.active && e.state === 'chase') n++;
+  return n;
+}
+
+// ----- Tick -----
+export function tickRaid(rs: RaidState, dt: number, player?: { x: number; z: number; moving?: boolean }): void {
   if (rs.phase !== 'active') return;
   rs.time += dt;
+  // Noise circles fade.
+  for (const n of rs.noises) n.ttl -= dt;
+  if (rs.noises.length && rs.noises[0].ttl <= 0) rs.noises = rs.noises.filter((n) => n.ttl > 0);
   // The storm closes the heavy exit: any heavy call in progress is dropped.
   if (heavyExitState(rs) === 'storm' && rs.call?.exitId === HEAVY_EXIT_ID) rs.call = null;
   if (rs.time >= RAID_PROPS.raidSecondsFirstTest) {
     rs.time = RAID_PROPS.raidSecondsFirstTest;
     rs.phase = 'lost';
+    rs.lossReason = 'time';
     rs.call = null;
+    rs.noises = [];
     rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
+    return;
+  }
+  if (player) {
+    tickEnemies(rs, dt, player.x, player.z, !!player.moving);
+    if (rs.health <= 0 && rs.phase === 'active') {
+      rs.health = 0;
+      rs.phase = 'lost';
+      rs.lossReason = 'downed';
+      rs.call = null;
+      rs.noises = [];
+      rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
+    }
   }
 }
 
@@ -302,6 +505,8 @@ export function raidBoardOld(rs: RaidState): boolean {
   rs.mode = 'mecha';
   rs.mechaKind = 'old';
   rs.oldMecha.boarded = true;
+  rs.maxHealth = RAID_AI.mechaHp;
+  rs.health = Math.min(rs.health, rs.maxHealth);
   return true;
 }
 
@@ -312,6 +517,8 @@ export function raidBoardParked(rs: RaidState): boolean {
   rs.mode = 'mecha';
   rs.mechaKind = kind;
   if (kind === 'old') rs.oldMecha.boarded = true;
+  rs.maxHealth = RAID_AI.mechaHp;
+  rs.health = Math.min(rs.health, rs.maxHealth);
   return true;
 }
 
@@ -322,6 +529,8 @@ export function raidLeaveMecha(rs: RaidState, x: number, z: number, rot: number)
   if (kind === 'old') rs.oldMecha.boarded = false;
   rs.mode = 'foot';
   rs.mechaKind = 'none';
+  rs.maxHealth = RAID_AI.footHp;
+  rs.health = Math.min(rs.health, rs.maxHealth);
   return true;
 }
 
@@ -333,6 +542,7 @@ export function raidEscape(rs: RaidState, exitId: string): boolean {
   if (exit.kind === 'heavy' && rs.mode !== 'mecha') return false;
   rs.phase = 'escaped';
   rs.call = null;
+  rs.noises = [];
   const inMecha = rs.mode === 'mecha';
   rs.result = {
     keptSmall: [...rs.small],

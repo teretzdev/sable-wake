@@ -127,7 +127,9 @@ import { SAVE_VERSION, parseSave, saveToText } from './game/save';
 import { LawUnit, moveGuard } from './scene/guards';
 import {
   LOOT_META,
+  RAID_AI,
   RAID_EXITS,
+  RAID_OLD_MECHA,
   RAID_PROPS,
   RAID_SPAWNS_FOOT,
   RAID_SPAWNS_MECHA,
@@ -144,8 +146,10 @@ import {
   raidActionAt,
   raidBoardOld,
   raidBoardParked,
+  raidChasers,
   raidEscape,
   raidLeaveMecha,
+  raidMakeNoise,
   raidLootById,
   raidModeLabel,
   raidPhaseLabel,
@@ -2711,6 +2715,7 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
     case 'pickup': {
       const loot = action.targetId ? raidLootById(action.targetId) : undefined;
       if (action.targetId && raidTakeLoot(rs, action.targetId)) {
+        raidMakeNoise(rs, player.x, player.z, RAID_AI.pickupNoiseRadius, 'pickup');
         const meta = loot ? LOOT_META[loot.kind] : null;
         addLog(
           rs.mode === 'mecha'
@@ -2721,7 +2726,10 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
       break;
     }
     case 'startOld': {
-      if (raidStartOld(rs)) addLog('The old mecha starts: 30 s done. The bay alarm is on. Hold E to board it (2 s).');
+      if (raidStartOld(rs)) {
+        raidMakeNoise(rs, RAID_OLD_MECHA.x, RAID_OLD_MECHA.z, RAID_AI.oldMechaNoiseRadius, 'old');
+        addLog('The old mecha starts: 30 s done. The bay alarm is on. Every guard in earshot heard it. Hold E to board it (2 s).');
+      }
       break;
     }
     case 'boardOld': {
@@ -2764,11 +2772,15 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
-  tickRaid(rs, dt);
-  if (raidSecondsLeft(rs) <= 0) {
+  tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
+  if ((rs.phase as RaidState['phase']) === 'lost') {
     resetRaidHold();
     raidMoving = false;
-    addLog('Raid lost: the timer reached 0. Loot lost. Press R to restart.');
+    addLog(
+      rs.lossReason === 'downed'
+        ? 'The depot guards took you down. Loot lost. Press R to restart.'
+        : 'Raid lost: the timer reached 0. Loot lost. Press R to restart.',
+    );
     uiDirty = true;
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
@@ -2803,7 +2815,16 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
       finishRaidHold(rs, action!);
     }
   } else if (eHeld && callable) {
-    if (!rs.call || rs.call.exitId !== action!.key) rs.call = { exitId: action!.key, progress: 0 };
+    if (!rs.call || rs.call.exitId !== action!.key) {
+      rs.call = { exitId: action!.key, progress: 0 };
+      raidMakeNoise(
+        rs,
+        player.x,
+        player.z,
+        action!.kind === 'heavyExit' ? RAID_AI.heavyExitNoiseRadius : RAID_AI.smallExitNoiseRadius,
+        'exit',
+      );
+    }
     rs.call.progress += dt;
     if (rs.call.progress >= action!.seconds) {
       const exitId = rs.call.exitId;
@@ -2829,7 +2850,15 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
 function raidPrompt(): Prompt | null {
   const rs = state.raid!;
   if (rs.phase === 'escaped') return { text: `ESCAPED — ${resultSummary(rs)} Press R to restart.`, tone: 'ok' };
-  if (rs.phase === 'lost') return { text: 'LOST — the raid timer reached 0. Loot lost. Press R to restart.', tone: 'warn' };
+  if (rs.phase === 'lost') {
+    return {
+      text:
+        rs.lossReason === 'downed'
+          ? 'DOWNED — the depot guards took you down. Loot lost. Press R to restart.'
+          : 'LOST — the raid timer reached 0. Loot lost. Press R to restart.',
+      tone: 'warn',
+    };
+  }
   const action = raidActionAt(rs, player.x, player.z);
   if (!action) return null;
   if (action.blocked) return { text: action.blocked, tone: 'warn' };
@@ -2880,6 +2909,12 @@ function tickRaidHud(prompt: Prompt | null): void {
   clockPhase.textContent = phase;
   clockPhase.classList.toggle('dark', phase !== 'RAID');
   downedBanner.classList.add('hidden');
+  // Health row in a raid: on foot 100, in a mecha 400. Guards hurt on contact.
+  const hp = Math.ceil(rs.health);
+  healthNum.textContent = `${hp} / ${rs.maxHealth}`;
+  healthFill.style.width = `${Math.max(0, Math.min(100, (rs.health / rs.maxHealth) * 100))}%`;
+  healthRow.classList.toggle('low', rs.health <= rs.maxHealth * 0.3 && rs.phase === 'active');
+  healthRow.classList.toggle('down', rs.phase === 'lost');
   const zoneId = raidZoneAt(player.x, player.z);
   zoneName.textContent = 'DEPOT RAID';
   zoneSub.textContent = `${raidZoneName(zoneId)} · ${raidModeLabel(rs)}`;
@@ -2888,10 +2923,19 @@ function tickRaidHud(prompt: Prompt | null): void {
     rs.phase === 'escaped'
       ? resultSummary(rs)
       : rs.phase === 'lost'
-        ? 'The raid timer reached 0. Loot lost.'
+        ? rs.lossReason === 'downed'
+          ? 'The depot guards took you down. Loot lost.'
+          : 'The raid timer reached 0. Loot lost.'
         : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left`;
   gatesTitle.textContent = 'Raid exits';
   const rows: string[] = [];
+  const chasing = raidChasers(rs);
+  const searching = rs.enemies.filter((e) => e.active && e.state === 'investigate').length;
+  rows.push(
+    `<div class="gate-row${chasing ? ' open' : ''}"><div><strong>Depot guards</strong></div><div class="gate-state">${
+      chasing ? `${chasing} chasing you` : searching ? `${searching} searching` : 'on patrol'
+    }${chasing && searching ? ` · ${searching} searching` : ''}</div></div>`,
+  );
   for (const e of RAID_EXITS) {
     if (e.kind === 'small') {
       const calling = rs.call?.exitId === e.id;
@@ -3223,6 +3267,11 @@ if (import.meta.env.DEV) {
         raidDevHold = !!down;
       },
       restart: () => restartRaid(),
+      noise: (x: number, z: number, radius: number) => {
+        if (state.raid) raidMakeNoise(state.raid, x, z, radius, 'gate');
+      },
+      enemies: () => state.raid?.enemies ?? [],
+      placeAt: (x: number, z: number) => player.placeAt(x, z),
     },
     hinge: {
       enter: enterHinge,

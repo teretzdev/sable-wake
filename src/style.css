@@ -104,11 +104,10 @@ body[data-zone='raid'] {
   --line: #3f4348;
 }
 
-/* Raid HUD: hide town-only rows (party, purse, evil plans, health, heat, warrant). */
+/* Raid HUD: hide town-only rows (party, purse, evil plans, heat, warrant). Health stays: guards hurt. */
 body[data-zone='raid'] #partySec,
 body[data-zone='raid'] #purseSec,
 body[data-zone='raid'] #labSec,
-body[data-zone='raid'] #healthRow,
 body[data-zone='raid'] #heatRow,
 body[data-zone='raid'] #warrantLine {
   display: none;
