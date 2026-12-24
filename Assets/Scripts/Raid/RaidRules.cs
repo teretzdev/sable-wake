@@ -51,6 +51,10 @@ namespace Breachline.Raid
         public ParkedMecha parked;
         public ExitCall call;
         public RaidResult result;
+        // Guards, noise and movement (RaidAi.cs)
+        public List<RaidEnemy> enemies = new List<RaidEnemy>();
+        public List<RaidNoise> noises = new List<RaidNoise>();
+        public float stepTimer;
     }
 
     public class CampStash
@@ -77,7 +81,7 @@ namespace Breachline.Raid
         public int goalDone;
     }
 
-    public static class RaidRules
+    public static partial class RaidRules
     {
         private static RaidPropsDef P => RaidData.Config.props;
         private static AiDef Ai => RaidData.Config.ai;
@@ -107,6 +111,7 @@ namespace Breachline.Raid
                 health = maxHealth,
                 maxHealth = maxHealth,
                 lossReason = null,
+                enemies = MakeEnemies(),
             };
         }
 
@@ -198,6 +203,7 @@ namespace Breachline.Raid
             rs.oldBoarded = true;
             rs.maxHealth = Ai.mechaHp;
             rs.health = Math.Min(rs.health, rs.maxHealth);
+            SyncOldMechaBlocker(rs);
             return true;
         }
 
@@ -211,6 +217,7 @@ namespace Breachline.Raid
             if (kind == ParkedKind.Old) rs.oldBoarded = true;
             rs.maxHealth = Ai.mechaHp;
             rs.health = Math.Min(rs.health, rs.maxHealth);
+            SyncOldMechaBlocker(rs);
             return true;
         }
 
@@ -224,6 +231,7 @@ namespace Breachline.Raid
             rs.mechaKind = MechaKind.None;
             rs.maxHealth = FootHpOf(rs);
             rs.health = Math.Min(rs.health, rs.maxHealth);
+            SyncOldMechaBlocker(rs);
             return true;
         }
 

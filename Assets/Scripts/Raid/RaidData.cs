@@ -31,6 +31,7 @@ namespace Breachline.Raid
         public float callHeavyExitSeconds;
         public int bagSmallOnFoot;
         public int bagHeavyInMecha;
+        public float mapSizeMeters;
         public float footSpeed;
         public float mechaSpeed;
         public float footRadius;
@@ -53,13 +54,18 @@ namespace Breachline.Raid
         public float attackRange;
         public float attackDpsFoot;
         public float attackDpsMecha;
+        public float visionRangeFoot;
+        public float visionRangeMecha;
+        public float viewHalfAngleCos;
         public float footStepRadius;
         public float mechaStepRadius;
         public float pickupNoiseRadius;
+        public float gateNoiseRadius;
         public float oldMechaNoiseRadius;
         public float smallExitNoiseRadius;
         public float heavyExitNoiseRadius;
         public float mechaStepIntervalSeconds;
+        public float enemyRadius;
         public float patrolRadius;
         public float patrolSpeed;
         public float investigateSpeed;

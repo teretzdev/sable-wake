@@ -124,12 +124,32 @@ Previous work is in `28-phase1-raid-material.md`.
   - The Bee build step once failed with "Unable to rename state file 'Library/Bee/TundraBuildState.state'"
     after an aborted build; removing `Library/Bee` fixed it.
 
+### Rules wired into the Depot scene
+
+- `RaidAi.cs` (partial `RaidRules`) adds the rest of the Three.js rules: collision (`RaidBlocked`, with the
+  walls, cover, vent, reactor, the old mecha blocker that turns off while it is driven or parked, and the
+  foot-only doorways), guards (`MakeEnemies`, `RaidMakeNoise`, patrol / investigate / chase with sight cones
+  and line of sight, contact damage), `TickRaid` (clock, storm call reset, noise fade, guards, downed) and
+  `RaidActionAt` (what hold E does at a point, with blocked reasons).
+- `DepotBootstrap` now runs the raid: WASD with collision and axis slide, hold E for loot pickup (1 s),
+  start the old mecha (30 s), board / leave (2 s), small exit call (10 s) and heavy exit call (25 s), the
+  exit call reset rules, guard blocks that change colour by state, loot blocks that vanish when taken, and
+  an IMGUI HUD (phase, timer, mode, health, bag, chasers, prompt with progress bar, messages). `R` restarts.
+- `RaidSelfTest` grew from 40 to 55 checks: spawn and wall collision, old mecha blocker, 24 guards, close
+  noise -> chase, far noise -> investigate, sight -> chase -> damage, timer loss through `TickRaid`, and the
+  hold-E action at common loot, taken loot, heavy loot on foot (blocked), old mecha (start, board, leave,
+  board parked), small exit, heavy exit on foot (blocked), heavy exit before 2:00 (blocked), heavy exit
+  open in a mecha, and escape. All 55 PASS (`ALL PASS`).
+- WebGL build succeeded again (0 errors) and the page loaded in headless Chromium with no console errors;
+  with W held the player block moved, and the HUD showed the raid timer, health, bag and the start message.
+  Guards showed as dark red blocks. I did not drive a full pickup/escape run in the browser; those flows are
+  covered by the rule checks.
+
 ### Not done (step 6 limits)
 
-- The Unity scene is a greybox view of the same data with a walking block. The rules are ported and tested
-  but not yet wired into the scene (no hold-E actions, guards, exits or loot pickup in the Unity view).
+- The Unity scene has no weapons or PvP, no camp or Garage UI, and no audio.
 - No shared-session network code in Unity yet (the host/guest protocol is TypeScript in `src/net/session.ts`).
-- No Unity audio or Unity UI yet.
+- The HUD uses Unity IMGUI (`OnGUI`), not a Unity UI canvas.
 
 ## How to run
 

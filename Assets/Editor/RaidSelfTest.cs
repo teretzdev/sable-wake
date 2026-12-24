@@ -118,6 +118,93 @@ namespace Breachline.EditorTools
             var sf = RaidRules.Create(MoveMode.Foot);
             Check("small exit on foot", RaidRules.Escape(sf, "small1") && sf.phase == RaidPhase.Escaped);
 
+            // Guards, collision and hold-E actions (Depot scene wiring)
+            var props = RaidData.Config.props;
+            var ai = RaidData.Config.ai;
+            var spawn = RaidData.Map.spawnsFoot[0];
+            Check("foot spawn is walkable", !RaidRules.RaidBlocked(spawn.x, spawn.z, props.footRadius, MoveMode.Foot));
+            var w0 = RaidData.Map.walls[0];
+            Check("a wall blocks movement", RaidRules.RaidBlocked((w0.x1 + w0.x2) / 2f, w0.z1, props.footRadius, MoveMode.Foot));
+            var ob = RaidData.Config.oldMecha;
+            RaidRules.SetOldMechaBlocker(true);
+            Check("old mecha blocks its bay spot on foot", RaidRules.RaidBlocked(ob.x, ob.z, props.footRadius, MoveMode.Foot));
+            var gs = RaidRules.Create(MoveMode.Foot);
+            Check("24 guards created at their posts", gs.enemies.Count == RaidData.Loot.enemySpawns.Length && gs.enemies.Count == 24);
+            var e0 = gs.enemies[0];
+            e0.active = true;
+            RaidRules.RaidMakeNoise(gs, e0.x + 1f, e0.z, ai.pickupNoiseRadius + 4f, "pickup");
+            Check("a close noise makes a guard chase", e0.state == "chase" && e0.lastSeenX == e0.x + 1f);
+            var e1 = gs.enemies[1];
+            e1.active = true;
+            RaidRules.RaidMakeNoise(gs, e1.x + 10f, e1.z, 14f, "foot");
+            Check("a far noise makes a guard investigate", e1.state == "investigate");
+            var sawChase = false;
+            var tookDamage = false;
+            foreach (var sp in RaidData.Loot.enemySpawns)
+            {
+                if (RaidRules.RaidBlocked(sp.x + 1.5f, sp.z, props.footRadius, MoveMode.Foot)) continue;
+                var st = RaidRules.Create(MoveMode.Foot);
+                st.enemies.RemoveAll(e => e.id != sp.id);
+                RaidRules.TickRaid(st, 0.1f, sp.x + 1.5f, sp.z, false);
+                if (st.enemies[0].state != "chase") continue;
+                sawChase = true;
+                for (var i = 0; i < 30 && st.phase == RaidPhase.Active; i++) RaidRules.TickRaid(st, 0.1f, sp.x + 1.5f, sp.z, false);
+                tookDamage = st.health < ai.footHp;
+                break;
+            }
+            Check("a guard sees the player at close range and chases", sawChase);
+            Check("a chasing guard hurts the player", tookDamage);
+            var tk = RaidRules.Create(MoveMode.Foot);
+            tk.time = props.raidSecondsFirstTest - 0.5f;
+            RaidRules.TickRaid(tk, 1f, spawn.x, spawn.z, false);
+            Check("tickRaid at 0 loses the raid with an empty result", tk.phase == RaidPhase.Lost && tk.lossReason == "time" && tk.result != null && tk.result.keptSmall.Count == 0);
+
+            // Hold-E actions at points (the Unity view runs hold progress and calls these rules)
+            var aSt = RaidRules.Create(MoveMode.Foot);
+            var nearCommon = RaidData.Loot.loot.First(l => l.kind == "common");
+            var act = RaidRules.RaidActionAt(aSt, nearCommon.x, nearCommon.z);
+            Check("hold E at common loot: pick up (1 s)", act != null && act.kind == "pickup" && act.targetId == nearCommon.id && act.blocked == null && Math.Abs(act.seconds - props.pickupSeconds) < 0.001f);
+            RaidRules.TakeLoot(aSt, nearCommon.id);
+            act = RaidRules.RaidActionAt(aSt, nearCommon.x, nearCommon.z);
+            Check("taken loot gives no pick-up action", act == null || act.targetId != nearCommon.id);
+            var heavyBlocked = false;
+            foreach (var hl in RaidData.Loot.loot.Where(l => l.kind == "heavy" || l.kind == "fuel"))
+            {
+                var hf = RaidRules.RaidActionAt(RaidRules.Create(MoveMode.Foot), hl.x, hl.z);
+                if (hf != null && hf.kind == "pickup" && !string.IsNullOrEmpty(hf.blocked)
+                    && (hf.targetId == hl.id && hf.blocked.Contains("too heavy"))) { heavyBlocked = true; break; }
+            }
+            Check("foot cannot pick up heavy loot (blocked reason shown)", heavyBlocked);
+
+            var oSt = RaidRules.Create(MoveMode.Foot);
+            act = RaidRules.RaidActionAt(oSt, ob.x, ob.z);
+            Check("hold E at the old mecha: start it (30 s)", act != null && act.kind == "startOld" && Math.Abs(act.seconds - props.startOldMechaSeconds) < 0.001f);
+            RaidRules.StartOld(oSt);
+            act = RaidRules.RaidActionAt(oSt, ob.x, ob.z);
+            Check("hold E after start: board the old mecha (2 s)", act != null && act.kind == "boardOld" && Math.Abs(act.seconds - props.boardMechaSeconds) < 0.001f);
+            RaidRules.BoardOld(oSt);
+            Check("old mecha bay spot is open once boarded", !RaidRules.RaidBlocked(ob.x, ob.z, props.footRadius, MoveMode.Foot));
+            act = RaidRules.RaidActionAt(oSt, ob.x, ob.z);
+            Check("in a mecha with no target: hold E leaves it", act != null && act.kind == "leave");
+            RaidRules.LeaveMecha(oSt, ob.x + 6f, ob.z, 0f);
+            act = RaidRules.RaidActionAt(oSt, ob.x + 6f, ob.z);
+            Check("hold E at the parked old mecha: board it", act != null && act.kind == "boardOld");
+
+            var sEx = RaidData.Map.exits.First(e => e.kind == "small");
+            var hEx = RaidData.Map.exits.First(e => e.kind == "heavy");
+            var ef = RaidRules.Create(MoveMode.Foot);
+            act = RaidRules.RaidActionAt(ef, sEx.x, sEx.z);
+            Check("hold E at a small exit on foot: call (10 s)", act != null && act.kind == "smallExit" && act.blocked == null && Math.Abs(act.seconds - props.callSmallExitSeconds) < 0.001f);
+            act = RaidRules.RaidActionAt(ef, hEx.x, hEx.z);
+            Check("heavy exit on foot: blocked with a hint", act != null && act.kind == "heavyExit" && !string.IsNullOrEmpty(act.blocked) && act.blocked.Contains("needs a mecha"));
+            var em = RaidRules.Create(MoveMode.Mecha);
+            act = RaidRules.RaidActionAt(em, hEx.x, hEx.z);
+            Check("heavy exit call blocked before 2:00", act != null && act.kind == "heavyExit" && !string.IsNullOrEmpty(act.blocked) && act.blocked.Contains("opens in"));
+            em.time = 130f;
+            act = RaidRules.RaidActionAt(em, hEx.x, hEx.z);
+            Check("hold E at the open heavy exit in a mecha: call (25 s)", act != null && act.kind == "heavyExit" && act.blocked == null && Math.Abs(act.seconds - props.callHeavyExitSeconds) < 0.001f);
+            Check("escape after the hold at the heavy exit", RaidRules.Escape(em, hEx.id) && em.phase == RaidPhase.Escaped && em.result.mecha == MechaKind.Brought);
+
             // Camp: build mecha from parts, stash, goal, lost raid keeps nothing
             var camp = new CampState();
             Check("starter stash has 1 mecha", camp.stash.mecha == 1 && !RaidRules.CanBuildMecha(camp));
