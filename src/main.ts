@@ -2734,6 +2734,10 @@ function startRaidFromCamp(): void {
     refreshHud();
     return;
   }
+  if (mode === 'mecha' && state.camp.mechas === 0 && state.camp.oldMechas > 0) {
+    state.camp.oldMechas -= 1;
+    saveCamp();
+  }
   closeCamp();
   enterRaid(mode, 0);
 }
@@ -2843,11 +2847,12 @@ function resetRaidHold(): void {
   raidHoldTime = 0;
 }
 
-function applyRaidSky(): void {
+function applyRaidSky(rs: RaidState): void {
+  const storm = heavyExitState(rs) === 'storm';
   if (!(scene.background instanceof THREE.Color)) scene.background = new THREE.Color();
-  (scene.background as THREE.Color).setHex(0x9a8d7d);
+  (scene.background as THREE.Color).setHex(storm ? 0x3a2018 : 0x9a8d7d);
   const fog = scene.fog as THREE.FogExp2;
-  fog.color.setHex(0xb3a48f);
+  fog.color.setHex(storm ? 0x7a3b2c : 0xb3a48f);
   fog.density = 0.007;
   scene.environment = zoneWorlds.modern.atmosphere.envDay;
   scene.environmentIntensity = 0.35;
@@ -2857,7 +2862,7 @@ function applyRaidSky(): void {
   bloomPass.strength = 0.45;
   bloomPass.radius = 0.5;
   bloomPass.threshold = 0.72;
-  lastSkyKey = 'raid';
+  lastSkyKey = storm ? 'raid-storm' : 'raid';
 }
 
 function enterRaid(mode: MoveMode, spawnIndex = 0): void {
@@ -2894,7 +2899,7 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   resetRaidHold();
   raidDevHold = false;
   raidMoving = false;
-  applyRaidSky();
+  applyRaidSky(rs);
   document.body.dataset.zone = 'raid';
   uiDirty = true;
   const goal = raidGoalState(rs).def;
@@ -3585,9 +3590,10 @@ function renderFrame(dtRaw: number, timeSec: number): void {
   const dtGame = state.paused ? 0 : dtRaw;
   player.group.visible = !state.raid;
   if (state.raid) {
-    if (lastSkyKey !== 'raid') applyRaidSky();
-    player.group.visible = false;
     const rs = state.raid;
+    const raidSkyKey = heavyExitState(rs) === 'storm' ? 'raid-storm' : 'raid';
+    if (lastSkyKey !== raidSkyKey) applyRaidSky(rs);
+    player.group.visible = false;
     raidView.update(timeSec, dtGame, {
       rs,
       x: player.x,

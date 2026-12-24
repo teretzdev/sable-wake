@@ -54,12 +54,12 @@ export function campBuildMecha(camp: CampState): boolean {
 }
 
 export function campCanStart(camp: CampState, mode: MoveMode): boolean {
-  return mode === 'foot' || camp.mechas > 0;
+  return mode === 'foot' || camp.mechas + camp.oldMechas > 0;
 }
 
 // A lost mecha must not leave the camp stuck on an unavailable mecha loadout.
 export function campNormalizeLoadout(camp: CampState): void {
-  if (camp.mechas <= 0 && camp.loadout === 'mecha') camp.loadout = 'foot';
+  if (camp.mechas + camp.oldMechas <= 0 && camp.loadout === 'mecha') camp.loadout = 'foot';
 }
 
 export function campCrewMax(): number {

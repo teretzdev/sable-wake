@@ -76,6 +76,22 @@ hook (`window.__breachline`). `npx tsc --noEmit` and `npm run build` pass.
 - `npx tsc --noEmit` and `npm run build` pass.
 - Seen in screenshots: new HUD and camp card.
 
+## Fix batch 3 (OhMyGame chat `eef371ae`) — checked Dec 24, 2026
+
+- J. Old mecha from the stash is usable: with `mechas` 0 and `oldMechas` 1 the mecha loadout
+  starts a mecha raid and takes 1 old mecha (`oldMechas` 1 → 0). M. crew list already lists
+  other tabs in friend mode (not tested with two live tabs).
+- H. In part: zone floors now show (brown old bay, blue-green reactor), orange beam over the
+  old mecha, green beams over exits; reactor and old bay read much better in screenshots.
+- `npx tsc --noEmit` and `npm run build` pass.
+- Seen problems after batch 3 (next batch):
+  1. Raid camera has no wall check. With a wall behind the player the camera sits behind the
+     wall and a wide beige band covers the lower half of the 3D view (seen at (0, 28), in the
+     old bay and in the reactor room).
+  2. Storm look is too weak. At 04:10 the HUD shows STORM and the heavy exit is closed, but
+     the picture is only about 12 % darker (sky 153,139,119 → 135,111,94). It must be obvious.
+  3. Reactor core glow is blown out: a white blob hides the core and nearby loot.
+
 ## Passed checks
 
 - Loot: 1 s hold; foot bag takes small items only; mecha bag takes heavy/fuel only.

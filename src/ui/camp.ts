@@ -36,7 +36,7 @@ function stashRow(kind: LootKind, count: number): string {
 
 export function renderCamp(card: HTMLElement, vm: CampViewModel): void {
   const camp = vm.camp;
-  const readyMechas = camp.mechas;
+  const readyMechas = camp.mechas + camp.oldMechas;
   const effectiveLoadout = camp.loadout === 'mecha' && readyMechas <= 0 ? 'foot' : camp.loadout;
   const canBuild = camp.stash.common >= CAMP_BUILD_COST.common && camp.stash.rare >= CAMP_BUILD_COST.rare;
   const canStart = effectiveLoadout === 'foot' || readyMechas > 0;

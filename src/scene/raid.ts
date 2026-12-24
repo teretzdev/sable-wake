@@ -14,6 +14,7 @@ import {
   RAID_REACTOR,
   RAID_VENTS,
   RAID_WALLS,
+  RAID_ZONES,
   type CoverKind,
 } from '../data/raid';
 import { heavyExitState, type RaidState } from '../game/raid';
@@ -33,8 +34,9 @@ export interface RaidScene {
 }
 
 const COLOURS = {
-  ground: '#2b2d30',
+  ground: '#2b2c2f',
   road: '#3b3e42',
+  wall: '#8a8d92',
   depot: '#6b7075',
   room: '#7a5a3a',
   gate: '#8d949a',
@@ -60,8 +62,31 @@ const COLOURS = {
   noiseLoud: '#ff9a3a',
 };
 
+const ZONE_FLOOR_COLOURS: Record<string, string> = {
+  yard: '#2b2c2f',
+  hangars: '#33343a',
+  reactor: '#23323a',
+  oldbay: '#3a2f24',
+  rooms: '#3a2c22',
+  vent: '#4a3828',
+  outer: '#26272a',
+};
+
 function std(color: string, opts: THREE.MeshStandardMaterialParameters = {}): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.05, ...opts });
+}
+
+function lightBeam(color: string, x: number, y: number, z: number, radius = 0.26, height = 26): THREE.Mesh {
+  const mat = new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity: 0.25,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 12, 1, true), mat);
+  beam.position.set(x, y, z);
+  return beam;
 }
 
 function box(
@@ -268,6 +293,7 @@ export function buildRaid(): RaidScene {
   const mat = {
     ground: std(COLOURS.ground, { roughness: 0.95 }),
     road: std(COLOURS.road, { roughness: 0.95 }),
+    wall: std(COLOURS.wall, { roughness: 0.9 }),
     depot: std(COLOURS.depot, { roughness: 0.9 }),
     room: std(COLOURS.room, { roughness: 0.95 }),
     gate: std(COLOURS.gate, { roughness: 0.5, metalness: 0.35 }),
@@ -291,9 +317,9 @@ export function buildRaid(): RaidScene {
   };
 
   // Lights: warm grey ash look, low sun with shadows, hemisphere fill.
-  const hemi = new THREE.HemisphereLight(0xfff0dd, 0x4a453e, 1.5);
+  const hemi = new THREE.HemisphereLight(0xfff0dd, 0x4a453e, 2.2);
   group.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe0b0, 2.7);
+  const sun = new THREE.DirectionalLight(0xffe0b0, 3.6);
   sun.position.set(36, 62, 24);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -315,13 +341,28 @@ export function buildRaid(): RaidScene {
   group.add(ground);
   const road = new THREE.Mesh(new THREE.RingGeometry(44, 48, 64), mat.road);
   road.rotation.x = -Math.PI / 2;
-  road.position.y = 0.02;
+  road.position.y = 0.03;
   road.receiveShadow = true;
   group.add(road);
 
+  // Coloured floor patches per zone (nested zones draw on top of the outer yard).
+  const zoneFloorOrder = ['outer', 'yard', 'hangars', 'rooms', 'reactor', 'oldbay', 'vent'];
+  zoneFloorOrder.forEach((id, layer) => {
+    const zone = RAID_ZONES.find((z) => z.id === id);
+    if (!zone) return;
+    const floorMat = std(ZONE_FLOOR_COLOURS[id] ?? COLOURS.ground, { roughness: 0.96 });
+    for (const r of zone.rects) {
+      const patch = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(r.x2 - r.x1), Math.abs(r.z2 - r.z1)), floorMat);
+      patch.rotation.x = -Math.PI / 2;
+      patch.position.set((r.x1 + r.x2) / 2, 0.02 + layer * 0.0006, (r.z1 + r.z2) / 2);
+      patch.receiveShadow = true;
+      group.add(patch);
+    }
+  });
+
   // Walls
   for (const w of RAID_WALLS) {
-    const m = w.tone === 'room' ? mat.room : mat.depot;
+    const m = mat.wall;
     if (w.z1 === w.z2) {
       const len = Math.abs(w.x2 - w.x1);
       box(group, len, w.h, w.tone === 'room' ? 0.4 : 0.8, m, (w.x1 + w.x2) / 2, w.h / 2, w.z1);
@@ -422,9 +463,10 @@ export function buildRaid(): RaidScene {
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 26, 12, 1, true), beamMat);
     beam.position.set(e.x, 13, e.z);
     beam.visible = false;
+    const markerBeam = lightBeam('#4dff9a', e.x, 13, e.z);
     const exiting = new THREE.Group();
     exiting.add(eg);
-    group.add(exiting, beam);
+    group.add(exiting, beam, markerBeam);
     exits.push({ id: e.id, kind: e.kind, frameMat, beam, beamMat });
   }
 
@@ -466,6 +508,8 @@ export function buildRaid(): RaidScene {
   alarmLight.position.set(0, 4.2, 0);
   oldRig.group.add(alarmLight);
   group.add(oldRig.group);
+  const oldMechaBeam = lightBeam('#ff8a33', RAID_OLD_MECHA.x, 11, RAID_OLD_MECHA.z, 0.3, 22);
+  group.add(oldMechaBeam);
 
   // Parked brought mecha
   const broughtRig = buildMecha(mat.brought, mat.broughtTrim, mat.chestLight);
@@ -542,6 +586,8 @@ export function buildRaid(): RaidScene {
       oldRig.group.position.set(RAID_OLD_MECHA.x, 0, RAID_OLD_MECHA.z);
       oldRig.group.rotation.y = RAID_OLD_MECHA.rot;
     }
+    oldMechaBeam.visible = oldRig.group.visible;
+    oldMechaBeam.position.set(oldRig.group.position.x, 11, oldRig.group.position.z);
     const alarmOn = rs.oldMecha.started && !rs.oldMecha.boarded;
     const blink = alarmOn ? 0.55 + 0.45 * Math.sin(timeSec * 9) : 0;
     alarmMat.emissiveIntensity = alarmOn ? 0.4 + blink * 1.6 : 0.08;
