@@ -72,8 +72,13 @@ Add all models again, because `provider add` replaces the list. Use
 - File edit test: chat `d510f8f0` on the default free model edited a scratch file
   (`line two` -> `line two edited`). The chat asked yes/no for shell commands; file edits
   ran without a prompt in `accept-edits` mode. `omg chat undo 11` put the file back.
-  The test chat was stopped before doing the raid task, so no raid code exists yet.
   See `27-raid-slice-handoff.md`.
+- **Free usage limit hit.** All 10 `oc/` models (OpenCode Free lane) now answer
+  `429 FreeUsageLimitError: Free usage limit reached`. New OhMyGame chats read files but
+  then fail on this 429. The other 9Router models need provider credentials that are not
+  connected. The first raid slice was therefore built directly by Buffy. The limit may
+  reset over time; check with a one-line `OK` test through `http://127.0.0.1:20128/v1`.
+  Long briefs also time out at 120 s on this lane; keep briefs short and use `--effort off`.
 
 ## After a restore
 

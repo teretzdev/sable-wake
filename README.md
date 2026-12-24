@@ -13,8 +13,12 @@ The main mode is a three-layer heist game. The villain mode, **The Marrow Saint*
 - Marrow Tonic, Suspicion for each layer (0–6), charity days, and 8 back-door tags.
 - Local heat per layer, patrol guards (police, security bots, town watch), chases, and a cross-zone warrant (R8).
 - Day 1 starts at 30:00. The Wait button offers the next storm window or the next dusk.
+- First raid slice: greybox Mecha Depot map (120 × 120 m), on foot or in a mecha, hold-E loot,
+  the old mecha start, two small exits and one heavy exit (crane), storm timer, and result
+  (`src/data/raid.ts`, `src/game/raid.ts`, `src/scene/raid.ts`).
 
-Not built yet: Capers 3–6, four more monsters, the Raid encounter, and 8 of the 12 Hinge rooms.
+Not built yet: Capers 3–6, four more monsters, enemy AI and noise in the raid, camp/crawler,
+online play, and 8 of the 12 Hinge rooms.
 
 ## Run it
 
@@ -31,6 +35,8 @@ npm run preview   # serve the built site
 ```
 
 Add `?zone=modern`, `?zone=scifi`, or `?zone=fantasy` to the URL to start in that town layer. Two tabs of the same dev server can test the hand-off through a breach (rule R12).
+
+Add `?raid=1` to start the raid on foot, or `?raid=mecha` to start in a mecha. In a raid, hold `E` to take loot, board or leave a mecha, start the old mecha, or call an exit; `R` restarts the raid.
 
 ## Controls
 
