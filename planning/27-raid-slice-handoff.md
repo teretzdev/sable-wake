@@ -206,6 +206,11 @@ Useful dev checks in the browser console (dev build):
 `__breachline.tick(10)`, `__breachline.raid.state()`, `__breachline.raid.action()`.
 Also re-check the old game still starts: `/`, `/?zone=scifi`, shop E, save hook.
 
+**OhMyGame draft (Dec 24, 2026):** chat `ed153b4d` added enemy AI and camp (steps 3 and 4,
+uncommitted when the VM was restored). It type-checks and builds, but a play test found
+serious bugs (raid clock, spawn kill, old mecha impossible). See `28-playtest-and-improvements.md`
+for the findings and the fix plan.
+
 **Checked on Dec 24, 2026 (built slice):** `npx tsc --noEmit` and `npm run build` pass. In the
 cloud browser at `/?raid=1` and `/?raid=mecha`: loot counts 60/12/8/3; loot pickup on foot (1 s)
 and in the mecha (heavy and fuel only; small blocked); old mecha 30 s start, 2 s board, 2 s

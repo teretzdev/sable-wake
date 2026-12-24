@@ -1,0 +1,95 @@
+# 28 — Playtest report and improvement plan
+
+Written Dec 24, 2026, after the OhMyGame draft turn (enemy AI + camp screen) on top of
+commit `810d58d`. Checked in the cloud browser at 1024 × 659 with `npm run dev` on the dev
+hook (`window.__breachline`). `npx tsc --noEmit` and `npm run build` pass.
+
+## What was checked
+
+- Raid on foot and in a mecha at the default spawns and all 8 spawn points (idle 14 s each).
+- Loot pickup, bag limits, small exit call (10 s) with reset, escape with loot and stash commit.
+- Old mecha start (30 s), board (2 s), heavy exit lock before 2:00, 25 s call after 2:00,
+  escape with the old mecha, goal "Take the old mecha" done (with AI switched off).
+- Timer at 0 gives LOST; `R` restarts; `C` opens camp after a result; `Return to the Hinge`.
+- Camp screen, goal and loadout buttons, "Enter the depot", build button, crew list.
+- Town: `/` Hinge start, `?zone=scifi`, save hook (`save.text` / `save.parse`), camp from Hinge.
+
+## Bad bugs (fix first)
+
+1. **Raid clock shows seconds as minutes.** Shows `294:29`, `291:43`, `00:00`, "opens in
+   `87:06`" instead of `04:54`, `04:51`, "opens in `01:27`". `formatMMSS` takes minutes, but
+   the raid code passes seconds (`src/main.ts` `tickRaidHud`, `raidPrompt`; `src/game/raid.ts`
+   heavy exit text). The round timer at 0 worked (`00:00`).
+2. **Spawn kill.** The default foot spawn (16, -50) and the default mecha spawn (34, 48) sit
+   next to small AI patrol routes. An idle player is caught at about 20 s on foot and at
+   10.7 s in a mecha (the moment spawn protection ends). Idle checks: foot spawn 2 (-16, -50)
+   caught at 11 s, foot spawn 3 (50, -46) caught at 13.5 s, mecha spawn (-34, 48) caught at
+   11.1 s. Foot spawn 1, 4, 5 were safe while idle. A new player who reads the screen loses
+   in seconds.
+3. **The old mecha cannot be started.** Big guard `ai-20` patrols the old bay 6 m from the
+   old mecha. The start hold is 30 s; spawn protection is 10 s. Test: holding E at the old
+   mecha, caught at 10.7 s. There is no fight or stun, so the goal "Take the old mecha" is
+   impossible with AI on.
+4. **Being seen means losing.** There is no combat, no stun and no camouflage. Small AI
+   chase at 4.7 m/s, the mecha moves at 3.2 m/s, so a mecha cannot outrun a scout. Foot
+   (6.5 m/s) can outrun, if the player reacts in time. After a mecha loss `mechas` is 0, but
+   the loadout stays `mecha`, so "Enter the depot" is disabled until the player switches
+   to foot.
+
+## Problems (next)
+
+5. `?raid=1` starts a raid at once and `C` is blocked during a raid, so the camp can only be
+   opened after the raid ends.
+6. The raid HUD is too tall. 14 bag slots (10 small + 4 heavy) take half the panel on
+   1024 × 659; the Raid board (goal, exits, old mecha) is below the fold. Compact the bag
+   (one row, or two bags side by side) and put the Raid board above it.
+7. On a first `?raid=1` load the log still shows town lines (R12 hand-off, shop jobs,
+   hazard, key gates). Clear or hide the town log in a raid.
+8. No direction help: no minimap, compass or marker for exits, old bay, reactor or rooms.
+9. An old mecha in the stash (`oldMechas`) cannot be used: Garage and loadout only count
+   `mechas`. Escaping with the old mecha is not a reward yet.
+10. Camp card is cut off on 1024 × 659: Stash, Garage, crawler crew and Back need scrolling.
+11. Technical text in player UI: "Enemy AI 12 / 24 active", "24 AI, 12 active at once",
+    "quiet · small AI use vents · big AI wait at mouths".
+12. The Camp button stays active in a raid and only logs "Camp is closed during a raid".
+
+## Passed checks
+
+- Loot: 1 s hold; foot bag takes small items only; mecha bag takes heavy/fuel only.
+- Small exit: 10 s call, escape keeps the bag, stash goes up, escapes count.
+- Old mecha rule with AI off: start 30 s, board 2 s, heavy exit blocked before 2:00, opens
+  after 2:00, 25 s call, escape keeps the old mecha and marks the goal done, `oldMechas` +1.
+- Timer at 300 s gives LOST (timer); result saved to camp once.
+- Town `/`, `?zone=scifi`, save hook and Hinge camp still work.
+
+## Plan (priority order)
+
+P0 — make the draft playable (give to OhMyGame first):
+
+- A. Fix the raid clock format everywhere (seconds vs minutes).
+- B. Safe spawns: keep AI routes at least 25 m from every spawn, and make the 10 s protection
+  count from the start; a resting player at spawn must not be caught.
+- C. Fair AI: give a warning before a catch (about 1.5 s, flash/beep/banner), make the old
+  bay possible (guard route away from the old mecha, or the noise from the start pulls him
+  out of the bay), and let a mecha survive a scout (lower small chase speed or short stun).
+  No dead-end: every camp goal must be reachable.
+- D. Fall back to foot loadout when no mecha is ready; hide or disable Camp in a raid.
+- E. Clear the town log on raid start; hide the Camp button in a raid.
+
+P1 — layout and graphics (OhMyGame, one small turn each):
+
+- F. Compact raid HUD: two bag rows, Raid board first, no scroll on 1024 × 659.
+- G. Direction help: minimap (browser canvas) or compass with exit/old bay/reactor markers;
+  floor colour per zone; light beam over the old mecha; sign posts.
+- H. Art pass: stronger contrast (walls vs ground), sun + shadows, storm tint and rain when
+  the storm starts, emissive reactor, exit beams, clearer AI silhouettes; keep flat colours,
+  no downloaded art.
+- I. Camp card fits one screen; shorter player wording; crew tabs tested with two tabs.
+
+P2 — build what is not built yet:
+
+- J. Old mecha from the stash usable in the Garage / loadout.
+- K. Step 5 from `23-raid-basis.md`: modes and server switch (solo, join a friend, PvPvE),
+  location directory.
+- L. Step 6: Unity move (needs a Unity machine; note only for now).
+- M. Crawler friend mode: make two-tab crew real, or label it "coming soon".
