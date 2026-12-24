@@ -21,6 +21,8 @@ import {
   RAID_EXITS,
   RAID_OLD_MECHA,
   RAID_PROPS,
+  WEAPON,
+  raidBlocked,
   type EnemyAlertState,
   type LootKind,
   type MoveMode,
@@ -28,6 +30,7 @@ import {
 } from '../data/raid';
 import {
   heavyExitState,
+  raidAddShot,
   raidLootById,
   raidMakeNoise,
   raidStartOld,
@@ -188,6 +191,7 @@ export interface NetRaidPlayer {
   result: RaidResult | null;
   moving: boolean;
   stepTimer: number;
+  lastShotAt: number; // raid clock time of the last shot (weapon cooldown)
 }
 
 export function newNetRaidPlayer(
@@ -218,12 +222,13 @@ export function newNetRaidPlayer(
     result: null,
     moving: false,
     stepTimer: 0,
+    lastShotAt: -99,
   };
 }
 
 // ----- Host snapshot: the shared raid state sent to every guest -----
 
-export type SnapshotPlayer = Omit<NetRaidPlayer, 'moving' | 'stepTimer' | 'footHp'>;
+export type SnapshotPlayer = Omit<NetRaidPlayer, 'moving' | 'stepTimer' | 'footHp' | 'lastShotAt'>;
 
 export interface HostSnapshot {
   t: number;
@@ -236,6 +241,8 @@ export interface HostSnapshot {
   enemies: Array<[string, number, number, number, EnemyAlertState, 0 | 1]>;
   // Compact noises: [x, z, radius, ttl, max, kind]
   noises: Array<[number, number, number, number, number, RaidNoise['kind']]>;
+  // Compact shot tracers: [x1, z1, x2, z2, ttl, max, kind]
+  shots: Array<[number, number, number, number, number, number, 'shot' | 'hit' | 'block']>;
   players: SnapshotPlayer[];
 }
 
@@ -262,6 +269,15 @@ export function buildSnapshot(rs: RaidState, players: NetRaidPlayer[]): HostSnap
       Math.round(n.ttl * 10) / 10,
       n.max,
       n.kind,
+    ]),
+    shots: rs.shots.slice(0, 16).map((s) => [
+      Math.round(s.x1 * 100) / 100,
+      Math.round(s.z1 * 100) / 100,
+      Math.round(s.x2 * 100) / 100,
+      Math.round(s.z2 * 100) / 100,
+      Math.round(s.ttl * 100) / 100,
+      s.max,
+      s.kind,
     ]),
     players: players.map((p) => ({
       id: p.id,
@@ -304,6 +320,7 @@ export function applySnapshot(rs: RaidState, snap: HostSnapshot, selfId: string)
     e.active = !!s[5];
   }
   rs.noises = snap.noises.map((n) => ({ x: n[0], z: n[1], radius: n[2], ttl: n[3], max: n[4], kind: n[5] }));
+  rs.shots = (snap.shots ?? []).map((s) => ({ x1: s[0], z1: s[1], x2: s[2], z2: s[3], ttl: s[4], max: s[5], kind: s[6], by: '' }));
   const own = snap.players.find((p) => p.id === selfId);
   if (!own) return null;
   rs.mode = own.mode;
@@ -317,7 +334,7 @@ export function applySnapshot(rs: RaidState, snap: HostSnapshot, selfId: string)
   rs.lossReason = own.lossReason;
   rs.result = own.result ? { keptSmall: [...own.result.keptSmall], keptHeavy: [...own.result.keptHeavy], mecha: own.result.mecha } : null;
   if (own.phase !== 'active') rs.call = null;
-  return { ...own, footHp: RAID_AI.footHp, moving: false, stepTimer: 0 };
+  return { ...own, footHp: RAID_AI.footHp, moving: false, stepTimer: 0, lastShotAt: -99 };
 }
 
 // ----- Guest requests: the host (server) decides loot, doors, the old mecha and exits -----
@@ -329,11 +346,14 @@ export type GuestRequest =
   | { type: 'boardOld' }
   | { type: 'boardParked' }
   | { type: 'leave'; x: number; z: number; rot: number }
-  | { type: 'exit'; exitId: string };
+  | { type: 'exit'; exitId: string }
+  | { type: 'fire'; dx: number; dz: number };
 
 export interface RequestResult {
   ok: boolean;
   note?: string;
+  hitId?: string; // the human this shot hit (if any)
+  hp?: number; // target health after the hit
 }
 
 const near = (ax: number, az: number, bx: number, bz: number, r: number): boolean => Math.hypot(ax - bx, az - bz) <= r;
@@ -460,4 +480,105 @@ export function hostTimeoutPlayer(r: RaidState, p: NetRaidPlayer): void {
   p.phase = 'lost';
   p.lossReason = r.lossReason === 'downed' ? 'downed' : 'time';
   p.result = null;
+}
+
+// ----- Weapon: one shot by a human. The host server decides hits, damage and friendly fire -----
+
+// room is null in a solo raid (no other humans, so no PvP). hostId is the host's own player id:
+// the host's own record lives in the raid state, so damage to the host is applied to rs directly.
+export function hostApplyShot(
+  room: RoomState | null,
+  rs: RaidState,
+  shooter: NetRaidPlayer,
+  dxRaw: number,
+  dzRaw: number,
+  players: NetRaidPlayer[],
+  hostId: string,
+): RequestResult {
+  if (shooter.phase !== 'active') return { ok: false };
+  if (!Number.isFinite(dxRaw) || !Number.isFinite(dzRaw)) return { ok: false };
+  const len = Math.hypot(dxRaw, dzRaw);
+  if (len < 0.001) return { ok: false };
+  const dx = dxRaw / len;
+  const dz = dzRaw / len;
+  // Rate limit on the shared raid clock.
+  if (rs.time >= shooter.lastShotAt && rs.time - shooter.lastShotAt < WEAPON.cooldownSeconds) return { ok: false };
+  shooter.lastShotAt = rs.time;
+
+  const sx = shooter.x;
+  const sz = shooter.z;
+  // The shot stops at the first wall or high cover.
+  let wallT: number = WEAPON.range;
+  for (let t = 0.5; t <= WEAPON.range; t += 0.5) {
+    if (raidBlocked(sx + dx * t, sz + dz * t, 0.2, 'foot')) {
+      wallT = t;
+      break;
+    }
+  }
+  // Nearest other active human along the shot line (foot 0.45 m, mecha 1.2 m half-width).
+  let target: NetRaidPlayer | null = null;
+  let targetT: number = wallT;
+  for (const q of players) {
+    if (q.id === shooter.id || q.phase !== 'active') continue;
+    const rx = q.x - sx;
+    const rz = q.z - sz;
+    const t = rx * dx + rz * dz;
+    if (t < 0.4 || t > targetT) continue;
+    const perp = Math.abs(rx * dz - rz * dx);
+    const half = WEAPON.hitRadius + (q.mode === 'mecha' ? 1.2 : 0.45);
+    if (perp <= half && t < targetT) {
+      target = q;
+      targetT = t;
+    }
+  }
+  const ex = target ? sx + dx * targetT : sx + dx * wallT;
+  const ez = target ? sz + dz * targetT : sz + dz * wallT;
+
+  // A shot is loud: guards in earshot come to look.
+  raidMakeNoise(rs, sx, sz, WEAPON.noiseRadius, 'shot');
+
+  if (!target) {
+    raidAddShot(rs, shooter.id, sx, sz, ex, ez, 'shot');
+    return { ok: true };
+  }
+  // Friendly fire rule (decision row 41): the host decides from the room's slots and the host's option.
+  if (room && !friendlyFireAllowed(room, shooter.slot, target.slot)) {
+    raidAddShot(rs, shooter.id, sx, sz, ex, ez, 'block');
+    return {
+      ok: true,
+      hitId: target.id,
+      note: `${shooter.name}'s shot hit ${target.name}: friendly fire is off inside the team.`,
+    };
+  }
+  let hp: number;
+  if (target.id === hostId) {
+    rs.health = Math.max(0, rs.health - WEAPON.damage);
+    if (rs.health <= 0) {
+      rs.health = 0;
+      rs.phase = 'lost';
+      rs.lossReason = 'downed';
+      rs.call = null;
+      rs.noises = [];
+      rs.shots = [];
+      rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
+    }
+    hp = rs.health;
+  } else {
+    target.health = Math.max(0, target.health - WEAPON.damage);
+    if (target.health <= 0) {
+      target.health = 0;
+      target.phase = 'lost';
+      target.lossReason = 'downed';
+      target.result = null;
+    }
+    hp = target.health;
+  }
+  raidAddShot(rs, shooter.id, sx, sz, ex, ez, 'hit');
+  const downed = hp <= 0;
+  return {
+    ok: true,
+    hitId: target.id,
+    hp,
+    note: `${shooter.name} shot ${target.name} for ${WEAPON.damage} (${Math.ceil(hp)} HP).${downed ? ` ${target.name} went down.` : ''}`,
+  };
 }

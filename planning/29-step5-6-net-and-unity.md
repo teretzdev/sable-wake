@@ -145,6 +145,38 @@ Previous work is in `28-phase1-raid-material.md`.
   Guards showed as dark red blocks. I did not drive a full pickup/escape run in the browser; those flows are
   covered by the rule checks.
 
+## Weapon, shooting and friendly fire (Three.js raid)
+
+- `WEAPON` in `src/data/raid.ts`: Depot Pistol, 12 damage per hit, 0.35 s cooldown, 38 m range, 0.75 m
+  shot half-width, 16 m noise radius (a shot is loud, guards come to look), 0.35 s tracer life. Every human
+  in the raid has it. Placeholder visuals only: a yellow tracer box, red for a hit, grey for a blocked shot.
+- `hostApplyShot` in `src/game/net.ts` is the single weapon rule. The host server calls it for its own shots
+  and for each guest `fire` request: it rate-limits on the shared raid clock, stops the shot at walls and
+  high cover, picks the nearest other active human on the shot line (foot 0.45 m half-width, mecha 1.2 m),
+  and checks `friendlyFireAllowed` (inside team off by default, on when the host turns it on, between teams
+  on, solo none). A blocked shot does no damage and shows a grey tracer and a note. An allowed hit takes 12
+  HP; at 0 HP the target is downed (phase lost) and keeps nothing. Shots and tracers travel in the host
+  snapshot so guests see them within about 150 ms.
+- `src/main.ts`: F or left click fires along the camera yaw. Solo and host fire at once; a guest sends
+  `{ type: 'req', req: { type: 'fire', dx, dz } }` and the host answers with a note to the shooter and to the
+  person hit. The HUD shows a Depot Pistol row with the friendly-fire rule in force, and the prompt shows the
+  weapon hint when no hold-E action is nearby. Dev hooks: `raid.fire()`, `raid.setFire(bool)`,
+  `raid.aim(dx, dz)`, `raid.shots()`, `raid.net().raidPlayers`.
+- `src/scene/raid.ts`: shot tracer pool drawn from `rs.shots`; noise colour for `shot`.
+- Checked with typecheck and `npm run build`; then a live headless run against the free PeerJS broker:
+  - Solo: one fire gives a 38 m tracer and a `shot` noise; a second fire right away is held by the cooldown;
+    after 0.5 s the tracer is gone. Screenshot showed the tracer, the yellow noise circle, the prompt and
+    the Depot Pistol HUD row; guards turned to chase/search after the noise.
+  - Two tabs (PvPvE, slots 0 and 1, team A): default inside-team friendly fire OFF made the host's shot
+    `block` and the guest stayed at 100 HP. After the host turned inside-team friendly fire ON, the host shot
+    took the guest 100 -> 88 (`hit`). The guest's fire request took the host down by a shot (`hit` on both
+    tabs, host health fell). Seven host hits were logged and the guest ended `lost`, and the guest tab showed
+    `lost`. No console errors on either tab.
+- Limits: shots only hit humans (guards have no health yet, so shooting does not hurt them; it only makes
+  noise). A guest's shot is applied by the host on the next host frame; tracers for a guest appear on the
+  next snapshot. If the host's own character goes down, the existing step 5 rule ends the raid for guests
+  too (`hostTimeoutPlayer`). The Unity scene has no weapon or network yet.
+
 ### Not done (step 6 limits)
 
 - The Unity scene has no weapons or PvP, no camp or Garage UI, and no audio.

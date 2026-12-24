@@ -71,6 +71,17 @@ export const RAID_PROPS = {
 
 export type RaidProps = typeof RAID_PROPS;
 
+// Simple starter weapon: every human in the raid carries it. The host server decides hits and friendly fire.
+export const WEAPON = {
+  name: 'Depot Pistol',
+  damage: 12, // per hit
+  cooldownSeconds: 0.35, // time between shots
+  range: 38, // metres
+  hitRadius: 0.75, // half-width of the shot line
+  noiseRadius: 16, // a shot is loud: guards in earshot come to look
+  ttlSeconds: 0.35, // tracer lifetime
+} as const;
+
 // ----- Shapes -----
 
 export interface Rect {
@@ -556,7 +567,7 @@ export interface RaidNoise {
   radius: number;
   ttl: number; // seconds left for the view circle
   max: number; // seconds the circle lives
-  kind: 'foot' | 'mecha' | 'pickup' | 'gate' | 'old' | 'exit';
+  kind: 'foot' | 'mecha' | 'pickup' | 'gate' | 'old' | 'exit' | 'shot';
 }
 
 export interface RaidEnemy {

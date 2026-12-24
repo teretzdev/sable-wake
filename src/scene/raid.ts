@@ -715,6 +715,7 @@ export function buildRaid(): RaidScene {
       gate: '#ffb347',
       old: '#ff4d3d',
       exit: '#35d07a',
+      shot: '#ffe066',
     };
     const noiseVisuals: NoiseVisual[] = [];
     for (let i = 0; i < 24; i++) {
@@ -725,6 +726,21 @@ export function buildRaid(): RaidScene {
       ring.visible = false;
       group.add(ring);
       noiseVisuals.push({ mesh: ring, mat });
+    }
+
+    // Shot tracers: thin glowing lines from the shooter to the hit point or wall.
+    interface ShotVisual {
+      mesh: THREE.Mesh;
+      mat: THREE.MeshBasicMaterial;
+    }
+    const SHOT_COLOURS: Record<string, string> = { shot: '#ffe066', hit: '#ff5a3c', block: '#9aa0a6' };
+    const shotVisuals: ShotVisual[] = [];
+    for (let i = 0; i < 16; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat);
+      mesh.visible = false;
+      group.add(mesh);
+      shotVisuals.push({ mesh, mat });
     }
 
     let walk = 0;
@@ -845,6 +861,26 @@ export function buildRaid(): RaidScene {
         nv.mesh.scale.set(s, s, 1);
         nv.mat.color.set(NOISE_COLOURS[n.kind] ?? '#ffffff');
         nv.mat.opacity = 0.65 * Math.max(0, n.ttl / n.max);
+      }
+
+      // Shot tracers fade with their ttl
+      const shots = active ? rs.shots : [];
+      for (let i = 0; i < shotVisuals.length; i++) {
+        const sv = shotVisuals[i];
+        const s = shots[i];
+        if (!s) {
+          sv.mesh.visible = false;
+          continue;
+        }
+        const sdx = s.x2 - s.x1;
+        const sdz = s.z2 - s.z1;
+        const slen = Math.max(0.1, Math.hypot(sdx, sdz));
+        sv.mesh.visible = true;
+        sv.mesh.position.set((s.x1 + s.x2) / 2, 1.25, (s.z1 + s.z2) / 2);
+        sv.mesh.rotation.set(0, Math.atan2(sdx, sdz), 0);
+        sv.mesh.scale.set(0.09, 0.09, slen);
+        sv.mat.color.set(SHOT_COLOURS[s.kind] ?? '#ffe066');
+        sv.mat.opacity = Math.max(0, Math.min(1, s.ttl / s.max));
       }
 
       // Reactor pulse

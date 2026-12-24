@@ -134,6 +134,7 @@ import {
   RAID_PROPS,
   RAID_SPAWNS_FOOT,
   RAID_SPAWNS_MECHA,
+  WEAPON,
   raidBlocked,
   raidZoneAt,
   raidZoneName,
@@ -183,6 +184,7 @@ import {
   canGoLocation,
   cleanName,
   hostApplyRequest,
+  hostApplyShot,
   hostDamagePlayer,
   hostTimeoutPlayer,
   makeHandoff,
@@ -2703,6 +2705,10 @@ handoffOverlay.addEventListener('click', (e) => {
 
 // ----- Raid slice: first greybox depot (planning/27-raid-slice-handoff.md) -----
 let raidDevHold = false;
+let raidDevFire = false;
+let lastGuestFireAt = 0;
+// Solo shooter record for the weapon rule (cooldown and off-map checks); no other humans in a solo raid.
+const soloShooter: NetRaidPlayer = newNetRaidPlayer({ id: 'solo', name: 'You', slot: 0, team: 0 }, 'foot');
 let raidHoldKey = '';
 let raidHoldTime = 0;
 let raidMoving = false;
@@ -3078,10 +3084,19 @@ function onHostMessage(from: string, msg: any): void {
     const rs = state.raid;
     if (!p || !rs) return;
     const req = msg.req as GuestRequest;
-    const res = hostApplyRequest(rs, p, req);
+    // A shot is decided by the host: hits, damage and the friendly-fire rule.
+    const res = req.type === 'fire' ? hostApplyShot(room, rs, p, req.dx, req.dz, state.net.raidPlayers, c.selfId) : hostApplyRequest(rs, p, req);
     if (res.note) addLog(res.note);
     // Tell the guest what the host server decided (accepted action or refusal).
     if (res.note && (res.ok || req.type !== 'pickup')) c.send(from, { type: 'note', text: res.ok ? `Host server: ${res.note}` : res.note });
+    // Tell the human who got hit (or whose friendly-fire block stopped the shot).
+    if (req.type === 'fire' && res.hitId && res.hitId !== c.selfId) {
+      const text =
+        res.ok && res.hp !== undefined && res.hp > 0
+          ? `Host server: ${p.name} shot you for ${WEAPON.damage} (${Math.ceil(res.hp)} HP left).`
+          : (res.note ?? 'You were hit.');
+      c.send(res.hitId, { type: 'note', text });
+    }
     refreshCampCard();
   }
 }
@@ -3590,6 +3605,46 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
   uiDirty = true;
 }
 
+// Aim along the camera yaw: the camera looks toward (-sin(yaw), -cos(yaw)) on the map.
+function aimVector(): { dx: number; dz: number } {
+  return { dx: -Math.sin(player.camYaw), dz: -Math.cos(player.camYaw) };
+}
+
+// One trigger pull. Solo and host fire at once; a guest sends a fire request and the host decides.
+function tryFire(rs: RaidState): void {
+  if (rs.phase !== 'active') return;
+  const dir = aimVector();
+  const c = state.net.client;
+  const room = state.net.room;
+  const inNet = state.net.inNetRaid && !!c && !!room;
+  player.facing = Math.atan2(dir.dx, dir.dz);
+  if (inNet && c!.role === 'guest') {
+    const now = performance.now();
+    if (now - lastGuestFireAt < WEAPON.cooldownSeconds * 1000) return;
+    lastGuestFireAt = now;
+    c!.broadcast({ type: 'req', req: { type: 'fire', dx: dir.dx, dz: dir.dz } });
+    return;
+  }
+  if (inNet && c!.role === 'host') {
+    const p = state.net.raidPlayers.find((x) => x.id === c!.selfId);
+    if (!p) return;
+    const res = hostApplyShot(room, rs, p, dir.dx, dir.dz, state.net.raidPlayers, c!.selfId);
+    if (res.note) addLog(`Host server: ${res.note}`);
+    if (res.hitId && res.hitId !== c!.selfId) {
+      c!.send(res.hitId, { type: 'note', text: `Host server: ${p.name} shot you for ${WEAPON.damage} (${Math.ceil(res.hp ?? 0)} HP left).` });
+    }
+    uiDirty = true;
+    return;
+  }
+  // Solo: no other humans; the shot still makes noise and shows a tracer.
+  soloShooter.phase = rs.phase;
+  soloShooter.x = player.x;
+  soloShooter.z = player.z;
+  const res = hostApplyShot(null, rs, soloShooter, dir.dx, dir.dz, [soloShooter], 'solo');
+  if (res.note) addLog(res.note);
+  uiDirty = true;
+}
+
 function stepRaid(dt: number, input: { forward: number; strafe: number }): void {
   const rs = state.raid!;
   // Host of a session: keep snapshots flowing even while the camp is open or after the host's own raid ends.
@@ -3621,6 +3676,7 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
+  if (keys.has('KeyF') || keys.has('Mouse0') || raidDevFire) tryFire(rs);
   const eHeld = keys.has('KeyE') || raidDevHold;
   const action = raidActionAt(rs, player.x, player.z);
   const isCall = !!action && (action.kind === 'smallExit' || action.kind === 'heavyExit');
@@ -3704,7 +3760,12 @@ function raidPrompt(): Prompt | null {
     };
   }
   const action = raidActionAt(rs, player.x, player.z);
-  if (!action) return null;
+  if (!action) {
+    // No hold-E action here: show the weapon hint and the friendly-fire rule in force.
+    const r = state.net.inNetRaid ? state.net.room : null;
+    const ff = r ? `inside team ${r.friendlyFireInsideTeam ? 'ON' : 'OFF'} · between teams ON` : 'solo (no PvP)';
+    return { text: `${WEAPON.name}: F or click to fire · ${WEAPON.damage} dmg · friendly fire: ${ff}`, tone: 'ok' };
+  }
   if (action.blocked) return { text: action.blocked, tone: 'warn' };
   const isCall = action.kind === 'smallExit' || action.kind === 'heavyExit';
   let progress: number | undefined;
@@ -3780,6 +3841,13 @@ function tickRaidHud(prompt: Prompt | null): void {
       `<div class="gate-row open"><div><strong>Session ${r.code}</strong></div><div class="gate-state">${modeById(r.mode).name} · ${r.players.length} human${r.players.length === 1 ? '' : 's'} · you are ${state.net.client.role} · team ${me ? (me.team === 0 ? 'A' : 'B') : '-'}</div></div>`,
     );
   }
+  {
+    const r = state.net.inNetRaid ? state.net.room : null;
+    const ff = r ? `inside team ${r.friendlyFireInsideTeam ? 'ON' : 'OFF'} · between teams ON` : 'solo (no PvP)';
+    rows.push(
+      `<div class="gate-row open"><div><strong>${WEAPON.name}</strong></div><div class="gate-state">${WEAPON.damage} dmg · ${WEAPON.cooldownSeconds} s · F or click · friendly fire: ${ff}</div></div>`,
+    );
+  }
   const chasing = raidChasers(rs);
   const searching = rs.enemies.filter((e) => e.active && e.state === 'investigate').length;
   rows.push(
@@ -3844,6 +3912,7 @@ window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (state.raid) {
     if (e.code === 'KeyE') keys.add('KeyE');
+    else if (e.code === 'KeyF') keys.add('KeyF');
     else if (e.code === 'KeyR') restartRaid();
     else if (e.code === 'KeyV') toggleView();
     else if (e.code === 'KeyC') toggleCamp();
@@ -3946,6 +4015,8 @@ let dragging = false;
 let lastX = 0;
 let lastY = 0;
 dom.addEventListener('pointerdown', (e) => {
+  // Left click fires in a raid (F also fires).
+  if (state.raid && e.button === 0) keys.add('Mouse0');
   dragging = true;
   lastX = e.clientX;
   lastY = e.clientY;
@@ -3962,6 +4033,7 @@ dom.addEventListener('pointermove', (e) => {
 });
 dom.addEventListener('pointerup', (e) => {
   dragging = false;
+  keys.delete('Mouse0');
   try {
     dom.releasePointerCapture(e.pointerId);
   } catch {
@@ -3970,6 +4042,7 @@ dom.addEventListener('pointerup', (e) => {
 });
 dom.addEventListener('pointercancel', () => {
   dragging = false;
+  keys.delete('Mouse0');
 });
 dom.addEventListener(
   'wheel',
@@ -4184,6 +4257,16 @@ if (import.meta.env.DEV) {
       holdE: (down: boolean) => {
         raidDevHold = !!down;
       },
+      fire: () => {
+        if (state.raid) tryFire(state.raid);
+      },
+      setFire: (down: boolean) => {
+        raidDevFire = !!down;
+      },
+      aim: (dx: number, dz: number) => {
+        player.camYaw = Math.atan2(-dx, -dz);
+      },
+      shots: () => state.raid?.shots ?? [],
       restart: () => restartRaid(),
       camp: () => state.camp,
       toggleCamp: (open?: boolean) => toggleCamp(open),
@@ -4210,6 +4293,7 @@ if (import.meta.env.DEV) {
         error: state.net.error,
         busy: state.net.busy,
         players: state.net.snapPlayers.map((p) => ({ id: p.id, name: p.name, team: p.team, x: p.x, z: p.z, phase: p.phase, mode: p.mode, health: p.health, small: p.small.length, heavy: p.heavy.length })),
+        raidPlayers: state.net.raidPlayers.map((p) => ({ id: p.id, name: p.name, team: p.team, x: p.x, z: p.z, health: p.health, phase: p.phase })),
       }),
       netMode: (m: GameMode) => {
         state.net.mode = m;

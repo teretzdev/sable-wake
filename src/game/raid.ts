@@ -9,6 +9,7 @@ import {
   RAID_LOOT,
   RAID_OLD_MECHA,
   RAID_PROPS,
+  WEAPON,
   raidBlocked,
   type EnemyAlertState,
   type LootKind,
@@ -30,6 +31,18 @@ export interface RaidResult {
   mecha: MechaKind;
 }
 
+// One shot for the view: a tracer line from the shooter to the hit point or wall.
+export interface RaidShot {
+  x1: number;
+  z1: number;
+  x2: number;
+  z2: number;
+  ttl: number;
+  max: number;
+  kind: 'shot' | 'hit' | 'block'; // miss, hit a human, or blocked by friendly fire
+  by: string;
+}
+
 export interface RaidState {
   time: number; // seconds since the raid started
   phase: RaidPhase;
@@ -49,6 +62,7 @@ export interface RaidState {
   lossReason: 'time' | 'downed' | null;
   enemies: RaidEnemy[];
   noises: RaidNoise[];
+  shots: RaidShot[];
   stepTimer: number; // movement noise timer
 }
 
@@ -97,8 +111,15 @@ export function createRaidState(mode: MoveMode): RaidState {
       seen: false,
     })),
     noises: [],
+    shots: [],
     stepTimer: 0,
   };
+}
+
+// Add a shot tracer (max 16 live).
+export function raidAddShot(rs: RaidState, by: string, x1: number, z1: number, x2: number, z2: number, kind: RaidShot['kind']): void {
+  rs.shots.push({ x1, z1, x2, z2, ttl: WEAPON.ttlSeconds, max: WEAPON.ttlSeconds, kind, by });
+  if (rs.shots.length > 16) rs.shots.splice(0, rs.shots.length - 16);
 }
 
 export function raidSecondsLeft(rs: RaidState): number {
@@ -287,6 +308,9 @@ export function tickRaid(rs: RaidState, dt: number, player?: { x: number; z: num
   // Noise circles fade.
   for (const n of rs.noises) n.ttl -= dt;
   if (rs.noises.length && rs.noises[0].ttl <= 0) rs.noises = rs.noises.filter((n) => n.ttl > 0);
+  // Shot tracers fade.
+  for (const s of rs.shots) s.ttl -= dt;
+  if (rs.shots.length && rs.shots[0].ttl <= 0) rs.shots = rs.shots.filter((s) => s.ttl > 0);
   // The storm closes the heavy exit: any heavy call in progress is dropped.
   if (heavyExitState(rs) === 'storm' && rs.call?.exitId === HEAVY_EXIT_ID) rs.call = null;
   if (rs.time >= RAID_PROPS.raidSecondsFirstTest) {
@@ -295,6 +319,7 @@ export function tickRaid(rs: RaidState, dt: number, player?: { x: number; z: num
     rs.lossReason = 'time';
     rs.call = null;
     rs.noises = [];
+    rs.shots = [];
     rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
     return;
   }
@@ -545,6 +570,7 @@ export function raidEscape(rs: RaidState, exitId: string): boolean {
   rs.phase = 'escaped';
   rs.call = null;
   rs.noises = [];
+  rs.shots = [];
   const inMecha = rs.mode === 'mecha';
   rs.result = {
     keptSmall: [...rs.small],
