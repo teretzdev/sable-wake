@@ -92,6 +92,22 @@ hook (`window.__breachline`). `npx tsc --noEmit` and `npm run build` pass.
      the picture is only about 12 % darker (sky 153,139,119 → 135,111,94). It must be obvious.
   3. Reactor core glow is blown out: a white blob hides the core and nearby loot.
 
+## Next batch — queued, blocked by 429 (Dec 24, 2026, 17:20)
+
+All `oc/` free models returned `429 FreeUsageLimitError` again after the batch 3 turn.
+Batch 4 was sent to chat `eef371ae` and stopped at the 429 with no file changes. Send it
+again when the free lane is back (check with a one-line `OK` test, see `26-ai-setup.md`):
+
+1. Raid camera wall clip (bench: player at (0, 28) near the south wall, old bay, reactor).
+2. Storm look too weak: storm fog #7a3b2c, density 0.022, dark background, red grade tint,
+   hemi 1.2 and sun 1.6 in storm, restore after.
+3. Reactor core glow blown out: lower emissive / size.
+
+After that, the remaining plan items: crawler friend two-tab test, `23-raid-basis.md` step 5
+(modes and server switch, location directory) and step 6 (Unity move; needs a Unity machine).
+Keep sending OhMyGame one small brief per turn, check with `tsc`, `build` and the browser,
+then commit and push.
+
 ## Passed checks
 
 - Loot: 1 s hold; foot bag takes small items only; mecha bag takes heavy/fuel only.

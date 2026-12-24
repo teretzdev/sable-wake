@@ -88,6 +88,14 @@ Add all models again, because `provider add` replaces the list. Use
   `stop`), and `oc/big-pickle` returned a reply. No 429. The live OpenCode list
   still shows 10 free models.
 
+## Checked on Dec 24, 2026 (evening)
+
+- The free lane worked for three OhMyGame turns (chat `e5e3636f` two turns, chat `eef371ae`
+  one turn), then hit `429 FreeUsageLimitError` again on all `oc/` models at about 17:20
+  (tested `oc/deepseek-v4.1-flash-free`, `oc/big-pickle`, `oc/mimo-v2.6-flash-free`).
+  The 4th turn stopped with no file changes. Wait for the limit to reset and test with a
+  one-line `OK` call before sending more.
+
 ## After a restore
 
 Processes and home installs do not stay after an archive restore. Run these
