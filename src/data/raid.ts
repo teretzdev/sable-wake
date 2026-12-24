@@ -52,6 +52,29 @@ export const RAID_PROPS = {
   oldMechas: 1,
   enemyAi: 24,
   enemyAiActiveAtOnce: 12,
+
+  // Noise and enemy AI (step 3; first-test guesses)
+  aiSmallRadius: 0.45,
+  aiBigRadius: 1.2,
+  aiSmallPatrolSpeed: 1.9,
+  aiBigPatrolSpeed: 1.35,
+  aiSmallChaseSpeed: 4.7,
+  aiBigChaseSpeed: 3.45,
+  aiSightFootMeters: 12,
+  aiSightMechaMeters: 15,
+  aiCatchRadiusFoot: 1.15,
+  aiCatchRadiusMecha: 2.1,
+  aiChaseLoseSeconds: 3.5,
+  aiWaitSeconds: 2.4,
+  aiBigWaitSeconds: 4.5,
+  noisePickup: 5,
+  noiseBoard: 5,
+  noiseSmallExit: 6,
+  noiseHeavyExit: 22,
+  noiseStartOld: 34,
+  noiseMechaMove: 14,
+  noiseLifeSeconds: 1.5,
+  noiseCallPulseSeconds: 4,
   smallExits: 2,
   heavyExits: 1,
   spawnPointsFoot: 6,
@@ -156,6 +179,36 @@ export interface RaidLootDef {
   x: number;
   z: number;
 }
+
+export type RaidAiSize = 'small' | 'big';
+export type RaidAiState = 'patrol' | 'investigate' | 'chase' | 'wait' | 'return';
+
+export interface RaidAiSpawnDef {
+  id: string;
+  size: RaidAiSize;
+  zone: RaidZoneId;
+  x: number;
+  z: number;
+  route: RaidSpawnDef[];
+}
+
+export type RaidNoiseKind = 'pickup' | 'board' | 'smallExit' | 'heavyExit' | 'startOld' | 'mechaMove';
+
+export interface RaidGoalDef {
+  id: RaidGoalId;
+  name: string;
+  desc: string;
+}
+
+export type RaidGoalId = 'rare' | 'heavy' | 'fuel' | 'old' | 'extract';
+
+export const RAID_GOALS: RaidGoalDef[] = [
+  { id: 'rare', name: 'Find 2 rare parts', desc: 'Bring 2 rare parts out of the depot.' },
+  { id: 'heavy', name: 'Haul 2 heavy items', desc: 'Bring 2 heavy parts or fuel cells out in a mecha.' },
+  { id: 'fuel', name: 'Take 1 fuel cell', desc: 'Pull a fuel cell from the reactor and extract with it.' },
+  { id: 'old', name: 'Take the old mecha', desc: 'Start the old mecha in the old bay, board it and extract.' },
+  { id: 'extract', name: 'Extract with any loot', desc: 'Get out with at least one loot item.' },
+];
 
 // ----- Walls (metres, x east, z south, map −60..60; compound x −38..38, z −36..36) -----
 
@@ -538,3 +591,59 @@ function generateLoot(): RaidLootDef[] {
 }
 
 export const RAID_LOOT: RaidLootDef[] = generateLoot();
+
+// ----- Enemy AI (24 agents, 12 active at once; planning/23 step 3) -----
+// Small AI can follow through vents and small doors. Big AI stops at tunnel mouths.
+const ai = (
+  id: string,
+  size: RaidAiSize,
+  zone: RaidZoneId,
+  x: number,
+  z: number,
+  route: Array<[number, number]>,
+): RaidAiSpawnDef => ({
+  id,
+  size,
+  zone,
+  x,
+  z,
+  route: route.map(([rx, rz]) => ({ x: rx, z: rz })),
+});
+
+export const RAID_AI_SPAWNS: RaidAiSpawnDef[] = [
+  // Outer yard (7)
+  ai('ai-01', 'small', 'outer', 10, -44, [[10, -44], [0, -42], [-10, -44]]),
+  ai('ai-02', 'big', 'outer', -28, -46, [[-28, -46], [-10, -46], [-28, -42]]),
+  ai('ai-03', 'small', 'outer', 44, -34, [[44, -34], [44, -24], [44, -40]]),
+  ai('ai-04', 'big', 'outer', -46, 40, [[-46, 40], [-34, 44], [-46, 30]]),
+  ai('ai-05', 'small', 'outer', 8, 48, [[8, 48], [-6, 48]]),
+  ai('ai-06', 'big', 'outer', 42, 38, [[42, 38], [46, 32], [36, 38]]),
+  ai('ai-24', 'small', 'outer', 28, 42, [[28, 42], [38, 40], [28, 46]]),
+
+  // Central yard and east pocket (6)
+  ai('ai-07', 'small', 'yard', 0, -30, [[0, -30], [0, -24], [-10, -24]]),
+  ai('ai-08', 'big', 'yard', -10, 12, [[-10, 12], [-4, 10], [-10, 6]]),
+  ai('ai-09', 'small', 'yard', 13, -10, [[13, -10], [4, -8], [14, -16]]),
+  ai('ai-10', 'big', 'yard', 22, 0, [[22, 0], [26, 4], [20, 6]]),
+  ai('ai-11', 'big', 'yard', -4, 24, [[-4, 24], [2, 22], [2, 28]]),
+  ai('ai-12', 'big', 'yard', -2, -18, [[-2, -18], [4, -14], [-4, -12]]),
+
+  // Hangar row (4)
+  ai('ai-13', 'small', 'hangars', -27, -27, [[-27, -27], [-34, -28], [-34, -18]]),
+  ai('ai-14', 'big', 'hangars', -27, -8, [[-27, -8], [-34, -8], [-27, -4]]),
+  ai('ai-15', 'big', 'hangars', -28, 13, [[-28, 13], [-34, 13], [-26, 16]]),
+  ai('ai-16', 'small', 'hangars', -24, 13, [[-24, 13], [-20, 13], [-24, 18]]),
+
+  // Reactor room (3)
+  ai('ai-17', 'big', 'reactor', 22, 18, [[22, 18], [30, 18], [22, 26]]),
+  ai('ai-18', 'big', 'reactor', 33, 27, [[33, 27], [33, 20], [30, 29]]),
+  ai('ai-19', 'small', 'reactor', 25, 15, [[25, 15], [30, 15], [25, 19]]),
+
+  // Old mech bay (1 big) and vent (1 small)
+  ai('ai-20', 'big', 'oldbay', 23, -22, [[23, -22], [25, -26], [25, -17]]),
+  ai('ai-21', 'small', 'vent', 26.1, -38, [[26.1, -38], [26.1, -34]]),
+
+  // Small rooms (2 small)
+  ai('ai-22', 'small', 'rooms', -33, 27.5, [[-33, 27.5], [-31, 27.5], [-33, 29]]),
+  ai('ai-23', 'small', 'rooms', -24, 28.5, [[-24, 28.5], [-21, 28.5], [-24, 30]]),
+];

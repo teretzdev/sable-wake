@@ -49,6 +49,7 @@
             <button class="chip-btn" data-speed="4">4x</button>
             <button class="chip-btn" id="pauseBtn">Pause</button>
             <button class="chip-btn" id="viewBtn" title="Switch to first-person view (V)">3rd</button>
+            <button class="chip-btn" id="campBtn" title="Open camp and crawler (C)">Camp</button>
           </div>
         </header>
 
@@ -83,7 +84,7 @@
         </section>
 
         <footer class="hud-foot">
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> use gate, shop or pickup (hold in a raid) · <kbd>F</kbd> hand off at a timed gate · <kbd>R</kbd> restart raid · <kbd>V</kbd> 1st/3rd view · drag to turn camera · wheel to zoom · <kbd>Esc</kbd> close
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> use gate, shop or pickup (hold in a raid) · <kbd>F</kbd> hand off at a timed gate · <kbd>C</kbd> camp &amp; crawler · <kbd>R</kbd> restart raid · <kbd>V</kbd> 1st/3rd view · drag to turn camera · wheel to zoom · <kbd>Esc</kbd> close
         </footer>
       </aside>
     </div>
@@ -94,6 +95,10 @@
 
     <div id="handoffOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Hand-off through breach">
       <div class="shop-card" id="handoffCard"></div>
+    </div>
+
+    <div id="campOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Camp and crawler">
+      <div class="shop-card" id="campCard"></div>
     </div>
 
     <div id="loading" class="loading">Building the city…</div>

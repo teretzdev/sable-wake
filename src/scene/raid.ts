@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import {
   LOOT_META,
+  RAID_AI_SPAWNS,
   RAID_COVER,
   RAID_DOORS,
   RAID_EXITS,
@@ -52,6 +53,11 @@ const COLOURS = {
   exitGreen: '#35d07a',
   exitDim: '#9a7b4a',
   exitRed: '#d0452f',
+  aiSmall: '#b9533f',
+  aiBig: '#7c3230',
+  aiChase: '#ff4a2a',
+  noiseLow: '#ffe08a',
+  noiseLoud: '#ff9a3a',
 };
 
 function std(color: string, opts: THREE.MeshStandardMaterialParameters = {}): THREE.MeshStandardMaterial {
@@ -128,6 +134,34 @@ function buildMecha(bodyMat: THREE.Material, trimMat: THREE.Material, lightMat: 
   box(group, 0.5, 0.3, 0.14, lightMat, 0, 2.35, 0.76);
   group.add(legL, legR, armL, armR);
   return { group, legL, legR, armL, armR };
+}
+
+// Blocky enemy agent: small is a light scout, big is a bulky depot guard.
+function buildAiRig(size: 'small' | 'big'): {
+  group: THREE.Group;
+  bodyMat: THREE.MeshStandardMaterial;
+  trimMat: THREE.MeshStandardMaterial;
+  eyeMat: THREE.MeshStandardMaterial;
+} {
+  const group = new THREE.Group();
+  const bodyMat = std(COLOURS.aiSmall, { roughness: 0.7, emissive: '#3a120a', emissiveIntensity: 0.2 });
+  const trimMat = std('#5e2a24', { roughness: 0.8 });
+  const eyeMat = std('#ffd58a', { emissive: '#ffb040', emissiveIntensity: 1.3, roughness: 0.3 });
+  if (size === 'big') {
+    bodyMat.color.set(COLOURS.aiBig);
+    trimMat.color.set('#47201e');
+    eyeMat.emissive.set('#ff6a35');
+  }
+  const s = size === 'big' ? 1.0 : 0.58;
+  const body = box(group, 1.3 * s, 1.6 * s, 1.0 * s, bodyMat, 0, 1.55 * s, 0);
+  body.castShadow = true;
+  box(group, 0.95 * s, 0.75 * s, 0.75 * s, trimMat, 0, 2.75 * s, 0.05);
+  box(group, 0.55 * s, 0.28 * s, 0.16 * s, eyeMat, 0, 2.85 * s, 0.45 * s);
+  box(group, 0.35 * s, 1.4 * s, 0.4 * s, trimMat, -0.42 * s, 0.7 * s, 0);
+  box(group, 0.35 * s, 1.4 * s, 0.4 * s, trimMat, 0.42 * s, 0.7 * s, 0);
+  box(group, 0.3 * s, 1.15 * s, 0.32 * s, trimMat, -0.83 * s, 1.55 * s, 0);
+  box(group, 0.3 * s, 1.15 * s, 0.32 * s, trimMat, 0.83 * s, 1.55 * s, 0);
+  return { group, bodyMat, trimMat, eyeMat };
 }
 
 function buildFootAvatar(): THREE.Group {
@@ -438,6 +472,29 @@ export function buildRaid(): RaidScene {
   broughtRig.group.visible = false;
   group.add(broughtRig.group);
 
+  // Enemy AI agents (24 in data; only the 12 active ones are drawn) and noise circles.
+  const aiVisuals = RAID_AI_SPAWNS.map((s) => {
+    const v = buildAiRig(s.size);
+    v.group.visible = false;
+    group.add(v.group);
+    return v;
+  });
+  const noiseMatBase = {
+    transparent: true,
+    opacity: 0.6,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  } as const;
+  const noiseVisuals = Array.from({ length: 24 }, () => {
+    const m = new THREE.MeshBasicMaterial({ color: COLOURS.noiseLow, ...noiseMatBase });
+    const mesh = new THREE.Mesh(new THREE.RingGeometry(0.84, 1.0, 48), m);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = 0.16;
+    mesh.visible = false;
+    group.add(mesh);
+    return { mesh, mat: m };
+  });
+
   // Avatar: blue mecha + blue foot capsule (replaces Doctor Marrow in a raid)
   const avatarRig = buildMecha(mat.avatar, mat.avatarTrim, mat.chestLight);
   avatarRig.group.visible = false;
@@ -495,6 +552,41 @@ export function buildRaid(): RaidScene {
     if (rs.parked && rs.parked.kind === 'brought') {
       broughtRig.group.position.set(rs.parked.x, 0, rs.parked.z);
       broughtRig.group.rotation.y = rs.parked.rot;
+    }
+
+    // Enemy AI: active agents move, face their heading and glow when chasing.
+    const aiUnits = rs.ai;
+    for (let i = 0; i < aiVisuals.length; i++) {
+      const vis = aiVisuals[i];
+      const u = aiUnits[i];
+      if (!u || !u.active || !active) {
+        vis.group.visible = false;
+        continue;
+      }
+      vis.group.visible = true;
+      vis.group.position.set(u.x, 0, u.z);
+      vis.group.rotation.y = u.facing;
+      const chasing = u.state === 'chase';
+      vis.bodyMat.emissive.set(chasing ? COLOURS.aiChase : '#3a120a');
+      vis.bodyMat.emissiveIntensity = chasing ? 0.55 + 0.25 * Math.sin(timeSec * 10) : 0.2;
+      vis.eyeMat.emissiveIntensity = chasing ? 2.2 : 1.2;
+    }
+
+    // Noise circles: expand from the source to the full heard radius, then fade.
+    for (let i = 0; i < noiseVisuals.length; i++) {
+      const nv = noiseVisuals[i];
+      const n = rs.noises[i];
+      if (!n || !active) {
+        nv.mesh.visible = false;
+        continue;
+      }
+      const t = 1 - n.ttl / n.maxTtl;
+      const loud = n.radius >= 10;
+      nv.mesh.visible = true;
+      nv.mesh.position.set(n.x, 0.16, n.z);
+      nv.mesh.scale.setScalar(Math.max(0.2, n.radius * (0.15 + 0.85 * t)));
+      nv.mat.color.set(loud ? COLOURS.noiseLoud : COLOURS.noiseLow);
+      nv.mat.opacity = Math.max(0, 0.62 * (1 - t * 0.8));
     }
 
     // Loot bob, spin and hide when taken

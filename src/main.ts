@@ -123,11 +123,22 @@ import {
   nextCaperBlockReason as nextCaperBlockReasonFor,
 } from './game/capers';
 import { vatState as vatStateFor, type VatState } from './game/vat';
+import {
+  campBuildMecha,
+  campCanStart,
+  campCommitRaid,
+  campCrewMax,
+  createCampState,
+  parseCampState,
+  type CampState,
+} from './game/camp';
+import { renderCamp, type CampCrewMember, type CampViewModel } from './ui/camp';
 import { SAVE_VERSION, parseSave, saveToText } from './game/save';
 import { LawUnit, moveGuard } from './scene/guards';
 import {
   LOOT_META,
   RAID_EXITS,
+  RAID_GOALS,
   RAID_PROPS,
   RAID_SPAWNS_FOOT,
   RAID_SPAWNS_MECHA,
@@ -144,7 +155,9 @@ import {
   raidActionAt,
   raidBoardOld,
   raidBoardParked,
+  raidEmitNoise,
   raidEscape,
+  raidGoalState,
   raidLeaveMecha,
   raidLootById,
   raidModeLabel,
@@ -198,6 +211,9 @@ const shopOverlay = el<HTMLDivElement>('#shopOverlay');
 const shopCard = el<HTMLDivElement>('#shopCard');
 const handoffOverlay = el<HTMLDivElement>('#handoffOverlay');
 const handoffCard = el<HTMLDivElement>('#handoffCard');
+const campOverlay = el<HTMLDivElement>('#campOverlay');
+const campCard = el<HTMLDivElement>('#campCard');
+const campBtn = el<HTMLButtonElement>('#campBtn');
 const partyEl = el<HTMLDivElement>('#party');
 const partyCount = el<HTMLSpanElement>('#partyCount');
 const labHud = el<HTMLDivElement>('#labHud');
@@ -208,6 +224,8 @@ const state = {
   zone: 'modern' as Zone,
   inHinge: true, // true = Hinge Hall interior; false = town
   raid: null as RaidState | null, // active raid slice, or null in town / Hinge
+  campOpen: false, // Crawler camp / prepare overlay
+  camp: createCampState() as CampState,
   dialZone: 'modern' as Zone, // Room Dial setting (H4)
   elapsed: 30, // game minutes since start of day 1 (Day 1 starts at 30:00)
   speed: 1,
@@ -1041,6 +1059,7 @@ function refreshHud(): void {
   partyEl.innerHTML = partyHtml();
   if (state.shopOpen) renderShop(shopCard, shopVm());
   if (state.handoffOpen) refreshHandoffUi();
+  if (state.campOpen) renderCamp(campCard, campVm());
   const selBack = selectedBackDoor();
   hinge.setBackDoor(selBack?.tag ?? '', PALETTES[state.dialZone].title, !!selBack);
   hinge.setLock(state.lockSockets, state.lockKeys, state.lockSolved);
@@ -1093,6 +1112,7 @@ function applyZone(zone: Zone): void {
   state.zone = zone;
   state.inHinge = false;
   state.room = 'hall';
+  player.group.visible = true;
   state.hazardHit = null;
   whisperBeat(zone);
   hinge.group.visible = false;
@@ -1283,6 +1303,7 @@ function startInHinge(): void {
 function enterHinge(fromZone?: Zone): void {
   closeShop();
   closeHandoff();
+  player.group.visible = true;
   state.channel = null;
   state.hazardHit = null;
   state.downed = null;
@@ -1426,7 +1447,7 @@ function loadSockets(): void {
   refreshHud();
 }
 function lockAction(): void {
-  if (state.shopOpen || state.handoffOpen || state.channel || state.downed) return;
+  if (state.shopOpen || state.handoffOpen || state.campOpen || state.channel || state.downed) return;
   if (state.inHinge) {
     if (state.room === 'hall' && nearDial()) {
       loadSockets();
@@ -1770,6 +1791,7 @@ interface Prompt {
 }
 
 function computePrompt(): Prompt | null {
+  if (state.campOpen) return null;
   if (state.raid) return raidPrompt();
   if (state.shopOpen || state.handoffOpen) return null;
   if (state.downed) {
@@ -1808,7 +1830,7 @@ function computePrompt(): Prompt | null {
       return { text: 'Hinge Hall — walk out the Brass, Glass, or Rune Door, or use the Back Doors', tone: 'ok' };
     }
     if (nearRoomDoor()) return { text: 'Walk through the door to the Hinge Hall', tone: 'ok' };
-    if (state.room === 'map' && nearMapTable()) return { text: tablePrompt(), tone: 'ok' };
+    if (state.room === 'map' && nearMapTable()) return { text: `${tablePrompt()} · C — Raid camp (goal)`, tone: 'ok' };
     if (state.room === 'theatre' && nearVat()) return { text: vatPrompt(), tone: 'ok' };
     return {
       text: state.room === 'map' ? 'Map Room — stand at the town model to plot the caper' : "Theatre — stand before Mother's vat on the dais",
@@ -2082,7 +2104,7 @@ function completeCrossing(): void {
 
 function interact(): void {
   if (state.raid) return;
-  if (state.shopOpen || state.handoffOpen || state.channel || state.downed) return;
+  if (state.shopOpen || state.handoffOpen || state.campOpen || state.channel || state.downed) return;
   if (state.inHinge) {
     if (state.room === 'hall') {
       const d = atHallDoor() ?? nearHallDoor(2.4);
@@ -2218,7 +2240,7 @@ function refreshHandoffUi(): void {
 }
 
 function openHandoff(): void {
-  if (state.shopOpen || state.handoffOpen || state.channel || state.downed) return;
+  if (state.shopOpen || state.handoffOpen || state.campOpen || state.channel || state.downed) return;
   const g = timedGateAtPlayer();
   if (!g) {
     addLog('Hand-off: stand at a timed gate (B01, B03, or B10) to pass a small item (R12).');
@@ -2606,8 +2628,176 @@ handoffOverlay.addEventListener('click', (e) => {
   if (e.target === handoffOverlay) closeHandoff();
 });
 
+// ----- Camp / Crawler: prepare screen, stash, Garage (planning/23 step 4) -----
+const CAMP_STORAGE_KEY = 'breachline.camp.v1';
+
+function saveCamp(): void {
+  try {
+    localStorage.setItem(CAMP_STORAGE_KEY, saveToText({ camp: state.camp }));
+  } catch {
+    /* storage can be off in a private tab */
+  }
+}
+
+function loadCamp(): void {
+  try {
+    const raw = localStorage.getItem(CAMP_STORAGE_KEY);
+    if (!raw) return;
+    const file = parseSave(raw);
+    if (!file) return;
+    const loaded = parseCampState((file.state as { camp?: unknown }).camp);
+    if (loaded) state.camp = loaded;
+  } catch {
+    /* ignore a broken or blocked save */
+  }
+}
+
+function campVm(): CampViewModel {
+  const rs = state.raid;
+  const resultNote = rs && rs.phase !== 'active' ? resultSummary(rs) : null;
+  const crew: CampCrewMember[] = [
+    {
+      id: clientId,
+      label: 'You',
+      note: `${
+        state.inHinge ? (state.room === 'hall' ? 'The Hinge' : `The Hinge · ${ROOM_NAMES[state.room]}`) : PALETTES[state.zone].title
+      } · this tab`,
+      isYou: true,
+      hidden: document.hidden,
+    },
+  ];
+  for (const p of [...peers.values()].sort((a, b) => b.seen - a.seen)) {
+    crew.push({
+      id: p.id,
+      label: 'Crew tab',
+      note: `${PALETTES[p.zone].title} · ${p.hidden ? 'hidden tab' : 'active tab'}`,
+      isYou: false,
+      hidden: p.hidden,
+    });
+  }
+  return {
+    camp: state.camp,
+    crew: crew.slice(0, campCrewMax()),
+    crewMax: campCrewMax(),
+    raidActive: !!rs && rs.phase === 'active',
+    resultNote,
+    canLeaveRaid: !!rs && rs.phase !== 'active',
+    inHinge: state.inHinge,
+  };
+}
+
+function openCamp(): void {
+  if (state.shopOpen) closeShop();
+  if (state.handoffOpen) closeHandoff();
+  if (state.raid && state.raid.phase === 'active') {
+    addLog('Camp is closed during a raid. Finish or lose the raid, then press C.');
+    refreshHud();
+    return;
+  }
+  if (state.channel || state.downed) {
+    addLog('Camp is not available while downed or mid-crossing.');
+    refreshHud();
+    return;
+  }
+  state.campOpen = true;
+  campOverlay.classList.remove('hidden');
+  renderCamp(campCard, campVm());
+  uiDirty = true;
+}
+
+function closeCamp(): void {
+  if (!state.campOpen) return;
+  state.campOpen = false;
+  campOverlay.classList.add('hidden');
+  uiDirty = true;
+}
+
+function startRaidFromCamp(): void {
+  const mode = state.camp.loadout;
+  if (!campCanStart(state.camp, mode)) {
+    addLog('Garage: no mecha ready. Build one (4 common + 2 rare parts) or raid on foot.');
+    refreshHud();
+    return;
+  }
+  closeCamp();
+  enterRaid(mode, 0);
+}
+
+function leaveRaidToHinge(): void {
+  if (!state.raid || state.raid.phase === 'active') return;
+  closeCamp();
+  state.raid = null;
+  resetRaidHold();
+  raidDevHold = false;
+  raidMoving = false;
+  setOldMechaBlocker(true);
+  raidView.group.visible = false;
+  enterHinge('modern');
+  addLog('You return to the safe hub. Enter the crawler camp with C to plan the next raid.');
+  refreshHud();
+}
+
+function onCampAction(action: string, id: string): void {
+  if (action === 'close') {
+    closeCamp();
+  } else if (action === 'start') {
+    startRaidFromCamp();
+  } else if (action === 'goal') {
+    if (RAID_GOALS.some((g) => g.id === id)) {
+      state.camp.goal = id as CampState['goal'];
+      saveCamp();
+      addLog(`Raid goal set: ${RAID_GOALS.find((g) => g.id === id)?.name}.`);
+      refreshHud();
+    }
+  } else if (action === 'loadout') {
+    if (id === 'foot' || id === 'mecha') {
+      if (id === 'mecha' && !campCanStart(state.camp, 'mecha')) {
+        addLog('Garage: no mecha ready. Build one or raid on foot.');
+        refreshHud();
+        return;
+      }
+      state.camp.loadout = id;
+      saveCamp();
+      addLog(`Loadout: ${id === 'mecha' ? 'in a mecha' : 'on foot'}.`);
+      refreshHud();
+    }
+  } else if (action === 'build') {
+    if (campBuildMecha(state.camp)) {
+      saveCamp();
+      addLog('Garage: built a mecha (spent 4 common parts and 2 rare parts).');
+    } else {
+      addLog('Garage: need 4 common parts and 2 rare parts to build a mecha.');
+    }
+    refreshHud();
+  } else if (action === 'crawler') {
+    if (id === 'solo' || id === 'friend') {
+      state.camp.crawlerMode = id;
+      saveCamp();
+      addLog(
+        id === 'friend'
+          ? 'Crawler: friend session selected. Other tabs on this browser join the camp crew (max 6).'
+          : 'Crawler: solo raid selected (AI only).',
+      );
+      refreshHud();
+    }
+  } else if (action === 'leave-raid') {
+    leaveRaidToHinge();
+  }
+}
+
+campCard.addEventListener('click', (e) => {
+  const target = (e.target as HTMLElement).closest<HTMLElement>('[data-action]');
+  if (!target || (target as HTMLButtonElement).disabled) return;
+  onCampAction(target.dataset.action ?? '', target.dataset.id ?? '');
+});
+campOverlay.addEventListener('click', (e) => {
+  if (e.target === campOverlay) closeCamp();
+});
+campBtn.addEventListener('click', () => openCamp());
+
 // ----- Raid slice: first greybox depot (planning/27-raid-slice-handoff.md) -----
 let raidDevHold = false;
+let raidCommitted = false;
 let raidHoldKey = '';
 let raidHoldTime = 0;
 let raidMoving = false;
@@ -2656,6 +2846,7 @@ function applyRaidSky(): void {
 function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   closeShop();
   closeHandoff();
+  closeCamp();
   state.channel = null;
   state.hazardHit = null;
   state.downed = null;
@@ -2664,8 +2855,9 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   hideGuards();
   state.inHinge = false;
   state.room = 'hall';
-  const rs = createRaidState(mode);
+  const rs = createRaidState(mode, state.camp.goal);
   state.raid = rs;
+  raidCommitted = false;
   raidStartMode = mode;
   raidStartSpawn = spawnIndex;
   syncOldMechaBlocker();
@@ -2688,12 +2880,13 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   applyRaidSky();
   document.body.dataset.zone = 'raid';
   uiDirty = true;
+  const goal = raidGoalState(rs).def;
   addLog(
     mode === 'mecha'
-      ? 'Raid start: in a mecha at the south spawn. Heavy exit opens at 2:00, closes with the storm at 4:00.'
-      : 'Raid start: on foot at the north spawn. Small exits are open from the start. The old mecha starts in 30 s, then boards in 2 s.',
+      ? 'Raid start: in a mecha at the south spawn. Heavy exit opens at 2:00, closes with the storm at 4:00. Mechas are loud.'
+      : 'Raid start: on foot at the north spawn. Small exits are open from the start. The old mecha starts in 30 s, then boards in 2 s. On foot is quiet.',
   );
-  addLog(`Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. On foot: ${RAID_PROPS.bagSmallOnFoot} small items. In a mecha: ${RAID_PROPS.bagHeavyInMecha} heavy items. Hold E for actions.`);
+  addLog(`Goal: ${goal.name}. Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. Hold E for actions. Noise circles pull the 24 AI (12 active at once); small AI follow vents, big AI wait at tunnel mouths.`);
   refreshHud();
 }
 
@@ -2702,8 +2895,36 @@ function restartRaid(): void {
 }
 
 function resultSummary(rs: RaidState): string {
-  if (rs.phase === 'escaped') return `Kept: ${raidResultLine(rs)}.`;
-  return 'The raid timer ran out. Loot lost.';
+  const g = raidGoalState(rs);
+  if (rs.phase === 'escaped') {
+    return `Kept: ${raidResultLine(rs)}. Goal "${g.def.name}" ${g.done ? 'done' : 'not met'}.`;
+  }
+  if (rs.lostReason === 'caught') {
+    return `Caught by ${rs.caughtBy === 'big' ? 'a big guard' : 'a small scout'}. Bag${rs.startMode === 'mecha' ? ' and mecha' : ''} lost. Goal "${g.def.name}" not met.`;
+  }
+  return `The raid timer ran out. Loot lost. Goal "${g.def.name}" not met.`;
+}
+
+function commitRaidResult(rs: RaidState): void {
+  if (raidCommitted) return;
+  raidCommitted = true;
+  const report = campCommitRaid(state.camp, rs);
+  saveCamp();
+  if (report.outcome === 'escaped') {
+    const added = (['common', 'rare', 'heavy', 'fuel'] as const)
+      .filter((k) => report.added[k] > 0)
+      .map((k) => `${report.added[k]} ${LOOT_META[k].name}`)
+      .join(', ');
+    addLog(
+      `Stash: ${added || 'nothing new'}.${report.oldMechasGained ? ' Old mecha added to the stash.' : ''}${
+        report.lostMecha ? ' The brought mecha was left behind and is lost.' : ''
+      } Goal "${report.goalName}" ${report.goalDone ? 'done' : 'not met'}. C — camp.`,
+    );
+  } else {
+    addLog(
+      `Raid lost: goal "${report.goalName}" not met.${report.lostMecha ? ' The brought mecha is lost.' : ''} Stash unchanged. C — camp.`,
+    );
+  }
 }
 
 function finishRaidHold(rs: RaidState, action: RaidAction): void {
@@ -2712,6 +2933,7 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
       const loot = action.targetId ? raidLootById(action.targetId) : undefined;
       if (action.targetId && raidTakeLoot(rs, action.targetId)) {
         const meta = loot ? LOOT_META[loot.kind] : null;
+        raidEmitNoise(rs, player.x, player.z, 'pickup');
         addLog(
           rs.mode === 'mecha'
             ? `Picked up ${meta?.name ?? 'loot'} (heavy bag ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha}).`
@@ -2721,11 +2943,15 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
       break;
     }
     case 'startOld': {
-      if (raidStartOld(rs)) addLog('The old mecha starts: 30 s done. The bay alarm is on. Hold E to board it (2 s).');
+      if (raidStartOld(rs)) {
+        raidEmitNoise(rs, player.x, player.z, 'startOld');
+        addLog('The old mecha starts: 30 s done. The bay alarm is on. Loud noise carries across the depot. Hold E to board it (2 s).');
+      }
       break;
     }
     case 'boardOld': {
       if (raidBoardOld(rs)) {
+        raidEmitNoise(rs, player.x, player.z, 'board');
         syncOldMechaBlocker();
         player.camDist = 16;
         player.camPitch = 0.42;
@@ -2735,6 +2961,7 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
     }
     case 'boardParked': {
       if (raidBoardParked(rs)) {
+        raidEmitNoise(rs, player.x, player.z, 'board');
         syncOldMechaBlocker();
         player.camDist = 16;
         player.camPitch = 0.42;
@@ -2744,6 +2971,7 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
     }
     case 'leave': {
       if (raidLeaveMecha(rs, player.x, player.z, player.facing)) {
+        raidEmitNoise(rs, player.x, player.z, 'board');
         syncOldMechaBlocker();
         player.camDist = 12.5;
         player.camPitch = 0.5;
@@ -2761,15 +2989,6 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
   const rs = state.raid!;
   if (rs.phase !== 'active') {
     raidMoving = false;
-    player.update(dt, { forward: 0, strafe: 0 }, 0);
-    return;
-  }
-  tickRaid(rs, dt);
-  if (raidSecondsLeft(rs) <= 0) {
-    resetRaidHold();
-    raidMoving = false;
-    addLog('Raid lost: the timer reached 0. Loot lost. Press R to restart.');
-    uiDirty = true;
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
@@ -2803,13 +3022,17 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
       finishRaidHold(rs, action!);
     }
   } else if (eHeld && callable) {
-    if (!rs.call || rs.call.exitId !== action!.key) rs.call = { exitId: action!.key, progress: 0 };
+    if (!rs.call || rs.call.exitId !== action!.key) {
+      rs.call = { exitId: action!.key, progress: 0 };
+      rs.callNoiseClock = 0;
+    }
     rs.call.progress += dt;
     if (rs.call.progress >= action!.seconds) {
       const exitId = rs.call.exitId;
       if (raidEscape(rs, exitId)) {
         const exit = RAID_EXITS.find((e) => e.id === exitId);
-        addLog(`Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} Press R to restart.`);
+        addLog(`Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} Press R to restart or C for camp.`);
+        commitRaidResult(rs);
         resetRaidHold();
         uiDirty = true;
       }
@@ -2824,12 +3047,34 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
   const speed = rs.mode === 'mecha' ? RAID_PROPS.mechaSpeed : RAID_PROPS.footSpeed;
   raidMoving = !busy && (input.forward !== 0 || input.strafe !== 0);
   player.update(dt, busy ? { forward: 0, strafe: 0 } : input, speed);
+
+  // Noise, AI and the raid clock see the player's new position this step.
+  tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
+  if (rs.phase !== 'active') {
+    commitRaidResult(rs);
+    resetRaidHold();
+    raidMoving = false;
+    addLog(
+      rs.lostReason === 'caught'
+        ? `Raid lost: ${resultSummary(rs)} Press R to restart or C for camp.`
+        : `Raid lost: ${resultSummary(rs)} Press R to restart or C for camp.`,
+    );
+    uiDirty = true;
+    player.update(dt, { forward: 0, strafe: 0 }, 0);
+  }
 }
 
 function raidPrompt(): Prompt | null {
   const rs = state.raid!;
-  if (rs.phase === 'escaped') return { text: `ESCAPED — ${resultSummary(rs)} Press R to restart.`, tone: 'ok' };
-  if (rs.phase === 'lost') return { text: 'LOST — the raid timer reached 0. Loot lost. Press R to restart.', tone: 'warn' };
+  if (rs.phase === 'escaped') {
+    return { text: `ESCAPED — ${resultSummary(rs)} R — Restart · C — Camp`, tone: 'ok' };
+  }
+  if (rs.phase === 'lost') {
+    return {
+      text: `${rs.lostReason === 'caught' ? 'CAUGHT' : 'LOST'} — ${resultSummary(rs)} R — Restart · C — Camp`,
+      tone: 'warn',
+    };
+  }
   const action = raidActionAt(rs, player.x, player.z);
   if (!action) return null;
   if (action.blocked) return { text: action.blocked, tone: 'warn' };
@@ -2840,7 +3085,12 @@ function raidPrompt(): Prompt | null {
   } else if (raidHoldKey === action.key && raidHoldTime > 0) {
     progress = raidHoldTime / action.seconds;
   }
-  return { text: action.label, progress, tone: 'ok', extra: isCall ? 'Stay in the zone. Leaving or releasing E resets the call' : undefined };
+  const extra = isCall
+    ? 'Stay in the zone. Leaving or releasing E resets the call'
+    : rs.spawnProtection > 0
+      ? `Spawn protection ${Math.ceil(rs.spawnProtection)} s`
+      : undefined;
+  return { text: action.label, progress, tone: 'ok', extra };
 }
 
 function refreshRaidHud(): void {
@@ -2870,6 +3120,7 @@ function refreshRaidHud(): void {
     .reverse()
     .map((l) => `<div class="log-line">${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`)
     .join('');
+  if (state.campOpen) renderCamp(campCard, campVm());
 }
 
 function tickRaidHud(prompt: Prompt | null): void {
@@ -2881,17 +3132,29 @@ function tickRaidHud(prompt: Prompt | null): void {
   clockPhase.classList.toggle('dark', phase !== 'RAID');
   downedBanner.classList.add('hidden');
   const zoneId = raidZoneAt(player.x, player.z);
+  const goal = raidGoalState(rs);
+  const activeAi = rs.ai.filter((a) => a.active).length;
   zoneName.textContent = 'DEPOT RAID';
-  zoneSub.textContent = `${raidZoneName(zoneId)} · ${raidModeLabel(rs)}`;
+  zoneSub.textContent = `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · Goal: ${goal.def.name}`;
   bannerTitle.textContent = rs.phase === 'escaped' ? 'ESCAPED' : rs.phase === 'lost' ? 'LOST' : phase === 'STORM' ? 'STORM' : 'DEPOT RAID';
   bannerSub.textContent =
     rs.phase === 'escaped'
       ? resultSummary(rs)
       : rs.phase === 'lost'
-        ? 'The raid timer reached 0. Loot lost.'
-        : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left`;
-  gatesTitle.textContent = 'Raid exits';
+        ? resultSummary(rs)
+        : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left · Goal: ${goal.def.name} ${goal.progress}`;
+  gatesTitle.textContent = 'Raid board';
   const rows: string[] = [];
+  rows.push(
+    `<div class="gate-row${goal.done ? ' open' : ''}"><div><strong>Goal</strong> · ${goal.def.name}</div><div class="gate-state">${goal.progress}${
+      goal.done ? ' · done' : ''
+    }</div></div>`,
+  );
+  rows.push(
+    `<div class="gate-row"><div><strong>Enemy AI</strong> · ${activeAi} / ${RAID_PROPS.enemyAi} active</div><div class="gate-state">${
+      rs.noises.length > 0 ? `${rs.noises.length} noise circle${rs.noises.length === 1 ? '' : 's'}` : 'quiet'
+    } · small AI use vents · big AI wait at mouths</div></div>`,
+  );
   for (const e of RAID_EXITS) {
     if (e.kind === 'small') {
       const calling = rs.call?.exitId === e.id;
@@ -2951,13 +3214,17 @@ window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyE') keys.add('KeyE');
     else if (e.code === 'KeyR') restartRaid();
     else if (e.code === 'KeyV') toggleView();
+    else if (e.code === 'KeyC') openCamp();
     return;
   }
   if (e.code === 'Escape') {
-    if (state.shopOpen) closeShop();
+    if (state.campOpen) closeCamp();
+    else if (state.shopOpen) closeShop();
     else if (state.handoffOpen) closeHandoff();
     return;
   }
+  if (e.code === 'KeyC') openCamp();
+  if (state.campOpen) return;
   if (e.code === 'KeyE') interact();
   if (e.code === 'KeyF') openHandoff();
   if (e.code === 'KeyR') lockAction();
@@ -3036,6 +3303,8 @@ addLog('Timed: B01, B03, B10. Keyed: B02, B05, B06. Unstable: B07–B09 (always 
 addLog('Health 100. Hazard: 10 health/s. Zero health: downed 30 s, then wake at the zone shop (R16, R19–R20).');
 addLog('Shop jobs: take a job at the Market shop. Finish 3 jobs for Rank 2, 8 for Rank 3. Wards, anchors and key recharge need Rank 3.');
 addLog('R12 hand-off: open a second tab with ?zone=scifi (or ?zone=fantasy). Stand at an open timed gate and press F.');
+addLog('Crawler camp: press C (or the Camp button) to pick a raid goal, foot kit or mecha, see your stash and build a mecha in the Garage. Old mecha or extract, then keep it in the stash.');
+loadCamp();
 const requestedZone = new URLSearchParams(location.search).get('zone');
 const startZone: Zone | null =
   requestedZone === 'modern' || requestedZone === 'scifi' || requestedZone === 'fantasy' ? requestedZone : null;
@@ -3070,7 +3339,7 @@ function stepGame(dt: number): void {
     state.downed.left -= dt;
     if (state.downed.left <= 0) wakeAtShop();
   } else {
-    if (state.shopOpen || state.handoffOpen) {
+    if (state.shopOpen || state.handoffOpen || state.campOpen) {
       player.update(dt, { forward: 0, strafe: 0 });
     } else if (state.channel) {
       if (moving) {
@@ -3085,7 +3354,7 @@ function stepGame(dt: number): void {
     } else {
       player.update(dt, input);
     }
-    if (state.inHinge) {
+    if (!state.campOpen && state.inHinge) {
       // Stepping into a doorway walks you out: layer doors and the inner door in the Hall, the south door in a lab room.
       if (state.room === 'hall') {
         const mark = state.dialMark;
@@ -3098,7 +3367,7 @@ function stepGame(dt: number): void {
       } else if (atRoomDoor()) {
         toHall(state.room);
       }
-    } else {
+    } else if (!state.campOpen) {
       // R16 hazard damage. R13: damage cancels a crossing.
       const hz = hazardExposure();
       if (hz) {
@@ -3219,10 +3488,23 @@ if (import.meta.env.DEV) {
       start: (mode: MoveMode = 'foot', spawn = 0) => enterRaid(mode, spawn),
       state: () => state.raid,
       action: () => (state.raid ? raidActionAt(state.raid, player.x, player.z) : null),
+      goal: () => (state.raid ? raidGoalState(state.raid) : null),
       holdE: (down: boolean) => {
         raidDevHold = !!down;
       },
       restart: () => restartRaid(),
+    },
+    camp: {
+      state: () => state.camp,
+      open: openCamp,
+      close: closeCamp,
+      selectGoal: (id: string) => onCampAction('goal', id),
+      selectLoadout: (id: string) => onCampAction('loadout', id),
+      build: () => onCampAction('build', ''),
+      setCrawler: (id: string) => onCampAction('crawler', id),
+      start: startRaidFromCamp,
+      leaveRaid: leaveRaidToHinge,
+      vm: campVm,
     },
     hinge: {
       enter: enterHinge,
@@ -3263,6 +3545,7 @@ if (import.meta.env.DEV) {
 function renderFrame(dtRaw: number, timeSec: number): void {
   player.updateCamera(camera, dtRaw);
   const dtGame = state.paused ? 0 : dtRaw;
+  player.group.visible = !state.raid;
   if (state.raid) {
     if (lastSkyKey !== 'raid') applyRaidSky();
     player.group.visible = false;
