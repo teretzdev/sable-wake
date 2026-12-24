@@ -13,8 +13,12 @@ The main mode is a three-layer heist game. The villain mode, **The Marrow Saint*
 - Marrow Tonic, Suspicion for each layer (0–6), charity days, and 8 back-door tags.
 - Local heat per layer, patrol guards (police, security bots, town watch), chases, and a cross-zone warrant (R8).
 - Day 1 starts at 30:00. The Wait button offers the next storm window or the next dusk.
+- First raid slice: greybox Mecha Depot map (120 × 120 m), on foot or in a mecha, hold-E loot,
+  the old mecha start, two small exits and one heavy exit (crane), storm timer, and result
+  (`src/data/raid.ts`, `src/game/raid.ts`, `src/scene/raid.ts`).
 
-Not built yet: Capers 3–6, four more monsters, the Raid encounter, and 8 of the 12 Hinge rooms.
+Not built yet: Capers 3–6, four more monsters, enemy AI and noise in the raid, camp/crawler,
+online play, and 8 of the 12 Hinge rooms.
 
 ## Run it
 
@@ -32,6 +36,8 @@ npm run preview   # serve the built site
 
 Add `?zone=modern`, `?zone=scifi`, or `?zone=fantasy` to the URL to start in that town layer. Two tabs of the same dev server can test the hand-off through a breach (rule R12).
 
+Add `?raid=1` to start the raid on foot, or `?raid=mecha` to start in a mecha. In a raid, hold `E` to take loot, board or leave a mecha, start the old mecha, or call an exit; `R` restarts the raid.
+
 ## Controls
 
 - `W` `A` `S` `D` move.
@@ -46,9 +52,9 @@ Add `?zone=modern`, `?zone=scifi`, or `?zone=fantasy` to the URL to start in tha
 | Path | What lives there |
 |---|---|
 | `src/main.ts`, `src/style.css` | Boot, game loop, input, HUD wiring, styles. |
-| `src/data/` | Typed content: the world, town, shops, jobs, palettes, and the Hinge lab (`lab.ts`). |
-| `src/game/` | Rules: the clock and gates (`clock.ts`). |
-| `src/scene/` | 3D builders: town, landmarks, markers, player, textures, the Hinge Hall, and the lab rooms. |
+| `src/data/` | Typed content: the world, town, shops, jobs, palettes, the Hinge lab (`lab.ts`), and the raid config and Mecha Depot map (`raid.ts`). |
+| `src/game/` | Rules: the clock and gates (`clock.ts`), and the raid rules (`raid.ts`). |
+| `src/scene/` | 3D builders: town, landmarks, markers, player, textures, the Hinge Hall, the lab rooms, and the greybox raid map (`raid.ts`). |
 | `src/ui/` | Overlays such as the shop and the hand-off card. |
 | `public/` | Game assets that ship (models, textures, audio, fonts). See `public/README.md`. |
 | `planning/` | The design files (01–19), the merge log (`18-merge-decisions.md`), and the chat index (`chats/README.md`). |
@@ -67,7 +73,13 @@ Add `?zone=modern`, `?zone=scifi`, or `?zone=fantasy` to the URL to start in tha
 - `planning/18-merge-decisions.md` — what each merged chat adds and which value wins in a clash.
 - `planning/chats/README.md` — index of the chats being merged (`WS - …` and `1 - …`).
 - `planning/23-raid-basis.md` — the game basis: the raid loop, rules and build order.
-- `planning/27-raid-slice-handoff.md` — handoff for the first playable raid slice (not built yet).
+- `planning/27-raid-slice-handoff.md` — handoff for the first playable raid slice (built Dec 24, 2026; start it with `?raid=1` or `?raid=mecha`).
+
+## Reference sources (Google Drive)
+
+- Mecha Depot Looter Shooter handoff (raid rules and map shapes, used as the game basis): [folder](https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35) — README, full chat export, `PlayerPlatformAdapter.cs`.
+- Sablewake handoff (cyberpunk city reference): [folder](https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D) and [zip](https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view).
+- Local copies of both are in `docs/reference/`. The full list of Drive links is in `planning/24-resource-table.md`.
 
 ## Notes
 

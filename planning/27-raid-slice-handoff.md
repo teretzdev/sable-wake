@@ -3,14 +3,22 @@
 Written Dec 24, 2026. This file lets a third person (or another AI agent) pick up the
 raid work without reading the chat. Read this file first, then `23-raid-basis.md`.
 
+Reference sources on Google Drive: [Mecha Depot handoff folder](https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35)
+(raid loop, map shapes, rules; local copy in `docs/reference/mecha-depot-looter-shooter/`) and
+[Sablewake handoff folder](https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D)
+(zip: [sablewake-handoff.zip](https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view);
+local copy in `docs/reference/sablewake/`). Full list: `24-resource-table.md`.
+
 ## Where things stand
 
 - Repo: `teretzdev/sable-wake` (new, Dec 24, 2026; the old copy is `teretzdev/crossworlds`). Branch `freebuff/bcb045b224925db0a336b4ea`, also merged to `main`.
-- Last commit: `b4a9ff4` (9Router free models as the OhMyGame provider).
-- **No raid code is written yet.** Only planning, the raid defaults and the AI setup exist.
-- `src/data/raid.ts` holds `RAID_PROPS` (first-test numbers) and nothing else.
-- An OhMyGame chat (`2432ce79`) was started on the raid brief. It only read files, then
-  stopped before any edit. No files changed.
+- **Steps 1 and 2 are built (Dec 24, 2026):** raid data and map shapes in `src/data/raid.ts`,
+  rules in `src/game/raid.ts`, the greybox map view in `src/scene/raid.ts`, wiring in
+  `src/main.ts`, `index.html` and `src/style.css`. Start it with `?raid=1` (on foot) or
+  `?raid=mecha` (in a mecha). The notes below are the spec it was built from; see the last
+  section for what was checked.
+- OhMyGame could not build it on Dec 24: all 10 free `oc/` models returned
+  `429 Free usage limit reached`. The slice was built directly by Buffy. See `26-ai-setup.md`.
 - The OhMyGame setup using 9Router free models on the default model, including a small
   edit test, is verified — see `26-ai-setup.md`.
 
@@ -198,8 +206,18 @@ Useful dev checks in the browser console (dev build):
 `__breachline.tick(10)`, `__breachline.raid.state()`, `__breachline.raid.action()`.
 Also re-check the old game still starts: `/`, `/?zone=scifi`, shop E, save hook.
 
-**Not yet checked by anyone:** the raid slice itself does not exist yet. The town build
-(`npm run build`) passed before this handoff but was not re-run for this note.
+**Checked on Dec 24, 2026 (built slice):** `npx tsc --noEmit` and `npm run build` pass. In the
+cloud browser at `/?raid=1` and `/?raid=mecha`: loot counts 60/12/8/3; loot pickup on foot (1 s)
+and in the mecha (heavy and fuel only; small blocked); old mecha 30 s start, 2 s board, 2 s
+leave (parked), re-board; the mecha blocked by the vent mouth and a room doorway while foot
+passes both; wide gates (south, west, old bay) passable in the mecha; small exit call on foot
+with reset on release and on leaving the zone, then escape; heavy exit closed at the start,
+opens after 2:00, call with reset on release, escape with the old mecha; timer at 0 gives the
+lost result; `R` restarts. The Hinge start, `?zone=scifi` and the save hook still work. The
+map was looked at in three screenshots (foot start, mecha at the south gate, old mech bay).
+Not checked: the storm closing the heavy exit live in the browser (only the data rule),
+small exit "escape" with loot in the bag (0 items kept in that run), and the mecha touch
+on a real GPU.
 
 ## OhMyGame and 9Router (optional help)
 
