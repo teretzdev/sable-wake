@@ -5,7 +5,7 @@ raid work without reading the chat. Read this file first, then `23-raid-basis.md
 
 ## Where things stand
 
-- Repo: `teretzdev/crossworlds`. Branch `freebuff/bcb045b224925db0a336b4ea`, also merged to `main`.
+- Repo: `teretzdev/sable-wake` (new, Dec 24, 2026; the old copy is `teretzdev/crossworlds`). Branch `freebuff/bcb045b224925db0a336b4ea`, also merged to `main`.
 - Last commit: `b4a9ff4` (9Router free models as the OhMyGame provider).
 - **No raid code is written yet.** Only planning, the raid defaults and the AI setup exist.
 - `src/data/raid.ts` holds `RAID_PROPS` (first-test numbers) and nothing else.
