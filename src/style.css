@@ -1062,3 +1062,16 @@ body:not([data-zone='raid']) #campBtn {
   color: var(--btn-text);
   outline: none;
 }
+
+/* Step 5: room code input in the camp card */
+.camp-input {
+  background: var(--slot);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  width: 92px;
+  padding: 8px 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}

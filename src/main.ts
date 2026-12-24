@@ -129,6 +129,7 @@ import {
   LOOT_META,
   RAID_AI,
   RAID_EXITS,
+  RAID_LOOT,
   RAID_OLD_MECHA,
   RAID_PROPS,
   RAID_SPAWNS_FOOT,
@@ -173,6 +174,37 @@ import {
   takeMecha,
   type CampState,
 } from './game/camp';
+import { LOCATIONS, MODES, NET, locationById, modeById, type GameMode, type LocationId } from './data/net';
+import {
+  addPlayer,
+  applyHandoff,
+  applySnapshot,
+  buildSnapshot,
+  canGoLocation,
+  cleanName,
+  hostApplyRequest,
+  hostDamagePlayer,
+  hostTimeoutPlayer,
+  makeHandoff,
+  newNetRaidPlayer,
+  newRoom,
+  switchLocation,
+  type GuestRequest,
+  type HostSnapshot,
+  type NetRaidPlayer,
+  type PlayerHandoff,
+  type RoomState,
+  type SnapshotPlayer,
+} from './game/net';
+import {
+  GuestNet,
+  HostNet,
+  matchPublicRaid,
+  netErrorText,
+  newRoomCode,
+  type NetClient,
+  type NetHandlers,
+} from './net/session';
 
 function el<T extends HTMLElement>(sel: string): T {
   const node = document.querySelector<T>(sel);
@@ -247,6 +279,23 @@ const state = {
   camp: loadCamp(), // crawler camp: kit, goal, stash and garage (step 4)
   campOpen: false,
   crawlerGuest: null as string | null, // friend tab whose crawler you joined
+  // Step 5: modes, servers and the free browser network link (PeerJS).
+  net: {
+    mode: 'solo' as GameMode,
+    client: null as NetClient | null,
+    room: null as RoomState | null,
+    myId: '',
+    name: '',
+    busy: false,
+    error: '',
+    joinCode: '',
+    inNetRaid: false,
+    raidPlayers: [] as NetRaidPlayer[],
+    snapPlayers: [] as SnapshotPlayer[],
+    handoffQueue: {} as Record<string, PlayerHandoff>,
+    lastSendAt: 0,
+    lastSnapAt: 0,
+  },
   dialZone: 'modern' as Zone, // Room Dial setting (H4)
   elapsed: 30, // game minutes since start of day 1 (Day 1 starts at 30:00)
   speed: 1,
@@ -2755,10 +2804,19 @@ function enterRaid(mode: MoveMode, spawnIndex = 0, fromCamp = false): void {
       : 'Raid start: on foot at the north spawn. Small exits are open from the start. The old mecha starts in 30 s, then boards in 2 s.',
   );
   addLog(`Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. On foot: ${RAID_PROPS.bagSmallOnFoot} small items. In a mecha: ${RAID_PROPS.bagHeavyInMecha} heavy items. Hold E for actions.`);
+  // Every raid entry starts solo-linked; session starts set the link right after.
+  state.net.inNetRaid = false;
+  state.net.snapPlayers = [];
+  state.net.raidPlayers = [];
+  raidView.setPeers([]);
   refreshHud();
 }
 
 function restartRaid(): void {
+  if (state.net.inNetRaid) {
+    addLog('Restart is solo only in this slice. Leave the session in the camp (C → Leave session) to play solo.');
+    return;
+  }
   enterRaid(raidStartMode, raidStartSpawn, raidFromCamp);
 }
 
@@ -2800,10 +2858,65 @@ function refreshCampCard(): void {
         .join('')
     : `<p class="shop-note">No friend crawler open. Open a second tab, press C in a raid, and it will show here. Your crawler is ${state.crawlerGuest ? 'behind you as a guest' : 'open'}.</p>`;
   const mechaCount = c.stash.mecha;
+  const net = state.net;
+  const isGuest = net.client?.role === 'guest';
+  const inSession = !!net.client;
+  const mode = modeById(net.mode);
+  const modeChips = MODES.map(
+    (m) => `<button class="btn camp-chip${m.id === net.mode ? ' active' : ''}" data-action="mode" data-id="${m.id}" ${inSession ? 'disabled' : ''}>${m.name}</button>`,
+  ).join('');
+  const room = net.room;
+  let sessionPanel = '';
+  if (!inSession) {
+    if (net.mode === 'solo') {
+      sessionPanel = `<p class="shop-note">Solo: private depot, AI only. No network is used.</p>`;
+    } else if (net.mode === 'join') {
+      sessionPanel = `
+        <p class="shop-note">Host a room and give the code to a friend, or join with a friend's code. The host tab is the server; the free PeerJS broker only connects the tabs.</p>
+        <div class="shop-actions">
+          <button class="btn" data-action="host-room" ${net.busy ? 'disabled' : ''}>Host a room</button>
+          <input class="camp-input" id="joinCodeInput" maxlength="${NET.codeLen}" placeholder="CODE" value="${net.joinCode}" aria-label="Room code" />
+          <button class="btn" data-action="join-code" ${net.busy ? 'disabled' : ''}>Join room</button>
+        </div>`;
+    } else {
+      sessionPanel = `
+        <p class="shop-note">Public depot: Find a public depot joins the first open public slot, or hosts one when no public slot is open.</p>
+        <div class="shop-actions">
+          <button class="btn" data-action="find-public" ${net.busy ? 'disabled' : ''}>Find a public depot</button>
+        </div>`;
+    }
+  } else if (!room) {
+    sessionPanel = `<p class="shop-note">Connecting... waiting for the host server.</p>`;
+  } else {
+    const meId = net.client?.selfId ?? '';
+    const playerRows = room.players
+      .map(
+        (p) =>
+          `<div class="gate-row"><div><strong>${p.name}</strong>${p.id === meId ? ' (you)' : ''}${p.id === room.hostId ? ' · host' : ''}</div><div class="gate-state">team ${p.team === 0 ? 'A' : 'B'} · slot ${p.slot + 1}</div></div>`,
+      )
+      .join('');
+    const loc = locationById(room.location);
+    const locButtons = LOCATIONS.map(
+      (l) =>
+        `<button class="btn camp-chip${l.id === room.location ? ' active' : ''}" data-action="goto" data-id="${l.id}" ${l.id === room.location || net.busy || isGuest ? 'disabled' : ''}>${l.name}</button>`,
+    ).join('');
+    sessionPanel = `
+      <p class="shop-note"><strong>Room ${room.code}</strong> · ${modeById(room.mode).name} · server <code>${net.client?.server ?? ''}</code> · location: <strong>${loc.name}</strong> (${loc.scene}) · you are ${isGuest ? 'guest' : 'host'}.</p>
+      <div class="gates">${playerRows}</div>
+      <p class="shop-note">Directory: each location is its own server. The host moves the session; the old server hands every player's stash, kit, mecha state and health to the new one. Friendly fire inside a team: <strong>${room.friendlyFireInsideTeam ? 'on' : 'off'}</strong>, between teams: <strong>${room.mode === 'solo' ? 'none' : 'on'}</strong>.</p>
+      <div class="camp-chips">${locButtons}</div>
+      ${isGuest ? '<p class="shop-note">The host moves the session and starts the raid.</p>' : `<p class="shop-note">${loc.blurb}</p>`}
+      <div class="shop-actions">
+        ${isGuest ? '' : `<button class="btn" data-action="ff" ${net.busy ? 'disabled' : ''}>Friendly fire in a team: ${room.friendlyFireInsideTeam ? 'on' : 'off'}</button>`}
+        <button class="btn" data-action="leave-session">Leave session</button>
+      </div>`;
+  }
+  if (net.error) sessionPanel += `<p class="shop-note">${net.error}</p>`;
+  const startDisabled = isGuest ? 'disabled' : '';
   campCard.innerHTML = `
     <div class="shop-head">
       <div>
-        <div class="shop-tag">CRAWLER CAMP · BUILD ORDER STEP 4</div>
+        <div class="shop-tag">CRAWLER CAMP · BUILD ORDER STEP 5</div>
         <h2>Crawler</h2>
         <div class="shop-meta">Raids: ${c.raids} · escaped: ${c.escaped} · goals done: ${c.goalDone}</div>
       </div>
@@ -2830,15 +2943,39 @@ function refreshCampCard(): void {
       <h3>Friends' crawlers</h3>
       ${friendRows}
     </section>
+    <section class="shop-sec">
+      <h3>Play mode · servers</h3>
+      <div class="camp-chips">${modeChips}</div>
+      <p class="shop-note">${mode.blurb}</p>
+      ${sessionPanel}
+    </section>
     <div class="shop-actions">
-      <button class="btn primary" data-action="start-foot">Start raid on foot</button>
-      <button class="btn" data-action="start-mecha" ${mechaCount > 0 ? '' : 'disabled'}>Start raid in a mecha (uses 1)</button>
+      <button class="btn primary" data-action="start-foot" ${startDisabled}>Start raid on foot</button>
+      <button class="btn" data-action="start-mecha" ${mechaCount > 0 && !isGuest ? '' : 'disabled'}>Start raid in a mecha (uses 1)</button>
     </div>
-    <p class="shop-note">The camp pauses the raid. Press C to close it and go back.</p>
+    <p class="shop-note">${isGuest ? 'The host starts the raid for the session. Your loot still goes to your own stash. ' : ''}The camp pauses the raid. Press C to close it and go back.</p>
   `;
 }
 
 function startRaidFromCamp(mode: MoveMode): void {
+  const c = state.net.client;
+  const room = state.net.room;
+  if (c && room) {
+    if (c.role === 'host') {
+      if (room.location === 'depot') {
+        hostStartRaidNow(mode, true);
+      } else {
+        void hostGoLocation('depot', mode);
+      }
+    } else {
+      addLog('The host starts the raid for the session. Wait for the raid-start message.');
+    }
+    return;
+  }
+  if (c && !room) {
+    addLog('Still connecting to the host server...');
+    return;
+  }
   if (mode === 'mecha') {
     if (!takeMecha(state.camp)) {
       addLog('The Garage is empty. Build a mecha from heavy, rare and fuel parts first.');
@@ -2851,6 +2988,525 @@ function startRaidFromCamp(mode: MoveMode): void {
   addLog(`Camp: ${kitById(state.camp.kit).name}, goal “${CAMP_GOALS.find((g) => g.id === state.camp.goal)?.name}”${state.crawlerGuest ? ' · guest in a friend\'s crawler' : ''}.`);
   sendPresence();
 }
+
+// ----- Modes, servers and the free network layer (build order step 5) -----
+
+const knownPeers = new Set<string>();
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function netPlayerName(): string {
+  if (!state.net.name) {
+    let n = '';
+    try {
+      n = localStorage.getItem('breachline-name') ?? '';
+    } catch {
+      /* storage off */
+    }
+    if (!n) {
+      n = `Breacher-${clientId.slice(0, 3)}`;
+      try {
+        localStorage.setItem('breachline-name', n);
+      } catch {
+        /* storage off */
+      }
+    }
+    state.net.name = cleanName(n);
+  }
+  return state.net.name;
+}
+
+function makeNetHandlers(): NetHandlers {
+  return {
+    onPeers: () => onNetPeers(),
+    onMessage: (from, msg) => onNetMessage(from, msg),
+    onClosed: (reason) => onNetClosed(reason),
+  };
+}
+
+function onNetPeers(): void {
+  const c = state.net.client;
+  if (!c || c.role !== 'host') return;
+  const ids = new Set(c.peerIds());
+  for (const id of ids) {
+    if (!knownPeers.has(id)) {
+      knownPeers.add(id);
+      addLog(`Session: ${c.guestName(id)} connected to ${c.server}.`);
+    }
+  }
+  for (const id of [...knownPeers]) {
+    if (!ids.has(id)) {
+      knownPeers.delete(id);
+      addLog(`Session: a guest left (${id}).`);
+    }
+  }
+  refreshCampCard();
+  uiDirty = true;
+}
+
+function onNetMessage(from: string, msg: any): void {
+  const c = state.net.client;
+  if (!c || !msg || typeof msg !== 'object') return;
+  if (c.role === 'host') onHostMessage(from, msg);
+  else onGuestMessage(msg);
+}
+
+function onHostMessage(from: string, msg: any): void {
+  const c = state.net.client as HostNet;
+  const room = state.net.room;
+  if (!room) return;
+  if (msg.type === 'hello') {
+    const res = addPlayer(room, from, String(msg.name ?? ''));
+    if (!res.ok) {
+      c.send(from, { type: 'reject', reason: res.reason });
+      addLog(`Session: refused ${cleanName(msg.name)} — ${res.reason}`);
+      return;
+    }
+    c.send(from, { type: 'welcome', room, yourId: from });
+    addLog(`Session: ${res.player!.name} joined as slot ${res.player!.slot + 1}, team ${res.player!.team === 0 ? 'A' : 'B'}.`);
+    refreshCampCard();
+  } else if (msg.type === 'handoff' && msg.handoff) {
+    state.net.handoffQueue[from] = msg.handoff as PlayerHandoff;
+  } else if (msg.type === 'me') {
+    const p = state.net.raidPlayers.find((x) => x.id === from);
+    const rs = state.raid;
+    if (p && rs) hostApplyRequest(rs, p, { type: 'me', x: msg.x, z: msg.z, facing: msg.facing, moving: !!msg.moving });
+  } else if (msg.type === 'req' && msg.req) {
+    const p = state.net.raidPlayers.find((x) => x.id === from);
+    const rs = state.raid;
+    if (!p || !rs) return;
+    const req = msg.req as GuestRequest;
+    const res = hostApplyRequest(rs, p, req);
+    if (res.note) addLog(res.note);
+    // Tell the guest what the host server decided (accepted action or refusal).
+    if (res.note && (res.ok || req.type !== 'pickup')) c.send(from, { type: 'note', text: res.ok ? `Host server: ${res.note}` : res.note });
+    refreshCampCard();
+  }
+}
+
+function onGuestMessage(msg: any): void {
+  if (msg.type === 'welcome') {
+    state.net.room = msg.room as RoomState;
+    state.net.myId = String(msg.yourId ?? state.net.myId);
+    const r = state.net.room;
+    const me = r.players.find((p) => p.id === state.net.myId);
+    addLog(`Session: joined room ${r.code} (${modeById(r.mode).name}) at ${locationById(r.location).name}${me ? ` · team ${me.team === 0 ? 'A' : 'B'}` : ''}.`);
+    refreshCampCard();
+  } else if (msg.type === 'room') {
+    state.net.room = msg.room as RoomState;
+    refreshCampCard();
+  } else if (msg.type === 'reject') {
+    const reason = String(msg.reason ?? 'Refused.');
+    addLog(`Join refused: ${reason}`);
+    state.net.error = reason;
+    leaveNet(false);
+  } else if (msg.type === 'note') {
+    addLog(String(msg.text ?? ''));
+  } else if (msg.type === 'prepare-move') {
+    // The old server asks for this player's data to hand to the new server.
+    const c = state.net.client;
+    if (c && c.role === 'guest') {
+      c.broadcast({ type: 'handoff', handoff: makeHandoff(state.camp, state.raid?.mechaKind ?? 'none', state.raid?.health ?? RAID_AI.footHp) });
+    }
+  } else if (msg.type === 'move') {
+    void guestFollowMove(msg);
+  } else if (msg.type === 'raid-start') {
+    guestStartRaid(msg.mode as MoveMode);
+  } else if (msg.type === 'snap') {
+    guestApplySnapshot(msg.snap as HostSnapshot);
+  }
+}
+
+function onNetClosed(reason: string): void {
+  const c = state.net.client;
+  if (!c) return;
+  if (c.role === 'guest') {
+    addLog(`Session closed by the host (${netErrorText(reason)}). You are solo again; the raid goes on locally.`);
+    state.net.inNetRaid = false;
+    state.net.client = null;
+    state.net.room = null;
+    state.net.myId = '';
+    state.net.snapPlayers = [];
+    try {
+      c.close();
+    } catch {
+      /* already closed */
+    }
+    raidView.setPeers([]);
+    refreshCampCard();
+    uiDirty = true;
+  } else {
+    addLog(`Host server closed: ${netErrorText(reason)}`);
+  }
+}
+
+async function hostRoom(mode: GameMode): Promise<void> {
+  if (state.net.busy || state.net.client) return;
+  if (mode === 'solo') return;
+  state.net.busy = true;
+  state.net.error = '';
+  refreshCampCard();
+  try {
+    const code = newRoomCode();
+    const loc: LocationId = 'crawler';
+    const c = await HostNet.start(code, loc, netPlayerName(), makeNetHandlers());
+    state.net.client = c;
+    state.net.myId = c.selfId;
+    state.net.room = newRoom(code, mode, loc, c.selfId, netPlayerName());
+    knownPeers.clear();
+    addLog(`Room ${code} open as host (${modeById(mode).name}) at ${locationById(loc).name}. Server ${c.server}. A friend joins with the code (camp → Join room, or ?room=${code}).`);
+  } catch (e) {
+    state.net.error = netErrorText((e as Error).message);
+    addLog(`Could not host a room: ${state.net.error}`);
+  } finally {
+    state.net.busy = false;
+    refreshCampCard();
+  }
+}
+
+async function joinRoom(codeRaw: string): Promise<void> {
+  if (state.net.busy || state.net.client) return;
+  const code = String(codeRaw ?? '').trim().toUpperCase();
+  if (code.length !== NET.codeLen) {
+    state.net.error = `A room code has ${NET.codeLen} letters.`;
+    addLog(`Join: ${state.net.error}`);
+    refreshCampCard();
+    return;
+  }
+  state.net.busy = true;
+  state.net.error = '';
+  state.net.joinCode = code;
+  refreshCampCard();
+  try {
+    const c = await GuestNet.join(code, 'crawler', netPlayerName(), makeNetHandlers());
+    state.net.client = c;
+    state.net.myId = c.selfId;
+    state.net.room = null;
+    addLog(`Connecting to room ${code}...`);
+    showLocation('crawler');
+  } catch (e) {
+    state.net.error = netErrorText((e as Error).message);
+    addLog(`Could not join room ${code}: ${state.net.error}`);
+  } finally {
+    state.net.busy = false;
+    refreshCampCard();
+  }
+}
+
+async function findPublic(): Promise<void> {
+  if (state.net.busy || state.net.client) return;
+  state.net.busy = true;
+  state.net.error = '';
+  refreshCampCard();
+  try {
+    const res = await matchPublicRaid('crawler', netPlayerName(), makeNetHandlers());
+    if (!res.ok || !res.match) {
+      state.net.error = netErrorText(res.reason ?? 'error');
+      addLog(`PvPvE: ${state.net.error}`);
+      return;
+    }
+    const { net: c, code } = res.match;
+    state.net.client = c;
+    state.net.myId = c.selfId;
+    knownPeers.clear();
+    if (c.role === 'host') {
+      state.net.room = newRoom(code, 'pvpve', 'crawler', c.selfId, netPlayerName());
+      addLog(`PvPvE: no public depot was open, so this tab hosts public slot ${code} (${c.server}). Other players find it with Find a public depot.`);
+      showLocation('crawler');
+    } else {
+      state.net.room = null;
+      addLog(`PvPvE: found a public depot (${code}). Joining...`);
+      showLocation('crawler');
+    }
+  } catch (e) {
+    state.net.error = netErrorText((e as Error).message);
+    addLog(`PvPvE: ${state.net.error}`);
+  } finally {
+    state.net.busy = false;
+    refreshCampCard();
+  }
+}
+
+function leaveNet(announce = true): void {
+  const c = state.net.client;
+  if (!c) return;
+  if (c.role === 'host') c.broadcast({ type: 'note', text: 'The host closed the session.' });
+  try {
+    c.close();
+  } catch {
+    /* already closed */
+  }
+  state.net.client = null;
+  state.net.room = null;
+  state.net.myId = '';
+  state.net.raidPlayers = [];
+  state.net.snapPlayers = [];
+  state.net.inNetRaid = false;
+  state.net.busy = false;
+  knownPeers.clear();
+  if (announce) addLog('Left the session. You are back to solo play.');
+  raidView.setPeers([]);
+  refreshCampCard();
+  uiDirty = true;
+}
+
+function toggleFriendlyFire(): void {
+  const room = state.net.room;
+  const c = state.net.client;
+  if (!room || !c || c.role !== 'host') return;
+  room.friendlyFireInsideTeam = !room.friendlyFireInsideTeam;
+  c.broadcast({ type: 'room', room });
+  addLog(`Session: friendly fire inside a team is now ${room.friendlyFireInsideTeam ? 'on' : 'off'}. Between teams: ${room.mode === 'solo' ? 'none' : 'on'}.`);
+  refreshCampCard();
+}
+
+// Local scene change for a location (crawler camp, depot raid, town).
+function showLocation(to: LocationId): void {
+  if (to === 'crawler') {
+    if (!state.raid) enterRaid('foot', 0, true);
+    state.campOpen = true;
+    campOverlay.classList.remove('hidden');
+    refreshCampCard();
+    sendPresence();
+  } else if (to === 'depot') {
+    state.campOpen = false;
+    campOverlay.classList.add('hidden');
+  } else {
+    state.campOpen = false;
+    campOverlay.classList.add('hidden');
+    state.net.inNetRaid = false;
+    state.net.snapPlayers = [];
+    raidView.setPeers([]);
+    if (state.raid) {
+      state.raid = null;
+      syncOldMechaBlocker();
+    }
+    raidView.group.visible = false;
+    applyZone('modern');
+    addLog(`Location: ${locationById('town').name} · server ${state.net.client?.server ?? '-'} · ${locationById('town').scene}.`);
+  }
+}
+
+// Host only: move the whole session to a new location. The new server opens while the old one is up;
+// the old server hands every player's data over; guests follow; then the old server closes.
+async function hostGoLocation(to: LocationId, raidMode?: MoveMode): Promise<void> {
+  const c = state.net.client as HostNet | null;
+  const room = state.net.room;
+  if (!c || c.role !== 'host' || !room || state.net.busy) return;
+  const check = canGoLocation(room, c.selfId, to);
+  if (!check.ok) {
+    addLog(`Location switch refused: ${check.reason}`);
+    return;
+  }
+  state.net.busy = true;
+  state.net.error = '';
+  refreshCampCard();
+  try {
+    const oldServer = c.server;
+    const guests = c.peerIds();
+    // 1. Ask every guest for its player data (stash, kit, mecha state, health).
+    state.net.handoffQueue = {};
+    if (guests.length) {
+      c.broadcastOn(oldServer, { type: 'prepare-move', to });
+      for (let i = 0; i < 15 && guests.some((g) => !state.net.handoffQueue[g]); i++) await sleep(100);
+    }
+    // 2. The old server hands the data to the new server.
+    const handoffs: Record<string, PlayerHandoff> = {};
+    handoffs[c.selfId] = makeHandoff(state.camp, state.raid?.mechaKind ?? 'none', state.raid?.health ?? RAID_AI.footHp);
+    for (const g of guests) handoffs[g] = state.net.handoffQueue[g] ?? handoffs[c.selfId];
+    const sw = switchLocation(room, to, handoffs);
+    if (!sw.ok) {
+      addLog(`Location switch refused: ${sw.reason}`);
+      return;
+    }
+    // 3. Open the new server while the old one is still up; then tell guests to move.
+    const server = await c.openServer(to);
+    const startMode: MoveMode | null = to === 'depot' ? (raidMode ?? 'foot') : null;
+    for (const g of guests) c.broadcastOn(oldServer, { type: 'move', to, server, handoff: handoffs[g], start: startMode });
+    // 4. Drop the old server after the guests had time to join the new one.
+    window.setTimeout(() => {
+      try {
+        c.closeServer(oldServer);
+      } catch {
+        /* already closed */
+      }
+    }, 3000);
+    addLog(`Server switch: ${oldServer} → ${server} (${locationById(to).name}). Player data handed over.`);
+    if (to === 'depot') hostStartRaidNow(startMode ?? 'foot', false);
+    else showLocation(to);
+  } catch (e) {
+    addLog(`Location switch failed: ${netErrorText((e as Error).message)}`);
+  } finally {
+    state.net.busy = false;
+    refreshCampCard();
+  }
+}
+
+// Guest: follow the host's server switch.
+async function guestFollowMove(msg: any): Promise<void> {
+  const c = state.net.client;
+  if (!c || c.role !== 'guest') return;
+  const g = c as GuestNet;
+  const to = msg.to as LocationId;
+  const handoff = msg.handoff as PlayerHandoff | undefined;
+  if (handoff) {
+    applyHandoff(state.camp, handoff);
+    saveCamp();
+  }
+  addLog(`Server switch: the old server hands your stash, kit, mecha and health to the new one (${locationById(to).name}).`);
+  try {
+    await g.moveTo(to, String(msg.server));
+  } catch (e) {
+    addLog(`Server switch failed: ${netErrorText((e as Error).message)}`);
+    return;
+  }
+  if (state.net.room) state.net.room.location = to;
+  refreshCampCard();
+  if (msg.start === 'foot' || msg.start === 'mecha') guestStartRaid(msg.start as MoveMode);
+  else showLocation(to);
+}
+
+// Host: start the session raid (the host tab runs the shared raid state).
+function hostStartRaidNow(mode: MoveMode, announce = true): void {
+  const c = state.net.client;
+  const room = state.net.room;
+  if (!c || c.role !== 'host' || !room) return;
+  let m = mode;
+  if (m === 'mecha' && !takeMecha(state.camp)) {
+    addLog('The Garage is empty. Starting on foot.');
+    m = 'foot';
+  }
+  saveCamp();
+  room.started = true;
+  enterRaid(m, 0, true);
+  const kit = kitById(state.camp.kit);
+  const players: NetRaidPlayer[] = [];
+  for (const rp of room.players) {
+    if (rp.id === c.selfId) {
+      const p = newNetRaidPlayer(rp, m, { footHp: kit.footHp, bagSmallBonus: kit.bagSmallBonus });
+      p.x = player.x;
+      p.z = player.z;
+      p.bagSmallMax = state.raid!.bagSmallMax;
+      p.maxHealth = state.raid!.maxHealth;
+      p.health = state.raid!.health;
+      players.push(p);
+    } else {
+      players.push(newNetRaidPlayer(rp, 'foot'));
+    }
+  }
+  state.net.raidPlayers = players;
+  state.net.inNetRaid = true;
+  state.net.lastSnapAt = 0;
+  state.net.lastSendAt = 0;
+  if (announce) {
+    c.broadcast({ type: 'raid-start', mode: m });
+    c.broadcast({ type: 'room', room });
+  }
+  addLog(`Session raid start: ${players.length} human${players.length === 1 ? '' : 's'} · ${modeById(room.mode).name} · shared clock, loot and old mecha come from the host server.`);
+  refreshCampCard();
+}
+
+// Guest: the host started the raid (or the switch into the depot carries the start).
+function guestStartRaid(mode: MoveMode): void {
+  const c = state.net.client;
+  if (!c || c.role !== 'guest') return;
+  let m = mode;
+  if (m === 'mecha' && !takeMecha(state.camp)) {
+    addLog('Your Garage is empty. You enter on foot.');
+    m = 'foot';
+  }
+  saveCamp();
+  enterRaid(m, 0, true);
+  state.net.inNetRaid = true;
+  state.net.snapPlayers = [];
+  addLog('Session raid start: the host server runs the shared clock, loot, old mecha and guard damage. You send your position and action requests.');
+  refreshCampCard();
+}
+
+// Host: step guests (noise, guard contact damage, clock loss) and send the shared snapshot.
+function stepNetHost(dt: number): void {
+  const c = state.net.client;
+  const rs = state.raid;
+  if (!c || c.role !== 'host' || !rs || !state.net.inNetRaid) return;
+  const me = state.net.raidPlayers.find((p) => p.id === c.selfId);
+  if (me) {
+    me.x = Math.round(player.x * 100) / 100;
+    me.z = Math.round(player.z * 100) / 100;
+    me.facing = Math.round(player.facing * 100) / 100;
+    me.mode = rs.mode;
+    me.mechaKind = rs.mechaKind;
+    me.health = rs.health;
+    me.maxHealth = rs.maxHealth;
+    me.bagSmallMax = rs.bagSmallMax;
+    me.small = [...rs.small];
+    me.heavy = [...rs.heavy];
+    me.phase = rs.phase;
+    me.lossReason = rs.lossReason;
+    me.result = rs.result;
+  }
+  for (const p of state.net.raidPlayers) {
+    if (p.id === c.selfId || p.phase !== 'active') continue;
+    if (p.moving) {
+      p.stepTimer -= dt;
+      if (p.stepTimer <= 0) {
+        p.stepTimer = RAID_AI.mechaStepIntervalSeconds;
+        const inMecha = p.mode === 'mecha';
+        raidMakeNoise(rs, p.x, p.z, inMecha ? RAID_AI.mechaStepRadius : RAID_AI.footStepRadius, inMecha ? 'mecha' : 'foot');
+      }
+    }
+    for (const e of rs.enemies) {
+      if (!e.active || e.state !== 'chase') continue;
+      if (Math.hypot(e.x - p.x, e.z - p.z) <= RAID_AI.attackRange) {
+        hostDamagePlayer(p, dt);
+        if (p.phase !== 'active') addLog(`${p.name} went down.`);
+        break;
+      }
+    }
+    if (rs.phase === 'lost') hostTimeoutPlayer(rs, p);
+  }
+  if (performance.now() - state.net.lastSnapAt >= NET.snapshotMs) {
+    state.net.lastSnapAt = performance.now();
+    const snap = buildSnapshot(rs, state.net.raidPlayers);
+    state.net.snapPlayers = snap.players;
+    c.broadcast({ type: 'snap', snap });
+  }
+}
+
+// Guest: send position on a timer; the shared state arrives in host snapshots.
+function stepNetGuest(): void {
+  const c = state.net.client;
+  const rs = state.raid;
+  if (!c || c.role !== 'guest' || !rs || !state.net.inNetRaid) return;
+  const now = performance.now();
+  if (now - state.net.lastSendAt < NET.syncMs) return;
+  state.net.lastSendAt = now;
+  c.broadcast({
+    type: 'me',
+    x: Math.round(player.x * 100) / 100,
+    z: Math.round(player.z * 100) / 100,
+    facing: Math.round(player.facing * 100) / 100,
+    moving: raidMoving,
+  });
+}
+
+function guestApplySnapshot(snap: HostSnapshot): void {
+  const rs = state.raid;
+  const c = state.net.client;
+  if (!rs || !c || !state.net.inNetRaid) return;
+  const prevPhase = rs.phase;
+  const own = applySnapshot(rs, snap, c.selfId);
+  state.net.snapPlayers = snap.players;
+  if (!own) return;
+  if (own.phase !== 'active' && own.phase !== prevPhase) {
+    settleRaidOnce(rs);
+    resetRaidHold();
+    addLog(own.phase === 'escaped' ? `Host server: escape confirmed. ${resultSummary(rs)} Press R to restart (solo).` : 'Host server: your raid is over. Loot lost.');
+  }
+  uiDirty = true;
+}
+
 
 function settleRaidOnce(rs: RaidState): void {
   if (raidStashApplied || rs.phase === 'active' || !raidFromCamp) return;
@@ -2867,6 +3523,19 @@ function resultSummary(rs: RaidState): string {
 }
 
 function finishRaidHold(rs: RaidState, action: RaidAction): void {
+  // Guest in a session: send an action request; the host server decides (loot, old mecha, exits).
+  if (state.net.inNetRaid && state.net.client?.role === 'guest') {
+    const c = state.net.client;
+    let req: GuestRequest | null = null;
+    if (action.kind === 'pickup' && action.targetId) req = { type: 'pickup', lootId: action.targetId };
+    else if (action.kind === 'startOld') req = { type: 'startOld' };
+    else if (action.kind === 'boardOld') req = { type: 'boardOld' };
+    else if (action.kind === 'boardParked') req = { type: 'boardParked' };
+    else if (action.kind === 'leave') req = { type: 'leave', x: player.x, z: player.z, rot: player.facing };
+    if (req) c.broadcast({ type: 'req', req });
+    uiDirty = true;
+    return;
+  }
   switch (action.kind) {
     case 'pickup': {
       const loot = action.targetId ? raidLootById(action.targetId) : undefined;
@@ -2923,6 +3592,9 @@ function finishRaidHold(rs: RaidState, action: RaidAction): void {
 
 function stepRaid(dt: number, input: { forward: number; strafe: number }): void {
   const rs = state.raid!;
+  // Host of a session: keep snapshots flowing even while the camp is open or after the host's own raid ends.
+  if (state.net.inNetRaid && state.net.client?.role === 'host') stepNetHost(dt);
+  if (state.net.inNetRaid && state.net.client?.role === 'guest') stepNetGuest();
   if (state.campOpen) {
     raidMoving = false;
     player.update(dt, { forward: 0, strafe: 0 }, 0);
@@ -2934,7 +3606,8 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     player.update(dt, { forward: 0, strafe: 0 }, 0);
     return;
   }
-  tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
+  // Guards run on the host server in a session; a guest gets them from the snapshot.
+  if (!(state.net.inNetRaid && state.net.client?.role === 'guest')) tickRaid(rs, dt, { x: player.x, z: player.z, moving: raidMoving });
   if ((rs.phase as RaidState['phase']) === 'lost') settleRaidOnce(rs);
   if ((rs.phase as RaidState['phase']) === 'lost') {
     resetRaidHold();
@@ -2991,7 +3664,13 @@ function stepRaid(dt: number, input: { forward: number; strafe: number }): void 
     rs.call.progress += dt;
     if (rs.call.progress >= action!.seconds) {
       const exitId = rs.call.exitId;
-      if (raidEscape(rs, exitId)) {
+      if (state.net.inNetRaid && state.net.client?.role === 'guest') {
+        state.net.client.broadcast({ type: 'req', req: { type: 'exit', exitId } });
+        rs.call = null;
+        resetRaidHold();
+        addLog('Exit call sent to the host server. Wait for the answer.');
+        uiDirty = true;
+      } else if (raidEscape(rs, exitId)) {
         const exit = RAID_EXITS.find((e) => e.id === exitId);
         settleRaidOnce(rs);
         addLog(`Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} Press R to restart.`);
@@ -3094,6 +3773,13 @@ function tickRaidHud(prompt: Prompt | null): void {
         : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left`;
   gatesTitle.textContent = 'Raid exits';
   const rows: string[] = [];
+  if (state.net.inNetRaid && state.net.room && state.net.client) {
+    const r = state.net.room;
+    const me = r.players.find((p) => p.id === state.net.client!.selfId);
+    rows.push(
+      `<div class="gate-row open"><div><strong>Session ${r.code}</strong></div><div class="gate-state">${modeById(r.mode).name} · ${r.players.length} human${r.players.length === 1 ? '' : 's'} · you are ${state.net.client.role} · team ${me ? (me.team === 0 ? 'A' : 'B') : '-'}</div></div>`,
+    );
+  }
   const chasing = raidChasers(rs);
   const searching = rs.enemies.filter((e) => e.active && e.state === 'investigate').length;
   rows.push(
@@ -3233,7 +3919,26 @@ campOverlay.addEventListener('click', (e) => {
     addLog('Left the friend crawler. Your crawler is yours again.');
     sendPresence();
     refreshCampCard();
-  }
+  } else if (action === 'mode') {
+    if (!state.net.client && MODES.some((m) => m.id === id)) {
+      state.net.mode = id as GameMode;
+      state.net.error = '';
+      refreshCampCard();
+    }
+  } else if (action === 'host-room') void hostRoom(state.net.mode);
+  else if (action === 'join-code') {
+    const inp = campCard.querySelector<HTMLInputElement>('#joinCodeInput');
+    const code = (inp?.value ?? state.net.joinCode).trim().toUpperCase();
+    state.net.joinCode = code;
+    void joinRoom(code);
+  } else if (action === 'find-public') void findPublic();
+  else if (action === 'leave-session') leaveNet();
+  else if (action === 'ff') toggleFriendlyFire();
+  else if (action === 'goto') void hostGoLocation(id as LocationId);
+});
+campCard.addEventListener('input', (e) => {
+  const t = e.target as HTMLInputElement;
+  if (t && t.id === 'joinCodeInput') state.net.joinCode = t.value.toUpperCase();
 });
 
 const dom = renderer.domElement;
@@ -3296,6 +4001,9 @@ if (raidParam === '1' || raidParam === 'mecha') {
 } else if (campParam === '1') {
   enterRaid('foot');
   toggleCamp(true);
+} else if (new URLSearchParams(location.search).get('room')) {
+  enterRaid('foot', 0, true);
+  void joinRoom(new URLSearchParams(location.search).get('room') ?? '');
 } else if (startZone) {
   applyZone(startZone);
   player.placeAt(SPAWN.x, SPAWN.z);
@@ -3490,6 +4198,29 @@ if (import.meta.env.DEV) {
       },
       enemies: () => state.raid?.enemies ?? [],
       placeAt: (x: number, z: number) => player.placeAt(x, z),
+      loot: () => RAID_LOOT.map((l) => ({ id: l.id, kind: l.kind, x: l.x, z: l.z })),
+      net: () => ({
+        role: state.net.client?.role ?? null,
+        code: state.net.room?.code ?? state.net.client?.code ?? '',
+        server: state.net.client?.server ?? '',
+        room: state.net.room,
+        myId: state.net.client?.selfId ?? '',
+        inRaid: state.net.inNetRaid,
+        mode: state.net.mode,
+        error: state.net.error,
+        busy: state.net.busy,
+        players: state.net.snapPlayers.map((p) => ({ id: p.id, name: p.name, team: p.team, x: p.x, z: p.z, phase: p.phase, mode: p.mode, health: p.health, small: p.small.length, heavy: p.heavy.length })),
+      }),
+      netMode: (m: GameMode) => {
+        state.net.mode = m;
+        refreshCampCard();
+      },
+      hostRoom: (m?: GameMode) => hostRoom(m ?? state.net.mode),
+      joinRoom: (code: string) => joinRoom(code),
+      findPublic: () => findPublic(),
+      leaveNet: () => leaveNet(),
+      goto: (to: LocationId) => hostGoLocation(to),
+      netStartRaid: (m: MoveMode = 'foot') => startRaidFromCamp(m),
     },
     hinge: {
       enter: enterHinge,
@@ -3534,6 +4265,13 @@ function renderFrame(dtRaw: number, timeSec: number): void {
     if (lastSkyKey !== 'raid') applyRaidSky();
     player.group.visible = false;
     const rs = state.raid;
+    raidView.setPeers(
+      state.net.inNetRaid
+        ? state.net.snapPlayers
+            .filter((p) => p.id !== (state.net.client?.selfId ?? ''))
+            .map((p) => ({ id: p.id, name: p.name, team: p.team, x: p.x, z: p.z, facing: p.facing, mode: p.mode, phase: p.phase }))
+        : [],
+    );
     raidView.update(timeSec, dtGame, {
       rs,
       x: player.x,

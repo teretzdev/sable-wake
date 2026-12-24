@@ -18,8 +18,9 @@ import {
   RAID_VENTS,
   RAID_WALLS,
   type CoverKind,
+  type MoveMode,
 } from '../data/raid';
-import { heavyExitState, type RaidState } from '../game/raid';
+import { heavyExitState, type RaidPhase, type RaidState } from '../game/raid';
 
 export interface RaidView {
   rs: RaidState;
@@ -30,11 +31,25 @@ export interface RaidView {
   firstPerson: boolean;
 }
 
+// Another human in a shared raid session (build order step 5).
+export interface RaidPeer {
+  id: string;
+  name: string;
+  team: 0 | 1;
+  x: number;
+  z: number;
+  facing: number;
+  mode: MoveMode;
+  phase: RaidPhase;
+}
+
 export interface RaidScene {
   group: THREE.Group;
   update(timeSec: number, dt: number, view: RaidView): void;
   /** True once the Blender kit is in the scene (false while loading or on fallback). */
   kitReady(): boolean;
+  /** Draw the other humans of the session (up to 5). Team 0 is blue, team 1 is red. */
+  setPeers(peers: RaidPeer[]): void;
 }
 
 const KIT_URL = `${import.meta.env.BASE_URL}models/raid/raid-kit.glb`;
@@ -347,6 +362,7 @@ function buildCoverFallback(kind: CoverKind, material: Record<string, THREE.Mate
 
 export function buildRaid(): RaidScene {
   const group = new THREE.Group();
+  let peerList: RaidPeer[] = [];
 
   const mat = {
     ground: std(COLOURS.ground, { roughness: 0.95 }),
@@ -629,6 +645,34 @@ export function buildRaid(): RaidScene {
     footAvatar.visible = false;
     group.add(footAvatar);
 
+    // Other humans in a shared session: up to 5 slots, one foot figure and one mecha each.
+    interface PeerRig {
+      group: THREE.Group;
+      foot: THREE.Object3D;
+      mecha: ReturnType<typeof buildMechaRig>;
+      bodyMat: THREE.MeshStandardMaterial;
+      trimMat: THREE.MeshStandardMaterial;
+      lightMat: THREE.MeshStandardMaterial;
+    }
+    const peerRigs: PeerRig[] = [];
+    for (let i = 0; i < 5; i++) {
+      const g = new THREE.Group();
+      const bodyMat = std('#3f7fe0', { roughness: 0.5, metalness: 0.25, emissive: '#16356b', emissiveIntensity: 0.4 });
+      const trimMat = std('#2a5aa8', { roughness: 0.55, metalness: 0.25 });
+      const lightMat = std('#9fd8ff', { emissive: '#4fa8ff', emissiveIntensity: 1.2, roughness: 0.3 });
+      const foot = buildFootAvatar(kit, lightMat);
+      g.add(foot);
+      const mecha = buildMechaRig(kit, bodyMat, trimMat, lightMat);
+      g.add(mecha.group);
+      g.visible = false;
+      group.add(g);
+      peerRigs.push({ group: g, foot, mecha, bodyMat, trimMat, lightMat });
+    }
+    const PEER_TEAM_COLOURS = {
+      0: { body: '#3f7fe0', trim: '#2a5aa8', light: '#9fd8ff', glow: '#1b4f9e' },
+      1: { body: '#d0573f', trim: '#a83e2e', light: '#ffb09f', glow: '#6e2416' },
+    };
+
     // Depot guards (enemy AI): one small figure per spawn post, colour shows the alert state.
     interface EnemyVisual {
       id: string;
@@ -709,6 +753,33 @@ export function buildRaid(): RaidScene {
         rig.legR.rotation.x = -swing;
         rig.armL.rotation.x = -swing * 0.6;
         rig.armR.rotation.x = swing * 0.6;
+      }
+
+      // Other humans in the session
+      for (let i = 0; i < peerRigs.length; i++) {
+        const pv = peerRigs[i];
+        const p = peerList[i];
+        const on = !!p && p.phase === 'active' && active;
+        pv.group.visible = on;
+        if (!on) continue;
+        pv.group.position.set(p.x, 0, p.z);
+        pv.group.rotation.y = p.facing;
+        const isMecha = p.mode === 'mecha';
+        pv.foot.visible = !isMecha;
+        pv.mecha.group.visible = isMecha;
+        const c = PEER_TEAM_COLOURS[p.team];
+        pv.bodyMat.color.set(c.body);
+        pv.bodyMat.emissive.set(c.glow);
+        pv.trimMat.color.set(c.trim);
+        pv.lightMat.color.set(c.light);
+        pv.lightMat.emissive.set(c.glow);
+        if (isMecha) {
+          const ps = Math.sin(walk + i * 1.3) * 0.3;
+          pv.mecha.legL.rotation.x = ps;
+          pv.mecha.legR.rotation.x = -ps;
+          pv.mecha.armL.rotation.x = -ps * 0.6;
+          pv.mecha.armR.rotation.x = ps * 0.6;
+        }
       }
 
       // Old mecha position and bay alarm
@@ -824,6 +895,9 @@ export function buildRaid(): RaidScene {
     },
     kitReady(): boolean {
       return kitInScene;
+    },
+    setPeers(peers: RaidPeer[]): void {
+      peerList = peers;
     },
   };
 }
