@@ -3,6 +3,12 @@
 Written Dec 24, 2026. This file lets a third person (or another AI agent) pick up the
 raid work without reading the chat. Read this file first, then `23-raid-basis.md`.
 
+Reference sources on Google Drive: [Mecha Depot handoff folder](https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35)
+(raid loop, map shapes, rules; local copy in `docs/reference/mecha-depot-looter-shooter/`) and
+[Sablewake handoff folder](https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D)
+(zip: [sablewake-handoff.zip](https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view);
+local copy in `docs/reference/sablewake/`). Full list: `24-resource-table.md`.
+
 ## Where things stand
 
 - Repo: `teretzdev/sable-wake` (new, Dec 24, 2026; the old copy is `teretzdev/crossworlds`). Branch `freebuff/bcb045b224925db0a336b4ea`, also merged to `main`.

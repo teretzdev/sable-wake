@@ -3,6 +3,7 @@
 Decision rows 38–39 in `18-merge-decisions.md`.
 
 Source: `planning/chats/mecha-depot-looter-shooter/conversation.md` (turns 6, 9, 10, 11), README and `PlayerPlatformAdapter.cs` in `docs/reference/mecha-depot-looter-shooter/`.
+Drive copies: [folder](https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35) (README, full chat export, adapter) and [export](https://drive.google.com/file/d/188xSx40w2ukdObuxjbhHBLKMATppnEyi/view).
 
 ## Decision
 
