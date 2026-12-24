@@ -125,6 +125,39 @@ import {
 import { vatState as vatStateFor, type VatState } from './game/vat';
 import { SAVE_VERSION, parseSave, saveToText } from './game/save';
 import { LawUnit, moveGuard } from './scene/guards';
+import {
+  LOOT_META,
+  RAID_EXITS,
+  RAID_PROPS,
+  RAID_SPAWNS_FOOT,
+  RAID_SPAWNS_MECHA,
+  raidBlocked,
+  raidZoneAt,
+  raidZoneName,
+  setOldMechaBlocker,
+  type MoveMode,
+} from './data/raid';
+import {
+  HEAVY_EXIT_ID,
+  createRaidState,
+  heavyExitState,
+  raidActionAt,
+  raidBoardOld,
+  raidBoardParked,
+  raidEscape,
+  raidLeaveMecha,
+  raidLootById,
+  raidModeLabel,
+  raidPhaseLabel,
+  raidResultLine,
+  raidSecondsLeft,
+  raidStartOld,
+  raidTakeLoot,
+  tickRaid,
+  type RaidAction,
+  type RaidState,
+} from './game/raid';
+import { buildRaid } from './scene/raid';
 
 function el<T extends HTMLElement>(sel: string): T {
   const node = document.querySelector<T>(sel);
@@ -174,6 +207,7 @@ const loadingEl = document.querySelector<HTMLDivElement>('#loading');
 const state = {
   zone: 'modern' as Zone,
   inHinge: true, // true = Hinge Hall interior; false = town
+  raid: null as RaidState | null, // active raid slice, or null in town / Hinge
   dialZone: 'modern' as Zone, // Room Dial setting (H4)
   elapsed: 30, // game minutes since start of day 1 (Day 1 starts at 30:00)
   speed: 1,
@@ -365,6 +399,11 @@ const theatre = buildTheatre();
 theatre.group.visible = false;
 scene.add(theatre.group);
 
+// The greybox depot map for the first raid slice.
+const raidView = buildRaid();
+raidView.group.visible = false;
+scene.add(raidView.group);
+
 // Caper job markers in the town (one per caper job, in its layer skin).
 const jobMarkers: Array<{ caperIndex: number; marker: JobMarker; job: CaperJobDef }> = CAPERS.flatMap((caper, ci) =>
   caper.jobs.map((job) => {
@@ -471,6 +510,7 @@ function isAtGate(g: GateDef): boolean {
 }
 
 function timedGateAtPlayer(): GateDef | null {
+  if (state.raid) return null;
   for (const g of GATES) {
     if (g.kind !== 'timed' || !g.link.includes(state.zone)) continue;
     if (isAtGate(g)) return g;
@@ -945,6 +985,10 @@ function partyHtml(): string {
 }
 
 function refreshHud(): void {
+  if (state.raid) {
+    refreshRaidHud();
+    return;
+  }
   const pal = PALETTES[state.zone];
   if (state.inHinge) {
     const roomTitle = state.room === 'hall' ? 'THE HINGE' : ROOM_NAMES[state.room].toUpperCase();
@@ -1726,6 +1770,7 @@ interface Prompt {
 }
 
 function computePrompt(): Prompt | null {
+  if (state.raid) return raidPrompt();
   if (state.shopOpen || state.handoffOpen) return null;
   if (state.downed) {
     const left = Math.max(0, state.downed.left);
@@ -1880,6 +1925,10 @@ function renderLabHud(): void {
 }
 
 function tickHud(prompt: Prompt | null): void {
+  if (state.raid) {
+    tickRaidHud(prompt);
+    return;
+  }
   clockTime.textContent = `Day ${dayNumber(state.elapsed)} · ${formatDayClock(state.elapsed)}`;
   renderLabHud();
   const dark = isDark(state.elapsed);
@@ -1938,6 +1987,19 @@ function tickHud(prompt: Prompt | null): void {
       .join('');
   }
 
+  renderPrompt(prompt);
+  if (state.handoffOpen && state.handoffGateId) {
+    const hg = GATES.find((x) => x.id === state.handoffGateId);
+    const lineEl = document.querySelector<HTMLElement>('#handoffWindow');
+    if (hg && lineEl) {
+      const st = gateStatus(hg, state.elapsed);
+      lineEl.textContent = st.open ? `Window open · ${formatMMSS(st.remaining)} left` : 'Window closed';
+      lineEl.className = `handoff-line ${st.open ? 'ok' : 'warn'}`;
+    }
+  }
+}
+
+function renderPrompt(prompt: Prompt | null): void {
   if (!prompt) {
     promptEl.classList.add('hidden');
     return;
@@ -1957,15 +2019,6 @@ function tickHud(prompt: Prompt | null): void {
     promptFill.style.width = `${Math.min(100, Math.max(0, prompt.progress * 100))}%`;
   } else {
     promptBar.classList.add('hidden');
-  }
-  if (state.handoffOpen && state.handoffGateId) {
-    const hg = GATES.find((x) => x.id === state.handoffGateId);
-    const lineEl = document.querySelector<HTMLElement>('#handoffWindow');
-    if (hg && lineEl) {
-      const st = gateStatus(hg, state.elapsed);
-      lineEl.textContent = st.open ? `Window open · ${formatMMSS(st.remaining)} left` : 'Window closed';
-      lineEl.className = `handoff-line ${st.open ? 'ok' : 'warn'}`;
-    }
   }
 }
 
@@ -2028,6 +2081,7 @@ function completeCrossing(): void {
 }
 
 function interact(): void {
+  if (state.raid) return;
   if (state.shopOpen || state.handoffOpen || state.channel || state.downed) return;
   if (state.inHinge) {
     if (state.room === 'hall') {
@@ -2552,6 +2606,336 @@ handoffOverlay.addEventListener('click', (e) => {
   if (e.target === handoffOverlay) closeHandoff();
 });
 
+// ----- Raid slice: first greybox depot (planning/27-raid-slice-handoff.md) -----
+let raidDevHold = false;
+let raidHoldKey = '';
+let raidHoldTime = 0;
+let raidMoving = false;
+let raidStartMode: MoveMode = 'foot';
+let raidStartSpawn = 0;
+
+function raidWalkable(x: number, z: number): boolean {
+  const rs = state.raid;
+  if (!rs) return true;
+  const mode = rs.phase === 'active' ? rs.mode : 'foot';
+  return !raidBlocked(x, z, mode === 'mecha' ? RAID_PROPS.mechaRadius : RAID_PROPS.footRadius, mode);
+}
+
+// The old mecha blocks its bay spot only while it stands there (not while boarded, not while parked elsewhere).
+function syncOldMechaBlocker(): void {
+  const rs = state.raid;
+  if (!rs) {
+    setOldMechaBlocker(true);
+    return;
+  }
+  setOldMechaBlocker(!rs.oldMecha.boarded && rs.parked?.kind !== 'old');
+}
+
+function resetRaidHold(): void {
+  raidHoldKey = '';
+  raidHoldTime = 0;
+}
+
+function applyRaidSky(): void {
+  if (!(scene.background instanceof THREE.Color)) scene.background = new THREE.Color();
+  (scene.background as THREE.Color).setHex(0x9a8d7d);
+  const fog = scene.fog as THREE.FogExp2;
+  fog.color.setHex(0xb3a48f);
+  fog.density = 0.007;
+  scene.environment = zoneWorlds.modern.atmosphere.envDay;
+  scene.environmentIntensity = 0.35;
+  (gradePass.uniforms.uTint.value as THREE.Color).setRGB(1.03, 0.98, 0.9);
+  gradePass.uniforms.uVignette.value = 0.34;
+  renderer.toneMappingExposure = 1.18;
+  bloomPass.strength = 0.45;
+  bloomPass.radius = 0.5;
+  bloomPass.threshold = 0.72;
+  lastSkyKey = 'raid';
+}
+
+function enterRaid(mode: MoveMode, spawnIndex = 0): void {
+  closeShop();
+  closeHandoff();
+  state.channel = null;
+  state.hazardHit = null;
+  state.downed = null;
+  player.setDowned(false);
+  endChase('');
+  hideGuards();
+  state.inHinge = false;
+  state.room = 'hall';
+  const rs = createRaidState(mode);
+  state.raid = rs;
+  raidStartMode = mode;
+  raidStartSpawn = spawnIndex;
+  syncOldMechaBlocker();
+  hinge.group.visible = false;
+  mapRoom.group.visible = false;
+  theatre.group.visible = false;
+  for (const z of ZONE_ORDER) zoneWorlds[z].group.visible = false;
+  raidView.group.visible = true;
+  const spawns = mode === 'mecha' ? RAID_SPAWNS_MECHA : RAID_SPAWNS_FOOT;
+  const sp = spawns[((spawnIndex % spawns.length) + spawns.length) % spawns.length];
+  player.setCollision(raidWalkable, () => 0);
+  player.setCameraClamp(null);
+  player.placeAt(sp.x, sp.z);
+  player.camYaw = 0;
+  player.camPitch = mode === 'mecha' ? 0.42 : 0.5;
+  player.camDist = mode === 'mecha' ? 16 : 12.5;
+  resetRaidHold();
+  raidDevHold = false;
+  raidMoving = false;
+  applyRaidSky();
+  document.body.dataset.zone = 'raid';
+  uiDirty = true;
+  addLog(
+    mode === 'mecha'
+      ? 'Raid start: in a mecha at the south spawn. Heavy exit opens at 2:00, closes with the storm at 4:00.'
+      : 'Raid start: on foot at the north spawn. Small exits are open from the start. The old mecha starts in 30 s, then boards in 2 s.',
+  );
+  addLog(`Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. On foot: ${RAID_PROPS.bagSmallOnFoot} small items. In a mecha: ${RAID_PROPS.bagHeavyInMecha} heavy items. Hold E for actions.`);
+  refreshHud();
+}
+
+function restartRaid(): void {
+  enterRaid(raidStartMode, raidStartSpawn);
+}
+
+function resultSummary(rs: RaidState): string {
+  if (rs.phase === 'escaped') return `Kept: ${raidResultLine(rs)}.`;
+  return 'The raid timer ran out. Loot lost.';
+}
+
+function finishRaidHold(rs: RaidState, action: RaidAction): void {
+  switch (action.kind) {
+    case 'pickup': {
+      const loot = action.targetId ? raidLootById(action.targetId) : undefined;
+      if (action.targetId && raidTakeLoot(rs, action.targetId)) {
+        const meta = loot ? LOOT_META[loot.kind] : null;
+        addLog(
+          rs.mode === 'mecha'
+            ? `Picked up ${meta?.name ?? 'loot'} (heavy bag ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha}).`
+            : `Picked up ${meta?.name ?? 'loot'} (small bag ${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot}).`,
+        );
+      }
+      break;
+    }
+    case 'startOld': {
+      if (raidStartOld(rs)) addLog('The old mecha starts: 30 s done. The bay alarm is on. Hold E to board it (2 s).');
+      break;
+    }
+    case 'boardOld': {
+      if (raidBoardOld(rs)) {
+        syncOldMechaBlocker();
+        player.camDist = 16;
+        player.camPitch = 0.42;
+        addLog('You board the old mecha. Drive out the old bay wide gate to the heavy exit.');
+      }
+      break;
+    }
+    case 'boardParked': {
+      if (raidBoardParked(rs)) {
+        syncOldMechaBlocker();
+        player.camDist = 16;
+        player.camPitch = 0.42;
+        addLog(rs.mechaKind === 'old' ? 'You board the old mecha.' : 'You board the mecha.');
+      }
+      break;
+    }
+    case 'leave': {
+      if (raidLeaveMecha(rs, player.x, player.z, player.facing)) {
+        syncOldMechaBlocker();
+        player.camDist = 12.5;
+        player.camPitch = 0.5;
+        addLog('You leave the mecha. Your heavy bag stays with it.');
+      }
+      break;
+    }
+    default:
+      break;
+  }
+  uiDirty = true;
+}
+
+function stepRaid(dt: number, input: { forward: number; strafe: number }): void {
+  const rs = state.raid!;
+  if (rs.phase !== 'active') {
+    raidMoving = false;
+    player.update(dt, { forward: 0, strafe: 0 }, 0);
+    return;
+  }
+  tickRaid(rs, dt);
+  if (raidSecondsLeft(rs) <= 0) {
+    resetRaidHold();
+    raidMoving = false;
+    addLog('Raid lost: the timer reached 0. Loot lost. Press R to restart.');
+    uiDirty = true;
+    player.update(dt, { forward: 0, strafe: 0 }, 0);
+    return;
+  }
+  const eHeld = keys.has('KeyE') || raidDevHold;
+  const action = raidActionAt(rs, player.x, player.z);
+  const isCall = !!action && (action.kind === 'smallExit' || action.kind === 'heavyExit');
+  const callable = action && !action.blocked && isCall;
+  const holdable = action && !action.blocked && !isCall;
+  const busy = eHeld && !!action && !action.blocked;
+
+  // Exit call: reset when E is released, the zone is left, or the heavy exit closes.
+  if (rs.call) {
+    const stillHere = !!callable && action!.key === rs.call.exitId && eHeld;
+    const heavyClosed = rs.call.exitId === HEAVY_EXIT_ID && heavyExitState(rs) !== 'open';
+    if (!stillHere || heavyClosed) rs.call = null;
+  }
+  // Hold progress: reset on a new action or when E is released.
+  if (eHeld && holdable) {
+    if (raidHoldKey !== action!.key) {
+      raidHoldKey = action!.key;
+      raidHoldTime = 0;
+    }
+  } else {
+    resetRaidHold();
+  }
+
+  if (eHeld && holdable) {
+    raidHoldTime += dt;
+    if (raidHoldTime >= action!.seconds) {
+      resetRaidHold();
+      finishRaidHold(rs, action!);
+    }
+  } else if (eHeld && callable) {
+    if (!rs.call || rs.call.exitId !== action!.key) rs.call = { exitId: action!.key, progress: 0 };
+    rs.call.progress += dt;
+    if (rs.call.progress >= action!.seconds) {
+      const exitId = rs.call.exitId;
+      if (raidEscape(rs, exitId)) {
+        const exit = RAID_EXITS.find((e) => e.id === exitId);
+        addLog(`Escaped through ${exit?.name ?? 'the exit'}! ${resultSummary(rs)} Press R to restart.`);
+        resetRaidHold();
+        uiDirty = true;
+      }
+    }
+  }
+
+  if (rs.phase !== 'active') {
+    raidMoving = false;
+    player.update(dt, { forward: 0, strafe: 0 }, 0);
+    return;
+  }
+  const speed = rs.mode === 'mecha' ? RAID_PROPS.mechaSpeed : RAID_PROPS.footSpeed;
+  raidMoving = !busy && (input.forward !== 0 || input.strafe !== 0);
+  player.update(dt, busy ? { forward: 0, strafe: 0 } : input, speed);
+}
+
+function raidPrompt(): Prompt | null {
+  const rs = state.raid!;
+  if (rs.phase === 'escaped') return { text: `ESCAPED — ${resultSummary(rs)} Press R to restart.`, tone: 'ok' };
+  if (rs.phase === 'lost') return { text: 'LOST — the raid timer reached 0. Loot lost. Press R to restart.', tone: 'warn' };
+  const action = raidActionAt(rs, player.x, player.z);
+  if (!action) return null;
+  if (action.blocked) return { text: action.blocked, tone: 'warn' };
+  const isCall = action.kind === 'smallExit' || action.kind === 'heavyExit';
+  let progress: number | undefined;
+  if (isCall) {
+    if (rs.call && rs.call.exitId === action.key) progress = rs.call.progress / action.seconds;
+  } else if (raidHoldKey === action.key && raidHoldTime > 0) {
+    progress = raidHoldTime / action.seconds;
+  }
+  return { text: action.label, progress, tone: 'ok', extra: isCall ? 'Stay in the zone. Leaving or releasing E resets the call' : undefined };
+}
+
+function refreshRaidHud(): void {
+  const rs = state.raid!;
+  if (!rs) return;
+  bagCount.textContent = `${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot} small · ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha} heavy`;
+  const slots: string[] = [];
+  for (let i = 0; i < RAID_PROPS.bagSmallOnFoot; i++) {
+    const k = rs.small[i];
+    slots.push(
+      k
+        ? `<div class="slot"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">small</span></div>`
+        : `<div class="slot empty">${i === 0 ? 'small' : '—'}</div>`,
+    );
+  }
+  for (let i = 0; i < RAID_PROPS.bagHeavyInMecha; i++) {
+    const k = rs.heavy[i];
+    slots.push(
+      k
+        ? `<div class="slot"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">heavy</span></div>`
+        : `<div class="slot empty">${i === 0 ? 'heavy' : '—'}</div>`,
+    );
+  }
+  bagEl.innerHTML = slots.join('');
+  logEl.innerHTML = state.log
+    .slice(-7)
+    .reverse()
+    .map((l) => `<div class="log-line">${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`)
+    .join('');
+}
+
+function tickRaidHud(prompt: Prompt | null): void {
+  const rs = state.raid!;
+  const left = raidSecondsLeft(rs);
+  const phase = raidPhaseLabel(rs);
+  clockTime.textContent = formatMMSS(left);
+  clockPhase.textContent = phase;
+  clockPhase.classList.toggle('dark', phase !== 'RAID');
+  downedBanner.classList.add('hidden');
+  const zoneId = raidZoneAt(player.x, player.z);
+  zoneName.textContent = 'DEPOT RAID';
+  zoneSub.textContent = `${raidZoneName(zoneId)} · ${raidModeLabel(rs)}`;
+  bannerTitle.textContent = rs.phase === 'escaped' ? 'ESCAPED' : rs.phase === 'lost' ? 'LOST' : phase === 'STORM' ? 'STORM' : 'DEPOT RAID';
+  bannerSub.textContent =
+    rs.phase === 'escaped'
+      ? resultSummary(rs)
+      : rs.phase === 'lost'
+        ? 'The raid timer reached 0. Loot lost.'
+        : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left`;
+  gatesTitle.textContent = 'Raid exits';
+  const rows: string[] = [];
+  for (const e of RAID_EXITS) {
+    if (e.kind === 'small') {
+      const calling = rs.call?.exitId === e.id;
+      const secs = calling ? Math.max(0, Math.ceil(RAID_PROPS.callSmallExitSeconds - (rs.call?.progress ?? 0))) : 0;
+      rows.push(
+        `<div class="gate-row open"><div><strong>${e.name}</strong></div><div class="gate-state">${
+          calling ? `calling · ${secs} s` : `OPEN · ${RAID_PROPS.callSmallExitSeconds} s call on foot`
+        }</div></div>`,
+      );
+    } else {
+      const st = heavyExitState(rs);
+      const calling = rs.call?.exitId === e.id;
+      const secs = calling ? Math.max(0, Math.ceil(RAID_PROPS.callHeavyExitSeconds - (rs.call?.progress ?? 0))) : 0;
+      const status =
+        rs.phase !== 'active'
+          ? rs.phase === 'escaped'
+            ? 'raid over'
+            : 'lost'
+          : calling
+            ? `calling · ${secs} s`
+            : st === 'closed'
+              ? `opens in ${formatMMSS(RAID_PROPS.heavyExitOpensAtSeconds - rs.time)}`
+              : st === 'open'
+                ? `OPEN · ${RAID_PROPS.callHeavyExitSeconds} s call in a mecha`
+                : 'closed by storm';
+      rows.push(
+        `<div class="gate-row${st === 'open' || calling ? ' open' : ''}"><div><strong>${e.name}</strong></div><div class="gate-state">${status}</div></div>`,
+      );
+    }
+  }
+  const oldStatus = rs.oldMecha.started
+    ? rs.oldMecha.boarded
+      ? 'riding it'
+      : rs.parked?.kind === 'old'
+        ? 'started · parked'
+        : 'started · board it (2 s)'
+    : 'not started · 30 s start in the old bay';
+  rows.push(
+    `<div class="gate-row${rs.oldMecha.started ? ' open' : ''}"><div><strong>Old mecha</strong></div><div class="gate-state">${oldStatus}</div></div>`,
+  );
+  gatesEl.innerHTML = rows.join('');
+  renderPrompt(prompt);
+}
+
 // ----- Input -----
 const keys = new Set<string>();
 const MOVE_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
@@ -2563,6 +2947,12 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.repeat) return;
+  if (state.raid) {
+    if (e.code === 'KeyE') keys.add('KeyE');
+    else if (e.code === 'KeyR') restartRaid();
+    else if (e.code === 'KeyV') toggleView();
+    return;
+  }
   if (e.code === 'Escape') {
     if (state.shopOpen) closeShop();
     else if (state.handoffOpen) closeHandoff();
@@ -2649,7 +3039,10 @@ addLog('R12 hand-off: open a second tab with ?zone=scifi (or ?zone=fantasy). Sta
 const requestedZone = new URLSearchParams(location.search).get('zone');
 const startZone: Zone | null =
   requestedZone === 'modern' || requestedZone === 'scifi' || requestedZone === 'fantasy' ? requestedZone : null;
-if (startZone) {
+const raidParam = new URLSearchParams(location.search).get('raid');
+if (raidParam === '1' || raidParam === 'mecha') {
+  enterRaid(raidParam === 'mecha' ? 'mecha' : 'foot');
+} else if (startZone) {
   applyZone(startZone);
   player.placeAt(SPAWN.x, SPAWN.z);
   addLog(`Test start: ${PALETTES[startZone].title}. You skipped the Hinge start with ?zone=${startZone}.`);
@@ -2668,6 +3061,10 @@ function stepGame(dt: number): void {
     strafe: (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0),
   };
   const moving = input.forward !== 0 || input.strafe !== 0;
+  if (state.raid) {
+    stepRaid(dt, input);
+    return;
+  }
   if (state.downed) {
     player.update(dt, { forward: 0, strafe: 0 });
     state.downed.left -= dt;
@@ -2818,6 +3215,15 @@ if (import.meta.env.DEV) {
       sendPresence,
     },
     tick: simulateForTest,
+    raid: {
+      start: (mode: MoveMode = 'foot', spawn = 0) => enterRaid(mode, spawn),
+      state: () => state.raid,
+      action: () => (state.raid ? raidActionAt(state.raid, player.x, player.z) : null),
+      holdE: (down: boolean) => {
+        raidDevHold = !!down;
+      },
+      restart: () => restartRaid(),
+    },
     hinge: {
       enter: enterHinge,
       exitTo: exitThroughDoor,
@@ -2856,6 +3262,27 @@ if (import.meta.env.DEV) {
 // One drawn frame: camera, sky, animations, HUD and render.
 function renderFrame(dtRaw: number, timeSec: number): void {
   player.updateCamera(camera, dtRaw);
+  const dtGame = state.paused ? 0 : dtRaw;
+  if (state.raid) {
+    if (lastSkyKey !== 'raid') applyRaidSky();
+    player.group.visible = false;
+    const rs = state.raid;
+    raidView.update(timeSec, dtGame, {
+      rs,
+      x: player.x,
+      z: player.z,
+      facing: player.facing,
+      moving: raidMoving,
+      firstPerson: player.view === 'first',
+    });
+    tickHud(computePrompt());
+    if (uiDirty) {
+      refreshHud();
+      uiDirty = false;
+    }
+    composer.render();
+    return;
+  }
   const ownGateId = timedGateAtPlayer()?.id ?? null;
   if (ownGateId !== lastOwnGateId) {
     lastOwnGateId = ownGateId;
@@ -2863,7 +3290,6 @@ function renderFrame(dtRaw: number, timeSec: number): void {
     sendPresence();
   }
   const dark = isDark(state.elapsed);
-  const dtGame = state.paused ? 0 : dtRaw;
   if (state.inHinge) {
     if (lastSkyKey !== 'hinge') applyHingeSky();
     hinge.update(timeSec, dtGame);
