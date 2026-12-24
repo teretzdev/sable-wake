@@ -3,3 +3,13 @@ dist/
 .ohmygame/
 .DS_Store
 *.local
+
+# Unity project (root of this OhMyGame project); only Assets, Packages and ProjectSettings are tracked
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+Build/
+*.csproj
+*.sln

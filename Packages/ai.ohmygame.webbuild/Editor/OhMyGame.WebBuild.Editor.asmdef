@@ -1,0 +1,6 @@
+{
+  "name": "OhMyGame.WebBuild.Editor",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

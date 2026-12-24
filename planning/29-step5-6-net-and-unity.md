@@ -1,0 +1,153 @@
+# 29 — Step 5 and step 6: modes/servers and the Unity move (Dec 24, 2026)
+
+Build record for the last two items of the build order in `23-raid-basis.md`, done with free tools only.
+Previous work is in `28-phase1-raid-material.md`.
+
+## Step 5 — modes and server switch (Three.js)
+
+### Data and rules (engine-free)
+
+- `src/data/net.ts`: `MODES` (Solo, Join a friend, PvPvE), two teams of 3 (6 humans max), friendly-fire defaults
+  (off inside a team, on between teams, none in solo), the location directory `LOCATIONS`
+  (Crawler camp, Depot raid, Grayhaven town; each has its own server name) and `NET` values
+  (room code length, public PvPvE slots `pvp-1..6`, sync timings).
+- `src/game/net.ts`: room and team rules (`newRoom`, `addPlayer` with cap, private solo and "no joining after
+  start", `friendlyFireAllowed`), server names (`blw-<CODE>-<location>`), `switchLocation` with the
+  `PlayerHandoff` (stash, kit, mecha state, health) and `makeHandoff` / `applyHandoff`,
+  host raid players (`NetRaidPlayer`), the host snapshot (`buildSnapshot` / `applySnapshot`) and
+  `hostApplyRequest` (the host decides loot, the old mecha, parked mecha, leaving and exits),
+  `hostDamagePlayer`, `hostTimeoutPlayer`.
+
+### Free network option in the browser
+
+- `src/net/session.ts` uses **PeerJS 1.5.x** (MIT) with its **free public broker** `0.peerjs.com` (no key,
+  no account). One peer id per room code and location. The host tab is the server for its session.
+- Modes: Solo (no network), Join a friend (host a room, friend joins with the code or `?room=CODE`),
+  PvPvE (`Find a public depot`: joins the first open public slot `pvp-1..6`, or hosts one when none is open).
+- Server switch: the host opens the new location server while the old one is still up, asks every guest for
+  its player data (`prepare-move` → `handoff`), hands the data over, sends `move` to the guests, guests join
+  the new server with the same id, then the old server closes. Going to the Depot starts the raid there.
+- Host raid: the host runs the shared clock, loot taken (`taken` lock), the old mecha, the parked mecha,
+  guard contact damage for guests and exit calls; guests send position and action requests only. The host
+  sends a snapshot every 150 ms. Other humans draw in the raid view (team A blue, team B red).
+- If the host leaves, a guest goes back to solo play in its local raid.
+
+### UI
+
+- Camp card (C in a raid, `?camp=1`): mode chips, room panel (code, server, location, players with team and
+  slot, friendly-fire toggle for the host, location directory buttons, Leave session).
+- Raid HUD: a Session row (room, mode, humans, your role, team).
+
+### Checked (Dec 24, 2026)
+
+- `npx tsc --noEmit` and `npm run build` pass.
+- Rules test (esbuild + node): rooms, slots, teams, cap 6, solo privacy, no joining after start, friendly fire
+  defaults and host option, server names, location switch, hand-off, host request validation (pickup distance,
+  taken lock, bag rules, old mecha start/board/leave/board parked, small exit), snapshot roundtrip, contact
+  damage and downed. ALL PASS.
+- Two separate headless Chromium browser contexts over the real free PeerJS broker:
+  - host room with code, guest joined via `?room=CODE`, 2 players, slots 0/1, team A;
+  - host started the raid: both moved `blw-<CODE>-crawler` → `blw-<CODE>-depot`; shared clock matched;
+  - guest pickup accepted by the host (bag 1, taken lock), host could not take the same loot;
+  - guest started and boarded the old mecha; host saw the guest in a mecha while itself on foot;
+  - host switched back to the crawler: guest followed, camp open, its own stash kept after the hand-off;
+  - host left: guest went back to solo with a clear log line;
+  - a late guest could not join a started raid (moved server / refused);
+  - PvPvE: first tab hosted public slot `pvp-1`, second tab found and joined it as guest;
+  - no console errors in any context.
+- Screenshots looked at: host camp with room panel, guest in the old mecha in the depot with the Session HUD
+  row, guest camp after the hand-off.
+
+### Not done (step 5 limits)
+
+- No weapons, so PvP damage does not happen yet; friendly fire is only a room rule and a HUD/camp value.
+- Guests do not attack with guards; guards chase the host and hurt any guest on contact while alerted.
+- The shared clock stops when the host's own raid ends, and `R` (restart) is solo only in a session.
+- Voice chat is not built (needs a service such as Vivox).
+- The two-tab BroadcastChannel lobby from step 4 still exists for the older hand-off test.
+
+## Step 6 — the Unity move (free tools only)
+
+- OhMyGame Unity plugin 0.1.2 installed (`omg plugin add ohmygame/unity`). Commands: `omg unity check`,
+  `omg unity test`, `omg unity export`, `omg unity open`, `omg unity status`.
+- The Unity project is at the root of this OhMyGame project (what the plugin expects): `Assets/`, `Packages/`,
+  `ProjectSettings/` (Unity **6000.3.22f1**). `Library/`, `Logs/`, `Temp/`, `UserSettings/`, `Build/` are ignored.
+- `scripts/export-unity-data.ts` writes the engine-free data as JSON to `Assets/StreamingAssets/data/`:
+  `raid-config.json`, `raid-map.json` (walls, doors, gates, vents, cover, zones, exits, spawns), `raid-loot.json`
+  (loot, meta, 24 enemy posts), `camp.json`, `net.json`.
+- C# (`Assets/Scripts/Raid/`):
+  - `RaidData.cs`: plain data classes and `JsonUtility` loader for the JSON files.
+  - `RaidRules.cs`: port of the core raid rules (create state, clock, heavy-exit states, phase labels, contact
+    damage, loot take with bag rules and taken lock, old mecha start/board/leave/board parked, escape and
+    result, result line) and camp rules (Garage build, take mecha, goals, `ApplyRaidResult`).
+  - `DepotBootstrap.cs`: builds the greybox depot from the same JSON (walls, gates, cover, loot, exits, old
+    mecha) and walks a capsule with WASD. View only; it does not run the rules yet.
+- `Assets/Editor/RaidSceneBuilder.cs` creates `Assets/Scenes/Depot.unity` and adds it to the build list.
+- `Assets/Editor/RaidSelfTest.cs`: headless self-test of the data and the ported rules
+  (`-executeMethod Breachline.EditorTools.RaidSelfTest.Run`).
+- Free tier: Unity Personal (this PC's Unity 6000.3.22f1 installation), no paid Asset Store packages used.
+  - Meta avatars: not built. The adapter script `docs/reference/mecha-depot-looter-shooter/PlayerPlatformAdapter.cs`
+    has no licence set; the planning rule says to decide the licence before Unity use.
+  - Emerald AI 2025 and CIVIL-AI-SYSTEM are paid assets (owned, per `21-unified-game-and-engine-plan.md`) and
+    are not installed in this project; they were left out to keep to free tools.
+  - Scrapyard Circuit loops (Junkyard, Garage, Arena) are not moved; only the camp Garage rules are ported.
+
+### Checked (Dec 24, 2026)
+
+- `omg unity check`: "Compiled with Unity 6000.3.22f1: no errors."
+- `RaidSelfTest.Run` in Unity batch mode: 40 checks PASS, "ALL PASS" (data counts 60/12/8/3, 24 posts,
+  6+2 spawns, 30 walls, 61 cover; clock, heavy exit, storm, timeout loss; damage 100→86 and 400→395; loot bag
+  rules and taken lock; Hauler 12 slots/90 hp, Bruiser 120 hp; old mecha start/board/leave/board parked and
+  escape; heavy exit closed before 2:00; small exit foot only; camp Garage and goal; lost raid keeps nothing).
+- `RaidSceneBuilder.CreateDepotScene`: saved `Assets/Scenes/Depot.unity`, added to the build list.
+- `omg unity test` (Unity Test Framework) could not run here: adding `com.unity.test-framework` failed with
+  `EPERM` on `Library/PackageCache` inside this workspace path. The self-test above covers the same cases
+  without that package.
+
+### WebGL build (checked)
+
+- `omg unity export` / Unity `BuildPipeline` (built-in `Packages/ai.ohmygame.webbuild`, written by the plugin):
+  "OHMYGAME: Succeeded with Assets/Scenes/Depot.unity, 0 errors", output in `.ohmygame/build/web` (ignored).
+- The build was served from a local static server and opened in headless Chromium: the Unity loader started, the
+  console showed `[Breachline] Data loaded: 83 loot, 30 walls, 24 enemy posts.`, no errors, and the screenshot
+  showed the greybox depot (grey ground and walls, tan room block, yellow loot blocks, blue player block).
+- Fixes found by the WebGL run (all in this commit):
+  - StreamingAssets is a URL in WebGL, so `RaidData.LoadRoutine` reads the JSON with `UnityWebRequest`
+    (`DepotBootstrap` runs it in a coroutine); the sync `RaidData.Load(dir)` stays for the editor self-test.
+  - The WebGL build drops the physics module, so the view builds its blocks from one code-made cube mesh and
+    does not use `GameObject.CreatePrimitive` (no BoxCollider / MeshCollider / CapsuleCollider).
+  - `Shader.Find` returns null in a build, so `Assets/Resources/GreyboxMat.mat` (Standard shader) is created by
+    the scene builder and copied per colour at runtime.
+- Environment notes on this PC:
+  - The WebGL build failed while `NODE_OPTIONS` (set by the desktop app to preload `node-loopback.cjs`) reached
+    Unity's old Emscripten Node. Run the build with `NODE_OPTIONS=` cleared.
+  - The Bee build step once failed with "Unable to rename state file 'Library/Bee/TundraBuildState.state'"
+    after an aborted build; removing `Library/Bee` fixed it.
+
+### Not done (step 6 limits)
+
+- The Unity scene is a greybox view of the same data with a walking block. The rules are ported and tested
+  but not yet wired into the scene (no hold-E actions, guards, exits or loot pickup in the Unity view).
+- No shared-session network code in Unity yet (the host/guest protocol is TypeScript in `src/net/session.ts`).
+- No Unity audio or Unity UI yet.
+
+## How to run
+
+Three.js game (unchanged):
+
+```bash
+npm run dev            # http://localhost:3000
+```
+
+Unity side (from the project root):
+
+```bash
+export PATH="$HOME/AppData/Local/omg/bin:$PATH"
+omg unity check        # compile check without a window
+omg unity open         # open the Unity Editor (Assets/Scenes/Depot.unity)
+omg unity export       # WebGL build into .ohmygame/build/web
+./node_modules/.bin/esbuild scripts/export-unity-data.ts --bundle --platform=node --format=esm --outfile=.ohmygame/export-unity-data.mjs && node .ohmygame/export-unity-data.mjs
+```
+
+Note: because the Unity project now sits at the project root, OhMyGame's `omg play` targets the Unity WebGL
+build. The Three.js version runs with `npm run dev`.
