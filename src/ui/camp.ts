@@ -115,7 +115,7 @@ export function renderCamp(card: HTMLElement, vm: CampViewModel): void {
 
     <section class="shop-sec">
       <h3>Raid goal</h3>
-      <div class="camp-grid">${goalRows}</div>
+      <div class="camp-grid camp-goal-grid">${goalRows}</div>
     </section>
 
     <section class="shop-sec">
@@ -123,38 +123,44 @@ export function renderCamp(card: HTMLElement, vm: CampViewModel): void {
       <div class="camp-grid two">${loadoutRows}</div>
       <div class="camp-start-row">
         <button class="btn" data-action="start" ${!canStart || vm.raidActive ? 'disabled' : ''}>Enter the depot</button>
-        <span class="shop-note">${RAID_PROPS.raidSecondsFirstTest / 60} min raid · heavy exit opens ${Math.floor(RAID_PROPS.heavyExitOpensAtSeconds / 60)}:00 · storm closes it ${Math.floor(RAID_PROPS.stormClosesHeavyExitBeforeEndSeconds / 60)}:00 before the end. 24 AI, 12 active at once.</span>
+        <span class="shop-note">${RAID_PROPS.raidSecondsFirstTest / 60} min raid · heavy exit opens ${Math.floor(RAID_PROPS.heavyExitOpensAtSeconds / 60)}:00 · storm closes it ${Math.floor(RAID_PROPS.stormClosesHeavyExitBeforeEndSeconds / 60)}:00 before the end.</span>
       </div>
     </section>
 
-    <section class="shop-sec">
-      <h3>Stash</h3>
-      <div class="camp-stash">${CAMP_LOOT_KINDS.map((k) => stashRow(k, camp.stash[k])).join('')}</div>
-    </section>
+    <div class="camp-columns">
+      <div class="camp-col">
+        <section class="shop-sec">
+          <h3>Stash</h3>
+          <div class="camp-stash">${CAMP_LOOT_KINDS.map((k) => stashRow(k, camp.stash[k])).join('')}</div>
+        </section>
 
-    <section class="shop-sec">
-      <h3>Garage</h3>
-      <div class="shop-row">
-        <div class="shop-info">
-          <div class="shop-item-name">Build a mecha <span class="tag">Garage</span></div>
-          <div class="shop-desc">Costs ${CAMP_BUILD_COST.common} common parts + ${CAMP_BUILD_COST.rare} rare parts. A lost mecha is gone; an extracted old mecha stays in the stash.</div>
-        </div>
-        <div class="shop-act">
-          <button class="btn" data-action="build" ${!canBuild ? 'disabled' : ''}>Build mecha</button>
-        </div>
+        <section class="shop-sec">
+          <h3>Garage</h3>
+          <div class="shop-row">
+            <div class="shop-info">
+              <div class="shop-item-name">Build a mecha <span class="tag">Garage</span></div>
+              <div class="shop-desc">Costs ${CAMP_BUILD_COST.common} common parts + ${CAMP_BUILD_COST.rare} rare parts. A lost mecha is gone; an extracted old mecha stays in the stash.</div>
+            </div>
+            <div class="shop-act">
+              <button class="btn" data-action="build" ${!canBuild ? 'disabled' : ''}>Build mecha</button>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <section class="shop-sec">
-      <h3>Crawler crew <span class="hint">${vm.crew.length} / ${vm.crewMax} tabs</span></h3>
-      <div class="camp-grid two">${crawlerRows}</div>
-      <div class="party">${crewRows}</div>
-      <p class="shop-note">${
-        camp.crawlerMode === 'friend'
-          ? 'Friend crawler: open this page in other tabs on this browser. The current raid is still the solo AI draft; crew tabs share the safe hub and town party link.'
-          : 'Solo crawler: AI only. Switch to a friend crawler to show crew tabs (two-tab test).'
-      }</p>
-    </section>
+      <div class="camp-col">
+        <section class="shop-sec">
+          <h3>Crawler crew <span class="hint">${vm.crew.length} / ${vm.crewMax} tabs</span></h3>
+          <div class="camp-grid two">${crawlerRows}</div>
+          <div class="party">${crewRows}</div>
+          <p class="shop-note">${
+            camp.crawlerMode === 'friend'
+              ? 'Friend crawler: open this page in other tabs on this browser. The current raid is still the solo AI draft; crew tabs share the safe hub and town party link.'
+              : 'Solo crawler: AI only. Switch to a friend crawler to show crew tabs (two-tab test).'
+          }</p>
+        </section>
+      </div>
+    </div>
 
     <div class="camp-foot">
       <button class="btn ghost" data-action="close">Back</button>

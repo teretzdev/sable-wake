@@ -1125,6 +1125,306 @@ kbd {
   line-height: 1.45;
 }
 
+/* Raid minimap over the 3D view */
+.minimap {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 170px;
+  height: 170px;
+  z-index: 4;
+  display: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 12, 18, 0.78);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+body[data-zone='raid'] .minimap {
+  display: block;
+}
+
+body[data-zone='raid'] .zone-banner {
+  left: 204px;
+}
+
+/* Compact raid HUD: clock, Raid board above bag, then log/footer */
+body[data-zone='raid'] #hud {
+  padding: 10px 12px 8px;
+  gap: 8px;
+}
+
+body[data-zone='raid'] .hud-head {
+  order: 0;
+  padding-bottom: 6px;
+}
+
+body[data-zone='raid'] .zone-name {
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+body[data-zone='raid'] .zone-sub {
+  font-size: 11px;
+}
+
+body[data-zone='raid'] .clock-row {
+  margin-top: 5px;
+}
+
+body[data-zone='raid'] .clock {
+  font-size: 17px;
+}
+
+body[data-zone='raid'] .speed-row {
+  margin-top: 5px;
+  gap: 4px;
+}
+
+body[data-zone='raid'] .chip-btn {
+  padding: 3px 5px;
+  font-size: 11px;
+}
+
+body[data-zone='raid'] #gatesSec {
+  order: 1;
+}
+
+body[data-zone='raid'] #bagSec {
+  order: 2;
+}
+
+body[data-zone='raid'] .log-sec {
+  order: 3;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+body[data-zone='raid'] .hud-foot {
+  order: 4;
+  font-size: 10px;
+  line-height: 1.45;
+  padding-top: 5px;
+}
+
+body[data-zone='raid'] .hud-sec h2 {
+  margin-bottom: 3px;
+  font-size: 10.5px;
+}
+
+body[data-zone='raid'] .gates {
+  max-height: none;
+  overflow: visible;
+  gap: 4px;
+  padding-right: 0;
+}
+
+body[data-zone='raid'] .gate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+body[data-zone='raid'] .gate-row > div:first-child {
+  min-width: 0;
+}
+
+body[data-zone='raid'] .gate-state {
+  margin-top: 0;
+  font-size: 10.5px;
+  text-align: right;
+  flex: 0 0 auto;
+  max-width: 52%;
+}
+
+body[data-zone='raid'] .bag {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bag-row {
+  display: grid;
+  gap: 4px;
+}
+
+.bag-row.bag-small {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.bag-row.bag-heavy {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body[data-zone='raid'] .bag-row .slot {
+  min-height: 24px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-zone='raid'] .bag-row .slot-name {
+  font-size: 9.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+}
+
+body[data-zone='raid'] .bag-row .slot-kind {
+  display: none;
+}
+
+body[data-zone='raid'] .bag-row .slot.empty {
+  font-size: 9px;
+}
+
+/* Camp card fits one screen: Stash/Garage left, crawler crew right */
+#campOverlay .shop-card {
+  width: min(900px, 100%);
+  max-height: calc(100vh - 36px);
+  padding: 12px 18px;
+}
+
+#campOverlay .shop-head h2 {
+  font-size: 21px;
+  margin: 0 0 2px;
+}
+
+#campOverlay .shop-meta {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#campOverlay .wallet {
+  margin: 7px 0 2px;
+  padding: 6px 10px;
+  gap: 4px 14px;
+  font-size: 12px;
+}
+
+#campOverlay .shop-sec {
+  margin-top: 8px;
+}
+
+#campOverlay .shop-sec h3 {
+  margin-bottom: 3px;
+  font-size: 10.5px;
+}
+
+#campOverlay .shop-rank {
+  margin-top: 6px;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#campOverlay .camp-grid {
+  gap: 6px;
+}
+
+#campOverlay .camp-goal-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#campOverlay .camp-choice {
+  padding: 6px 8px;
+  gap: 2px;
+  border-radius: 8px;
+}
+
+#campOverlay .camp-choice-name {
+  font-size: 12px;
+}
+
+#campOverlay .camp-choice-desc {
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+#campOverlay .camp-start-row {
+  margin-top: 6px;
+  gap: 6px 10px;
+}
+
+#campOverlay .shop-note {
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+#campOverlay .camp-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+#campOverlay .camp-col {
+  min-width: 0;
+}
+
+#campOverlay .camp-columns .shop-sec {
+  margin-top: 8px;
+}
+
+#campOverlay .camp-stash {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#campOverlay .camp-stash-cell {
+  padding: 5px 8px;
+  gap: 6px;
+  font-size: 11.5px;
+  border-radius: 8px;
+}
+
+#campOverlay .camp-stash-cell strong {
+  font-size: 13px;
+}
+
+#campOverlay .camp-col .camp-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#campOverlay .shop-row {
+  padding: 4px 0;
+  gap: 10px;
+}
+
+#campOverlay .shop-item-name {
+  font-size: 12.5px;
+}
+
+#campOverlay .shop-desc {
+  margin-top: 1px;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+#campOverlay .party-row {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+
+#campOverlay .party-state {
+  font-size: 10.5px;
+}
+
+#campOverlay .camp-foot {
+  margin-top: 8px;
+}
+
 @media (max-width: 900px) {
   body {
     overflow: auto;
@@ -1139,5 +1439,13 @@ kbd {
   #hud {
     border-left: 0;
     border-top: 1px solid var(--hud-border);
+  }
+
+  #campOverlay .camp-columns {
+    grid-template-columns: 1fr;
+  }
+
+  #campOverlay .camp-goal-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
 }

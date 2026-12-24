@@ -64,6 +64,18 @@ hook (`window.__breachline`). `npx tsc --noEmit` and `npm run build` pass.
 - `npx tsc --noEmit` and `npm run build` pass.
 - Note: moving AI out of the old bay, vent and small rooms leaves those zones without a guard.
 
+## Fix batch 2 (OhMyGame chat `e5e3636f`) — checked Dec 24, 2026
+
+- F. Compact raid HUD: bag is a 5-column grid + one heavy row, Raid board above it; the
+  panel fits 1024 × 659 with no scroll (scroll height = client height = 659).
+- G. Minimap: 170 × 170 px canvas top-left of the 3D view; walls, exits, reactor, old mecha,
+  active AI and player arrow; Raid board shows nearest small exit distance and old mecha
+  distance.
+- I. Camp card fits 1024 × 659 with no scroll (560 px); two columns for Stash/Garage and
+  crawler crew; player text now says "Guards · active: N".
+- `npx tsc --noEmit` and `npm run build` pass.
+- Seen in screenshots: new HUD and camp card.
+
 ## Passed checks
 
 - Loot: 1 s hold; foot bag takes small items only; mecha bag takes heavy/fuel only.

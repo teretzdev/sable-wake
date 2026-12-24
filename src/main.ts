@@ -134,12 +134,14 @@ import {
   type CampState,
 } from './game/camp';
 import { renderCamp, type CampCrewMember, type CampViewModel } from './ui/camp';
+import { drawMinimap } from './ui/minimap';
 import { SAVE_VERSION, parseSave, saveToText } from './game/save';
 import { LawUnit, moveGuard } from './scene/guards';
 import {
   LOOT_META,
   RAID_EXITS,
   RAID_GOALS,
+  RAID_OLD_MECHA,
   RAID_PROPS,
   RAID_SPAWNS_FOOT,
   RAID_SPAWNS_MECHA,
@@ -180,6 +182,7 @@ function el<T extends HTMLElement>(sel: string): T {
 }
 
 const sceneEl = el<HTMLDivElement>('#scene');
+const minimapEl = el<HTMLCanvasElement>('#minimap');
 const zoneName = el<HTMLDivElement>('#zoneName');
 const zoneSub = el<HTMLDivElement>('#zoneSub');
 const zoneBanner = el<HTMLDivElement>('#zoneBanner');
@@ -2903,7 +2906,7 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
       ? 'Raid start: in a mecha at the south spawn. Heavy exit opens at 2:00, closes with the storm at 4:00. Mechas are loud.'
       : 'Raid start: on foot at the north spawn. Small exits are open from the start. The old mecha starts in 30 s, then boards in 2 s. On foot is quiet.',
   );
-  addLog(`Goal: ${goal.name}. Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. Hold E for actions. Noise circles pull the 24 AI (12 active at once); small AI follow vents, big AI wait at tunnel mouths.`);
+  addLog(`Goal: ${goal.name}. Raid clock ${Math.round(RAID_PROPS.raidSecondsFirstTest / 60)} min. Hold E for actions. Guards patrol the depot and react to noise.`);
   refreshHud();
 }
 
@@ -3118,24 +3121,25 @@ function refreshRaidHud(): void {
   const rs = state.raid!;
   if (!rs) return;
   bagCount.textContent = `${rs.small.length} / ${RAID_PROPS.bagSmallOnFoot} small · ${rs.heavy.length} / ${RAID_PROPS.bagHeavyInMecha} heavy`;
-  const slots: string[] = [];
+  const smallSlots: string[] = [];
   for (let i = 0; i < RAID_PROPS.bagSmallOnFoot; i++) {
     const k = rs.small[i];
-    slots.push(
+    smallSlots.push(
       k
-        ? `<div class="slot"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">small</span></div>`
+        ? `<div class="slot" title="${LOOT_META[k].name}"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">small</span></div>`
         : `<div class="slot empty">${i === 0 ? 'small' : '—'}</div>`,
     );
   }
+  const heavySlots: string[] = [];
   for (let i = 0; i < RAID_PROPS.bagHeavyInMecha; i++) {
     const k = rs.heavy[i];
-    slots.push(
+    heavySlots.push(
       k
-        ? `<div class="slot"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">heavy</span></div>`
+        ? `<div class="slot" title="${LOOT_META[k].name}"><span class="slot-name">${LOOT_META[k].name}</span><span class="slot-kind">heavy</span></div>`
         : `<div class="slot empty">${i === 0 ? 'heavy' : '—'}</div>`,
     );
   }
-  bagEl.innerHTML = slots.join('');
+  bagEl.innerHTML = `<div class="bag-row bag-small">${smallSlots.join('')}</div><div class="bag-row bag-heavy">${heavySlots.join('')}</div>`;
   logEl.innerHTML = state.log
     .slice(-7)
     .reverse()
@@ -3174,9 +3178,9 @@ function tickRaidHud(prompt: Prompt | null): void {
     }</div></div>`,
   );
   rows.push(
-    `<div class="gate-row"><div><strong>Enemy AI</strong> · ${activeAi} / ${RAID_PROPS.enemyAi} active</div><div class="gate-state">${
+    `<div class="gate-row"><div><strong>Guards</strong> · active: ${activeAi}</div><div class="gate-state">${
       rs.noises.length > 0 ? `${rs.noises.length} noise circle${rs.noises.length === 1 ? '' : 's'}` : 'quiet'
-    } · small AI use vents · big AI wait at mouths</div></div>`,
+    }</div></div>`,
   );
   for (const e of RAID_EXITS) {
     if (e.kind === 'small') {
@@ -3208,6 +3212,16 @@ function tickRaidHud(prompt: Prompt | null): void {
       );
     }
   }
+  const nearestSmall = RAID_EXITS.filter((e) => e.kind === 'small')
+    .map((e) => ({ exit: e, dist: Math.hypot(player.x - e.x, player.z - e.z) }))
+    .sort((a, b) => a.dist - b.dist)[0];
+  const oldPos = rs.parked?.kind === 'old' ? rs.parked : RAID_OLD_MECHA;
+  const oldDistance = rs.oldMecha.boarded ? 0 : Math.hypot(player.x - oldPos.x, player.z - oldPos.z);
+  if (nearestSmall) {
+    rows.push(
+      `<div class="gate-row"><div><strong>Nearest small exit</strong> · ${nearestSmall.exit.name} ${Math.round(nearestSmall.dist)} m</div><div class="gate-state">Old mecha ${Math.round(oldDistance)} m</div></div>`,
+    );
+  }
   const oldStatus = rs.oldMecha.started
     ? rs.oldMecha.boarded
       ? 'riding it'
@@ -3220,6 +3234,7 @@ function tickRaidHud(prompt: Prompt | null): void {
   );
   gatesEl.innerHTML = rows.join('');
   renderPrompt(prompt);
+  drawMinimap(minimapEl, { rs, x: player.x, z: player.z, facing: player.facing });
 }
 
 // ----- Input -----
