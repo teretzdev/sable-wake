@@ -1,7 +1,10 @@
-// Greybox depot map view for the first raid slice (planning/27-raid-slice-handoff.md).
-// Shapes and flat colours only. All data comes from ../data/raid; state from ../game/raid.
+// Raid depot map view for the first raid slice (planning/27-raid-slice-handoff.md).
+// Phase 1 material: Blender kit GLB from public/models/raid/raid-kit.glb (scripts/blender/raid_kit.py,
+// built with OhMyGame: `omg blender script` + `omg blender export`). If the GLB cannot load,
+// the scene falls back to the original box greybox. Data from ../data/raid; state from ../game/raid.
 
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
   LOOT_META,
   RAID_COVER,
@@ -29,7 +32,11 @@ export interface RaidView {
 export interface RaidScene {
   group: THREE.Group;
   update(timeSec: number, dt: number, view: RaidView): void;
+  /** True once the Blender kit is in the scene (false while loading or on fallback). */
+  kitReady(): boolean;
 }
+
+const KIT_URL = `${import.meta.env.BASE_URL}models/raid/raid-kit.glb`;
 
 const COLOURS = {
   ground: '#2b2d30',
@@ -97,16 +104,100 @@ function cyl(
   return mesh;
 }
 
-// Blocky mecha: body + 2 legs + 2 arms + head. Returns the group with leg/arm pivots for a simple walk swing.
-interface MechaRig {
-  group: THREE.Group;
-  legL: THREE.Group;
-  legR: THREE.Group;
-  armL: THREE.Group;
-  armR: THREE.Group;
+// ----- Blender kit -----
+
+interface RaidKit {
+  templates: Map<string, THREE.Object3D>;
+  mats: Record<string, THREE.MeshStandardMaterial>;
 }
 
-function buildMecha(bodyMat: THREE.Material, trimMat: THREE.Material, lightMat: THREE.Material): MechaRig {
+const KIT_ROOTS = [
+  'kit_crates',
+  'kit_tank',
+  'kit_pipe',
+  'kit_brokenwall',
+  'kit_tower',
+  'kit_catwalk',
+  'kit_ramp',
+  'kit_vent',
+  'kit_gate_pillar_x',
+  'kit_gate_pillar_z',
+  'kit_gate_bar',
+  'kit_reactor',
+  'kit_exit_small',
+  'kit_exit_heavy',
+  'kit_loot_common',
+  'kit_loot_rare',
+  'kit_loot_heavy',
+  'kit_loot_fuel',
+  'kit_foot',
+  'mecha',
+];
+
+function collectKit(root: THREE.Object3D): RaidKit {
+  const templates = new Map<string, THREE.Object3D>();
+  for (const name of KIT_ROOTS) {
+    const t = root.getObjectByName(name);
+    if (t) templates.set(name, t);
+  }
+  const mats: Record<string, THREE.MeshStandardMaterial> = {};
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh) {
+      const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of list) {
+        const mm = m as THREE.MeshStandardMaterial;
+        if (mm && mm.name && !mats[mm.name]) mats[mm.name] = mm;
+      }
+    }
+  });
+  return { templates, mats };
+}
+
+// Clone a template and swap materials by Blender material name.
+function inst(kit: RaidKit, name: string, overrides: Record<string, THREE.Material> = {}): THREE.Object3D {
+  const tpl = kit.templates.get(name);
+  if (!tpl) return new THREE.Group();
+  const o = tpl.clone(true);
+  o.traverse((c) => {
+    const mesh = c as THREE.Mesh;
+    if (mesh.isMesh) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const mapped = list.map((m) => {
+        const nm = m?.name ?? '';
+        return (nm && overrides[nm]) || (nm && kit.mats[nm]) || m;
+      });
+      mesh.material = Array.isArray(mesh.material) ? mapped : mapped[0];
+    }
+  });
+  return o;
+}
+
+const KIT_SCALE: Record<CoverKind, [number, number, number]> = {
+  // [base width, base height, base depth] of the Blender template, matched to data w/d/h.
+  crates: [3.0, 3.0, 3.0],
+  tank: [5.0, 2.7, 2.0],
+  pipe: [7.0, 1.3, 1.3],
+  brokenwall: [4.2, 1.9, 0.8],
+  tower: [4.8, 8.6, 4.8],
+  catwalk: [7.0, 4.0, 2.2],
+  ramp: [3.5, 1.6, 2.2],
+  dummy: [1.0, 1.0, 1.0],
+};
+
+// ----- Blocky mecha fallback -----
+
+interface MechaRig {
+  group: THREE.Object3D;
+  legL: THREE.Object3D;
+  legR: THREE.Object3D;
+  armL: THREE.Object3D;
+  armR: THREE.Object3D;
+}
+
+function buildMechaBoxes(bodyMat: THREE.Material, trimMat: THREE.Material, lightMat: THREE.Material): MechaRig {
   const group = new THREE.Group();
   const legL = new THREE.Group();
   const legR = new THREE.Group();
@@ -130,7 +221,30 @@ function buildMecha(bodyMat: THREE.Material, trimMat: THREE.Material, lightMat: 
   return { group, legL, legR, armL, armR };
 }
 
-function buildFootAvatar(): THREE.Group {
+function buildMechaRig(
+  kit: RaidKit | null,
+  bodyMat: THREE.Material,
+  trimMat: THREE.Material,
+  lightMat: THREE.Material,
+): MechaRig {
+  if (!kit || !kit.templates.has('mecha')) return buildMechaBoxes(bodyMat, trimMat, lightMat);
+  const group = inst(kit, 'mecha', {
+    mecha_body: bodyMat,
+    mecha_trim: trimMat,
+    mecha_dark: trimMat,
+    mecha_light: lightMat,
+  });
+  const legL = group.getObjectByName('legL') ?? new THREE.Group();
+  const legR = group.getObjectByName('legR') ?? new THREE.Group();
+  const armL = group.getObjectByName('armL') ?? new THREE.Group();
+  const armR = group.getObjectByName('armR') ?? new THREE.Group();
+  return { group, legL, legR, armL, armR };
+}
+
+function buildFootAvatar(kit: RaidKit | null, lightMat: THREE.Material): THREE.Object3D {
+  if (kit && kit.templates.has('kit_foot')) {
+    return inst(kit, 'kit_foot', { mecha_light: lightMat });
+  }
   const group = new THREE.Group();
   const body = std(COLOURS.foot, { roughness: 0.5, emissive: '#1b4f9e', emissiveIntensity: 0.5 });
   const dark = std('#22324a', { roughness: 0.7 });
@@ -146,7 +260,7 @@ function buildFootAvatar(): THREE.Group {
   return group;
 }
 
-function buildCover(kind: CoverKind, material: Record<string, THREE.Material>, dummyMecha: () => MechaRig): THREE.Group {
+function buildCoverFallback(kind: CoverKind, material: Record<string, THREE.Material>, dummyMecha: () => MechaRig): THREE.Group {
   const g = new THREE.Group();
   switch (kind) {
     case 'crates': {
@@ -199,7 +313,6 @@ function buildCover(kind: CoverKind, material: Record<string, THREE.Material>, d
     }
     case 'dummy': {
       const rig = dummyMecha();
-      rig.group.rotation.y = 0;
       g.add(rig.group);
       break;
     }
@@ -229,8 +342,11 @@ function buildCover(kind: CoverKind, material: Record<string, THREE.Material>, d
   return g;
 }
 
+// ----- Build -----
+
 export function buildRaid(): RaidScene {
   const group = new THREE.Group();
+
   const mat = {
     ground: std(COLOURS.ground, { roughness: 0.95 }),
     road: std(COLOURS.road, { roughness: 0.95 }),
@@ -254,6 +370,7 @@ export function buildRaid(): RaidScene {
     avatarTrim: std('#2a5aa8', { roughness: 0.55, metalness: 0.25 }),
     chestLight: std('#9fd8ff', { emissive: '#4fa8ff', emissiveIntensity: 1.2, roughness: 0.3 }),
     warmLight: std('#ffd27a', { emissive: '#ff9a3a', emissiveIntensity: 0.8, roughness: 0.3 }),
+    footLight: std('#9fd8ff', { emissive: '#4fa8ff', emissiveIntensity: 1.2, roughness: 0.3 }),
   };
 
   // Lights: warm grey ash look, low sun with shadows, hemisphere fill.
@@ -285,253 +402,340 @@ export function buildRaid(): RaidScene {
   road.receiveShadow = true;
   group.add(road);
 
-  // Walls
-  for (const w of RAID_WALLS) {
-    const m = w.tone === 'room' ? mat.room : mat.depot;
-    if (w.z1 === w.z2) {
-      const len = Math.abs(w.x2 - w.x1);
-      box(group, len, w.h, w.tone === 'room' ? 0.4 : 0.8, m, (w.x1 + w.x2) / 2, w.h / 2, w.z1);
-    } else {
-      const len = Math.abs(w.z2 - w.z1);
-      box(group, w.tone === 'room' ? 0.4 : 0.8, w.h, len, m, w.x1, w.h / 2, (w.z1 + w.z2) / 2);
+  let updateFn: RaidScene['update'] = () => undefined;
+  let kitInScene = false;
+
+  // Everything that uses the kit (or the box fallback) is built once the GLB has loaded.
+  function buildWorld(kit: RaidKit | null): void {
+    const wallDepot = kit?.mats.wall_depot ?? mat.depot;
+    const wallRoom = kit?.mats.wall_room ?? mat.room;
+    const gateMetal = kit?.mats.gate_metal ?? mat.gate;
+    const ventMetal = kit?.mats.vent_metal ?? mat.vent;
+
+    // Walls
+    for (const w of RAID_WALLS) {
+      const m = w.tone === 'room' ? wallRoom : wallDepot;
+      if (w.z1 === w.z2) {
+        const len = Math.abs(w.x2 - w.x1);
+        box(group, len, w.h, w.tone === 'room' ? 0.4 : 0.8, m, (w.x1 + w.x2) / 2, w.h / 2, w.z1);
+      } else {
+        const len = Math.abs(w.z2 - w.z1);
+        box(group, w.tone === 'room' ? 0.4 : 0.8, w.h, len, m, w.x1, w.h / 2, (w.z1 + w.z2) / 2);
+      }
     }
-  }
 
-  // Wide gates: 2 pillars + top bar
-  for (const g of RAID_GATES) {
-    const half = g.width / 2 + 0.4;
-    if (g.along === 'x') {
-      box(group, 0.8, 5, 1.2, mat.gate, g.x - half, 2.5, g.z);
-      box(group, 0.8, 5, 1.2, mat.gate, g.x + half, 2.5, g.z);
-      box(group, g.width + 1.6, 0.6, 1.0, mat.gate, g.x, 4.7, g.z);
-    } else {
-      box(group, 1.2, 5, 0.8, mat.gate, g.x, 2.5, g.z - half);
-      box(group, 1.2, 5, 0.8, mat.gate, g.x, 2.5, g.z + half);
-      box(group, 1.0, 0.6, g.width + 1.6, mat.gate, g.x, 4.7, g.z);
+    // Wide gates: 2 pillars + top bar
+    for (const g of RAID_GATES) {
+      const half = g.width / 2 + 0.4;
+      if (kit) {
+        if (g.along === 'x') {
+          for (const sx of [-half, half]) {
+            const p = inst(kit, 'kit_gate_pillar_x');
+            p.position.set(g.x + sx, 0, g.z);
+            group.add(p);
+          }
+          const bar = inst(kit, 'kit_gate_bar');
+          bar.position.set(g.x, 4.7, g.z);
+          bar.scale.set(g.width + 1.6, 0.6, 1.0);
+          group.add(bar);
+        } else {
+          for (const sz of [-half, half]) {
+            const p = inst(kit, 'kit_gate_pillar_z');
+            p.position.set(g.x, 0, g.z + sz);
+            group.add(p);
+          }
+          const bar = inst(kit, 'kit_gate_bar');
+          bar.position.set(g.x, 4.7, g.z);
+          bar.scale.set(1.0, 0.6, g.width + 1.6);
+          group.add(bar);
+        }
+      } else if (g.along === 'x') {
+        box(group, 0.8, 5, 1.2, gateMetal, g.x - half, 2.5, g.z);
+        box(group, 0.8, 5, 1.2, gateMetal, g.x + half, 2.5, g.z);
+        box(group, g.width + 1.6, 0.6, 1.0, gateMetal, g.x, 4.7, g.z);
+      } else {
+        box(group, 1.2, 5, 0.8, gateMetal, g.x, 2.5, g.z - half);
+        box(group, 1.2, 5, 0.8, gateMetal, g.x, 2.5, g.z + half);
+        box(group, 1.0, 0.6, g.width + 1.6, gateMetal, g.x, 4.7, g.z);
+      }
     }
-  }
 
-  // Small doors (foot only): brown frame over the gap, posts at the edges
-  for (const d of RAID_DOORS) {
-    if (d.along === 'z') {
-      box(group, 0.5, 0.9, d.width, mat.room, d.x, 2.75, d.z);
-      box(group, 0.24, 2.3, 0.2, mat.room, d.x, 1.15, d.z - d.width / 2 - 0.1);
-      box(group, 0.24, 2.3, 0.2, mat.room, d.x, 1.15, d.z + d.width / 2 + 0.1);
-    } else {
-      box(group, d.width, 0.9, 0.5, mat.room, d.x, 2.75, d.z);
-      box(group, 0.2, 2.3, 0.24, mat.room, d.x - d.width / 2 - 0.1, 1.15, d.z);
-      box(group, 0.2, 2.3, 0.24, mat.room, d.x + d.width / 2 + 0.1, 1.15, d.z);
+    // Small doors (foot only): brown frame over the gap, posts at the edges
+    for (const d of RAID_DOORS) {
+      if (d.along === 'z') {
+        box(group, 0.5, 0.9, d.width, wallRoom, d.x, 2.75, d.z);
+        box(group, 0.24, 2.3, 0.2, mat.room, d.x, 1.15, d.z - d.width / 2 - 0.1);
+        box(group, 0.24, 2.3, 0.2, mat.room, d.x, 1.15, d.z + d.width / 2 + 0.1);
+      } else {
+        box(group, d.width, 0.9, 0.5, wallRoom, d.x, 2.75, d.z);
+        box(group, 0.2, 2.3, 0.24, mat.room, d.x - d.width / 2 - 0.1, 1.15, d.z);
+        box(group, 0.2, 2.3, 0.24, mat.room, d.x + d.width / 2 + 0.1, 1.15, d.z);
+      }
     }
-  }
 
-  // Vents: two side cubes + top cube
-  for (const v of RAID_VENTS) {
-    const len = v.z2 - v.z1;
-    const zc = (v.z1 + v.z2) / 2;
-    box(group, 0.3, 2.2, len, mat.vent, v.x - 1.05, 1.1, zc);
-    box(group, 0.3, 2.2, len, mat.vent, v.x + 1.05, 1.1, zc);
-    box(group, 2.4, 0.3, len, mat.vent, v.x, 2.35, zc);
-  }
-
-  // Reactor core (white glow)
-  const reactor = new THREE.Group();
-  reactor.position.set(RAID_REACTOR.x, 0, RAID_REACTOR.z);
-  cyl(reactor, 1.7, 1.9, 0.35, mat.depot, 0, 0.17, 0, 20);
-  const coreMat = std('#eef8ff', { emissive: '#cfe9ff', emissiveIntensity: 1.4, roughness: 0.25 });
-  cyl(reactor, 1.15, 1.3, 3.2, coreMat, 0, 1.9, 0, 20);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(1.15, 20, 12), coreMat);
-  cap.position.y = 3.5;
-  reactor.add(cap);
-  group.add(reactor);
-
-  // Cover and props
-  const dummyMecha = (): MechaRig => buildMecha(mat.dummy, mat.dummyTrim, mat.warmLight);
-  for (const c of RAID_COVER) {
-    const g = buildCover(c.kind, mat, dummyMecha);
-    g.position.set(c.x, 0, c.z);
-    g.rotation.y = c.rot;
-    group.add(g);
-  }
-
-  // Exits: pad + frame (small) or crane (heavy); colours follow the exit state in update.
-  interface ExitVisual {
-    id: string;
-    kind: 'small' | 'heavy';
-    frameMat: THREE.MeshStandardMaterial;
-    beam: THREE.Mesh;
-    beamMat: THREE.MeshBasicMaterial;
-  }
-  const exits: ExitVisual[] = [];
-  for (const e of RAID_EXITS) {
-    const eg = new THREE.Group();
-    eg.position.set(e.x, 0, e.z);
-    const frameMat = std(COLOURS.exitDim, { emissive: COLOURS.exitDim, emissiveIntensity: 0.25, roughness: 0.5 });
-    if (e.kind === 'small') {
-      box(eg, 3.4, 0.25, 3.4, mat.road, 0, 0.12, 0);
-      box(eg, 0.35, 3.2, 0.35, frameMat, -1.3, 1.6, 0);
-      box(eg, 0.35, 3.2, 0.35, frameMat, 1.3, 1.6, 0);
-      box(eg, 3.0, 0.35, 0.35, frameMat, 0, 3.3, 0);
-    } else {
-      box(eg, 9, 0.3, 6, mat.road, 0, 0.15, 0);
-      box(eg, 0.7, 8, 0.7, mat.gate, -3.6, 4, 0);
-      box(eg, 0.7, 8, 0.7, mat.gate, 3.6, 4, 0);
-      box(eg, 8.2, 0.7, 0.7, frameMat, 0, 8.2, 0);
-      box(eg, 0.5, 2.0, 0.5, frameMat, 0, 6.8, 0);
+    // Vents: Blender vent tunnel template scaled to length, else two side cubes + top cube
+    for (const v of RAID_VENTS) {
+      const len = v.z2 - v.z1;
+      const zc = (v.z1 + v.z2) / 2;
+      if (kit) {
+        const vent = inst(kit, 'kit_vent');
+        vent.position.set(v.x, 0, zc);
+        vent.scale.set(1, 1, len / 16);
+        group.add(vent);
+      } else {
+        box(group, 0.3, 2.2, len, ventMetal, v.x - 1.05, 1.1, zc);
+        box(group, 0.3, 2.2, len, ventMetal, v.x + 1.05, 1.1, zc);
+        box(group, 2.4, 0.3, len, ventMetal, v.x, 2.35, zc);
+      }
     }
-    const beamMat = new THREE.MeshBasicMaterial({
-      color: e.kind === 'small' ? '#4dff9a' : '#ffb347',
-      transparent: true,
-      opacity: 0.4,
-      depthWrite: false,
-      side: THREE.DoubleSide,
+
+    // Reactor core (white glow)
+    const reactor = new THREE.Group();
+    reactor.position.set(RAID_REACTOR.x, 0, RAID_REACTOR.z);
+    let coreMat: THREE.MeshStandardMaterial = std('#eef8ff', { emissive: '#cfe9ff', emissiveIntensity: 1.4, roughness: 0.25 });
+    if (kit) {
+      reactor.add(inst(kit, 'kit_reactor'));
+      coreMat = kit.mats.reactor_core ?? coreMat;
+    } else {
+      cyl(reactor, 1.7, 1.9, 0.35, mat.depot, 0, 0.17, 0, 20);
+      cyl(reactor, 1.15, 1.3, 3.2, coreMat, 0, 1.9, 0, 20);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(1.15, 20, 12), coreMat);
+      cap.position.y = 3.5;
+      reactor.add(cap);
+    }
+    group.add(reactor);
+
+    // Cover and props
+    const dummyMecha = (): MechaRig => buildMechaRig(kit, mat.dummy, mat.dummyTrim, mat.warmLight);
+    for (const c of RAID_COVER) {
+      let g: THREE.Object3D;
+      const base = KIT_SCALE[c.kind];
+      if (kit && c.kind !== 'dummy' && kit.templates.has(`kit_${c.kind}`)) {
+        g = inst(kit, `kit_${c.kind}`);
+        if (c.kind === 'tower') {
+          g.scale.set(c.w / base[0], c.h / base[1], c.d / base[2]);
+        } else {
+          g.scale.set(c.w / base[0], Math.max(0.2, c.h) / base[1], c.d / base[2]);
+        }
+      } else {
+        g = buildCoverFallback(c.kind, mat, dummyMecha);
+      }
+      g.position.set(c.x, 0, c.z);
+      g.rotation.y = c.rot;
+      group.add(g);
+    }
+
+    // Exits: pad + frame (small) or crane (heavy); colours follow the exit state in update.
+    interface ExitVisual {
+      id: string;
+      kind: 'small' | 'heavy';
+      frameMat: THREE.MeshStandardMaterial;
+      beam: THREE.Mesh;
+      beamMat: THREE.MeshBasicMaterial;
+    }
+    const exits: ExitVisual[] = [];
+    for (const e of RAID_EXITS) {
+      const eg = new THREE.Group();
+      eg.position.set(e.x, 0, e.z);
+      const frameMat = std(COLOURS.exitDim, { emissive: COLOURS.exitDim, emissiveIntensity: 0.25, roughness: 0.5 });
+      if (kit) {
+        const model = inst(kit, e.kind === 'small' ? 'kit_exit_small' : 'kit_exit_heavy', { exit_frame: frameMat });
+        eg.add(model);
+      } else if (e.kind === 'small') {
+        box(eg, 3.4, 0.25, 3.4, mat.road, 0, 0.12, 0);
+        box(eg, 0.35, 3.2, 0.35, frameMat, -1.3, 1.6, 0);
+        box(eg, 0.35, 3.2, 0.35, frameMat, 1.3, 1.6, 0);
+        box(eg, 3.0, 0.35, 0.35, frameMat, 0, 3.3, 0);
+      } else {
+        box(eg, 9, 0.3, 6, mat.road, 0, 0.15, 0);
+        box(eg, 0.7, 8, 0.7, mat.gate, -3.6, 4, 0);
+        box(eg, 0.7, 8, 0.7, mat.gate, 3.6, 4, 0);
+        box(eg, 8.2, 0.7, 0.7, frameMat, 0, 8.2, 0);
+        box(eg, 0.5, 2.0, 0.5, frameMat, 0, 6.8, 0);
+      }
+      const beamMat = new THREE.MeshBasicMaterial({
+        color: e.kind === 'small' ? '#4dff9a' : '#ffb347',
+        transparent: true,
+        opacity: 0.4,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 26, 12, 1, true), beamMat);
+      beam.position.set(e.x, 13, e.z);
+      beam.visible = false;
+      group.add(eg, beam);
+      exits.push({ id: e.id, kind: e.kind, frameMat, beam, beamMat });
+    }
+
+    // Loot boxes
+    interface LootVisual {
+      id: string;
+      mesh: THREE.Object3D;
+      baseY: number;
+      phase: number;
+    }
+    const lootMats: Record<string, THREE.MeshStandardMaterial> = {
+      common: std(LOOT_META.common.colour, { emissive: '#6b5a10', emissiveIntensity: 0.45, roughness: 0.55 }),
+      rare: std(LOOT_META.rare.colour, { emissive: '#7a3d0a', emissiveIntensity: 0.6, roughness: 0.5 }),
+      heavy: std(LOOT_META.heavy.colour, { emissive: '#5a2008', emissiveIntensity: 0.45, roughness: 0.55 }),
+      fuel: std(LOOT_META.fuel.colour, { emissive: '#ffffff', emissiveIntensity: 1.5, roughness: 0.25 }),
+    };
+    const lootGeos: Record<string, THREE.BufferGeometry> = {
+      common: new THREE.BoxGeometry(0.55, 0.55, 0.55),
+      rare: new THREE.BoxGeometry(0.62, 0.62, 0.62),
+      heavy: new THREE.BoxGeometry(0.95, 0.95, 0.95),
+      fuel: new THREE.CylinderGeometry(0.34, 0.34, 0.9, 14),
+    };
+    const lootVisuals: LootVisual[] = RAID_LOOT.map((l, i) => {
+      let mesh: THREE.Object3D;
+      if (kit) {
+        mesh = inst(kit, `kit_loot_${l.kind}`, {
+          [`loot_${l.kind}`]: lootMats[l.kind],
+          loot_dark: kit.mats.loot_dark ?? lootMats.heavy,
+        });
+      } else {
+        const m = new THREE.Mesh(lootGeos[l.kind], lootMats[l.kind]);
+        m.castShadow = true;
+        mesh = m;
+      }
+      const baseY = l.kind === 'fuel' ? 0.75 : l.kind === 'heavy' ? 0.75 : 0.65;
+      mesh.position.set(l.x, baseY, l.z);
+      group.add(mesh);
+      return { id: l.id, mesh, baseY, phase: i * 1.7 };
     });
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 26, 12, 1, true), beamMat);
-    beam.position.set(e.x, 13, e.z);
-    beam.visible = false;
-    const exiting = new THREE.Group();
-    exiting.add(eg);
-    group.add(exiting, beam);
-    exits.push({ id: e.id, kind: e.kind, frameMat, beam, beamMat });
-  }
 
-  // Loot boxes
-  interface LootVisual {
-    id: string;
-    mesh: THREE.Mesh;
-    baseY: number;
-    phase: number;
-  }
-  const lootMats: Record<string, THREE.MeshStandardMaterial> = {
-    common: std(LOOT_META.common.colour, { emissive: '#6b5a10', emissiveIntensity: 0.45, roughness: 0.55 }),
-    rare: std(LOOT_META.rare.colour, { emissive: '#7a3d0a', emissiveIntensity: 0.6, roughness: 0.5 }),
-    heavy: std(LOOT_META.heavy.colour, { emissive: '#5a2008', emissiveIntensity: 0.45, roughness: 0.55 }),
-    fuel: std(LOOT_META.fuel.colour, { emissive: '#ffffff', emissiveIntensity: 1.5, roughness: 0.25 }),
-  };
-  const lootGeos: Record<string, THREE.BufferGeometry> = {
-    common: new THREE.BoxGeometry(0.55, 0.55, 0.55),
-    rare: new THREE.BoxGeometry(0.62, 0.62, 0.62),
-    heavy: new THREE.BoxGeometry(0.95, 0.95, 0.95),
-    fuel: new THREE.CylinderGeometry(0.34, 0.34, 0.9, 14),
-  };
-  const lootVisuals: LootVisual[] = RAID_LOOT.map((l, i) => {
-    const mesh = new THREE.Mesh(lootGeos[l.kind], lootMats[l.kind]);
-    const baseY = l.kind === 'fuel' ? 0.75 : l.kind === 'heavy' ? 0.75 : 0.65;
-    mesh.position.set(l.x, baseY, l.z);
-    mesh.castShadow = true;
-    group.add(mesh);
-    return { id: l.id, mesh, baseY, phase: i * 1.7 };
-  });
-
-  // Old mecha (at its bay spot until boarded; at the parked spot after leaving it)
-  const oldRig = buildMecha(mat.oldMecha, mat.oldTrim, mat.warmLight);
-  const alarmMat = std('#ff5522', { emissive: '#ff3a10', emissiveIntensity: 0.08, roughness: 0.4 });
-  const alarm = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 10), alarmMat);
-  alarm.position.set(0, 3.72, 0.05);
-  oldRig.group.add(alarm);
-  const alarmLight = new THREE.PointLight(0xff5a22, 0, 26, 1.6);
-  alarmLight.position.set(0, 4.2, 0);
-  oldRig.group.add(alarmLight);
-  group.add(oldRig.group);
-
-  // Parked brought mecha
-  const broughtRig = buildMecha(mat.brought, mat.broughtTrim, mat.chestLight);
-  broughtRig.group.visible = false;
-  group.add(broughtRig.group);
-
-  // Avatar: blue mecha + blue foot capsule (replaces Doctor Marrow in a raid)
-  const avatarRig = buildMecha(mat.avatar, mat.avatarTrim, mat.chestLight);
-  avatarRig.group.visible = false;
-  group.add(avatarRig.group);
-  const footAvatar = buildFootAvatar();
-  footAvatar.visible = false;
-  group.add(footAvatar);
-
-  let walk = 0;
-
-  function update(timeSec: number, dt: number, view: RaidView): void {
-    const rs = view.rs;
-    const active = rs.phase === 'active';
-
-    // Avatar
-    const showFoot = active && rs.mode === 'foot' && !view.firstPerson;
-    const showMecha = active && rs.mode === 'mecha' && !view.firstPerson;
-    footAvatar.visible = showFoot;
-    avatarRig.group.visible = showMecha;
-    if (showFoot) {
-      footAvatar.position.set(view.x, 0, view.z);
-      footAvatar.rotation.y = view.facing;
-    }
-    if (showMecha) {
-      avatarRig.group.position.set(view.x, 0, view.z);
-      avatarRig.group.rotation.y = view.facing;
-    }
-    if (view.moving) walk += dt * 6;
-    const swing = view.moving ? Math.sin(walk) * 0.4 : 0;
-    for (const rig of [avatarRig, oldRig, broughtRig]) {
-      rig.legL.rotation.x = swing;
-      rig.legR.rotation.x = -swing;
-      rig.armL.rotation.x = -swing * 0.6;
-      rig.armR.rotation.x = swing * 0.6;
-    }
-
-    // Old mecha position and bay alarm
-    const oldParked = rs.parked?.kind === 'old' ? rs.parked : null;
-    const oldOnMap = !rs.oldMecha.boarded || (rs.oldMecha.boarded && rs.parked?.kind === 'old');
-    oldRig.group.visible = !!oldOnMap && (oldParked !== null || !rs.oldMecha.boarded);
-    if (oldParked) {
-      oldRig.group.position.set(oldParked.x, 0, oldParked.z);
-      oldRig.group.rotation.y = oldParked.rot;
-    } else {
-      oldRig.group.position.set(RAID_OLD_MECHA.x, 0, RAID_OLD_MECHA.z);
-      oldRig.group.rotation.y = RAID_OLD_MECHA.rot;
-    }
-    const alarmOn = rs.oldMecha.started && !rs.oldMecha.boarded;
-    const blink = alarmOn ? 0.55 + 0.45 * Math.sin(timeSec * 9) : 0;
-    alarmMat.emissiveIntensity = alarmOn ? 0.4 + blink * 1.6 : 0.08;
-    alarmLight.intensity = alarmOn ? 8 + blink * 26 : 0;
+    // Old mecha (at its bay spot until boarded; at the parked spot after leaving it)
+    const oldRig = buildMechaRig(kit, mat.oldMecha, mat.oldTrim, mat.warmLight);
+    const alarmMat = std('#ff5522', { emissive: '#ff3a10', emissiveIntensity: 0.08, roughness: 0.4 });
+    const alarm = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 10), alarmMat);
+    alarm.position.set(0, 3.92, 0.05);
+    oldRig.group.add(alarm);
+    const alarmLight = new THREE.PointLight(0xff5a22, 0, 26, 1.6);
+    alarmLight.position.set(0, 4.4, 0);
+    oldRig.group.add(alarmLight);
+    group.add(oldRig.group);
 
     // Parked brought mecha
-    broughtRig.group.visible = !!rs.parked && rs.parked.kind === 'brought';
-    if (rs.parked && rs.parked.kind === 'brought') {
-      broughtRig.group.position.set(rs.parked.x, 0, rs.parked.z);
-      broughtRig.group.rotation.y = rs.parked.rot;
-    }
+    const broughtRig = buildMechaRig(kit, mat.brought, mat.broughtTrim, mat.chestLight);
+    broughtRig.group.visible = false;
+    group.add(broughtRig.group);
 
-    // Loot bob, spin and hide when taken
-    for (const lv of lootVisuals) {
-      const on = !rs.taken[lv.id];
-      lv.mesh.visible = on;
-      if (!on) continue;
-      lv.mesh.position.y = lv.baseY + Math.sin(timeSec * 2.2 + lv.phase) * 0.09;
-      lv.mesh.rotation.y = timeSec * 0.8 + lv.phase;
-    }
+    // Avatar: blue mecha + blue foot trooper (replaces Doctor Marrow in a raid)
+    const avatarRig = buildMechaRig(kit, mat.avatar, mat.avatarTrim, mat.chestLight);
+    avatarRig.group.visible = false;
+    group.add(avatarRig.group);
+    const footAvatar = buildFootAvatar(kit, mat.footLight);
+    footAvatar.visible = false;
+    group.add(footAvatar);
 
-    // Reactor pulse
-    coreMat.emissiveIntensity = 1.25 + Math.sin(timeSec * 2.4) * 0.35;
+    let walk = 0;
 
-    // Exit colours and call beam
-    const hst = heavyExitState(rs);
-    for (const ev of exits) {
-      const calling = rs.call?.exitId === ev.id;
-      let colour = COLOURS.exitGreen;
-      let glow = 0.75;
-      if (ev.kind === 'heavy') {
-        if (hst === 'closed') {
-          colour = COLOURS.exitDim;
-          glow = 0.18;
-        } else if (hst === 'storm') {
-          colour = COLOURS.exitRed;
-          glow = 0.7;
-        }
+    updateFn = (timeSec: number, dt: number, view: RaidView): void => {
+      const rs = view.rs;
+      const active = rs.phase === 'active';
+
+      // Avatar
+      const showFoot = active && rs.mode === 'foot' && !view.firstPerson;
+      const showMecha = active && rs.mode === 'mecha' && !view.firstPerson;
+      footAvatar.visible = showFoot;
+      avatarRig.group.visible = showMecha;
+      if (showFoot) {
+        footAvatar.position.set(view.x, 0, view.z);
+        footAvatar.rotation.y = view.facing;
       }
-      if (calling) glow = 1.0 + 0.5 * Math.sin(timeSec * 5);
-      ev.frameMat.color.set(colour);
-      ev.frameMat.emissive.set(colour);
-      ev.frameMat.emissiveIntensity = glow;
-      ev.beam.visible = calling && active;
-      ev.beamMat.opacity = 0.32 + 0.14 * Math.sin(timeSec * 4);
-    }
+      if (showMecha) {
+        avatarRig.group.position.set(view.x, 0, view.z);
+        avatarRig.group.rotation.y = view.facing;
+      }
+      if (view.moving) walk += dt * 6;
+      const swing = view.moving ? Math.sin(walk) * 0.4 : 0;
+      for (const rig of [avatarRig, oldRig, broughtRig]) {
+        rig.legL.rotation.x = swing;
+        rig.legR.rotation.x = -swing;
+        rig.armL.rotation.x = -swing * 0.6;
+        rig.armR.rotation.x = swing * 0.6;
+      }
+
+      // Old mecha position and bay alarm
+      const oldParked = rs.parked?.kind === 'old' ? rs.parked : null;
+      const oldOnMap = !rs.oldMecha.boarded || (rs.oldMecha.boarded && rs.parked?.kind === 'old');
+      oldRig.group.visible = !!oldOnMap && (oldParked !== null || !rs.oldMecha.boarded);
+      if (oldParked) {
+        oldRig.group.position.set(oldParked.x, 0, oldParked.z);
+        oldRig.group.rotation.y = oldParked.rot;
+      } else {
+        oldRig.group.position.set(RAID_OLD_MECHA.x, 0, RAID_OLD_MECHA.z);
+        oldRig.group.rotation.y = RAID_OLD_MECHA.rot;
+      }
+      const alarmOn = rs.oldMecha.started && !rs.oldMecha.boarded;
+      const blink = alarmOn ? 0.55 + 0.45 * Math.sin(timeSec * 9) : 0;
+      alarmMat.emissiveIntensity = alarmOn ? 0.4 + blink * 1.6 : 0.08;
+      alarmLight.intensity = alarmOn ? 8 + blink * 26 : 0;
+
+      // Parked brought mecha
+      broughtRig.group.visible = !!rs.parked && rs.parked.kind === 'brought';
+      if (rs.parked && rs.parked.kind === 'brought') {
+        broughtRig.group.position.set(rs.parked.x, 0, rs.parked.z);
+        broughtRig.group.rotation.y = rs.parked.rot;
+      }
+
+      // Loot bob, spin and hide when taken
+      for (const lv of lootVisuals) {
+        const on = !rs.taken[lv.id];
+        lv.mesh.visible = on;
+        if (!on) continue;
+        lv.mesh.position.y = lv.baseY + Math.sin(timeSec * 2.2 + lv.phase) * 0.09;
+        lv.mesh.rotation.y = timeSec * 0.8 + lv.phase;
+      }
+
+      // Reactor pulse
+      coreMat.emissiveIntensity = 1.25 + Math.sin(timeSec * 2.4) * 0.35;
+
+      // Exit colours and call beam
+      const hst = heavyExitState(rs);
+      for (const ev of exits) {
+        const calling = rs.call?.exitId === ev.id;
+        let colour = COLOURS.exitGreen;
+        let glow = 0.75;
+        if (ev.kind === 'heavy') {
+          if (hst === 'closed') {
+            colour = COLOURS.exitDim;
+            glow = 0.18;
+          } else if (hst === 'storm') {
+            colour = COLOURS.exitRed;
+            glow = 0.7;
+          }
+        }
+        if (calling) glow = 1.0 + 0.5 * Math.sin(timeSec * 5);
+        ev.frameMat.color.set(colour);
+        ev.frameMat.emissive.set(colour);
+        ev.frameMat.emissiveIntensity = glow;
+        ev.beam.visible = calling && active;
+        ev.beamMat.opacity = 0.32 + 0.14 * Math.sin(timeSec * 4);
+      }
+    };
   }
 
-  return { group, update };
+  new GLTFLoader().load(
+    KIT_URL,
+    (gltf) => {
+      kitInScene = true;
+      buildWorld(collectKit(gltf.scene));
+    },
+    undefined,
+    (err) => {
+      console.warn('[raid] Blender kit did not load, using box greybox fallback.', err);
+      buildWorld(null);
+    },
+  );
+
+  return {
+    group,
+    update(timeSec: number, dt: number, view: RaidView): void {
+      updateFn(timeSec, dt, view);
+    },
+    kitReady(): boolean {
+      return kitInScene;
+    },
+  };
 }
