@@ -128,6 +128,7 @@ import {
   campCanStart,
   campCommitRaid,
   campCrewMax,
+  campNormalizeLoadout,
   createCampState,
   parseCampState,
   type CampState,
@@ -181,6 +182,7 @@ function el<T extends HTMLElement>(sel: string): T {
 const sceneEl = el<HTMLDivElement>('#scene');
 const zoneName = el<HTMLDivElement>('#zoneName');
 const zoneSub = el<HTMLDivElement>('#zoneSub');
+const zoneBanner = el<HTMLDivElement>('#zoneBanner');
 const bannerTitle = el<HTMLDivElement>('#bannerTitle');
 const bannerSub = el<HTMLDivElement>('#bannerSub');
 const clockTime = el<HTMLDivElement>('#clockTime');
@@ -1007,6 +1009,8 @@ function refreshHud(): void {
     refreshRaidHud();
     return;
   }
+  campBtn.classList.remove('hidden');
+  zoneBanner.classList.remove('catch-flash');
   const pal = PALETTES[state.zone];
   if (state.inHinge) {
     const roomTitle = state.room === 'hall' ? 'THE HINGE' : ROOM_NAMES[state.room].toUpperCase();
@@ -1788,6 +1792,7 @@ interface Prompt {
   progress?: number;
   tone?: 'ok' | 'warn';
   extra?: string;
+  flash?: boolean;
 }
 
 function computePrompt(): Prompt | null {
@@ -2024,11 +2029,13 @@ function tickHud(prompt: Prompt | null): void {
 function renderPrompt(prompt: Prompt | null): void {
   if (!prompt) {
     promptEl.classList.add('hidden');
+    promptEl.classList.remove('catch-flash');
     return;
   }
   promptEl.classList.remove('hidden');
   promptEl.classList.toggle('ok', prompt.tone === 'ok');
   promptEl.classList.toggle('warn', prompt.tone === 'warn');
+  promptEl.classList.toggle('catch-flash', !!prompt.flash);
   promptText.textContent = prompt.text;
   if (prompt.extra) {
     promptExtra.textContent = prompt.extra;
@@ -2646,13 +2653,17 @@ function loadCamp(): void {
     const file = parseSave(raw);
     if (!file) return;
     const loaded = parseCampState((file.state as { camp?: unknown }).camp);
-    if (loaded) state.camp = loaded;
+    if (loaded) {
+      state.camp = loaded;
+      campNormalizeLoadout(state.camp);
+    }
   } catch {
     /* ignore a broken or blocked save */
   }
 }
 
 function campVm(): CampViewModel {
+  campNormalizeLoadout(state.camp);
   const rs = state.raid;
   const resultNote = rs && rs.phase !== 'active' ? resultSummary(rs) : null;
   const crew: CampCrewMember[] = [
@@ -2713,6 +2724,7 @@ function closeCamp(): void {
 }
 
 function startRaidFromCamp(): void {
+  campNormalizeLoadout(state.camp);
   const mode = state.camp.loadout;
   if (!campCanStart(state.camp, mode)) {
     addLog('Garage: no mecha ready. Build one (4 common + 2 rare parts) or raid on foot.');
@@ -2727,6 +2739,8 @@ function leaveRaidToHinge(): void {
   if (!state.raid || state.raid.phase === 'active') return;
   closeCamp();
   state.raid = null;
+  campBtn.classList.remove('hidden');
+  zoneBanner.classList.remove('catch-flash');
   resetRaidHold();
   raidDevHold = false;
   raidMoving = false;
@@ -2881,6 +2895,9 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   document.body.dataset.zone = 'raid';
   uiDirty = true;
   const goal = raidGoalState(rs).def;
+  state.log.length = 0;
+  campBtn.classList.add('hidden');
+  zoneBanner.classList.remove('catch-flash');
   addLog(
     mode === 'mecha'
       ? 'Raid start: in a mecha at the south spawn. Heavy exit opens at 2:00, closes with the storm at 4:00. Mechas are loud.'
@@ -2909,6 +2926,7 @@ function commitRaidResult(rs: RaidState): void {
   if (raidCommitted) return;
   raidCommitted = true;
   const report = campCommitRaid(state.camp, rs);
+  campNormalizeLoadout(state.camp);
   saveCamp();
   if (report.outcome === 'escaped') {
     const added = (['common', 'rare', 'heavy', 'fuel'] as const)
@@ -3075,6 +3093,9 @@ function raidPrompt(): Prompt | null {
       tone: 'warn',
     };
   }
+  if (rs.catchWarning) {
+    return { text: 'Caught in 1.5 s - move!', tone: 'warn', flash: true };
+  }
   const action = raidActionAt(rs, player.x, player.z);
   if (!action) return null;
   if (action.blocked) return { text: action.blocked, tone: 'warn' };
@@ -3127,10 +3148,12 @@ function tickRaidHud(prompt: Prompt | null): void {
   const rs = state.raid!;
   const left = raidSecondsLeft(rs);
   const phase = raidPhaseLabel(rs);
-  clockTime.textContent = formatMMSS(left);
+  clockTime.textContent = formatMMSS(left / 60);
   clockPhase.textContent = phase;
   clockPhase.classList.toggle('dark', phase !== 'RAID');
   downedBanner.classList.add('hidden');
+  campBtn.classList.toggle('hidden', rs.phase === 'active');
+  zoneBanner.classList.toggle('catch-flash', rs.phase === 'active' && !!rs.catchWarning);
   const zoneId = raidZoneAt(player.x, player.z);
   const goal = raidGoalState(rs);
   const activeAi = rs.ai.filter((a) => a.active).length;
@@ -3142,7 +3165,7 @@ function tickRaidHud(prompt: Prompt | null): void {
       ? resultSummary(rs)
       : rs.phase === 'lost'
         ? resultSummary(rs)
-        : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left)} left · Goal: ${goal.def.name} ${goal.progress}`;
+        : `${raidZoneName(zoneId)} · ${raidModeLabel(rs)} · ${formatMMSS(left / 60)} left · Goal: ${goal.def.name} ${goal.progress}`;
   gatesTitle.textContent = 'Raid board';
   const rows: string[] = [];
   rows.push(
@@ -3176,7 +3199,7 @@ function tickRaidHud(prompt: Prompt | null): void {
           : calling
             ? `calling · ${secs} s`
             : st === 'closed'
-              ? `opens in ${formatMMSS(RAID_PROPS.heavyExitOpensAtSeconds - rs.time)}`
+              ? `opens in ${formatMMSS((RAID_PROPS.heavyExitOpensAtSeconds - rs.time) / 60)}`
               : st === 'open'
                 ? `OPEN · ${RAID_PROPS.callHeavyExitSeconds} s call in a mecha`
                 : 'closed by storm';

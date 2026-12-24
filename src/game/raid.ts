@@ -81,6 +81,7 @@ export interface RaidState {
   result: RaidResult | null;
   lostReason: 'timer' | 'caught' | null;
   caughtBy: RaidAiSize | null;
+  catchWarning: { id: string; elapsed: number } | null;
   spawnProtection: number; // seconds left; moving ends it early (planning/23)
   ai: RaidAiUnit[];
   noises: RaidNoise[];
@@ -99,6 +100,7 @@ export interface RaidAction {
 }
 
 export const HEAVY_EXIT_ID = 'heavy';
+export const CATCH_WARNING_SECONDS = 1.5;
 
 export function createRaidState(mode: MoveMode, goal: RaidGoalId = 'rare'): RaidState {
   return {
@@ -117,6 +119,7 @@ export function createRaidState(mode: MoveMode, goal: RaidGoalId = 'rare'): Raid
     result: null,
     lostReason: null,
     caughtBy: null,
+    catchWarning: null,
     spawnProtection: RAID_PROPS.spawnProtectionSeconds,
     ai: RAID_AI_SPAWNS.map((a) => ({
       id: a.id,
@@ -313,6 +316,19 @@ export function tickRaid(rs: RaidState, dt: number, player?: RaidTickContext): v
     tickRaidAi(rs, u, dt, player);
     if (rs.phase !== 'active') return;
   }
+  if (rs.catchWarning) {
+    const w = rs.catchWarning;
+    const owner = rs.ai.find((a) => a.id === w.id);
+    const catchRadius = rs.mode === 'mecha' ? RAID_PROPS.aiCatchRadiusMecha : RAID_PROPS.aiCatchRadiusFoot;
+    if (
+      !owner ||
+      !owner.active ||
+      !canSeePlayer(rs, owner, player) ||
+      Math.hypot(player.x - owner.x, player.z - owner.z) > catchRadius + 2
+    ) {
+      rs.catchWarning = null;
+    }
+  }
 }
 
 // ----- AI senses and movement -----
@@ -399,14 +415,15 @@ function aiCatch(rs: RaidState, u: RaidAiUnit): void {
   rs.phase = 'lost';
   rs.lostReason = 'caught';
   rs.caughtBy = u.size;
+  rs.catchWarning = null;
   rs.call = null;
   rs.result = { keptSmall: [], keptHeavy: [], mecha: 'none' };
 }
 
 function tickRaidAi(rs: RaidState, u: RaidAiUnit, dt: number, player: RaidTickContext): void {
-  const dist = Math.hypot(player.x - u.x, player.z - u.z);
   const sees = canSeePlayer(rs, u, player);
   const catchRadius = rs.mode === 'mecha' ? RAID_PROPS.aiCatchRadiusMecha : RAID_PROPS.aiCatchRadiusFoot;
+  const dangerRadius = catchRadius + 2;
 
   if (sees) {
     if (u.state !== 'chase') {
@@ -417,18 +434,17 @@ function tickRaidAi(rs: RaidState, u: RaidAiUnit, dt: number, player: RaidTickCo
     u.targetX = player.x;
     u.targetZ = player.z;
     u.chaseLost = 0;
-  } else if (u.state === 'chase') {
-    u.chaseLost += dt;
-    if (u.chaseLost > RAID_PROPS.aiChaseLoseSeconds) {
-      setInvestigate(u, u.targetX ?? player.x, u.targetZ ?? player.z);
+  } else {
+    if (rs.catchWarning?.id === u.id) rs.catchWarning = null;
+    if (u.state === 'chase') {
+      u.chaseLost += dt;
+      if (u.chaseLost > RAID_PROPS.aiChaseLoseSeconds) {
+        setInvestigate(u, u.targetX ?? player.x, u.targetZ ?? player.z);
+      }
     }
   }
 
   if (u.state === 'chase') {
-    if (sees && dist <= catchRadius) {
-      aiCatch(rs, u);
-      return;
-    }
     const speed = u.size === 'big' ? RAID_PROPS.aiBigChaseSpeed : RAID_PROPS.aiSmallChaseSpeed;
     const tx = u.targetX ?? player.x;
     const tz = u.targetZ ?? player.z;
@@ -446,7 +462,19 @@ function tickRaidAi(rs: RaidState, u: RaidAiUnit, dt: number, player: RaidTickCo
     } else {
       u.stuck = 0;
     }
-    if (sees && Math.hypot(player.x - u.x, player.z - u.z) <= catchRadius) aiCatch(rs, u);
+    const afterDist = Math.hypot(player.x - u.x, player.z - u.z);
+    if (sees && afterDist <= dangerRadius) {
+      if (!rs.catchWarning) rs.catchWarning = { id: u.id, elapsed: 0 };
+      if (rs.catchWarning.id === u.id) {
+        rs.catchWarning.elapsed += dt;
+        if (rs.catchWarning.elapsed >= CATCH_WARNING_SECONDS) {
+          aiCatch(rs, u);
+          return;
+        }
+      }
+    } else if (rs.catchWarning?.id === u.id) {
+      rs.catchWarning = null;
+    }
     return;
   }
 
@@ -592,7 +620,7 @@ export function raidActionAt(rs: RaidState, x: number, z: number): RaidAction | 
           targetId: e.id,
           seconds: RAID_PROPS.callHeavyExitSeconds,
           label: `Call ${e.name}`,
-          blocked: `${e.name} opens in ${formatMMSS(RAID_PROPS.heavyExitOpensAtSeconds - rs.time)}`,
+          blocked: `${e.name} opens in ${formatMMSS((RAID_PROPS.heavyExitOpensAtSeconds - rs.time) / 60)}`,
         });
       } else if (st === 'storm') {
         add(d, {

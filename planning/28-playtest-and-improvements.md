@@ -53,6 +53,17 @@ hook (`window.__breachline`). `npx tsc --noEmit` and `npm run build` pass.
     "quiet · small AI use vents · big AI wait at mouths".
 12. The Camp button stays active in a raid and only logs "Camp is closed during a raid".
 
+## Fix batch 1 (OhMyGame chat `e5e3636f`) — checked Dec 24, 2026
+
+- A. Clock: HUD `04:45`, banner `04:45 left`, heavy exit `opens in 01:45`.
+- B. Spawns: idle 22 s at all 8 spawns stays active.
+- C. Old mecha: 30 s start completes with AI on (active at 30 s, no catch). Catch warning
+  shows for 1.5 s before a catch (0.6 s → 2.1 s) and clears when the player runs.
+- D. With 0 mechas the loadout falls back to foot and "Enter the depot" is enabled.
+- E. Raid log shows raid lines only.
+- `npx tsc --noEmit` and `npm run build` pass.
+- Note: moving AI out of the old bay, vent and small rooms leaves those zones without a guard.
+
 ## Passed checks
 
 - Loot: 1 s hold; foot bag takes small items only; mecha bag takes heavy/fuel only.

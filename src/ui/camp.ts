@@ -37,8 +37,9 @@ function stashRow(kind: LootKind, count: number): string {
 export function renderCamp(card: HTMLElement, vm: CampViewModel): void {
   const camp = vm.camp;
   const readyMechas = camp.mechas;
+  const effectiveLoadout = camp.loadout === 'mecha' && readyMechas <= 0 ? 'foot' : camp.loadout;
   const canBuild = camp.stash.common >= CAMP_BUILD_COST.common && camp.stash.rare >= CAMP_BUILD_COST.rare;
-  const canStart = camp.loadout === 'foot' || readyMechas > 0;
+  const canStart = effectiveLoadout === 'foot' || readyMechas > 0;
 
   const goalRows = RAID_GOALS.map((g) => {
     const active = camp.goal === g.id;
@@ -55,7 +56,7 @@ export function renderCamp(card: HTMLElement, vm: CampViewModel): void {
     ]
   )
     .map((l) => {
-      const active = camp.loadout === l.mode;
+      const active = effectiveLoadout === l.mode;
       const disabled = l.mode === 'mecha' && readyMechas <= 0;
       return `<button class="camp-choice${active ? ' active' : ''}" data-action="loadout" data-id="${l.mode}" aria-pressed="${active}"${
         disabled ? ' disabled' : ''
