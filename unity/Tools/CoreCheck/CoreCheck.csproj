@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>CoreCheck</AssemblyName>
+    <RootNamespace>Breachline.CoreCheck</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Breachline/Assets/Scripts/Core/**/*.cs" />
+    <Content Include="fixtures/ts-fixture.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

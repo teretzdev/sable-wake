@@ -128,7 +128,7 @@ One map only. No mech upgrades. Online play after the AI raid works. Shapes and 
 3. **Noise and enemy AI** — noise circles, patrol, small/big AI tunnel rule (VerdantAI patterns).
 4. **Camp and crawler** — prepare screen (kit or mecha, goal), stash, Garage; join a friend's session with a two-tab test (max 5).
 5. **Modes and server switch** — solo, join a friend, PvPvE; location directory; one free-option network layer in the browser.
-6. **Unity move** — the same data; adapter script; Meta avatars; Emerald AI 2025 for combat AI; CIVIL-AI-SYSTEM for the hub town crowd; Scrapyard Circuit loops.
+6. **Unity move** — the same data; adapter script; Meta avatars; Emerald AI 2025 for combat AI; CIVIL-AI-SYSTEM for the hub town crowd; Scrapyard Circuit loops. Started: see `planning/29-unity-move.md` (Unity project at `unity/Breachline`, engine-free C# port, mecha kit and roster JSON, playable raid slice, camp and hangar screens).
 
 ## Answers to the open questions (Dec 23, 2026)
 

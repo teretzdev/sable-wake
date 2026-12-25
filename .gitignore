@@ -3,3 +3,16 @@ dist/
 .ohmygame/
 .DS_Store
 *.local
+
+# Unity generated folders and dotnet build output
+unity/Breachline/Library/
+unity/Breachline/Temp/
+unity/Breachline/Logs/
+unity/Breachline/UserSettings/
+unity/Breachline/obj/
+unity/Breachline/Build/
+unity/Breachline/Builds/
+unity/Breachline/*.csproj
+unity/Breachline/*.sln
+unity/Tools/*/bin/
+unity/Tools/*/obj/
