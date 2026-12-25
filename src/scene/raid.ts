@@ -31,6 +31,7 @@ export interface RaidView {
 export interface RaidScene {
   group: THREE.Group;
   update(timeSec: number, dt: number, view: RaidView): void;
+  setStorm(storm: boolean): void;
 }
 
 const COLOURS = {
@@ -334,6 +335,14 @@ export function buildRaid(): RaidScene {
   sun.target.position.set(0, 0, 0);
   group.add(sun.target);
 
+  // Storm look: drop the fill and sun and shift to red so the dark red fog reads clearly.
+  function setStorm(storm: boolean): void {
+    hemi.intensity = storm ? 1.2 : 2.2;
+    hemi.color.setHex(storm ? 0xffb89e : 0xfff0dd);
+    sun.intensity = storm ? 1.6 : 3.6;
+    sun.color.setHex(storm ? 0xff9b73 : 0xffe0b0);
+  }
+
   // Ground and ring road
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), mat.ground);
   ground.rotation.x = -Math.PI / 2;
@@ -408,14 +417,14 @@ export function buildRaid(): RaidScene {
     box(group, 2.4, 0.3, len, mat.vent, v.x, 2.35, zc);
   }
 
-  // Reactor core (white glow)
+  // Reactor core (soft blue glow; must not blow out to a white blob)
   const reactor = new THREE.Group();
   reactor.position.set(RAID_REACTOR.x, 0, RAID_REACTOR.z);
   cyl(reactor, 1.7, 1.9, 0.35, mat.depot, 0, 0.17, 0, 20);
-  const coreMat = std('#eef8ff', { emissive: '#cfe9ff', emissiveIntensity: 1.4, roughness: 0.25 });
-  cyl(reactor, 1.15, 1.3, 3.2, coreMat, 0, 1.9, 0, 20);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(1.15, 20, 12), coreMat);
-  cap.position.y = 3.5;
+  const coreMat = std('#5f8fa6', { emissive: '#3fa8d8', emissiveIntensity: 0.5, roughness: 0.35, metalness: 0.2 });
+  cyl(reactor, 1.0, 1.15, 3.0, coreMat, 0, 1.85, 0, 20);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1.0, 20, 12), coreMat);
+  cap.position.y = 3.35;
   reactor.add(cap);
   group.add(reactor);
 
@@ -481,7 +490,7 @@ export function buildRaid(): RaidScene {
     common: std(LOOT_META.common.colour, { emissive: '#6b5a10', emissiveIntensity: 0.45, roughness: 0.55 }),
     rare: std(LOOT_META.rare.colour, { emissive: '#7a3d0a', emissiveIntensity: 0.6, roughness: 0.5 }),
     heavy: std(LOOT_META.heavy.colour, { emissive: '#5a2008', emissiveIntensity: 0.45, roughness: 0.55 }),
-    fuel: std(LOOT_META.fuel.colour, { emissive: '#ffffff', emissiveIntensity: 1.5, roughness: 0.25 }),
+    fuel: std('#8fbfd8', { emissive: '#5fa8cc', emissiveIntensity: 0.4, roughness: 0.45 }),
   };
   const lootGeos: Record<string, THREE.BufferGeometry> = {
     common: new THREE.BoxGeometry(0.55, 0.55, 0.55),
@@ -645,7 +654,7 @@ export function buildRaid(): RaidScene {
     }
 
     // Reactor pulse
-    coreMat.emissiveIntensity = 1.25 + Math.sin(timeSec * 2.4) * 0.35;
+    coreMat.emissiveIntensity = 0.45 + Math.sin(timeSec * 2.4) * 0.15;
 
     // Exit colours and call beam
     const hst = heavyExitState(rs);
@@ -671,5 +680,5 @@ export function buildRaid(): RaidScene {
     }
   }
 
-  return { group, update };
+  return { group, update, setStorm };
 }

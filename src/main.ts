@@ -1134,6 +1134,7 @@ function applyZone(zone: Zone): void {
   bloomPass.threshold = a.bloomThreshold;
   player.setCollision(canStand, groundHeight);
   player.setCameraClamp(null);
+  player.setCameraBlocked(null);
   player.setZone(zone);
   document.body.dataset.zone = zone;
   uiDirty = true;
@@ -1271,6 +1272,7 @@ function clampTheatreCamera(p: THREE.Vector3): void {
 function placeInHingeRoom(lp: { x: number; z: number }, camYaw: number): void {
   const room = state.room;
   showHingeSpace();
+  player.setCameraBlocked(null);
   let wp: { x: number; z: number };
   if (room === 'hall') {
     player.setCollision(hallWalkable, () => 0);
@@ -2850,19 +2852,26 @@ function resetRaidHold(): void {
 function applyRaidSky(rs: RaidState): void {
   const storm = heavyExitState(rs) === 'storm';
   if (!(scene.background instanceof THREE.Color)) scene.background = new THREE.Color();
-  (scene.background as THREE.Color).setHex(storm ? 0x3a2018 : 0x9a8d7d);
+  (scene.background as THREE.Color).setHex(storm ? 0x2a1712 : 0x9a8d7d);
   const fog = scene.fog as THREE.FogExp2;
   fog.color.setHex(storm ? 0x7a3b2c : 0xb3a48f);
-  fog.density = 0.007;
+  fog.density = storm ? 0.022 : 0.007;
   scene.environment = zoneWorlds.modern.atmosphere.envDay;
-  scene.environmentIntensity = 0.35;
-  (gradePass.uniforms.uTint.value as THREE.Color).setRGB(1.03, 0.98, 0.9);
-  gradePass.uniforms.uVignette.value = 0.34;
-  renderer.toneMappingExposure = 1.18;
-  bloomPass.strength = 0.45;
+  scene.environmentIntensity = storm ? 0.15 : 0.35;
+  const tint = storm ? [1.0, 0.78, 0.66] : [1.03, 0.98, 0.9];
+  (gradePass.uniforms.uTint.value as THREE.Color).setRGB(tint[0], tint[1], tint[2]);
+  gradePass.uniforms.uVignette.value = storm ? 0.5 : 0.34;
+  renderer.toneMappingExposure = storm ? 1.0 : 1.18;
+  bloomPass.strength = storm ? 0.4 : 0.45;
   bloomPass.radius = 0.5;
   bloomPass.threshold = 0.72;
+  raidView.setStorm(storm);
   lastSkyKey = storm ? 'raid-storm' : 'raid';
+}
+
+// Raid camera wall test: keep the third-person camera in front of walls behind the player.
+function raidCamBlocked(x: number, z: number): boolean {
+  return raidBlocked(x, z, 0.45, 'foot');
 }
 
 function enterRaid(mode: MoveMode, spawnIndex = 0): void {
@@ -2892,6 +2901,7 @@ function enterRaid(mode: MoveMode, spawnIndex = 0): void {
   const sp = spawns[((spawnIndex % spawns.length) + spawns.length) % spawns.length];
   player.setCollision(raidWalkable, () => 0);
   player.setCameraClamp(null);
+  player.setCameraBlocked(raidCamBlocked);
   player.placeAt(sp.x, sp.z);
   player.camYaw = 0;
   player.camPitch = mode === 'mecha' ? 0.42 : 0.5;
@@ -3600,7 +3610,8 @@ function renderFrame(dtRaw: number, timeSec: number): void {
       z: player.z,
       facing: player.facing,
       moving: raidMoving,
-      firstPerson: player.view === 'first',
+      // In a tight spot the raid camera pulls in close: hide the avatar so it cannot fill the view.
+      firstPerson: player.view === 'first' || player.camDistNow < 2.2,
     });
     tickHud(computePrompt());
     if (uiDirty) {

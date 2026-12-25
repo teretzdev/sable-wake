@@ -24,6 +24,7 @@ export class PlayerRig {
   camYaw = 0;
   camPitch = 0.5;
   camDist = 12.5;
+  camDistNow = 12.5; // horizontal distance to the camera after wall clipping
   view: 'third' | 'first' = 'third';
 
   private readonly THIRD_PITCH_MIN = 0.22;
@@ -43,6 +44,7 @@ export class PlayerRig {
   private canWalk: (x: number, z: number) => boolean = canStand;
   private ground: (x: number, z: number) => number = groundHeight;
   private camClamp: ((p: THREE.Vector3) => void) | null = null;
+  private camBlocked: ((x: number, z: number) => boolean) | null = null;
   private readonly camPos = new THREE.Vector3();
   private readonly camLook = new THREE.Vector3();
   private readonly desired = new THREE.Vector3();
@@ -173,6 +175,42 @@ export class PlayerRig {
     this.camClamp = clamp;
   }
 
+  // Raids pass a wall test: the third-person camera pulls in front of a wall behind the player.
+  setCameraBlocked(blocked: ((x: number, z: number) => boolean) | null): void {
+    this.camBlocked = blocked;
+  }
+
+  // Shortest camera distance that stays clear of walls along the heading.
+  private camFreeDistance(dirX: number, dirZ: number): number {
+    const block = this.camBlocked;
+    if (!block) return this.camDist;
+    for (let d = 0.4; d <= this.camDist; d += 0.25) {
+      if (block(this.x + dirX * d, this.z + dirZ * d)) return Math.max(0.6, d - 0.35);
+    }
+    return this.camDist;
+  }
+
+  // Keep the smoothed camera in front of any wall between the look target and the camera.
+  private clipCameraToWalls(ty: number): void {
+    const block = this.camBlocked;
+    if (!block) return;
+    const ox = this.camPos.x - this.x;
+    const oz = this.camPos.z - this.z;
+    const od = Math.hypot(ox, oz);
+    if (od < 0.05) return;
+    const ux = ox / od;
+    const uz = oz / od;
+    for (let d = 0.4; d <= od; d += 0.25) {
+      if (block(this.x + ux * d, this.z + uz * d)) {
+        const k = Math.max(0.6, d - 0.35) / od;
+        this.camPos.x = this.x + ox * k;
+        this.camPos.z = this.z + oz * k;
+        this.camPos.y = ty + (this.camPos.y - ty) * k;
+        return;
+      }
+    }
+  }
+
   setZone(zone: Zone): void {
     const s = ZONE_STYLE[zone];
     this.accentMat.color.set(s.accent);
@@ -257,6 +295,7 @@ export class PlayerRig {
       const cp = Math.cos(this.camPitch);
       const eyeY = this.y + 1.7;
       this.camPos.set(this.x, eyeY, this.z);
+      this.camDistNow = 0;
       // The Hinge Hall and lab rooms clamp the camera; the first-person eye must stay inside too.
       if (this.camClamp) this.camClamp(this.camPos);
       this.camLook.set(
@@ -270,11 +309,10 @@ export class PlayerRig {
     }
     const ty = this.y + 1.35;
     const cp = Math.cos(this.camPitch);
-    this.desired.set(
-      this.x + Math.sin(this.camYaw) * cp * this.camDist,
-      ty + Math.sin(this.camPitch) * this.camDist,
-      this.z + Math.cos(this.camYaw) * cp * this.camDist,
-    );
+    const dirX = Math.sin(this.camYaw) * cp;
+    const dirZ = Math.cos(this.camYaw) * cp;
+    const dist = this.camBlocked ? this.camFreeDistance(dirX, dirZ) : this.camDist;
+    this.desired.set(this.x + dirX * dist, ty + Math.sin(this.camPitch) * dist, this.z + dirZ * dist);
     this.lookTarget.set(this.x, ty, this.z);
     if (!this.camInit) {
       this.camPos.copy(this.desired);
@@ -286,7 +324,9 @@ export class PlayerRig {
     this.camPos.lerp(this.desired, kPos);
     this.camLook.lerp(this.lookTarget, kLook);
     if (this.camPos.y < 1.1) this.camPos.y = 1.1;
+    if (this.camBlocked) this.clipCameraToWalls(ty);
     if (this.camClamp) this.camClamp(this.camPos);
+    this.camDistNow = Math.hypot(this.camPos.x - this.x, this.camPos.z - this.z);
     camera.position.copy(this.camPos);
     camera.lookAt(this.camLook);
   }
