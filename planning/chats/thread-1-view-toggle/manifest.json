@@ -1,0 +1,70 @@
+{
+  "chat": "/workspace/chats/6ff59d5d8cdad457b370b4b7 (branch freebuff/6ff59d5d8cdad457b370b4b7, local commit f3bf70b)",
+  "thread": "1 — slice 1 build, playtest, 1st/3rd person view",
+  "status": "merged",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/crossworlds-thread-1-view/tree/39b330c9a83a54d828a72ed886f96dc55ed7ade2",
+      "ref": "main @ 39b330c9a83a54d828a72ed886f96dc55ed7ade2",
+      "note": "Public repo; only branch is main. Patch added in 7c80abe; base of the thread is teretzdev/crossworlds commit 77a2c62. Release tag handoff-2026-12-23 (aed49f1) exists but has no assets. The repo holds only README.md, the session log and the patch."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/crossworlds-thread-1-view/blob/main/docs/session-log-2026-12-23-thread-1-view-toggle.md"
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/crossworlds or teretzdev/crossworlds-thread-1-view. All art is canvas-generated text; no downloaded assets. Same project as Breachline; licence rule W6 still open (see planning/18-merge-decisions.md, section 5).",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/thread-1-view-toggle/reply.md"
+    },
+    {
+      "name": "Session log (docs/session-log-2026-12-23-thread-1-view-toggle.md, 12,080 bytes, 206 lines, md5 9d3ab7e972685b6519033781db700535; covers import, playtest 1, view toggle, playtest 2, key data, state, integration notes, packaging)",
+      "source": "github teretzdev/crossworlds-thread-1-view @ 39b330c, docs/",
+      "licence": "project",
+      "dest": "planning/chats/thread-1-view-toggle/conversation.md"
+    },
+    {
+      "name": "View toggle patch: docs/thread-1-view-toggle.patch (5,505 bytes; 64 insertions, 3 deletions against 77a2c62 in index.html, src/main.ts, src/scene/player.ts)",
+      "source": "github teretzdev/crossworlds-thread-1-view @ 39b330c, docs/",
+      "licence": "project; reference copy",
+      "dest": "docs/reference/thread-1-view-toggle/thread-1-view-toggle.patch"
+    },
+    {
+      "name": "Repo README as UPSTREAM-README.md (1,284 bytes)",
+      "source": "github teretzdev/crossworlds-thread-1-view @ 39b330c, README.md",
+      "licence": "project; reference copy",
+      "dest": "docs/reference/thread-1-view-toggle/UPSTREAM-README.md"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "LOCAL ONLY: playtest-*.png in the project root (17 playtest screenshots, 1600 x 900 and 2 narrow ones), docs/screenshots/slice1-*.png (4 files from the import), handoff/*.zip (source zip, slice1-shots zip, playtest-wide-a.zip, playtest-wide-b.zip, log and patch copies) in /workspace/chats/6ff59d5d8cdad457b370b4b7/",
+      "source": "reply and session log section 8",
+      "reason": "Local binary files in the other chat folder; the chat tools could not write binary files. Not present in this workspace; not copied."
+    }
+  ],
+  "not_copied": [
+    "The branch's copies of index.html, src/main.ts, src/scene/player.ts etc. are from the older slice 1 base (77a2c62) and were NOT copied or overwritten. The view toggle was applied by hand to the working tree instead.",
+    "Optional text fix 'Buy one at the Rift & Co..' -> 'Buy one at Rift & Co.' in tryStartCross: no such string exists in this working tree's src/main.ts or index.html, so no change was made.",
+    "The patch's camDist clamp range 7..24 and default camPitch 0.62 differ from the newer working tree (camDist clamp 6.5..24, default camPitch 0.5, Hinge room pitches 0.34/0.4/0.42); the working tree values were kept."
+  ],
+  "merge": {
+    "decision_row": 14,
+    "files_touched": [
+      "index.html (#viewBtn chip in the speed row; footer hint 'V 1st/3rd view')",
+      "src/scene/player.ts (view state, toggleView, setPitch, first-person camera at y + 1.7 with the room camera clamp applied, pitch limits first -1.05..1.05 and third 0.22..1.15, saved pitch per view)",
+      "src/main.ts (viewBtn const, KeyV handler, toggleView function, #viewBtn click, pointermove uses player.setPitch, wheel zoom only in third person, DEV hook toggleView)"
+    ],
+    "check": "npm run build (tsc + vite) passed after the change on Dec 23, 2026. The page was not opened in a browser for this merge; first-person view is not visually verified.",
+    "docs": "planning/12-build-plan.md (Thread 1 section)"
+  }
+}

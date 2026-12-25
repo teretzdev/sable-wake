@@ -1,0 +1,60 @@
+{
+  "chat": "VerdantAI weapon Armory and village demo",
+  "thread": "not exposed to this session (message ids 3d7117b6… through ECF449F6…)",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github-private",
+      "url": "https://github.com/teretzdev/verdant-ai/blob/461b14a11dcbdddf2886acdab36a84e31113011d/data/Armory/conversation-export.md",
+      "ref": "master @ 461b14a11dcbdddf2886acdab36a84e31113011d",
+      "note": "Private repo. Export fetched with the connected GitHub account on Dec 23, 2026. Branch master at 461b14a when checked."
+    },
+    {
+      "kind": "github-private",
+      "url": "https://github.com/teretzdev/convergence-arena/blob/e9db3f1dd236344d86c7cce81f0b0551638d4b07/VerdantAI/data/Armory/conversation-export.md",
+      "ref": "master @ e9db3f1dd236344d86c7cce81f0b0551638d4b07",
+      "note": "Full workspace copy. VerdantAI/ tree sha 53673503c73f216facfbfc15265060cbf0e8daea is the same as the tree of verdant-ai @ 461b14a, so the two repos hold the same files."
+    }
+  ],
+  "licence": "package.json declares MIT; the reply says MIT. No LICENSE file in verdant-ai or convergence-arena, and the GitHub API reports no licence. Add a LICENSE file before shipping any code.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/verdant-armory/reply.md"
+    },
+    {
+      "name": "Conversation export (data/Armory/conversation-export.md, 16,436 bytes, 144 lines)",
+      "source": "github teretzdev/verdant-ai @ 461b14a, data/Armory/conversation-export.md",
+      "licence": "project",
+      "dest": "planning/chats/verdant-armory/conversation.md (also docs/reference/verdant-armory/data/Armory/conversation-export.md was not copied; the export lives in the chat folder)"
+    },
+    {
+      "name": "AI core, combat, weapons: src/ (15 files, 132 KB) and examples/battle.mjs",
+      "source": "github teretzdev/verdant-ai @ 461b14a, src/, examples/",
+      "licence": "MIT per package.json; no LICENSE file; reference only",
+      "dest": "docs/reference/verdant-armory/src/, docs/reference/verdant-armory/examples/"
+    },
+    {
+      "name": "Tests: test/ (7 files, 88 KB)",
+      "source": "github teretzdev/verdant-ai @ 461b14a, test/",
+      "licence": "MIT per package.json; no LICENSE file; reference only",
+      "dest": "docs/reference/verdant-armory/test/"
+    },
+    {
+      "name": "Armory demo parts: index.html, main.js, rig.js, scenario.js, scene.js, sparring.js, style.css; plus package.json, package-lock.json, tools/serve.mjs",
+      "source": "github teretzdev/verdant-ai @ 461b14a, demo/, tools/, package*.json",
+      "licence": "MIT per package.json; no LICENSE file; reference only",
+      "dest": "docs/reference/verdant-armory/demo/, docs/reference/verdant-armory/tools/, docs/reference/verdant-armory/package.json, docs/reference/verdant-armory/package-lock.json"
+    }
+  ],
+  "assets": [],
+  "not_copied": [
+    "data/DesertTempest/ (3.9 MB, another workstream; DepotTempest files in demo/bandit-base.* and demo/desert-tempest.*)",
+    "agent-signup/ (untracked, LOCAL ONLY; not in the repo archive)"
+  ]
+}
