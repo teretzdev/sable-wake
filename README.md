@@ -5,35 +5,77 @@ One 3D town, three layers. Players breach between **Grayhaven** (Modern), **Neon
 rules. The core game is the **mecha depot raid**: prepare, enter, loot, fight or hide, start the old
 mecha or extract, keep or lose the loot. A town hub and a villain lab (the Hinge) sit around it.
 
+## Main build target: Unity
+
+This repository is a **Unity 6000.3.22f1** project. The Unity project files sit at the repo root.
+
+- **Render pipeline:** Built-in (Standard shader). No URP package.
+- **Input:** the old Input Manager (`activeInputHandler: 0`).
+- **Unity CLI + Pipeline package:** `com.unity.pipeline` 1.2.0 is in `Packages/manifest.json`.
+  Unity CLI 1.4.0 drives a running Editor from the terminal (compile, commands, tests, builds).
+- **Layers 8–16** are set in `ProjectSettings/TagManager.asset`: `Ground`, `Wall`, `Cover`, `Door`,
+  `Character`, `Mech`, `Interact`, `Breach`, `Debris` (planning/31).
+- **Scenes are built by code.** `Assets/Scenes/Main.unity` comes from
+  `Assets/Editor/StarterSceneBuilder.cs` and `WorldBuild.Box` (mesh and collider in one call).
+  Do not edit scenes by hand.
+
+The earlier Vite + Three.js starter is kept only as a reference in `reference/web-starter/`.
+It is not part of the build.
+
 ## What is in this repo
 
-This repository starts from the design folder (`planning/`). It holds:
-
-- the agreed design, rules, maps, missions and build records (`planning/`, files 01–32);
-- rules for AI agents and human helpers (`AGENTS.md`);
-- a task board for parallel work (`TASKS.md`);
-- a small working starter app (Vite + Three.js + TypeScript) that builds and shows the
-  one-town, three-layer idea.
+| Path | What lives there |
+|---|---|
+| `Assets/` | Unity scripts, editor scene builders, materials and `Scenes/Main.unity`. |
+| `Assets/Scripts/World/WorldBuild.cs` | Collider-first helpers: `Box`, `Cyl`, `Mesh`, `Part`, `Layers`. |
+| `Assets/Scripts/Starter/StarterPlayer.cs` | Small WASD starter player on a CharacterController. |
+| `Packages/` | `manifest.json` (with `com.unity.pipeline` 1.2.0), `packages-lock.json`. |
+| `ProjectSettings/` | Unity settings, layers 8–16, product name Breachline. |
+| `planning/` | The agreed design and build records (files 01–32). The spec. |
+| `reference/web-starter/` | Old Vite + Three.js starter. Reference only. |
+| `AGENTS.md` | Rules for AI agents and helpers. Read it first. |
+| `TASKS.md` | Task board for parallel work. |
+| `planning/32-decisions-log.md` | New decisions made in this repo (one row each). |
 
 The planning files record earlier prototypes (Three.js slices 1b–4, raid steps 1–6, the first Unity
-steps). **That code is not in this tree.** Treat the planning files as the spec. Do not assume a
-file named there exists here.
+steps). That code is not in this tree. Treat the planning files as the spec.
 
-## Quick start
+## Open and run
 
-Requires Node 22.12 or newer.
+Needs Unity 6000.3.22f1 and the Unity CLI (`unity --version`).
 
 ```bash
-npm install
-npm run dev       # http://127.0.0.1:5173
-npm run build     # type check + static site in dist/
-npm run typecheck # tsc --noEmit
-npm test          # vitest (no tests yet; passes with none)
+unity open .                              # open in the Unity Editor (GUI)
+unity open . --batchmode --until-ready    # headless Editor with the Pipeline server
+unity status                              # show connected Editors
+unity command --project-path . --query scene   # list live Editor commands
+unity recompile .                         # compile scripts and report errors
+unity close .                             # stop the headless Editor
 ```
+
+Rebuild the starter scene (headless):
+
+```bash
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.StarterSceneBuilder.Build \
+  -logFile Temp/starter-build.log
+```
+
+Or use the Unity menu: **Breachline > Build Starter Scene**.
+
+Direct Editor command (same as `unity run`, no CLI):
+
+```bash
+"D:/Unity/Hub/Editor/6000.3.22f1/Editor/Unity.exe" -batchmode -nographics -quit \
+  -projectPath <repo> -executeMethod Breachline.EditorTools.StarterSceneBuilder.Build
+```
+
+The starter scene has a ground block, three colored blocks for Grayhaven, Neon Grid and Marrowhold,
+a camera, a sun, and a blue capsule player. Press Play and move with **W A S D**.
 
 ## Start here
 
-1. `AGENTS.md` — the rules every helper must follow. Read it first.
+1. `AGENTS.md` — the rules every helper must follow.
 2. `TASKS.md` — the task board. Pick one open task and claim it.
 3. `planning/README.md` — the index of design files.
 
@@ -43,30 +85,22 @@ Good reading order for the game design:
 - `planning/02-zone-rules.md` — rules R1–R30 (the hard rules).
 - `planning/03-breach-map.md` — the 8 landmarks and 12 breaches.
 - `planning/23-raid-basis.md` — the raid loop that is the game basis.
-- `planning/21-unified-game-and-engine-plan.md` — one game, two engines (Three.js now, Unity later).
-- `planning/27-raid-slice-handoff.md` — the first raid slice spec.
-- `planning/30-unity-migration.md` and `planning/31-collider-plan.md` — the Unity plan and colliders.
+- `planning/30-unity-migration.md` and `planning/31-collider-plan.md` — Unity plan and colliders.
+- `planning/29-step5-6-net-and-unity.md` — the ported rules, self-tests and WebGL notes.
 
-## Repo map
+## Checks
 
-| Path | What lives there |
-|---|---|
-| `planning/` | The agreed design and build records. Change it only when your task says to. |
-| `src/data/` | Data tables: world, town, shops, jobs, lab, raid, camp, net, pinball. Engine-free. |
-| `src/game/` | Rules. Engine-free (no `three` import). Each rule module gets a test in `tests/`. |
-| `src/scene/` | Three.js views: town, landmarks, player, gates, raid, Hinge, lab. |
-| `src/ui/` | Overlays and HUD panels. |
-| `src/main.ts` | Boot, loop, input, wiring. |
-| `tests/` | Rule tests (vitest). |
-| `AGENTS.md` | Rules for AI agents working here. |
-| `TASKS.md` | Task board for parallel work. |
-| `planning/32-decisions-log.md` | New decisions made in this repo (one row each). |
+- `unity recompile .` reports no compile errors.
+- Headless runs print `Exiting batchmode successfully` and no `error CS`.
+- Rule tasks add an editor self-test under `Assets/Editor/` and it must pass.
+- No tests exist yet; add the first one in T02.
 
 ## Licence and content rules
 
 - **All rights reserved**, Jason James, 2026. See `LICENSE`.
 - **No downloaded art.** No downloaded 3D models, animations, textures or audio. All art is made
   in code (`planning/21`, decision 2). Check the licence of any outside asset first (rule W6).
+  Emerald AI 2025 and Moveen are owned Unity assets; add them only as `planning/30` says.
 - **No copied WorldSmith text.** Use WorldSmith output as raw material, then rewrite it.
 - **No secrets** in the repo (tokens, keys, `.env*` files).
 - **Simple English** in planning files and docs: short sentences, common words.

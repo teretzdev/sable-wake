@@ -9,13 +9,14 @@ Breachline (working title) is one 3D town with three layers: **Grayhaven** (Mode
 **Neon Grid** (Sci-fi), **Marrowhold** (Fantasy). Players move between layers through breach gates.
 The core loop is the **mecha depot raid** (`planning/23-raid-basis.md`).
 
-The build target now is the browser game: **Three.js + TypeScript + Vite**. The long-term target is
-**Unity 6000.3.22f1** with Emerald AI 2025 and Moveen (`planning/30-unity-migration.md`,
-`planning/31-collider-plan.md`).
+The main build target is **Unity 6000.3.22f1** at the repo root. Render pipeline: Built-in
+(Standard shader). Input: the old Input Manager. The **Unity CLI** and the **Pipeline package**
+(`com.unity.pipeline` 1.2.0) are set up, so an agent can compile, inspect and test from the
+terminal. The old Vite + Three.js starter in `reference/web-starter/` is **reference only**.
+Do not add features there.
 
-This repository starts from the design folder `planning/`. Earlier prototypes named in the
-planning files are **not** in this tree. The planning files are the spec. Do not assume a file
-named in them exists.
+The planning files in `planning/` are the spec. Earlier prototypes named in them are **not** in
+this tree. Do not assume a file named in them exists.
 
 ## 2. Read first
 
@@ -28,33 +29,53 @@ named in them exists.
 
 ## 3. Commands and checks
 
+Run Unity commands from the repo root. Clear `NODE_OPTIONS` in bash first:
+`NODE_OPTIONS= unity ...`.
+
 ```bash
-npm install
-npm run typecheck   # tsc --noEmit
-npm run build       # type check + static site in dist/
-npm test            # vitest (rule tests)
-npm run dev         # http://127.0.0.1:5173
+unity --version                              # Unity CLI (1.4.0 here)
+unity status                                 # live connected Editors
+unity open . --batchmode --until-ready       # start a headless Editor with the Pipeline server
+unity command --project-path . --query scene # list live commands (groups: scene, script, test, ...)
+unity recompile .                            # compile scripts, report errors as a table
+unity command test run --project-path .      # run edit/play tests (once a test package/framework is set up)
+unity close .                                # stop the headless Editor (graceful)
 ```
 
-Run the smallest check that covers your change. A rule change needs `npm test` and `npm run build`.
-Never hide a failed check. Report what you ran and what you could not check.
+One-shot headless editor method (like batch mode):
 
-Unity (only when your task asks for Unity work):
+```bash
+unity run . -- -nographics -executeMethod Breachline.EditorTools.StarterSceneBuilder.Build \
+  -logFile Temp/starter-build.log
+```
 
-- Compile and import:
-  `Unity.exe -batchmode -nographics -quit -projectPath <project> -logFile Temp/unity-import.log`.
-  Look for `Exiting batchmode successfully` and no `error CS`.
-- Run the editor self-tests with `-executeMethod` and read the PASS/FAIL lines.
-- Clear `NODE_OPTIONS` before a WebGL build (it breaks Unity's old Node).
+- `unity run` adds `-quit` and batch mode itself. Do **not** pass `-quit` after `--`.
+- The starter-scene rebuild is the known-good example. Use the same pattern for new builders and
+  self-tests (`Assets/Editor/*.cs`).
+- Check the log for `error CS` and for `Exiting batchmode successfully`.
+- Rule tests in this repo are **editor self-tests** (static methods with `-executeMethod`), like
+  `RaidSelfTest` in `planning/29`. They print PASS/FAIL and exit non-zero on failure.
+- WebGL build: `unity build --target WebGL .` (also clear `NODE_OPTIONS`). Check that the WebGL
+  output loads with no console errors and that physics colliders work (planning/29, 31).
 - Servers listen on `127.0.0.1` only.
 
+**Project lock:** only one Unity process can use this project at a time. Before a one-shot
+`unity run`, close any open Editor on this project (`unity close .`). Do not kill or close the
+user's own Editor windows.
+
+### Unity rules
+
+- **Scenes and prefabs are built by editor scripts.** Do not hand-edit `.unity`, `.prefab` or
+  `.asset` YAML. Change the builder script and rebuild.
+- **Commit `.meta` files** with their assets. Never delete or change a `.meta` GUID.
+- **Mesh and collider come from one call** (`WorldBuild.Box / Cyl / Mesh / Part`). Never add
+  colliders by hand in a scene.
+- Put editor-only code under `Assets/Editor/`. Put runtime code under `Assets/Scripts/`.
+- Data tables ship as JSON in `Assets/StreamingAssets/data/`. Rule classes are plain C# with no
+  `UnityEngine` types where possible. Views and components read data and rules.
+- Save format is plain JSON with `saveVersion: 1` (`planning/22-data-shapes.md`).
+
 ## 4. Hard rules (do not break)
-
-### Engine split
-
-- Data lives in `src/data/`, rules live in `src/game/`. **No `three` import there.**
-- Views live in `src/scene/`, overlays in `src/ui/`, wiring in `src/main.ts`.
-- Keep rule numbers in data or one constants module. Views read them. Do not copy numbers.
 
 ### World and breaches (`planning/02`, `03`, `10`)
 
@@ -77,8 +98,8 @@ Unity (only when your task asks for Unity work):
 - R19–R20: at 0 health you are downed for 30 s. Then you wake at that zone's breacher shop,
   keep the shared bag, and lose pocket items and 10% of that zone's currency.
 - R22: breacher shops are safe spots.
-- R23–R24: three currencies (dollar, chip, crown) at 1:1. Each shop exchanges at a 10% fee.
-  Local resource costs 10, other zones' resources cost 20. No zone is stronger (R25).
+- R23–R25: three currencies (dollar, chip, crown) at 1:1. Each shop exchanges at a 10% fee.
+  Local resource costs 10, other zones' resources cost 20. No zone is stronger.
 - R29: one game day is 72 minutes: 36 light, then 36 dark. Same clock in all zones.
 - R30: Wait at a safe spot skips to the next dawn or dusk. Blocked during a chase or an open
   gate window. A party needs a vote.
@@ -104,11 +125,12 @@ Unity (only when your task asks for Unity work):
 
 ### Unity and colliders (`planning/30`, `31`)
 
-- The same data record builds the view and the collider. Never place colliders by hand in scenes.
 - Layers 8–16: `Ground`, `Wall`, `Cover`, `Door`, `Character`, `Mech`, `Interact`, `Breach`,
   `Debris`. `Interact` and `Breach` are overlap-only.
 - NavMesh is baked from `Ground`, `Wall`, `Cover`, `Door` only.
 - MeshCollider only on static objects. No collider on each bone of a rig.
+- Humanoid combat uses Emerald AI 2025; town life uses CIVIL-AI-SYSTEM when it is added. Do not
+  write walking animation code until the user adds Moveen (T34 is blocked on it).
 
 ### Licence, content, secrets
 
@@ -116,7 +138,8 @@ Unity (only when your task asks for Unity work):
 - No downloaded models, animations, textures or audio. Art is built in code.
   Check the licence of any outside asset (rule W6 in `planning/08`).
 - Do not copy WorldSmith text as final text. Rewrite it.
-- Never commit secrets, tokens or `.env*` files.
+- Never commit secrets, tokens or `.env*` files. Do not commit `Library/`, `Temp/`, `Logs/`,
+  `UserSettings/`, `Build/` or `reference/web-starter/node_modules/`.
 
 ### Language and marking
 
@@ -127,18 +150,22 @@ Unity (only when your task asks for Unity work):
 ## 5. Work as one of many agents
 
 - **One task per agent.** Use a branch named `agent/<task-id>-<short-name>`,
-  for example `agent/t02-breach-rules`.
+  for example `agent/t02-core-rules`.
 - **Own only your task's files.** Do not reformat, rename or refactor code outside your scope.
-- **Shared files** are edited by many tasks: `src/main.ts`, `index.html`, `src/style.css`,
-  `package.json`, `TASKS.md`, `planning/32-decisions-log.md`. Keep diffs small, rebase on
-  `main` before you finish, and list your changes there in your report.
+- **Shared files** are edited by many tasks: `Packages/manifest.json`, `ProjectSettings/*`,
+  `README.md`, `TASKS.md`, `planning/32-decisions-log.md`, and `Assets/Scenes/Main.unity`
+  (which is rebuilt by a script, so never edit it by hand). Keep diffs small, rebase on `main`
+  before you finish, and list your shared changes in your report.
+- **One Unity user at a time.** The project has a lock file. Keep Unity runs short, close the
+  Editor when done (`unity close .`), and never kill the user's Editor. Agents without the lock
+  can work on rules, data and docs.
 - **No silent rule changes.** If you change a rule value or add a dependency, add a row to
   `planning/32-decisions-log.md` (number, date, area, decision, why, decision/guess).
-  Use the libraries in `package.json` unless a decision says otherwise.
-- **Do not edit another agent's claimed task.** If two tasks need the same code, comment in
-  the task row and split it, or ask the repo owner.
+  Use the packages already in `Packages/manifest.json` unless a decision says otherwise.
+- **Do not edit another agent's claimed task.** If two tasks need the same file, split the task
+  or ask the repo owner.
 - **When done:** run the checks, set your row in `TASKS.md` to `done` with the date and a one-line
-  note, and commit. Commit subject in the imperative: `Add clock and breach rules (T02)`.
+  note, and commit. Commit subject in the imperative: `Add core rules in C# (T02)`.
   Keep the commit author `Jason James <teretz@gmail.com>` (set it in local git config).
 - **Do not push, open a remote, deploy or delete shared work** unless the repo owner asks.
 - **Blocked?** Set the row to `blocked: <reason>`. Do not fake a pass.
@@ -146,6 +173,9 @@ Unity (only when your task asks for Unity work):
 ## 6. Definition of done
 
 - The task behavior works and fits the hard rules above.
-- `npm run typecheck` and `npm run build` pass. Rule tasks also pass `npm test`.
+- Unity compiles with no errors (`unity recompile .` or a one-shot headless run with no `error CS`).
+- Rule tasks pass their editor self-test and print `ALL PASS`.
+- Scene-builder tasks rebuild the scene from the script, and the log ends with
+  `Exiting batchmode successfully`.
 - `TASKS.md` is updated. New choices are logged in `planning/32-decisions-log.md`.
 - Your report says: what changed (files), checks run and their result, and what was **not** checked.

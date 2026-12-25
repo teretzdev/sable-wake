@@ -21,7 +21,7 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# Unity (later phases)
+# Unity
 Library/
 Temp/
 Logs/
@@ -29,6 +29,16 @@ UserSettings/
 Obj/
 Build/
 Builds/
+MemoryCaptures/
+Recordings/
+TestResults/
 *.csproj
 *.sln
 *.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+sysinfo.txt
+Assets/AssetStoreTools*

@@ -1,6 +1,6 @@
 # TASKS.md — task board
 
-Work other agents can pick up. Read `AGENTS.md` first.
+Work other agents can pick up. Read `AGENTS.md` first. Unity 6000.3.22f1 is the main build target.
 
 ## How to claim a task
 
@@ -12,79 +12,69 @@ Work other agents can pick up. Read `AGENTS.md` first.
 
 Status values: `open` · `claimed: <name>` · `blocked: <reason>` · `done`.
 
-Tasks with no shared files are safe to do in parallel. `src/main.ts`, `index.html`,
-`src/style.css`, `package.json`, `TASKS.md` and `planning/32-decisions-log.md` are shared:
-keep diffs small and rebase before you finish.
+Tasks that do not share a file are safe to do in parallel. Shared files:
+`Packages/manifest.json`, `ProjectSettings/*`, `README.md`, `TASKS.md`,
+`planning/32-decisions-log.md` and `Assets/Scenes/Main.unity` (rebuilt by script, never edited by
+hand). **Only one Unity process can use the project at a time.** Plan headless runs one by one.
 
-**Good first parallel set:** T01, T02, T03, T04, T05, T06 (separate engine-free files).
-T10 is the app shell that later view tasks plug into.
+**Good first parallel set (rules and data, no Unity lock needed for most of the work):**
+T01, T02, T03, T04.
 
 ## Phase 0 — Repo baseline
 
 | ID | Task | Read | Owns | Done when | Status |
 |---|---|---|---|---|---|
-| T00 | Repo baseline: planning docs, agent rules, task board, starter app (Vite + Three.js + TS) | `planning/README.md` | repo root, `package.json`, `src/main.ts`, `src/style.css`, `index.html` | `npm run build` passes; `npm run dev` starts | done 2026-12-25 |
+| T00 | Unity baseline: Unity 6000.3.22f1 project at root, Built-in pipeline, `com.unity.pipeline` 1.2.0, `WorldBuild` helper, starter scene built from code, docs on Unity, web starter moved to `reference/web-starter/` | 30, 31 | `Assets/`, `Packages/`, `ProjectSettings/`, docs | headless compile passes; `unity open . --batchmode --until-ready` connects; `Main.unity` built by script | done 2026-12-25 |
 
-## Phase 1 — Engine-free data and rules (`src/data`, `src/game`, `tests`)
-
-| ID | Task | Read | Owns | Done when | Status |
-|---|---|---|---|---|---|
-| T01 | World, town, breach and shop data tables | 03, 04, 10, 12 | `src/data/world.ts`, `src/data/shops.ts`, `src/data/types.ts` | 8 districts, 8 landmarks, 12 breaches, timed schedules, 3 shops, stock and prices match the docs; typecheck passes | open |
-| T02 | Clock and breach rules (R11–R17, R29–R30) | 02, 03, 04 | `src/game/clock.ts`, `src/game/breach.ts`, `tests/breach.test.ts` | 72-min day; timed windows for B01/B03/B04/B10; 4 s channel; key recharge 10 min; hazards + wards; crew gate; Wait blocks; tests pass | open |
-| T03 | Inventory, shop, job and rank rules | 02 (R7, R23–R25), 04, 12 | `src/game/inventory.ts`, `src/game/shop.ts`, `src/game/jobs.ts`, `tests/shop.test.ts` | 8 shared + 4 pocket slots; 3 currencies 1:1 with 10% fee; prices from 04; ranks at 3 and 8 jobs; buy, sell, exchange, hints, key copy, key recharge; tests pass | open |
-| T04 | Heat, warrant, downed/fall and save rules | 02 (R8, R19–R22), 12, 22 | `src/game/heat.ts`, `src/game/save.ts`, `tests/heat-save.test.ts` | heat 0–5 per zone; 8 game hour warrant; 30 s downed; 10% currency loss; save `saveVersion: 1` round trip and bad-version reject; tests pass | open |
-| T05 | Raid data and map: 120 × 120 depot from the 12-piece kit | 23, 27, 29 | `src/data/raid.ts`, `tests/raid-data.test.ts` | counts 60/12/8/3 loot, 1 old mecha, 24 enemy posts, 6+2 spawns, 2 small exits + 1 heavy exit; zones, walls, doors, gates, vents, cover, blockers per 27; seed 20261224; tests pass | open |
-| T06 | Raid rules: clock, loot, old mecha, exits, result | 23, 27 | `src/game/raid.ts`, `tests/raid.test.ts` | 5:00 clock; loot 1 s; start old mecha 30 s; board/leave 2 s; small exit 10 s; heavy exit opens 2:00, storms 4:00, call 25 s and resets on leave; bags 10 small / 4 heavy; lost at 0:00; result kept/lost; tests pass | open |
-
-## Phase 2 — Three.js town
+## Phase 1 — Data, rules and colliders in Unity
 
 | ID | Task | Read | Owns | Done when | Status |
 |---|---|---|---|---|---|
-| T10 | App shell: state, game loop, input, HUD frame, URL params | 12, 21 | `src/main.ts`, `index.html`, `src/style.css`, `src/ui/hud.ts` | starts in Grayhaven; `?zone=modern\|scifi\|fantasy` works; small hooks for view tasks; dev server starts and build passes | open |
-| T11 | Town map from data: river, bay, Old Bridge, districts, roads, 8 landmarks, buildings | 03, 10, 12 | `src/scene/town.ts`, `src/scene/landmarks.ts` | built from `src/data/world.ts`; every landmark matches L1–L8 shape and spot; walkable collision; no hand-placed map blocks | open |
-| T12 | Three zone skins and day/night look | 10, 12 | `src/scene/skins.ts`, `src/scene/textures.ts` | Grayhaven, Neon Grid and Marrowhold look per 10; 36/36 light/dark; all textures made in code | open |
-| T13 | Player controller and camera | 12 | `src/scene/player.ts` | WASD; mouse drag turn; wheel zoom; V first/third person; buildings, cover and river rules block movement | open |
-| T14 | Breach gates, markers, crossing and hand-off | 02, 03, 12 | `src/scene/gates.ts`, `src/scene/markers.ts` | B01–B12 state lines from rules; hold E 4 s to cross; key/ward messages; F hand-off works between two local tabs | open |
-| T15 | Breacher shops UI: Rift & Co., The Gateworks, The Threshold | 04, 12 | `src/ui/shop.ts` | buy, sell, exchange (10% fee); Wait; rank 1–3; job board; key copies; hints; key recharge | open |
-| T16 | Town life: 10 Grayhaven NPCs with schedules, needs and use spots | 10, 21, 22 | `src/data/townLife.ts`, `src/scene/townLife.ts` | 10 agents with home, workplace, role, routine; needs interrupt work; travel on the shared map; 72-min clock drives it | open |
-| T17 | Town heat, guards, chases and warrant | 02 (R8, R9, R22, R29–R30), 12 | `src/scene/guards.ts`, `src/game/heat.ts` hooks | City Police, Grid Security, Town Watch looks; patrol day/night; chase at heat 3+; 20% fine and shop doorstep safe; warrant in all 3 zones | open |
+| T01 | Data export: all design tables to `Assets/StreamingAssets/data/*.json` (world, town, shops, jobs, lab, palettes, camp, net, pinball, raid config/map/loot) and a C# loader | 22, 27, 29, 30 | `Assets/StreamingAssets/data/`, `Assets/Scripts/Data/UniverseData.cs`, `Assets/Editor/DataSelfTest.cs` | JSON loads in Editor and WebGL; counts match the docs (8 districts, 8 landmarks, 12 breaches, 3 shops, 2 capers, 8 back doors); self-test passes | open |
+| T02 | Core rules in C#: clock (72-min day, timed windows, Wait), inventory (8 shared + 4 pocket), shops/jobs/ranks/exchange, breach crossing/key recharge/hazards/crew gates, heat/warrant, save (`saveVersion: 1`) | 02, 03, 04, 22 | `Assets/Scripts/Rules/*`, `Assets/Editor/RulesSelfTest.cs` | rules match R1–R30 and shops S1–S6; self-test prints `ALL PASS` | open |
+| T03 | Raid data and rules in C#: 120 × 120 depot map data, loot quotas, exits, spawns, raid clock, bags, old mecha, exit calls, result | 23, 27, 29 | `Assets/Scripts/Data/RaidData.cs`, `Assets/Scripts/Rules/RaidRules.cs`, `Assets/Editor/RaidSelfTest.cs` | counts 60/12/8/3; 24 posts; 6+2 spawns; 5:00 clock; heavy exit 2:00–4:00; hold times; self-test passes | open |
+| T04 | Collider helpers and physics self-test: extend `WorldBuild` with `Cyl`, `Mesh`, `Part`; `WorldPhysics.Setup`; layer matrix | 31 | `Assets/Scripts/World/WorldBuild.cs`, `Assets/Scripts/World/WorldPhysics.cs`, `Assets/Editor/ColliderSelfTest.cs` | wall blocks a 0.4 m capsule; doorway passes; cover blocks a shot ray; loot/exit triggers fire; gate collider follows open/closed state; self-test passes | open |
 
-## Phase 3 — Depot raid view, AI and network
+## Phase 2 — Player, town and gates in Unity
 
 | ID | Task | Read | Owns | Done when | Status |
 |---|---|---|---|---|---|
-| T20 | Raid greybox view and playable loop on foot and in a mecha | 23, 27 | `src/scene/raid.ts`, raid wiring in `src/main.ts` | `?raid=1` and `?raid=mecha` work; hold-E actions with progress; bags, exits, old mecha, result; R restarts; raid HUD | open |
-| T21 | Raid AI and noise | 23, 27 | `src/game/raidAi.ts`, `src/scene/raidAi.ts` | 24 enemy posts, max 12 active; patrol, investigate noise, sight cone + line of sight, chase, contact damage; noise circles; mecha loud, foot quiet | open |
-| T22 | Weapon and friendly fire: Depot Pistol | 23, 29 | `src/game/weapon.ts`, `src/scene/tracers.ts` | 12 damage, 0.35 s cooldown, 38 m range, 0.75 m half-width, 16 m noise; walls and high cover block; friendly-fire defaults; tracers | open |
-| T23 | Free browser multiplayer: solo, join a friend, PvPvE | 23, 29 | `src/data/net.ts`, `src/game/net.ts`, `src/net/session.ts` | PeerJS public broker; room codes; two teams of 3, cap 6; host is server; snapshot; server switch hand-off; no late join after start | open |
-| T24 | Camp, crawler, Garage and stash | 23, 29 | `src/game/camp.ts`, `src/data/camp.ts`, `src/ui/camp.ts` | prepare (kit or mecha + goal); stash; Garage build/take; result keep or lose | open |
-| T25 | Scrapyard Circuit side: Junkyard, Garage, Arena | 20, 23 | later task files | camp side loop works; Scrapyard as raid Map 2; warehouse block as Map 3 | open |
+| T10 | Player controller and camera: WASD, CharacterController, drag to turn, wheel zoom, V first/third person, gravity and ramps | 12, 27 | `Assets/Scripts/Player/PlayerController.cs` | player walks on Ground and is blocked by Wall, Cover, Door, Mech; replaces `StarterPlayer` | open |
+| T11 | Town scene from data: river, bay, Old Bridge (L1), 8 districts, roads and Lantern Ring, 8 landmarks, buildings for Grayhaven, Neon Grid, Marrowhold | 03, 10, 12 | `Assets/Editor/TownSceneBuilder.cs`, `Assets/Scripts/World/TownBuilder.cs` | one shared shape, three skins; L1–L8 present; colliders via `WorldBuild`; scene rebuilt from script | open |
+| T12 | Zone skins and day/night: modern day/night, sci-fi night-neon, fantasy dusk; 72-min clock lighting | 10, 12 | `Assets/Scripts/World/ZoneSkins.cs`, `Assets/Scripts/World/DayNight.cs` | three looks match planning/10; 36 light / 36 dark; textures and materials made in code | open |
+| T13 | Breach gates: triggers, B01–B12 state lines, 4 s crossing, key recharge, unstable hazards and wards, crew gates, timed hand-off, gate HUD list | 02, 03, 12 | `Assets/Scripts/Breach/BreachGate.cs`, `Assets/Scripts/UI/GateHud.cs` | all 12 gates match planning/03; crossing rules R11–R17 hold; self-test or play check passes | open |
+| T14 | Breacher shops UI: Rift & Co., The Gateworks, The Threshold | 04, 12 | `Assets/Scripts/UI/ShopUI.cs` | buy, sell, exchange (10% fee); Wait; rank 1–3; job board; key copies; hints; key recharge | open |
+| T15 | Town heat and guards: City Police, Grid Security, Town Watch; patrol, chase, fine, safe shop, cross-zone warrant | 02 (R8, R9, R22, R29–R30), 12 | `Assets/Scripts/Ai/TownGuards.cs`, `Assets/Scripts/Rules/Heat.cs` hooks | chase at heat 3+; 20% fine and shop doorstep safe; patrols fewer at night; warrant in all 3 zones | open |
 
-## Phase 4 — Hinge lab and capers (villain mode; separate scenes)
-
-| ID | Task | Read | Owns | Done when | Status |
-|---|---|---|---|---|---|
-| T30 | Hinge Hall, Room Dial, 3 front doors and Hinge front in town | 12, 13 | `src/scene/hinge.ts`, `src/data/hinge.ts` | start in Hall as Doctor Marrow; dial turns Modern / Sci-fi / Fantasy; doors enter each zone at the Hinge front; staff door returns; hazards off in Hall | open |
-| T31 | Map Room, Theatre, Caper 1 and Mother's vat | 12, 13, 14 | `src/scene/lab.ts`, `src/data/lab.ts`, `src/game/capers.ts`, `src/game/vat.ts` | plan Caper 1 at the table; 3 jobs in 3 zones; reward 2 storm charges + Applause; vat brews 12 game min; wake Stitched Colossus; Evil plans HUD | open |
-| T32 | Caper 2, Marrow Tonic, Suspicion, back doors, Room Dial Lock | 13, 14, 18-session-summary | `src/game/suspicion.ts`, `src/game/lock.ts`, `src/game/tonic.ts` | Caper 2 prep and loot; tonic brew/sell/hum at 10; suspicion 0–6 per layer; 8 back doors; lock sockets/keys within 30 s; tests pass | open |
-| T33 | Capers 3–6 and other monsters | 13, 14, 15, 16, 17 | later task files | capers playable with jobs, twists and unlocks | open |
-
-## Phase 5 — Unity migration (after the browser loops are proven)
+## Phase 3 — Depot raid in Unity (core loop)
 
 | ID | Task | Read | Owns | Done when | Status |
 |---|---|---|---|---|---|
-| T40 | Unity 6000.3.22f1 project, data export to StreamingAssets, rule self-tests | 29, 30 | Unity project folders, `scripts/export-unity-data.ts`, `Assets/Editor/*` | same JSON data; batch compile has 0 errors; rule self-tests pass | open |
-| T41 | Collider layers, `WorldBuild` helper and physics self-test | 31 | `Assets/Scripts/World/WorldBuild.cs`, `ProjectSettings/TagManager.asset` | layers 8–16; Box/Cyl/Mesh make mesh + collider; trigger layers overlap-only; wall blocks capsule, doorway passes, cover blocks shot, loot/exit triggers fire, gate collider follows state | open |
-| T42 | Depot raid in Unity with colliders | 29, 31 | `Assets/Scripts/Raid/*`, `Assets/Scenes/Depot.unity`, `Assets/Editor/RaidSceneBuilder.cs` | ground, walls, gates, cover, loot and exits from `WorldBuild`; player CharacterController; guards NavMeshAgent; walk, loot, start/board mech, exit; WebGL keeps physics | open |
-| T43 | Humanoid prefab and Emerald AI 2025 test scene | 30 step 1, 31 §4 | `Assets/Scripts/Ai/*`, `Assets/Prefabs/Guard_Humanoid.prefab`, `Assets/Scenes/GuardSelfTest.unity`, `Assets/Editor/GuardPrefabBuilder.cs` | one guard walks waypoints, investigates noise, chases and attacks a capsule player; batch self-test passes | open |
-| T44 | Moveen procedural animation on the humanoid rig | 30, 31 | blocked | user must add Moveen to the project first; do not write walking animation code before that | blocked: waiting on user |
-| T45 | Town, Hinge, lab, raid views and uGUI in Unity + WebGL | 30 phases 2–4 | later task files | town walk, shops and gates, capers, HUD; WebGL build loads with no console errors | open |
+| T20 | Depot raid scene with colliders: ground, walls, gates, cover, loot, exits, old mecha, parked mecha, vents; runtime NavMesh | 27, 29, 31 | `Assets/Editor/RaidSceneBuilder.cs`, `Assets/Scripts/Raid/DepotBootstrap.cs` | built from the JSON map with `WorldBuild`; player CharacterController; guards NavMeshAgent; WebGL keeps physics | open |
+| T21 | Raid playable loop: hold-E actions with progress (loot 1 s, board/leave 2 s, start old mecha 30 s, exits 10 s / 25 s), bags, exits, result, R restart, raid HUD | 23, 27 | `Assets/Scripts/Raid/RaidActions.cs`, `Assets/Scripts/UI/RaidHud.cs` | all hold times and call resets follow T03; HUD shows timer, phase, health, bag, prompt; escape keeps loot | open |
+| T22 | Raid AI and noise: 24 enemy posts (max 12 active), patrol, investigate noise, sight cone and line of sight, chase, contact damage, noise circles | 23, 27 | `Assets/Scripts/Raid/RaidAi.cs` | guards react to noise and sight; mecha loud, foot quiet; contact damage works | open |
+| T23 | Weapon and friendly fire: Depot Pistol (12 damage, 0.35 s, 38 m, 0.75 m half-width, 16 m noise), walls/high cover block, tracers | 23, 29 | `Assets/Scripts/Raid/Weapon.cs` | shot rule shared by host and client; friendly-fire defaults hold; tracers show hits and blocks | open |
+| T24 | Humanoid guard prefab + Emerald AI 2025 test scene: code-built bone rig, collider on `Character`, NavMeshAgent, Animator, patrol / investigate / chase / attack | 30 step 1, 31 §4 | `Assets/Scripts/Ai/HumanoidRig.cs`, `Assets/Prefabs/Guard_Humanoid.prefab`, `Assets/Scenes/GuardSelfTest.unity`, `Assets/Editor/GuardPrefabBuilder.cs` | one guard chases and attacks a capsule player in a test scene; headless self-test passes. Needs `Assets/Emerald AI/` copied in first (owned asset; confirm with user) | open |
+| T25 | Raid guards use the humanoid prefab; camp, crawler, Garage and stash | 23, 29, 30 | later task files | Depot guards from data use the prefab; prepare screen (kit or mecha + goal); stash; Garage build/take | open |
+| T26 | Network approach and session flow: solo, join a friend, PvPvE; two teams of 3; host is server | 23, 29, 30 phase 4 | `Assets/Scripts/Net/*` | one free option chosen (decision logged); room rules, hand-off and host authority work | open |
 
-## Phase 6 — Mission content, tools and polish
+## Phase 4 — Hinge lab, capers, town life and extras
 
 | ID | Task | Read | Owns | Done when | Status |
 |---|---|---|---|---|---|
-| T50 | "The Quiet Ledger" mission | 07, 11, 12 | `src/data/mission.ts`, `src/scene/quietLedger.ts` | beats, NPCs and the Broker as in the brief; playtest script passes | open |
+| T30 | Hinge Hall, Room Dial, three front doors and the Hinge front in town | 12, 13 | `Assets/Editor/HingeSceneBuilder.cs`, `Assets/Scripts/Hinge/*` | Hall starts as Doctor Marrow; dial turns Modern / Sci-fi / Fantasy; doors enter each zone at the Hinge front; staff door returns; hazards off in Hall | open |
+| T31 | Map Room, Theatre, Caper 1–2, Mother's vat, Marrow Tonic, Suspicion, back doors, Room Dial Lock | 12, 13, 14, 18-session-summary | `Assets/Scripts/Lab/*`, `Assets/Editor/LabSelfTest.cs` | Capers 1–2 playable; tonic brew/sell/hum; suspicion 0–6 per layer; 8 back doors; lock within 30 s; self-test passes | open |
+| T32 | Capers 3–6 and other monsters | 13, 14, 15, 16, 17 | later task files | capers playable with jobs, twists and unlocks | open |
+| T33 | Town life NPCs (CIVIL-AI-SYSTEM owned asset) | 10, 21, 22, 30 | later task files | 10 Grayhaven NPCs on schedules and needs; travel on the shared map; 72-min clock drives it | blocked: add CIVIL-AI-SYSTEM first |
+| T34 | Moveen procedural animation on the humanoid rig | 30, 31 | blocked | user must add Moveen first; do not write walking animation code before that | blocked: waiting on user |
+
+## Phase 5 — Builds, UI polish, content and checks
+
+| ID | Task | Read | Owns | Done when | Status |
+|---|---|---|---|---|---|
+| T40 | WebGL build and browser smoke check | 29, 30, 31 | build profile, `Assets/Editor/BuildScript.cs` (if needed) | `unity build --target WebGL .` succeeds; page loads with no console errors; physics colliders are present | open |
+| T41 | HUD and overlay system (uGUI), main menu and pause | 30 phase 4, 12 | `Assets/Scripts/UI/*`, `Assets/Editor/UI*.cs` | HUD panels share one style; menus work with keyboard and mouse | open |
+| T42 | Audio, minimap, 3D labels and mobile controls | 12 | later task files | features work; frame rate checked on a normal GPU | open |
+| T50 | "The Quiet Ledger" mission | 07, 11, 12 | `Assets/Scripts/Mission/*`, data in `Assets/StreamingAssets/data/mission.json` | beats, NPCs and the Broker as in the brief; playtest script passes | open |
 | T51 | WorldSmith batch 2 and licence check (W6) | 08, 26 | `planning/08-worldsmith-plan.md`, data tables | NPCs, routines, events, rumours and side quests rewritten in our words; licence noted for every outside asset | open |
-| T52 | Audio, minimap, 3D labels, mobile controls | 12 | later task files | features work; frame rate checked on a normal GPU | open |
-| T53 | Playtest rounds and fixes | 05, 16, 17 | playtest notes in `planning/` | runs follow `05`; findings fixed or logged | open |
+| T52 | Playtest rounds and fixes | 05, 16, 17 | playtest notes in `planning/` | runs follow `05`; findings fixed or logged | open |
