@@ -42,6 +42,7 @@ code exists here.
 3. The planning files named in your task ("Read" column)
 4. `planning/32-decisions-log.md` before you make a new choice
 5. Account skill `sable-map-layout` — use it by default for every layout, level, room, arena, junkyard or raid map change (rule 38 in `planning/32-decisions-log.md`)
+6. `HANDOFF.md` — the handoff for the next agent. Every handoff has these fields by default (rule 55): the conversation, the task list, the repo link, the resources, and the chat id. Account skill `session-handoff`.
 
 ## 3. Commands and checks
 
@@ -216,6 +217,8 @@ user's own Editor windows.
 - **When done:** run the checks, set your row in `TASKS.md` to `done` with the date and a one-line
   note, and commit. Commit subject in the imperative: `Add core rules in C# (T02)`.
   Keep the commit author `Jason James <teretz@gmail.com>` (set it in local git config).
+- **Handoff (by default):** update `HANDOFF.md` with the conversation, the task list, the repo
+  link, the resources and the chat id. See rule 55 in `planning/32-decisions-log.md`.
 - **Do not push, open a remote, deploy or delete shared work** unless the repo owner asks.
 - **Blocked?** Set the row to `blocked: <reason>`. Do not fake a pass.
 
