@@ -1,0 +1,15 @@
+{
+  "key": "shops-retail-nine",
+  "title": "The Nine: Fuel, Liquor and Dispensaries",
+  "docName": "The Nine: Fuel, Liquor and Dispensaries",
+  "contentType": "shop",
+  "order": 17,
+  "generator": "shop",
+  "folder": "09 Shops",
+  "folderId": "6b2bd26db14e42e43f1ea8df",
+  "worldsmithItemId": "6b2bd73a2a5ddb2982b11350",
+  "lastUpdated": "2026-12-23T14:14:18.404Z",
+  "dateCreated": "2026-12-23T14:14:18.404Z",
+  "contentMd": "worldsmith/items/shops-retail-nine/content.md",
+  "boxes": 855
+}

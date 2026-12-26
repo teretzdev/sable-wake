@@ -1,0 +1,7 @@
+Folder: Sablewake/06 Quests & Story
+Generator: Story
+Title: Sablewake — Story and Rumors
+Use: Rumor table and hooks for the island.
+
+Prompt:
+Create the story bible and a d8 rumor table for Sablewake, 2089. The Sablewake Split: a cargo sub with neural cores sank off Foundry Docks; one crate is missing; both gangs claim the haul; a stencil points to Warehouse 13. Include 8 rumors, e.g. Old Brass says the sunken skiff is under the second dock crane, not the third. Add history, tone, themes and three story arcs for the player crew The Tally.

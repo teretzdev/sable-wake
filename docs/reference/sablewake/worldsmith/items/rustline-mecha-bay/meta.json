@@ -1,0 +1,16 @@
+{
+  "key": "rustline-mecha-bay",
+  "title": "Rustline Mecha Bay — Street Level",
+  "docName": "Rustline Mecha Bay — Street Level",
+  "contentType": "procgenMap",
+  "order": 6,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd7342a5ddb2982b1134d",
+  "lastUpdated": "2026-12-23T14:14:25.077Z",
+  "dateCreated": "2026-12-23T14:14:12.640Z",
+  "png": "docs/maps/worldsmith/06-rustline-mecha-bay.png",
+  "contentMd": "worldsmith/items/rustline-mecha-bay/content.md",
+  "boxes": 2
+}

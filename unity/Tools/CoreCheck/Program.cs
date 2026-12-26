@@ -1,0 +1,529 @@
+// Checks the C# core port against the TypeScript fixture (fixtures/ts-fixture.json)
+// and runs rule scenarios for the raid slice, camp and town data.
+// Run: dotnet run --project unity/Tools/CoreCheck
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Breachline.Core;
+
+namespace Breachline.CoreCheck
+{
+    public static class Program
+    {
+        private static int _pass;
+        private static readonly List<string> Fails = new List<string>();
+
+        public static int Main()
+        {
+            var fixturePath = Path.Combine(AppContext.BaseDirectory, "fixtures", "ts-fixture.json");
+            if (!File.Exists(fixturePath))
+            {
+                Console.Error.WriteLine("Missing fixture: " + fixturePath);
+                return 2;
+            }
+            var fixture = MiniJson.ParseObject(File.ReadAllText(fixturePath));
+
+            CompareGroup("raid", fixture.GetObj("raid"), ActualRaid());
+            CompareGroup("world", fixture.GetObj("world"), ActualWorld());
+            CompareGroup("clock", fixture.GetObj("clock"), ActualClock(fixture.GetObj("clock")));
+            CompareGroup("jobs", fixture.GetObj("jobs"), ActualJobs());
+            CompareGroup("camp", fixture.GetObj("camp"), ActualCamp(fixture.GetObj("camp")));
+            CompareGroup("rules", fixture.GetObj("rules"), ActualRules(fixture.GetObj("rules")));
+            // Clock gateStatus is compared directly (fixture carries the gates and times).
+            CheckGateStatus(fixture.GetObj("clock"));
+
+            ScenarioRaidTimer();
+            ScenarioBags();
+            ScenarioOldMechaAndCamp();
+            ScenarioSpawnSafety();
+            ScenarioCatchWarning();
+            ScenarioCampBuild();
+            ScenarioMiscRules();
+
+            Console.WriteLine();
+            Console.WriteLine($"Passed: {_pass}  Failed: {Fails.Count}");
+            foreach (var f in Fails) Console.WriteLine("FAIL: " + f);
+            return Fails.Count == 0 ? 0 : 1;
+        }
+
+        // ----- actual data builders -----
+
+        private static string KindKey(LootKind k) => RaidData.LootKey(k);
+        private static string SizeKey(RaidAiSize s) => s == RaidAiSize.Big ? "big" : "small";
+        private static string ModeKey(MoveMode m) => m == MoveMode.Foot ? "foot" : "mecha";
+        private static string ZoneKey(RaidZoneId z) => z switch
+        {
+            RaidZoneId.Vent => "vent",
+            RaidZoneId.Rooms => "rooms",
+            RaidZoneId.Reactor => "reactor",
+            RaidZoneId.OldBay => "oldbay",
+            RaidZoneId.Hangars => "hangars",
+            RaidZoneId.Yard => "yard",
+            _ => "outer",
+        };
+
+        private static Dictionary<string, object> ActualRaid()
+        {
+            double[] samplePoints = { 0, 0, -3, 5, 26.1, -35, 26.1, -20, -29, 27.5, -19, 28.5, 27, 23, 29, -22, 0, 36, 16, -50, 34, 48, 38, 0, 37.2, 0, 16, 36, -38, -6, -50, -46, 45, 45, 18.5, -22, 16, 23, -32, 27, -22, 28, 20, -10, -30, -30, 10, -40, 26, -44 };
+            var blocked = new List<object>();
+            for (int i = 0; i < samplePoints.Length; i += 2)
+            {
+                double x = samplePoints[i], z = samplePoints[i + 1];
+                foreach (double r in new[] { 0.45, 1.5 })
+                    foreach (var mode in new[] { MoveMode.Foot, MoveMode.Mecha })
+                        blocked.Add(new List<object> { x, z, r, ModeKey(mode), RaidData.RaidBlocked(x, z, r, mode) });
+            }
+            var zones = new List<object>();
+            for (int i = 0; i < samplePoints.Length; i += 2)
+                zones.Add(new List<object> { samplePoints[i], samplePoints[i + 1], ZoneKey(RaidData.RaidZoneAt(samplePoints[i], samplePoints[i + 1])) });
+
+            var loot = new List<object>();
+            foreach (var l in RaidData.Loot) loot.Add(new List<object> { l.Id, KindKey(l.Kind), l.X, l.Z });
+            var counts = new Dictionary<string, object> { { "common", 0.0 }, { "rare", 0.0 }, { "heavy", 0.0 }, { "fuel", 0.0 } };
+            foreach (var l in RaidData.Loot) counts[KindKey(l.Kind)] = (double)counts[KindKey(l.Kind)] + 1;
+            var ai = new List<object>();
+            foreach (var a in RaidData.AiSpawns) ai.Add(new List<object> { a.Id, SizeKey(a.Size), a.X, a.Z, (double)a.Route.Length });
+
+            return new Dictionary<string, object>
+            {
+                { "lootCount", (double)RaidData.Loot.Length },
+                { "lootCounts", counts },
+                { "loot", loot },
+                { "blockerCount", (double)RaidData.Blockers.Length },
+                { "wallCount", (double)RaidData.Walls.Length },
+                { "coverCount", (double)RaidData.Cover.Length },
+                { "aiCount", (double)RaidData.AiSpawns.Length },
+                { "blocked", blocked },
+                { "zones", zones },
+                { "aiSpawns", ai },
+            };
+        }
+
+        private static double R4(double v) => Math.Round(v * 10000) / 10000;
+
+        private static Dictionary<string, object> ActualWorld()
+        {
+            double[][] canStandSamples =
+            {
+                new double[] { 0, 0 }, new double[] { 0, 5 }, new double[] { 0, 9 }, new double[] { 0, 11 }, new double[] { -2.5, 7.5 },
+                new double[] { -30, -30 }, new double[] { 30, 30 }, new double[] { -53.5, 31.4 }, new double[] { -49.5, -18 },
+                new double[] { 20, -20 }, new double[] { WorldData.Wx(786), WorldData.Wz(594) }, new double[] { 45, -45 }, new double[] { -45, 45 },
+                new double[] { 50, 30 }, new double[] { 4.1, 27 },
+            };
+            var cs = new List<object>();
+            foreach (var s in canStandSamples) cs.Add(new List<object> { s[0], s[1], WorldData.CanStand(s[0], s[1]) });
+            double bSum = 0, tSum = 0;
+            foreach (var b in WorldData.Buildings) bSum += b.X + b.Z + b.W + b.D + b.H;
+            foreach (var t in WorldData.Trees) tSum += t.X + t.Z + t.S;
+            var b0 = WorldData.Buildings[0];
+            return new Dictionary<string, object>
+            {
+                { "buildingCount", (double)WorldData.Buildings.Length },
+                { "buildingSum", R4(bSum) },
+                { "firstBuilding", new List<object> { R4(b0.X), R4(b0.Z), R4(b0.W), R4(b0.H) } },
+                { "treeCount", (double)WorldData.Trees.Length },
+                { "treeSum", R4(tSum) },
+                { "canStandSamples", cs },
+            };
+        }
+
+        private static Dictionary<string, object> ActualClock(Dictionary<string, object> expected)
+        {
+            // Mirror the input lists from the fixture so the port is checked on the same values.
+            double[] mmssIn = expected.GetArr("mmss").Select(v => J.Num(v)).ToArray();
+            // The fixture stores mmss as outputs; recover inputs by index.
+            double[] mmssInputs = { 0, 0.5, 1, 1.75, 4.75, 1.75, 0.016, 299.983 };
+            double[] dayInputs = { 0, 12.5, 35.99, 36, 71.5 };
+            double[] darkInputs = { 0, 35.99, 36, 50 };
+            double[] stormInputs = { 0, 30, 39, 70 };
+            return new Dictionary<string, object>
+            {
+                { "mmss", mmssInputs.Select(m => (object)Clock.FormatMMSS(m)).ToList() },
+                { "dayClock", dayInputs.Select(m => (object)Clock.FormatDayClock(m)).ToList() },
+                { "dark", darkInputs.Select(m => (object)Clock.IsDark(m)).ToList() },
+                { "nextStorm", stormInputs.Select(m => (object)Clock.NextStormWindow(m)).ToList() },
+            };
+        }
+
+        private static Dictionary<string, object> ActualJobs()
+        {
+            return new Dictionary<string, object>
+            {
+                { "rank", new[] { 0, 2, 3, 7, 8 }.Select(n => (object)(double)JobsData.RankForJobs(n)).ToList() },
+                { "modernDay1", JobsData.GetJobs(Zone.Modern, 1).Select(j => (object)new List<object> { j.Id, j.GateId, (double)j.Reward }).ToList() },
+                { "modernDay2", JobsData.GetJobs(Zone.Modern, 2).Select(j => (object)j.Id).ToList() },
+            };
+        }
+
+        private static Dictionary<string, object> ActualCamp(Dictionary<string, object> expected)
+        {
+            return new Dictionary<string, object>
+            {
+                { "canBuildFresh", Camp.CampCanBuild(Camp.CreateCampState()) },
+                { "crewMax", (double)Camp.CampCrewMax() },
+            };
+        }
+
+        private static List<object> ActionTuple(RaidAction a)
+            => a == null ? null : new List<object> { KindText(a.Kind), a.Key, a.Label, a.Seconds, a.Blocked };
+
+        private static string KindText(RaidActionKind k) => k switch
+        {
+            RaidActionKind.Pickup => "pickup",
+            RaidActionKind.StartOld => "startOld",
+            RaidActionKind.BoardOld => "boardOld",
+            RaidActionKind.BoardParked => "boardParked",
+            RaidActionKind.Leave => "leave",
+            RaidActionKind.SmallExit => "smallExit",
+            _ => "heavyExit",
+        };
+
+        private static Dictionary<string, object> ActualRules(Dictionary<string, object> expected)
+        {
+            double[] times = { 0, 119.9, 120, 239.9, 240, 299.9 };
+            var heavy = new List<object>();
+            foreach (double t in times)
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                rs.Time = t;
+                var st = RaidRules.HeavyExitStateOf(rs);
+                heavy.Add(new List<object> { t, st == HeavyExitState.Closed ? "closed" : st == HeavyExitState.Open ? "open" : "storm", RaidRules.RaidPhaseLabel(rs) });
+            }
+            var common = RaidData.Loot.First(l => l.Kind == LootKind.Common);
+            var fuel = RaidData.Loot.First(l => l.Kind == LootKind.Fuel);
+            var rsFoot = RaidRules.CreateRaidState(MoveMode.Foot);
+            var rsMecha = RaidRules.CreateRaidState(MoveMode.Mecha);
+            return new Dictionary<string, object>
+            {
+                { "heavyExit", heavy },
+                { "actionLootFoot", ActionTuple(RaidRules.RaidActionAt(rsFoot, common.X, common.Z)) },
+                { "actionFuelFoot", ActionTuple(RaidRules.RaidActionAt(rsFoot, fuel.X, fuel.Z)) },
+                { "actionHeavyClosed", ActionTuple(RaidRules.RaidActionAt(rsMecha, 0, 50)) },
+                { "actionOldStart", ActionTuple(RaidRules.RaidActionAt(rsFoot, 29, -22)) },
+            };
+        }
+
+        private static void CheckGateStatus(Dictionary<string, object> clockExpected)
+        {
+            var gates = clockExpected.GetArr("gateStatus");
+            foreach (var go in gates)
+            {
+                var g = J.Obj(go);
+                string id = g.GetStr("id");
+                GateDef gate = TownData.GateById(id);
+                var ats = g.GetArr("at");
+                double[] times = { 0, 0.5, 1.4, 5.9, 6, 12, 19.5, 24 };
+                for (int i = 0; i < ats.Count && i < times.Length; i++)
+                {
+                    var exp = J.Arr(ats[i]);
+                    var st = Clock.GateStatusOf(gate, times[i]);
+                    var act = new List<object> { st.Open, R4(st.Remaining), R4(st.NextIn) };
+                    if (!DeepEqual(exp, act, out string msg))
+                    {
+                        Fails.Add($"clock.gateStatus[{id}]@{times[i]}: {msg}");
+                    }
+                    else _pass++;
+                }
+            }
+        }
+
+        private static void CompareGroup(string name, Dictionary<string, object> expected, Dictionary<string, object> actual)
+        {
+            foreach (var kv in expected)
+            {
+                if (name == "clock" && kv.Key == "gateStatus") continue; // checked by CheckGateStatus
+                if (!actual.TryGetValue(kv.Key, out var act))
+                {
+                    Fails.Add(name + "." + kv.Key + ": missing in C#");
+                    continue;
+                }
+                if (DeepEqual(kv.Value, act, out string msg)) _pass++;
+                else Fails.Add(name + "." + kv.Key + ": " + msg);
+            }
+        }
+
+        private static bool DeepEqual(object a, object b, out string msg)
+        {
+            msg = "";
+            if (a == null || b == null)
+            {
+                if (a == null && b == null) return true;
+                msg = $"null mismatch ({a ?? "null"} vs {b ?? "null"})";
+                return false;
+            }
+            if (a is double da && b is double db)
+            {
+                if (Math.Abs(da - db) <= 1e-5) return true;
+                msg = $"number {da} vs {db}";
+                return false;
+            }
+            if (a is string sa && b is string sb)
+            {
+                if (sa == sb) return true;
+                msg = $"string '{sa}' vs '{sb}'";
+                return false;
+            }
+            if (a is bool ba && b is bool bb)
+            {
+                if (ba == bb) return true;
+                msg = $"bool {ba} vs {bb}";
+                return false;
+            }
+            if (a is List<object> la && b is List<object> lb)
+            {
+                if (la.Count != lb.Count)
+                {
+                    msg = $"list length {la.Count} vs {lb.Count}";
+                    return false;
+                }
+                for (int i = 0; i < la.Count; i++)
+                    if (!DeepEqual(la[i], lb[i], out string m)) { msg = $"[{i}] {m}"; return false; }
+                return true;
+            }
+            if (a is Dictionary<string, object> oa && b is Dictionary<string, object> ob)
+            {
+                if (oa.Count != ob.Count)
+                {
+                    msg = $"object keys {oa.Count} vs {ob.Count}";
+                    return false;
+                }
+                foreach (var kv in oa)
+                {
+                    if (!ob.TryGetValue(kv.Key, out var bv)) { msg = $"missing key {kv.Key}"; return false; }
+                    if (!DeepEqual(kv.Value, bv, out string m)) { msg = kv.Key + ": " + m; return false; }
+                }
+                return true;
+            }
+            msg = $"type mismatch ({a.GetType().Name} vs {b.GetType().Name})";
+            return false;
+        }
+
+        private static void Expect(bool ok, string name)
+        {
+            if (ok) _pass++;
+            else Fails.Add(name);
+        }
+
+        // ----- scenario checks -----
+
+        private static void ScenarioRaidTimer()
+        {
+            var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+            rs.Time = 299.9;
+            RaidRules.TickRaid(rs, 0.2);
+            Expect(rs.Phase == RaidPhase.Lost && rs.LostReason == RaidLostReason.Timer && rs.Time == 300, "timer: lost at 300 s");
+            Expect(RaidRules.RaidPhaseLabel(rs) == "LOST", "timer: phase label LOST");
+            Expect(rs.Result != null && rs.Result.KeptSmall.Count == 0 && rs.Result.KeptHeavy.Count == 0, "timer: empty result");
+        }
+
+        private static void ScenarioBags()
+        {
+            var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+            var common = RaidData.Loot.First(l => l.Kind == LootKind.Common);
+            var heavy = RaidData.Loot.First(l => l.Kind == LootKind.Heavy);
+            var fuel = RaidData.Loot.First(l => l.Kind == LootKind.Fuel);
+            Expect(!RaidRules.RaidTakeLoot(rs, heavy.Id), "bags: foot cannot pick heavy");
+            Expect(RaidRules.RaidTakeLoot(rs, common.Id), "bags: foot picks common");
+            Expect(rs.Taken.Contains(common.Id) && rs.Small.Count == 1, "bags: common in small bag");
+            Expect(!RaidRules.RaidTakeLoot(rs, common.Id), "bags: loot taken once");
+            // small bag cap 10
+            foreach (var l in RaidData.Loot.Where(l => l.Kind == LootKind.Common || l.Kind == LootKind.Rare).Skip(1).Take(20))
+                RaidRules.RaidTakeLoot(rs, l.Id);
+            Expect(rs.Small.Count == RaidProps.BagSmallOnFoot, "bags: small bag cap 10");
+
+            var rm = RaidRules.CreateRaidState(MoveMode.Mecha);
+            var common2 = RaidData.Loot.First(l => l.Kind == LootKind.Common);
+            Expect(!RaidRules.RaidTakeLoot(rm, common2.Id), "bags: mecha cannot pick small");
+            Expect(RaidRules.RaidTakeLoot(rm, fuel.Id), "bags: mecha picks fuel");
+            int heavyTaken = 1; // the fuel cell above
+            foreach (var l in RaidData.Loot.Where(l => l.Kind == LootKind.Heavy || l.Kind == LootKind.Fuel))
+                if (RaidRules.RaidTakeLoot(rm, l.Id)) heavyTaken++;
+            Expect(rm.Heavy.Count == RaidProps.BagHeavyInMecha && heavyTaken == RaidProps.BagHeavyInMecha, "bags: heavy bag cap 4");
+        }
+
+        private static void ScenarioOldMechaAndCamp()
+        {
+            var rs = RaidRules.CreateRaidState(MoveMode.Foot, RaidGoalId.Old);
+            rs.Ai.Clear(); // isolate rules as in the browser rule run
+            Expect(RaidRules.RaidActionAt(rs, 29, -22).Kind == RaidActionKind.StartOld, "old: start action in old bay");
+            Expect(RaidRules.RaidStartOld(rs) && rs.OldStarted, "old: starts");
+            Expect(RaidRules.RaidActionAt(rs, 29, -22).Kind == RaidActionKind.BoardOld, "old: board action after start");
+            Expect(RaidRules.RaidBoardOld(rs) && rs.Mode == MoveMode.Mecha && rs.MechaKind == MechaKind.Old, "old: board sets old mecha");
+            RaidState rsClosed = RaidRules.CreateRaidState(MoveMode.Mecha, RaidGoalId.Old);
+            Expect(RaidRules.HeavyExitStateOf(rsClosed) == HeavyExitState.Closed, "old: heavy exit closed at start");
+            Expect(RaidRules.RaidActionAt(rsClosed, 0, 50).Blocked != null, "old: heavy exit blocked before 2:00");
+            rsClosed.Time = 119;
+            Expect(RaidRules.RaidActionAt(rsClosed, 0, 50).Blocked == "Heavy Exit opens in 00:01", "old: heavy exit opens in label");
+            rsClosed.Time = 120;
+            Expect(RaidRules.RaidActionAt(rsClosed, 0, 50).Blocked == null, "old: heavy exit open at 2:00");
+            rsClosed.Time = 240;
+            Expect(RaidRules.RaidActionAt(rsClosed, 0, 50).Blocked == "Heavy Exit is closed by the storm", "old: heavy exit closed by storm at 4:00");
+            Expect(!RaidRules.RaidEscape(rsClosed, "small1"), "old: mecha cannot take small exit");
+
+            rs.Time = 150;
+            Expect(RaidRules.RaidLeaveMecha(rs, 10, 10, 0) && rs.Parked.Kind == ParkedMechaKind.Old && rs.Mode == MoveMode.Foot, "old: leave parks old mecha");
+            Expect(RaidRules.RaidBoardParked(rs) && rs.MechaKind == MechaKind.Old, "old: re-board parked old mecha");
+            Expect(RaidRules.RaidEscape(rs, "heavy"), "old: escape out heavy exit");
+            Expect(rs.Result.Mecha == MechaKind.Old && RaidRules.RaidGoalState(rs).Done, "old: escape keeps old mecha and goal done");
+
+            var camp = Camp.CreateCampState();
+            camp.Mechas = 0;
+            camp.Stash[LootKind.Common] = 2;
+            var rep = Camp.CampCommitRaid(camp, rs);
+            Expect(rep.Outcome == "escaped" && rep.OldMechasGained && camp.OldMechas == 1, "camp: old mecha gained");
+            Expect(camp.Stash[LootKind.Common] == 2 && camp.Escapes == 1 && camp.Raids == 1, "camp: stash and counts");
+            Expect(Camp.CampCanStart(camp, MoveMode.Mecha), "camp: old mecha usable for mecha loadout");
+
+            var lost = RaidRules.CreateRaidState(MoveMode.Mecha);
+            lost.Ai.Clear();
+            lost.Phase = RaidPhase.Lost;
+            lost.LostReason = RaidLostReason.Caught;
+            lost.Result = new RaidResult();
+            var camp2 = Camp.CreateCampState();
+            var rep2 = Camp.CampCommitRaid(camp2, lost);
+            Expect(rep2.Outcome == "lost" && rep2.LostMecha && camp2.Mechas == 0 && camp2.Escapes == 0, "camp: caught loses brought mecha");
+            camp2.Loadout = MoveMode.Mecha;
+            Camp.CampNormalizeLoadout(camp2);
+            Expect(camp2.Loadout == MoveMode.Foot, "camp: loadout falls back to foot");
+        }
+
+        private static void ScenarioSpawnSafety()
+        {
+            // Idle at every spawn for 22 s: guards must not catch a resting player (fix batch 1).
+            foreach (var sp in RaidData.SpawnsFoot)
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                var ctx = new RaidTickContext { X = sp.X, Z = sp.Z, Moving = false };
+                for (int i = 0; i < 440 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                Expect(rs.Phase == RaidPhase.Active, $"spawn: foot ({sp.X},{sp.Z}) idle 22 s not caught");
+            }
+            foreach (var sp in RaidData.SpawnsMecha)
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Mecha);
+                var ctx = new RaidTickContext { X = sp.X, Z = sp.Z, Moving = false };
+                for (int i = 0; i < 440 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                Expect(rs.Phase == RaidPhase.Active, $"spawn: mecha ({sp.X},{sp.Z}) idle 22 s not caught");
+            }
+            // Old mecha start hold with guards on: 35 s standing at the old bay spot stays active (fix batch 1).
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                var ctx = new RaidTickContext { X = 29, Z = -22, Moving = false };
+                for (int i = 0; i < 700 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                Expect(rs.Phase == RaidPhase.Active, "old bay: standing at old mecha 35 s with guards on not caught");
+            }
+        }
+
+        private static void ScenarioCatchWarning()
+        {
+            var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+            rs.SpawnProtection = 0;
+            // Put the player right next to a big guard in the open yard.
+            var ctx = new RaidTickContext { X = -10, Z = 11.5, Moving = false };
+            bool sawWarning = false;
+            double warnTime = -1, lostTime = -1;
+            for (int i = 0; i < 200 && rs.Phase == RaidPhase.Active; i++)
+            {
+                RaidRules.TickRaid(rs, 0.05, ctx);
+                if (rs.CatchWarningId != null && !sawWarning) { sawWarning = true; warnTime = rs.Time; }
+                if (rs.Phase == RaidPhase.Lost) { lostTime = rs.Time; break; }
+            }
+            Expect(sawWarning, "catch: warning shown before catch");
+            Expect(rs.Phase == RaidPhase.Lost && rs.LostReason == RaidLostReason.Caught, "catch: caught after warning");
+            Expect(sawWarning && rs.Phase == RaidPhase.Lost && (lostTime - warnTime) >= 1.45 && (lostTime - warnTime) <= 2.2,
+                $"catch: warning lasts about 1.5 s (was {(lostTime - warnTime):0.00} s)");
+        }
+
+        private static void ScenarioCampBuild()
+        {
+            var camp = Camp.CreateCampState();
+            Expect(!Camp.CampCanBuild(camp) && !Camp.CampBuildMecha(camp), "camp: cannot build without parts");
+            camp.Stash[LootKind.Common] = 4;
+            camp.Stash[LootKind.Rare] = 2;
+            Expect(Camp.CampCanBuild(camp) && Camp.CampBuildMecha(camp), "camp: build with 4 common + 2 rare");
+            Expect(camp.Mechas == 2 && camp.Stash[LootKind.Common] == 0 && camp.Stash[LootKind.Rare] == 0, "camp: build cost and result");
+            var camp2 = Camp.CreateCampState();
+            camp2.Loadout = MoveMode.Mecha;
+            Expect(Camp.CampCanStart(camp2, MoveMode.Mecha), "camp: start mecha with 1 mecha");
+            var parsed = Camp.ParseCampState(new Dictionary<string, object>
+            {
+                { "stash", new Dictionary<string, object> { { "common", 3.0 }, { "rare", 1.5 }, { "bad", 9.0 } } },
+                { "mechas", 2.9 }, { "oldMechas", 1.0 }, { "raids", 4.0 }, { "escapes", 2.0 },
+                { "goal", "old" }, { "loadout", "mecha" }, { "crawlerMode", "friend" },
+            });
+            Expect(parsed != null && parsed.Stash[LootKind.Common] == 3 && parsed.Stash[LootKind.Rare] == 1 && parsed.Mechas == 2 &&
+                   parsed.Goal == RaidGoalId.Old && parsed.Loadout == MoveMode.Mecha && parsed.CrawlerMode == CrawlerMode.Friend,
+                   "camp: parse good blob");
+            Expect(Camp.ParseCampState("nope") == null && Camp.ParseCampState(null) == null, "camp: parse rejects bad blob");
+        }
+
+        private static void ScenarioMiscRules()
+        {
+            // Inventory
+            var bag = new List<Stack>();
+            for (int i = 0; i < 8; i++) Expect(Inventory.AddItem(bag, "item-" + i), "inventory: add slot " + i);
+            Expect(!Inventory.AddItem(bag, "item-8"), "inventory: bag full at 8 slots");
+            Expect(Inventory.AddItem(bag, "item-0") && Inventory.CountItem(bag, "item-0") == 2, "inventory: stack existing");
+            Expect(Inventory.RemoveItem(bag, "item-0") && Inventory.CountItem(bag, "item-0") == 1, "inventory: remove one");
+            Expect(!Inventory.RemoveItem(bag, "missing") && !Inventory.AddItem(bag, "copper-wire"), "inventory: full bag rejects new item");
+            Expect(Inventory.RemoveItem(bag, "item-1") && Inventory.AddItem(bag, "copper-wire"), "inventory: add after free slot");
+
+            // Heat
+            Expect(Heat.HeatTitle(0) == "Calm" && Heat.HeatTitle(3) == "Wanted" && Heat.HeatTitle(5) == "Crackdown" && Heat.HeatTitle(9) == "Crackdown", "heat: titles");
+            Expect(Heat.ClampHeat(-2) == 0 && Heat.ClampHeat(9) == 5, "heat: clamp");
+            Expect(Heat.PatrolCount(true) == 1 && Heat.PatrolCount(false) == 2, "heat: patrol count");
+
+            // Shop rules
+            Expect(ShopRules.ZoneKeyGateFor(Zone.Modern).Id == "B02" && ShopRules.ZoneKeyGateFor(Zone.Scifi).Id == "B05" && ShopRules.ZoneKeyGateFor(Zone.Fantasy).Id == "B06", "shop: key gates");
+            Expect(ShopsData.IsSmallItem("copper-wire") && !ShopsData.IsSmallItem("phase-band") && ShopsData.IsSmallItem("medkit"), "shop: small items");
+            Expect(ShopsData.MoneyLabel(Zone.Modern, 10) == "$10" && ShopsData.MoneyLabel(Zone.Scifi, 10) == "10 chips", "shop: money labels");
+            Expect(ShopsData.Items.Length == 24 && ShopsData.ItemById("keycard") != null && ShopsData.ItemById("nope") == null, "shop: items");
+
+            // Lock
+            var ls = new DialLockState();
+            Expect(LockRules.SocketsFilled(ls) == 0 && !LockRules.SocketsLoaded(ls) && LockRules.KeysTurned(ls) == 0, "lock: fresh");
+            foreach (var sock in LabData.LockSockets) ls.Sockets[sock.Zone] = true;
+            ls.Keys[Zone.Modern] = true; ls.Keys[Zone.Scifi] = true; ls.Keys[Zone.Fantasy] = true;
+            ls.LockCooldownUntil = 5; ls.Elapsed = 2;
+            Expect(LockRules.SocketsFilled(ls) == 3 && LockRules.SocketsLoaded(ls) && LockRules.KeysTurned(ls) == 3 && LockRules.LockCooldownLeft(ls) == 3, "lock: filled and cooldown");
+
+            // Capers
+            var cp = new CaperProgress();
+            Expect(CaperRules.CurrentCaper(cp).Id == "borrowed-thunder" && !CaperRules.CaperAllDone(cp), "capers: current");
+            foreach (var j in CaperRules.CurrentCaper(cp).Jobs) cp.CaperJobs[j.Zone] = true;
+            Expect(CaperRules.CaperAllDone(cp) && CaperRules.JobsDoneCount(cp) == 3, "capers: all done");
+            Expect(CaperRules.NextCaperBlockReason(cp).Contains("Kestrel static voucher"), "capers: next block reason");
+            cp.Voucher = true;
+            Expect(CaperRules.NextCaperBlockReason(cp).Contains("copper wire"), "capers: needs wire");
+            Inventory.AddItem(cp.Bag, "copper-wire");
+            Expect(CaperRules.NextCaperBlockReason(cp).Contains("storm charge"), "capers: needs storm charge");
+            cp.Jars = 1;
+            Expect(CaperRules.NextCaperBlockReason(cp) == null, "capers: ready for next");
+
+            // Vat
+            var vp = new VatProgress();
+            Expect(Vat.State(vp) == VatState.Idle, "vat: idle");
+            vp.VatReadyAt = 12; vp.Elapsed = 5;
+            Expect(Vat.State(vp) == VatState.Busy, "vat: busy");
+            vp.Elapsed = 12;
+            Expect(Vat.State(vp) == VatState.Ready, "vat: ready");
+            vp.Colossus = true;
+            Expect(Vat.State(vp) == VatState.Born, "vat: born");
+
+            // Save
+            Expect(Save.TryParseSave("{\"saveVersion\":1,\"savedAt\":\"2026-12-25T00:00:00Z\",\"state\":{\"a\":1}}", out var st, out _) && st != null, "save: v1 accepted");
+            Expect(!Save.TryParseSave("{\"saveVersion\":2,\"state\":{}}", out _, out _) && !Save.TryParseSave("not json", out _, out _), "save: bad save rejected");
+
+            // Lab walk rules
+            Expect(!LabData.MapRoomWalkable(LabData.MapOrigin.X, LabData.MapOrigin.Z) && LabData.MapRoomWalkable(LabData.MapOrigin.X + 4, LabData.MapOrigin.Z), "lab: map room walk");
+            Expect(LabData.TheatreWalkable(LabData.TheatreOrigin.X, LabData.TheatreOrigin.Z + 2), "lab: theatre walk");
+
+            // Clock bug checks (planning/28 A)
+            Expect(Clock.FormatMMSS(4.75) == "04:45" && Clock.FormatMMSS(1.75) == "01:45" && Clock.FormatMMSS(0) == "00:00", "clock: mm:ss labels");
+            Expect(Clock.FormatDayClock(35.99) == "35:59", "clock: day clock");
+            Expect(Math.Abs(WorldData.Spawn.X + 1.4) < 1e-9 && Math.Abs(WorldData.Spawn.Z + 9.8) < 1e-9, "world: spawn at Hinge front");
+            Expect(TownData.Gates.Length == 9 && TownData.Districts.Length == 8 && ShopsData.Shops.Count == 3, "town: table sizes");
+        }
+    }
+}

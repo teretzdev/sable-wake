@@ -1,0 +1,15 @@
+{
+  "key": "nightlife-rumors",
+  "title": "Nightlife Rumors Table",
+  "docName": "Nightlife Rumors Table",
+  "contentType": "rollTable",
+  "order": 23,
+  "generator": "rollTable",
+  "folder": "10 Loot & Tables",
+  "folderId": "6b2bd26eb14e42e43f1ea8ef",
+  "worldsmithItemId": "6b2bd8642a5ddb2982b1136e",
+  "lastUpdated": "2026-12-23T14:19:16.383Z",
+  "dateCreated": "2026-12-23T14:19:16.383Z",
+  "contentMd": "worldsmith/items/nightlife-rumors/content.md",
+  "boxes": 6
+}

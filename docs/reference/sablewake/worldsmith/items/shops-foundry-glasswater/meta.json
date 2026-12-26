@@ -1,0 +1,15 @@
+{
+  "key": "shops-foundry-glasswater",
+  "title": "Foundry and Glasswater Shops",
+  "docName": "Foundry and Glasswater Shops",
+  "contentType": "shop",
+  "order": 18,
+  "generator": "shop",
+  "folder": "09 Shops",
+  "folderId": "6b2bd26db14e42e43f1ea8df",
+  "worldsmithItemId": "6b2bd77c2a5ddb2982b1135a",
+  "lastUpdated": "2026-12-23T14:15:24.425Z",
+  "dateCreated": "2026-12-23T14:15:24.426Z",
+  "contentMd": "worldsmith/items/shops-foundry-glasswater/content.md",
+  "boxes": 954
+}

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1150" width="1600" height="1150" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <defs>
+    <clipPath id="mapclip">
+      <rect x="40" y="92" width="1520" height="943" rx="18"/>
+    </clipPath>
+    <style>
+      .dist { stroke:#b3ab9b; stroke-width:1.5; }
+      .dname { font-size:16.5px; font-weight:700; letter-spacing:1.2px; fill:#2b333a; text-anchor:middle; paint-order:stroke; stroke:#ffffff; stroke-width:3px; stroke-opacity:.55; stroke-linejoin:round; }
+      .dsub { font-size:11.5px; fill:#5c6470; text-anchor:middle; paint-order:stroke; stroke:#ffffff; stroke-width:2.5px; stroke-opacity:.5; stroke-linejoin:round; }
+      .lname { font-size:13.5px; font-weight:700; fill:#232a30; paint-order:stroke; stroke:#ffffff; stroke-width:3.5px; stroke-opacity:.75; stroke-linejoin:round; }
+      .street { font-size:10.5px; fill:#6b6457; letter-spacing:.3px; paint-order:stroke; stroke:#ffffff; stroke-width:2.6px; stroke-opacity:.7; stroke-linejoin:round; }
+      .road-c { fill:none; stroke:#c8c0b0; stroke-width:15; stroke-linecap:round; stroke-linejoin:round; }
+      .road-f { fill:none; stroke:#fbfaf5; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; }
+      .bnum { font-size:8.2px; font-weight:700; fill:#ffffff; text-anchor:middle; }
+      .bnum-o { font-size:8.2px; font-weight:700; fill:#4a4a4a; text-anchor:middle; }
+      .foot-h { font-size:11px; font-weight:700; letter-spacing:1.2px; fill:#2b333a; }
+      .foot-t { font-size:11px; fill:#4b5560; }
+    </style>
+  </defs>
+
+  <!-- paper -->
+  <rect x="0" y="0" width="1600" height="1150" fill="#fbf8f1"/>
+
+  <!-- header -->
+  <text x="56" y="54" font-size="34" font-weight="700" letter-spacing="3" fill="#26323d">MARROW BAY</text>
+  <text x="58" y="77" font-size="13.5" fill="#5c6771">Base map · Modern layer · one shape, three skins</text>
+  <text x="1544" y="42" font-size="11.5" fill="#5c6771" text-anchor="end">Base map v1 · Dec 20, 2026 · drawn from planning/10-town-plan.md</text>
+  <text x="1544" y="60" font-size="11.5" fill="#5c6771" text-anchor="end">WorldSmith has no prompt-driven town map: this base is drawn in SVG.</text>
+  <text x="1544" y="78" font-size="11.5" fill="#5c6771" text-anchor="end">Copy this shape twice; reskin for Marrow Grid and Marrowhold (W5).</text>
+
+  <!-- map panel -->
+  <rect x="40" y="92" width="1520" height="943" rx="18" fill="#f1ece2" stroke="#d3ccbd" stroke-width="1.5"/>
+
+  <g clip-path="url(#mapclip)">
+    <!-- bay -->
+    <path d="M 1620 60 L 1420 60 C 1420 170, 1400 220, 1370 280 C 1340 340, 1330 420, 1308 500 C 1300 525, 1296 535, 1296 560 L 1296 620 C 1296 655, 1310 690, 1320 712 C 1330 735, 1310 752, 1290 762 L 1288 776 C 1330 762, 1400 764, 1548 768 L 1548 878 C 1400 882, 1330 886, 1298 902 C 1280 950, 1290 1000, 1280 1060 L 1280 1080 L 1620 1080 Z" fill="#a9d0e2"/>
+    <path d="M 1420 60 C 1420 170, 1400 220, 1370 280 C 1340 340, 1330 420, 1308 500 C 1300 525, 1296 535, 1296 560" fill="none" stroke="#7fa9bd" stroke-width="1.6"/>
+    <path d="M 1296 620 C 1296 655, 1310 690, 1320 712 C 1330 735, 1310 752, 1290 762 L 1288 776 C 1330 762, 1400 764, 1548 768 L 1548 878 C 1400 882, 1330 886, 1298 902 C 1280 950, 1290 1000, 1280 1060" fill="none" stroke="#7fa9bd" stroke-width="1.6"/>
+
+    <!-- river -->
+    <path d="M 40 536 C 320 528, 760 548, 1320 538 L 1320 648 C 760 656, 320 640, 40 648 Z" fill="#a9d0e2"/>
+    <path d="M 40 536 C 320 528, 760 548, 1320 538" fill="none" stroke="#7fa9bd" stroke-width="1.6"/>
+    <path d="M 40 648 C 320 640, 760 656, 1320 648" fill="none" stroke="#7fa9bd" stroke-width="1.6"/>
+
+    <!-- water marks -->
+    <g stroke="#cfe6ef" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M 1470 330 C 1484 322, 1500 338, 1516 330"/>
+      <path d="M 1350 470 C 1362 462, 1378 478, 1394 470"/>
+      <path d="M 1480 620 C 1494 612, 1510 628, 1526 620"/>
+      <path d="M 1420 960 C 1434 952, 1450 968, 1466 960"/>
+      <path d="M 240 580 C 262 572, 290 586, 318 578"/>
+      <path d="M 900 600 C 918 592, 940 606, 960 598"/>
+    </g>
+    <text x="1524" y="466" font-size="13" font-style="italic" fill="#4f7d95" text-anchor="end">the bay</text>
+    <text x="300" y="582" font-size="13" font-style="italic" fill="#3f6e85" text-anchor="middle" letter-spacing="1">River Marrow</text>
+
+    <!-- undercroft (dashed, under every district) -->
+    <rect x="66" y="114" width="1208" height="896" rx="26" fill="none" stroke="#6f6a60" stroke-width="2.2" stroke-dasharray="10 8"/>
+    <text x="88" y="1001" font-size="12.5" font-weight="700" fill="#4e4a42" letter-spacing=".6">L6 THE UNDERCROFT — under every district (subway · sewers · old line)</text>
+
+    <!-- districts -->
+    <rect class="dist" x="100" y="150" width="330" height="372" rx="20" fill="#dcd3c3"/>
+    <rect class="dist" x="455" y="128" width="380" height="394" rx="20" fill="#d7dde3"/>
+    <rect class="dist" x="860" y="150" width="395" height="372" rx="20" fill="#dfcdc2"/>
+    <rect class="dist" x="100" y="678" width="330" height="304" rx="20" fill="#cfe2c4"/>
+    <rect class="dist" x="455" y="678" width="212" height="304" rx="20" fill="#e6dcc8"/>
+    <rect class="dist" x="692" y="678" width="298" height="304" rx="20" fill="#f0dfb4"/>
+    <rect class="dist" x="1015" y="668" width="248" height="314" rx="20" fill="#d2dde2"/>
+    <rect class="dist" x="1316" y="778" width="230" height="96" rx="18" fill="#e2d9c6"/>
+
+    <!-- roads: casing then fill -->
+    <g class="road-c">
+      <path d="M 786 200 L 786 522"/>
+      <path d="M 786 660 L 786 884"/>
+      <path d="M 786 520 C 640 512, 486 462, 486 356 C 486 250, 620 196, 760 190 C 900 186, 1010 262, 1010 392 C 1010 470, 900 512, 786 520 Z"/>
+      <path d="M 786 656 C 930 660, 1042 704, 1042 806 C 1042 920, 900 958, 760 962 C 620 966, 486 930, 486 824 C 486 720, 620 664, 786 656 Z"/>
+      <path d="M 112 452 L 462 452"/>
+      <path d="M 1050 158 L 1050 522"/>
+      <path d="M 112 896 L 690 896"/>
+      <path d="M 600 486 L 760 486"/>
+      <path d="M 1018 840 L 1318 848"/>
+      <path d="M 1330 862 L 1540 862"/>
+    </g>
+    <g class="road-f">
+      <path d="M 786 200 L 786 522"/>
+      <path d="M 786 660 L 786 884"/>
+      <path d="M 786 520 C 640 512, 486 462, 486 356 C 486 250, 620 196, 760 190 C 900 186, 1010 262, 1010 392 C 1010 470, 900 512, 786 520 Z"/>
+      <path d="M 786 656 C 930 660, 1042 704, 1042 806 C 1042 920, 900 958, 760 962 C 620 966, 486 930, 486 824 C 486 720, 620 664, 786 656 Z"/>
+      <path d="M 112 452 L 462 452"/>
+      <path d="M 1050 158 L 1050 522"/>
+      <path d="M 112 896 L 690 896"/>
+      <path d="M 600 486 L 760 486"/>
+      <path d="M 1018 840 L 1318 848"/>
+      <path d="M 1330 862 L 1540 862"/>
+    </g>
+
+    <!-- street labels -->
+    <text class="street" x="798" y="238">Bridge Street</text>
+    <text class="street" x="798" y="754">Bridge Street</text>
+    <text class="street" x="640" y="479">Clockyard</text>
+    <text class="street" x="120" y="444">Ledger Lane</text>
+    <text class="street" x="1062" y="232" transform="rotate(90 1062 232)">Gear Street</text>
+    <text class="street" x="512" y="889">Hearth Lane</text>
+    <text class="street" x="1072" y="830">Salt Row</text>
+    <text class="street" x="1536" y="858" text-anchor="end">Beacon Walk</text>
+    <text class="street" x="598" y="203" text-anchor="middle" transform="rotate(-19 598 203)">LANTERN RING</text>
+    <text class="street" x="900" y="986" text-anchor="middle">LANTERN RING</text>
+
+    <!-- Old Bridge (L1) -->
+    <rect x="764" y="524" width="44" height="140" rx="6" fill="#dccaa8" stroke="#7c6b52" stroke-width="2"/>
+    <line x1="769" y1="530" x2="769" y2="658" stroke="#7c6b52" stroke-width="1.6"/>
+    <line x1="803" y1="530" x2="803" y2="658" stroke="#7c6b52" stroke-width="1.6"/>
+    <line x1="786" y1="530" x2="786" y2="658" stroke="#b8a582" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <text class="lname" x="836" y="606">L1 Old Bridge</text>
+
+    <!-- Vault (L4) -->
+    <g transform="translate(265,340)">
+      <rect x="-30" y="-30" width="60" height="60" rx="7" fill="#f8f4ea" stroke="#5a5246" stroke-width="2"/>
+      <circle r="15" fill="none" stroke="#5a5246" stroke-width="2.4"/>
+      <circle r="4" fill="#5a5246"/>
+      <g stroke="#5a5246" stroke-width="2.4" stroke-linecap="round">
+        <line x1="0" y1="-15" x2="0" y2="-9"/>
+        <line x1="15" y1="0" x2="9" y2="0"/>
+        <line x1="0" y1="15" x2="0" y2="9"/>
+        <line x1="-15" y1="0" x2="-9" y2="0"/>
+      </g>
+    </g>
+    <text class="lname" x="265" y="394" text-anchor="middle">L4 The Vault</text>
+
+    <!-- Grand Central Tower (L2) -->
+    <circle cx="645" cy="334" r="64" fill="#ece7db" stroke="#a39b8a" stroke-width="1.5"/>
+    <rect x="629" y="300" width="32" height="52" fill="#93a9bb" stroke="#3e566b" stroke-width="2"/>
+    <line x1="638" y1="306" x2="638" y2="346" stroke="#dce9f2" stroke-width="2"/>
+    <line x1="645" y1="306" x2="645" y2="346" stroke="#dce9f2" stroke-width="2"/>
+    <line x1="652" y1="306" x2="652" y2="346" stroke="#dce9f2" stroke-width="2"/>
+    <line x1="645" y1="300" x2="645" y2="264" stroke="#3e566b" stroke-width="2.4"/>
+    <circle cx="645" cy="262" r="3" fill="#3e566b"/>
+    <rect x="620" y="292" width="50" height="8" rx="2" fill="#6f8ea6" stroke="#3e566b" stroke-width="1.5"/>
+    <text class="lname" x="645" y="416" text-anchor="middle">L2 Grand Central Tower</text>
+
+    <!-- Foundry Row icon -->
+    <rect x="974" y="322" width="20" height="44" fill="#b07a6e" stroke="#6b5049" stroke-width="2"/>
+    <rect x="970" y="316" width="28" height="8" rx="2" fill="#8a5d55"/>
+    <circle cx="1012" cy="350" r="15" fill="none" stroke="#6b5049" stroke-width="5"/>
+    <circle cx="1012" cy="350" r="4" fill="#6b5049"/>
+    <text class="street" x="1000" y="388" text-anchor="middle">ironworks · machine shops</text>
+
+    <!-- Glasshouse (L7) -->
+    <path d="M 233 826 A 32 32 0 0 1 297 826 Z" fill="#c3e4d4" stroke="#4f7a63" stroke-width="2"/>
+    <rect x="229" y="824" width="72" height="6" rx="3" fill="#4f7a63" opacity=".4"/>
+    <line x1="265" y1="794" x2="265" y2="824" stroke="#4f7a63" stroke-width="1.5"/>
+    <line x1="249" y1="810" x2="281" y2="810" stroke="#4f7a63" stroke-width="1.2"/>
+    <line x1="308" y1="834" x2="308" y2="818" stroke="#6b533f" stroke-width="3"/>
+    <circle cx="308" cy="808" r="12" fill="#7fb27a" stroke="#4f7a63" stroke-width="1.5"/>
+    <text class="lname" x="265" y="858" text-anchor="middle">L7 The Glasshouse</text>
+
+    <!-- Market (L5) -->
+    <g>
+      <polygon points="801,790 827,790 823,778 805,778" fill="#cf7a55" stroke="#7a4a36" stroke-width="1.4"/>
+      <line x1="805" y1="790" x2="805" y2="803" stroke="#7a4a36" stroke-width="2"/>
+      <line x1="823" y1="790" x2="823" y2="803" stroke="#7a4a36" stroke-width="2"/>
+      <rect x="805" y="796" width="18" height="5" fill="#f6eedd" stroke="#7a4a36" stroke-width="1"/>
+      <polygon points="828,790 854,790 850,778 832,778" fill="#dba64b" stroke="#7a5a2a" stroke-width="1.4"/>
+      <line x1="832" y1="790" x2="832" y2="803" stroke="#7a5a2a" stroke-width="2"/>
+      <line x1="850" y1="790" x2="850" y2="803" stroke="#7a5a2a" stroke-width="2"/>
+      <rect x="832" y="796" width="18" height="5" fill="#f6eedd" stroke="#7a5a2a" stroke-width="1"/>
+      <polygon points="855,790 881,790 877,778 859,778" fill="#7fa88a" stroke="#47614f" stroke-width="1.4"/>
+      <line x1="859" y1="790" x2="859" y2="803" stroke="#47614f" stroke-width="2"/>
+      <line x1="877" y1="790" x2="877" y2="803" stroke="#47614f" stroke-width="2"/>
+      <rect x="859" y="796" width="18" height="5" fill="#f6eedd" stroke="#47614f" stroke-width="1"/>
+    </g>
+    <text class="lname" x="841" y="840" text-anchor="middle">L5 Market</text>
+
+    <!-- Docks (L3) -->
+    <rect x="1128" y="710" width="156" height="10" rx="2" fill="#c2a07a" stroke="#7a6a52" stroke-width="1.5"/>
+    <rect x="1150" y="738" width="136" height="10" rx="2" fill="#c2a07a" stroke="#7a6a52" stroke-width="1.5"/>
+    <rect x="1168" y="766" width="118" height="10" rx="2" fill="#c2a07a" stroke="#7a6a52" stroke-width="1.5"/>
+    <text class="lname" x="1196" y="806" text-anchor="middle">L3 The Docks</text>
+
+    <!-- Harbor Light (L8) -->
+    <path d="M 1348 820 L 1312 806 L 1312 834 Z" fill="#ffe28a" opacity=".8"/>
+    <path d="M 1345 856 L 1361 856 L 1357 822 L 1349 822 Z" fill="#f6f1e6" stroke="#4a463d" stroke-width="2"/>
+    <rect x="1347" y="814" width="12" height="8" rx="2" fill="#ffd35a" stroke="#4a463d" stroke-width="1.6"/>
+    <path d="M 1345 814 L 1353 806 L 1361 814 Z" fill="#4a463d"/>
+    <text class="lname" x="1376" y="838">L8 Harbor Light</text>
+
+    <!-- district labels -->
+    <text class="dname" x="265" y="184">VAULT QUARTER</text>
+    <text class="dsub" x="265" y="202">L4 · The Vault</text>
+    <text class="dname" x="645" y="160">SPIRE HEIGHTS</text>
+    <text class="dsub" x="645" y="178">L2 · Grand Central Tower</text>
+    <text class="dname" x="1057" y="184">FOUNDRY ROW</text>
+    <text class="dsub" x="1057" y="202">no landmark · no gate</text>
+    <text class="dname" x="265" y="708">GLASSHOUSE GREEN</text>
+    <text class="dsub" x="265" y="726">L7 · The Glasshouse</text>
+    <text class="dname" x="561" y="708">THE ROWS</text>
+    <text class="dsub" x="561" y="726">homes · contacts · safehouses</text>
+    <text class="dname" x="841" y="708">MARKET ROW</text>
+    <text class="dsub" x="841" y="726">L5 · Market · three breacher shops</text>
+    <text class="dname" x="1139" y="700">DOCKLANDS</text>
+    <text class="dsub" x="1139" y="718">L3 · The Docks</text>
+    <text class="dname" x="1431" y="802" font-size="12">HARBOR LIGHT POINT</text>
+
+    <!-- breach badges (design map) -->
+    <!-- timed: #1f6f96 -->
+    <g fill="#1f6f96" stroke="#ffffff" stroke-width="1.4">
+      <circle cx="836" cy="560" r="9.5"/>
+      <circle cx="1112" cy="715" r="9.5"/>
+      <circle cx="704" cy="312" r="9.5"/>
+      <circle cx="1334" cy="844" r="9.5"/>
+    </g>
+    <g class="bnum">
+      <text x="836" y="563">B01</text>
+      <text x="1112" y="718">B03</text>
+      <text x="704" y="315">B04</text>
+      <text x="1334" y="847">B10</text>
+    </g>
+    <!-- keyed: #8a5a2b -->
+    <g fill="#8a5a2b" stroke="#ffffff" stroke-width="1.4">
+      <circle cx="332" cy="324" r="9.5"/>
+      <circle cx="1140" cy="996" r="9.5"/>
+      <circle cx="1138" cy="770" r="9.5"/>
+    </g>
+    <g class="bnum">
+      <text x="332" y="327">B02</text>
+      <text x="1140" y="999">B05</text>
+      <text x="1138" y="773">B06</text>
+    </g>
+    <!-- unstable: hollow grey -->
+    <g fill="#f1ece2" stroke="#6a6a6a" stroke-width="1.5" stroke-dasharray="2.4 1.8">
+      <circle cx="906" cy="786" r="9.5"/>
+      <circle cx="336" cy="806" r="9.5"/>
+      <circle cx="1168" cy="996" r="9.5"/>
+    </g>
+    <g class="bnum-o">
+      <text x="906" y="789">B07</text>
+      <text x="336" y="809">B08</text>
+      <text x="1168" y="999">B09</text>
+    </g>
+    <!-- crew: #6b3fa0 -->
+    <g fill="#6b3fa0" stroke="#ffffff" stroke-width="1.4">
+      <circle cx="906" cy="812" r="9.5"/>
+      <circle cx="332" cy="352" r="9.5"/>
+    </g>
+    <g class="bnum">
+      <text x="906" y="815">B11</text>
+      <text x="332" y="355">B12</text>
+    </g>
+
+    <!-- compass -->
+    <g transform="translate(1502,143)">
+      <circle r="26" fill="#fbf8f1" fill-opacity=".88" stroke="#6a7f8c" stroke-width="1.5"/>
+      <polygon points="0,-22 7,-2 0,-7 -7,-2" fill="#2b4a5c"/>
+      <text x="0" y="21" font-size="10" font-weight="700" fill="#2b4a5c" text-anchor="middle">N</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <line x1="0" y1="1042" x2="1600" y2="1042" stroke="#d8d2c4" stroke-width="1.5"/>
+
+  <text class="foot-h" x="56" y="1064">OUTSIDE THE TOWN — UNDER CONSTRUCTION</text>
+  <g stroke="#8a8578" stroke-width="1.5" fill="none" stroke-dasharray="3 2">
+    <rect x="56" y="1072" width="12" height="12" rx="2"/>
+    <rect x="56" y="1089" width="12" height="12" rx="2"/>
+    <rect x="56" y="1106" width="12" height="12" rx="2"/>
+  </g>
+  <text class="foot-t" x="76" y="1083">Saltmere — 20 min west</text>
+  <text class="foot-t" x="76" y="1100">Ridge Mine — 15 min north</text>
+  <text class="foot-t" x="76" y="1117">Relay Station — 15 min, hill by the bay</text>
+  <text class="foot-t" x="56" y="1136" font-size="10.5" fill="#7a7468">No roads open yet (see 10-town-plan.md).</text>
+
+  <text class="foot-h" x="650" y="1064">BREACH SPOTS — DESIGN MAP</text>
+  <circle cx="662" cy="1081" r="8" fill="#1f6f96"/>
+  <text class="foot-t" x="676" y="1085">Timed</text>
+  <circle cx="752" cy="1081" r="8" fill="#8a5a2b"/>
+  <text class="foot-t" x="766" y="1085">Keyed</text>
+  <circle cx="842" cy="1081" r="8" fill="#f1ece2" stroke="#6a6a6a" stroke-width="1.5" stroke-dasharray="2.4 1.8"/>
+  <text class="foot-t" x="856" y="1085">Unstable (hidden on player map)</text>
+  <circle cx="1074" cy="1081" r="8" fill="#6b3fa0"/>
+  <text class="foot-t" x="1088" y="1085">Crew</text>
+  <text class="foot-t" x="650" y="1104">B01 Old Bridge · B02/B12 Vault · B03/B06 Docks · B04 Tower roof</text>
+  <text class="foot-t" x="650" y="1120">B05/B09 Undercroft · B07/B11 Market · B08 Glasshouse · B10 Harbor Light</text>
+  <text class="foot-t" x="650" y="1136" font-size="10.5" fill="#7a7468">Unstable gates B07, B08, B09 show on no player map (R18).</text>
+
+  <text class="foot-h" x="1180" y="1064">SCALE &amp; TRAVEL</text>
+  <rect x="1180" y="1078" width="82" height="7" fill="#4b5560"/>
+  <rect x="1262" y="1078" width="82" height="7" fill="#fbf8f1" stroke="#4b5560" stroke-width="1.2"/>
+  <text class="foot-t" x="1180" y="1100" text-anchor="middle" font-size="10.5">0</text>
+  <text class="foot-t" x="1262" y="1100" text-anchor="middle" font-size="10.5">50</text>
+  <text class="foot-t" x="1344" y="1100" text-anchor="middle" font-size="10.5">100 m</text>
+  <text class="foot-t" x="1180" y="1118">One district ≈ 200 m across</text>
+  <text class="foot-t" x="1180" y="1134">Walk across town ≈ 8 min · ride ≈ 3 min</text>
+</svg>

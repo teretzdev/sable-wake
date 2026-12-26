@@ -1,0 +1,142 @@
+{
+  "chat": "Sablewake — cyberpunk island city, GLB, Worldsmith sync, Scrapyard Circuit",
+  "thread": "b23831e86f64296d9beac1ea",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/sablewake/tree/42ffe3fcd3e9753c2f4c39e3a3af3b31248afa37",
+      "ref": "main @ 42ffe3fcd3e9753c2f4c39e3a3af3b31248afa37",
+      "note": "Public repo; only branch is main. Repo files (data, plan, folders, chat export) were fetched at 92a9f5f; commit 42ffe3f changed only README.md (now points to the Drive zip) and the chat export is unchanged (md5 f7a5ceac5b8e6d42f3a2f4bcc1962a92)."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/sablewake/blob/42ffe3fcd3e9753c2f4c39e3a3af3b31248afa37/docs/HANDOFF_CONVERSATION.md"
+    },
+    {
+      "kind": "drive-file",
+      "url": "https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view",
+      "note": "Full bundle sablewake-handoff.zip. Downloaded without login on Dec 23, 2026: 16,840,139 bytes; SHA-256 e01869db312c1a1de6ba992b87289ac18c4e2cfe6cf40c006576af5448cb0923 matched the published hash. Archive test passed; 243 entries, 201 files. Leaves out node_modules/, dist/, .git/, the duplicate assets/fonts/ and the duplicate output/Sablewake.glb."
+    },
+    {
+      "kind": "drive",
+      "url": "https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D",
+      "note": "Sablewake Handoff folder (README, chat export, the zip)."
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/sablewake; no licence stated in the tracked files. The repo README says the fonts (Orbitron, Rajdhani, Share Tech Mono) are under the SIL Open Font License and everything else was generated in this chat. The Scrapyard Circuit design doc is user-supplied. Reference only in docs/reference/sablewake/.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/sablewake/reply.md"
+    },
+    {
+      "name": "Conversation export (docs/HANDOFF_CONVERSATION.md, 13,043 bytes, 138 lines, md5 f7a5ceac5b8e6d42f3a2f4bcc1962a92)",
+      "source": "github teretzdev/sablewake @ 92a9f5f and main @ 42ffe3f (same content)",
+      "licence": "project",
+      "dest": "planning/chats/sablewake/conversation.md"
+    },
+    {
+      "name": "Repo README as UPSTREAM-README.md (8,642 bytes at main @ 42ffe3f; points to the Drive zip; the zip's copy is the older 8,027-byte version)",
+      "source": "github teretzdev/sablewake @ 42ffe3f, README.md",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/UPSTREAM-README.md"
+    },
+    {
+      "name": "City data: data/city.json (16,781), data/lore.json (17,392), data/sites.json (15,646; 49 sites, reply says 50); docs/WORLDSMITH_SYNC.md (5,228); worldsmith/plan.json (21,253), worldsmith/folders.json (631); package.json (488), requirements.txt (13), .gitignore (83)",
+      "source": "github teretzdev/sablewake @ 92a9f5f (same at main @ 42ffe3f)",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/"
+    },
+    {
+      "name": "City plan: docs/CITY_PLAN.md (44,185 bytes, 471 lines)",
+      "source": "Drive zip sablewake-handoff.zip -> docs/CITY_PLAN.md",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/docs/CITY_PLAN.md"
+    },
+    {
+      "name": "Scrapyard Circuit design: docs/SCRAPYARD_CIRCUIT.md (100,769 bytes, 1,392 lines; user-supplied)",
+      "source": "Drive zip sablewake-handoff.zip -> docs/SCRAPYARD_CIRCUIT.md",
+      "licence": "user-supplied; reference only",
+      "dest": "docs/reference/sablewake/docs/SCRAPYARD_CIRCUIT.md"
+    },
+    {
+      "name": "Viewer: index.html (6,766), src/main.js (35,600), src/style.css (22,681), public/scene.json (10,072)",
+      "source": "Drive zip sablewake-handoff.zip -> index.html, src/, public/scene.json",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/index.html, src/, public/scene.json"
+    },
+    {
+      "name": "Build scripts: scripts/ (14 files, 287,818 bytes: build_city.py 14,117, build_env.py 37,124, build_sites.py 11,820, city_context.py 1,136, glb_core.py 23,302, make_docs.py 32,079, make_maps.py 37,862, sites_civic.py 23,613, sites_common.py 19,317, sites_foundry.py 29,029, sites_retail.py 17,311, textures.py 19,480, ws_client.js 10,083, ws_collect.py 11,545)",
+      "source": "Drive zip sablewake-handoff.zip -> scripts/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/scripts/"
+    },
+    {
+      "name": "Worldsmith prompts: worldsmith/prompts/ (23 files, 15,264 bytes)",
+      "source": "Drive zip sablewake-handoff.zip -> worldsmith/prompts/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/worldsmith/prompts/"
+    },
+    {
+      "name": "Worldsmith item texts: worldsmith/items/<key>/ content.md, meta.json, prompt.txt (24 item folders; 71 files, 490,508 bytes; scrapyard-circuit has no prompt.txt)",
+      "source": "Drive zip sablewake-handoff.zip -> worldsmith/items/ (worldsmith-doc.json and completion.json left in the zip)",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/worldsmith/items/"
+    },
+    {
+      "name": "Plan maps: docs/maps/sablewake-city-map.png (282,253), docs/maps/sablewake-roads-metro.png (158,451)",
+      "source": "Drive zip sablewake-handoff.zip -> docs/maps/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/sablewake/docs/maps/"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "City model: public/models/Sablewake.glb (17,007,660 bytes; 123,752 triangles, 77 nodes, 203 materials)",
+      "source": "Drive zip sablewake-handoff.zip / github (not tracked)",
+      "reason": "Over the 2 MB rule. Fetch from the Drive zip."
+    },
+    {
+      "name": "Fonts: public/fonts/Orbitron.ttf (38,576), Rajdhani-Bold.ttf (400,680), Rajdhani-SemiBold.ttf (390,340), ShareTechMono.ttf (43,272); 872,868 bytes total; SIL Open Font License",
+      "source": "Drive zip sablewake-handoff.zip -> public/fonts/",
+      "reason": "Kept out to stay under the 2 MB rule; in the Drive zip."
+    },
+    {
+      "name": "7 more hand-drawn plan maps: docs/maps/{foundry-docks-street 129,285, glasswater-street 124,670, meridian-square-street 139,841, neon-row-street 141,862, rustline-mecha-bay 80,619, the-stack-street 108,794, undertow-street 73,239}.png; 6 Worldsmith maps: docs/maps/worldsmith/{02-sablewake-city-bridges-map 152,035, 03-meridian-square-street 115,466, 04-neon-row-street 131,990, 05-foundry-docks-street 88,133, 06-rustline-mecha-bay 105,687, 07-sablewake-roads-metro 101,440}.png",
+      "source": "Drive zip sablewake-handoff.zip -> docs/maps/",
+      "reason": "Kept out to stay under the 2 MB rule (maps total 1,933,765 bytes); in the Drive zip."
+    },
+    {
+      "name": "6 viewer screenshots: output/view-overview.png (828,420), view-square.png (985,665), view-neon.png (768,441), view-mecha.png (816,081), view-foundry.png (954,750), view-redline.png (770,150)",
+      "source": "Drive zip sablewake-handoff.zip -> output/",
+      "reason": "About 5.2 MB total, over the 2 MB rule; in the Drive zip."
+    },
+    {
+      "name": "Rest of Worldsmith items: worldsmith/items/<key>/worldsmith-doc.json and completion.json (items total 3,972,819 bytes)",
+      "source": "Drive zip sablewake-handoff.zip -> worldsmith/items/",
+      "reason": "Large JSON files kept out to stay under the 2 MB rule (for example scrapyard-circuit/worldsmith-doc.json is 331,043 bytes); in the Drive zip."
+    },
+    {
+      "name": "Other zip files not copied: public/data/ (49,825), package-lock.json (26,903)",
+      "source": "Drive zip sablewake-handoff.zip",
+      "reason": "Duplicates/low value for reference; in the Drive zip."
+    }
+  ],
+  "not_copied": [
+    "Drive zip total: 16,840,139 bytes, 243 entries / 201 files, SHA-256 verified. docs/reference/sablewake/ holds 126 files, 1,540,524 bytes (1.47 MB) plus README.md, selected to stay under the 2 MB rule.",
+    "Zip vs GitHub differences: the zip carries older text copies (README 8,027 bytes, HANDOFF_CONVERSATION.md 13,059, data/sites.json 15,652, public/data/sites.json, worldsmith/plan.json 22,956) than GitHub main. The reference copy follows GitHub main for text/data; the chat export on GitHub matches our saved conversation.md.",
+    "LOCAL ONLY in the original folder /workspace/chats/b23831e86f64296d9beac1ea/ (not present here): node_modules/, dist/, .git/, duplicate assets/fonts/, duplicate output/Sablewake.glb; these are build items or duplicates and are left out of the zip too."
+  ],
+  "large_files_added_dec_23": {
+    "added": "public/models/Sablewake.glb; public/fonts/*.ttf; docs/maps remaining maps; docs/maps/worldsmith/02..07; output/view-*.png",
+    "still_remote": "item worldsmith-doc.json/completion.json, public/data/, package-lock.json"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

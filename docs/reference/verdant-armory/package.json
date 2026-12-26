@@ -1,0 +1,38 @@
+{
+  "name": "verdant-ai",
+  "version": "0.1.0",
+  "description": "Engine-agnostic modular NPC AI toolkit, with a Three.js procedural humanoid showcase.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "demo",
+    "tools",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "node tools/serve.mjs",
+    "demo": "node tools/serve.mjs",
+    "simulate": "node examples/battle.mjs"
+  },
+  "keywords": [
+    "ai",
+    "npc",
+    "game",
+    "threejs",
+    "state-machine",
+    "behavior"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

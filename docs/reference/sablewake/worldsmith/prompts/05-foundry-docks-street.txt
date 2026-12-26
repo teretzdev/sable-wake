@@ -1,0 +1,7 @@
+Folder: Sablewake/02 Maps
+Generator: Maps
+Title: Foundry Docks — Street Level
+Use: Street-level tactical map for Warehouse 13, The Anchor and the docks.
+
+Prompt:
+Street-level tactical map of Foundry Flats and the Foundry Docks in Sablewake. Include Warehouse 13 (Warehouse 13 sign, three loading bays, mech-height freight door, The Tally crew HQ), The Anchor (Tideborn HQ), QuayMart Liquor, Quay Hardware, Volt Yard Substation, Sablewake Waterworks, Foundry Flats metro station, four cargo piers, two gantry cranes, container stacks and the Tideborn smuggling berths. Mark the sunken skiff under the second crane.

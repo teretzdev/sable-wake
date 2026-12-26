@@ -1,0 +1,506 @@
+[
+  {
+    "file": "01_npc_oasis_warden",
+    "generator": "npc",
+    "title": "Akkoro's Water-Warden",
+    "chars": 4230,
+    "capturedAt": "2026-12-20T05:02:01.567Z"
+  },
+  {
+    "file": "02_npc_caravan_master",
+    "generator": "npc",
+    "title": "Sable Venn",
+    "chars": 3440,
+    "capturedAt": "2026-12-20T05:04:35.736Z"
+  },
+  {
+    "file": "03_npc_well_foreman",
+    "generator": "npc",
+    "title": "Berrik Thane",
+    "chars": 2831,
+    "capturedAt": "2026-12-20T05:04:36.207Z"
+  },
+  {
+    "file": "04_npc_votam_engineer",
+    "generator": "npc",
+    "title": "Sivra Venn",
+    "chars": 3525,
+    "capturedAt": "2026-12-20T05:04:36.578Z"
+  },
+  {
+    "file": "05_npc_pit_chief",
+    "generator": "npc",
+    "title": "Brakka D4",
+    "chars": 2919,
+    "capturedAt": "2026-12-20T05:04:36.579Z"
+  },
+  {
+    "file": "06_npc_festival_promoter",
+    "generator": "npc",
+    "title": "Veylen Cask",
+    "chars": 3757,
+    "capturedAt": "2026-12-20T05:04:36.661Z"
+  },
+  {
+    "file": "07_npc_champion_racer",
+    "generator": "npc",
+    "title": "Vexa",
+    "chars": 3698,
+    "capturedAt": "2026-12-20T05:04:37.033Z"
+  },
+  {
+    "file": "08_npc_wormbound_keeper",
+    "generator": "npc",
+    "title": "The Masked Keeper of the Grave of the Cavern Worm",
+    "chars": 3531,
+    "capturedAt": "2026-12-20T05:04:47.830Z"
+  },
+  {
+    "file": "09_npc_lost_delver",
+    "generator": "npc",
+    "title": "Sella Mossmark",
+    "chars": 2678,
+    "capturedAt": "2026-12-20T05:04:47.209Z"
+  },
+  {
+    "file": "10_npc_breath_elder",
+    "generator": "npc",
+    "title": "Sabil of the Perfect Breath",
+    "chars": 3315,
+    "capturedAt": "2026-12-20T05:04:48.741Z"
+  },
+  {
+    "file": "11_npc_breath_scout",
+    "generator": "npc",
+    "title": "Tavi Quickstep",
+    "chars": 3411,
+    "capturedAt": "2026-12-20T05:04:53.082Z"
+  },
+  {
+    "file": "12_shop_water_exchange",
+    "generator": "shop",
+    "title": "Akkoro's Water Exchange",
+    "chars": 2961,
+    "capturedAt": "2026-12-20T05:04:58.240Z"
+  },
+  {
+    "file": "13_shop_pit_garage",
+    "generator": "shop",
+    "title": "The Battledream Pit Garage",
+    "chars": 3720,
+    "capturedAt": "2026-12-20T05:05:01.473Z"
+  },
+  {
+    "file": "14_shop_festival_row",
+    "generator": "shop",
+    "title": "Festival Row",
+    "chars": 5447,
+    "capturedAt": "2026-12-20T05:05:14.263Z"
+  },
+  {
+    "file": "15_shop_breath_apothecary",
+    "generator": "shop",
+    "title": "The Perfect Breath Apothecary",
+    "chars": 4919,
+    "capturedAt": "2026-12-20T05:05:08.915Z"
+  },
+  {
+    "file": "16_group_wellwardens",
+    "generator": "group",
+    "title": "The Well-Wardens of Akkoro",
+    "chars": 6782,
+    "capturedAt": "2026-12-20T05:05:21.686Z"
+  },
+  {
+    "file": "17_group_battledream_crew",
+    "generator": "group",
+    "title": "The Battledream Crew",
+    "chars": 6083,
+    "capturedAt": "2026-12-20T05:05:17.677Z"
+  },
+  {
+    "file": "18_group_tempest_circuit",
+    "generator": "group",
+    "title": "The Tempest Circuit",
+    "chars": 6246,
+    "capturedAt": "2026-12-20T05:05:27.083Z"
+  },
+  {
+    "file": "19_group_rustcarts",
+    "generator": "group",
+    "title": "The Rustcart Clans",
+    "chars": 5842,
+    "capturedAt": "2026-12-20T05:05:21.007Z"
+  },
+  {
+    "file": "20_group_wormbound",
+    "generator": "group",
+    "title": "The Wormbound",
+    "chars": 5515,
+    "capturedAt": "2026-12-20T05:05:32.051Z"
+  },
+  {
+    "file": "21_group_sandwalkers",
+    "generator": "group",
+    "title": "The Sandwalkers of Perfect Breath",
+    "chars": 6384,
+    "capturedAt": "2026-12-20T05:05:32.586Z"
+  },
+  {
+    "file": "22_event_water_riot",
+    "generator": "encounter",
+    "title": "First Light at the Pump-House",
+    "chars": 3158,
+    "capturedAt": "2026-12-20T05:05:35.590Z"
+  },
+  {
+    "file": "23_event_dark_pool",
+    "generator": "encounter",
+    "title": "The Siphon Beneath the Basin",
+    "chars": 3021,
+    "capturedAt": "2026-12-20T05:05:39.468Z"
+  },
+  {
+    "file": "24_event_votam_surge",
+    "generator": "encounter",
+    "title": "Votam-Z Pressure Lock Crisis",
+    "chars": 2988,
+    "capturedAt": "2026-12-20T05:05:38.108Z"
+  },
+  {
+    "file": "25_event_festival_night",
+    "generator": "encounter",
+    "title": "The Night Before the Tempest Run",
+    "chars": 3440,
+    "capturedAt": "2026-12-20T05:05:48.418Z"
+  },
+  {
+    "file": "26_event_grand_race",
+    "generator": "encounter",
+    "title": "Motorhog Racing-Mode: The Crater Rim Gauntlet",
+    "chars": 3109,
+    "capturedAt": "2026-12-20T05:05:52.941Z"
+  },
+  {
+    "file": "27_event_death_rally",
+    "generator": "encounter",
+    "title": "The Ashen Seven Death Rally",
+    "chars": 3424,
+    "capturedAt": "2026-12-20T05:05:51.990Z"
+  },
+  {
+    "file": "28_event_skull_hunt",
+    "generator": "encounter",
+    "title": "Skull Run in the Votam-Z Crater",
+    "chars": 3312,
+    "capturedAt": "2026-12-20T05:05:56.496Z"
+  },
+  {
+    "file": "29_event_web_chamber",
+    "generator": "encounter",
+    "title": "The Webbed Chamber of B4",
+    "chars": 3015,
+    "capturedAt": "2026-12-20T05:05:56.433Z"
+  },
+  {
+    "file": "30_event_green_pool",
+    "generator": "encounter",
+    "title": "The Poisoned Basin",
+    "chars": 2875,
+    "capturedAt": "2026-12-20T05:05:57.445Z"
+  },
+  {
+    "file": "31_event_worm_wakes",
+    "generator": "encounter",
+    "title": "The Silver Sandfall Breach",
+    "chars": 3435,
+    "capturedAt": "2026-12-20T05:06:09.272Z"
+  },
+  {
+    "file": "32_event_breath_trial",
+    "generator": "encounter",
+    "title": "The Breath Between Stones",
+    "chars": 4141,
+    "capturedAt": "2026-12-20T05:06:11.387Z"
+  },
+  {
+    "file": "33_event_canyon_tempest",
+    "generator": "encounter",
+    "title": "The Breath-Rhythm Tempest",
+    "chars": 3216,
+    "capturedAt": "2026-12-20T05:06:07.794Z"
+  },
+  {
+    "file": "34_event_dune_chase",
+    "generator": "encounter",
+    "title": "The Seven-Zone Death Rally",
+    "chars": 2998,
+    "capturedAt": "2026-12-20T05:06:17.853Z"
+  },
+  {
+    "file": "35_dungeon_battledream",
+    "generator": "dungeon",
+    "title": "Battledream Below",
+    "chars": 1974,
+    "capturedAt": "2026-12-20T05:06:40.463Z"
+  },
+  {
+    "file": "36_dungeon_cavern_worm",
+    "generator": "dungeon",
+    "title": "The Grave of the Cavern Worm",
+    "chars": 2515,
+    "capturedAt": "2026-12-20T05:06:42.455Z"
+  },
+  {
+    "file": "37_treasure_buried_cistern",
+    "generator": "treasure",
+    "title": "The Buried Cistern of A5",
+    "chars": 1882,
+    "capturedAt": "2026-12-20T05:06:19.643Z"
+  },
+  {
+    "file": "38_treasure_votam_core",
+    "generator": "treasure",
+    "title": "Votam-Z's Heart",
+    "chars": 1387,
+    "capturedAt": "2026-12-20T05:06:21.138Z"
+  },
+  {
+    "file": "39_treasure_tempest_purse",
+    "generator": "treasure",
+    "title": "The Tempest Cup",
+    "chars": 2054,
+    "capturedAt": "2026-12-20T05:06:24.728Z"
+  },
+  {
+    "file": "40_treasure_geode_hoard",
+    "generator": "treasure",
+    "title": "The Crystal Geode Hoard",
+    "chars": 1987,
+    "capturedAt": "2026-12-20T05:06:29.678Z"
+  },
+  {
+    "file": "41_treasure_vault_hatch",
+    "generator": "treasure",
+    "title": "The Gear-Gate Vault",
+    "chars": 1457,
+    "capturedAt": "2026-12-20T05:06:33.049Z"
+  },
+  {
+    "file": "42_treasure_breath_relic",
+    "generator": "treasure",
+    "title": "The Relic of Perfect Breath",
+    "chars": 1374,
+    "capturedAt": "2026-12-20T05:06:31.526Z"
+  },
+  {
+    "file": "43_trap_battledream_pit",
+    "generator": "trap",
+    "title": "The Catwalk Pressure Lock",
+    "chars": 3953,
+    "capturedAt": "2026-12-20T05:06:35.025Z"
+  },
+  {
+    "file": "44_trap_web_chamber",
+    "generator": "trap",
+    "title": "The Web-Choked Gallery",
+    "chars": 4169,
+    "capturedAt": "2026-12-20T05:06:41.507Z"
+  },
+  {
+    "file": "45_trap_green_pool",
+    "generator": "trap",
+    "title": "Green Pool Vapours",
+    "chars": 4743,
+    "capturedAt": "2026-12-20T05:06:43.407Z"
+  },
+  {
+    "file": "46_trap_gear_vault",
+    "generator": "trap",
+    "title": "The Gear-Gate Seal",
+    "chars": 3636,
+    "capturedAt": "2026-12-20T05:06:43.407Z"
+  },
+  {
+    "file": "47_trap_oasis_well",
+    "generator": "trap",
+    "title": "The Collapsing Shaft",
+    "chars": 3714,
+    "capturedAt": "2026-12-20T05:06:45.478Z"
+  },
+  {
+    "file": "48_quest_water_debt",
+    "generator": "quest",
+    "title": "The Water Debt",
+    "chars": 3011,
+    "capturedAt": "2026-12-20T05:06:50.828Z"
+  },
+  {
+    "file": "49_quest_buried_square",
+    "generator": "quest",
+    "title": "What Lies Under A5",
+    "chars": 4950,
+    "capturedAt": "2026-12-20T05:06:54.931Z"
+  },
+  {
+    "file": "50_quest_tempest_cup",
+    "generator": "quest",
+    "title": "The Tempest Cup",
+    "chars": 2943,
+    "capturedAt": "2026-12-20T05:06:52.925Z"
+  },
+  {
+    "file": "51_quest_votam_z",
+    "generator": "quest",
+    "title": "The Heart of Votam-Z",
+    "chars": 4267,
+    "capturedAt": "2026-12-20T05:06:55.335Z"
+  },
+  {
+    "file": "52_quest_worm_grave",
+    "generator": "quest",
+    "title": "Down the Worm's Throat",
+    "chars": 2280,
+    "capturedAt": "2026-12-20T05:10:30.848Z"
+  },
+  {
+    "file": "53_quest_perfect_breath",
+    "generator": "quest",
+    "title": "The Perfect Breath",
+    "chars": 5049,
+    "capturedAt": "2026-12-20T05:06:58.934Z"
+  },
+  {
+    "file": "54_story_desert_tempest",
+    "generator": "story",
+    "title": "DesertTempest",
+    "chars": 9940,
+    "capturedAt": "2026-12-20T05:07:25.410Z"
+  },
+  {
+    "file": "55_monster_cavern_worm",
+    "generator": "monster",
+    "title": "The Cavern Worm",
+    "chars": 5764,
+    "capturedAt": "2026-12-20T05:07:07.806Z"
+  },
+  {
+    "file": "56_monster_web_stalker",
+    "generator": "monster",
+    "title": "Web Stalker",
+    "chars": 5111,
+    "capturedAt": "2026-12-20T05:07:09.171Z"
+  },
+  {
+    "file": "57_npc_grave_guide",
+    "generator": "npc",
+    "title": "Nhal Voss, Wormbound Gate-Guide",
+    "chars": 3942,
+    "capturedAt": "2026-12-20T05:38:36.255Z"
+  },
+  {
+    "file": "58_npc_sinkhole_scavenger",
+    "generator": "npc",
+    "title": "Rell Varn",
+    "chars": 3290,
+    "capturedAt": "2026-12-20T05:38:34.769Z"
+  },
+  {
+    "file": "59_shop_pavilion_outfitters",
+    "generator": "shop",
+    "title": "The Keeper's Pavilion",
+    "chars": 4964,
+    "capturedAt": "2026-12-20T05:38:47.437Z"
+  },
+  {
+    "file": "60_monster_green_pool_lurker",
+    "generator": "monster",
+    "title": "Pool-Bound Caustic Eel",
+    "chars": 4227,
+    "capturedAt": "2026-12-20T05:38:35.946Z"
+  },
+  {
+    "file": "61_monster_crystal_brood",
+    "generator": "monster",
+    "title": "Crystal Brood",
+    "chars": 3911,
+    "capturedAt": "2026-12-20T05:38:34.807Z"
+  },
+  {
+    "file": "62_trap_b7_spore_bulbs",
+    "generator": "trap",
+    "title": "Spore-Burst Bulbs",
+    "chars": 2933,
+    "capturedAt": "2026-12-20T05:38:36.627Z"
+  },
+  {
+    "file": "63_monster_dune_strider",
+    "generator": "monster",
+    "title": "Dune Stalker of the Glass Road",
+    "chars": 4146,
+    "capturedAt": "2026-12-20T05:38:46.781Z"
+  },
+  {
+    "file": "64_trap_dune_glass_crust",
+    "generator": "trap",
+    "title": "The Glass Crust",
+    "chars": 3819,
+    "capturedAt": "2026-12-20T05:38:47.131Z"
+  },
+  {
+    "file": "65_npc_rustcart_scout",
+    "generator": "npc",
+    "title": "Rustcart Dune Runner",
+    "chars": 3506,
+    "capturedAt": "2026-12-20T06:06:43.869Z"
+  },
+  {
+    "file": "66_shop_waystation",
+    "generator": "shop",
+    "title": "The Broken Axle",
+    "chars": 4199,
+    "capturedAt": "2026-12-20T06:06:51.494Z"
+  },
+  {
+    "file": "67_quest_lost_convoy",
+    "generator": "quest",
+    "title": "The Lost Convoy",
+    "chars": 3889,
+    "capturedAt": "2026-12-20T06:06:49.534Z"
+  },
+  {
+    "file": "68_treasure_sunken_caravan",
+    "generator": "treasure",
+    "title": "The Sunken Caravan",
+    "chars": 2348,
+    "capturedAt": "2026-12-20T06:06:48.490Z"
+  },
+  {
+    "file": "69_trap_festival_stage_rig",
+    "generator": "trap",
+    "title": "The Stage Rig",
+    "chars": 3267,
+    "capturedAt": "2026-12-20T06:06:47.028Z"
+  },
+  {
+    "file": "70_trap_sandwalker_salt_crust",
+    "generator": "trap",
+    "title": "The Salt-Flat Sinkholes",
+    "chars": 4425,
+    "capturedAt": "2026-12-20T06:06:50.481Z"
+  },
+  {
+    "file": "71_monster_akkoro_siphon_lurker",
+    "generator": "monster",
+    "title": "Sump-Clack Skimmer",
+    "chars": 4829,
+    "capturedAt": "2026-12-20T06:07:00.227Z"
+  },
+  {
+    "file": "72_monster_battledream_glow_shade",
+    "generator": "monster",
+    "title": "Battledream Mire-Creeper",
+    "chars": 4468,
+    "capturedAt": "2026-12-20T06:07:04.919Z"
+  }
+]

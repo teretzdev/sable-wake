@@ -1,0 +1,7 @@
+Folder: Sablewake/08 NPCs
+Generator: NPC
+Title: Sablewake NPCs — Street Level
+Use: Fixers, vendors, medics, mechanics, cops and gang members.
+
+Prompt:
+Create street-level NPCs for Sablewake: noodle vendor Mama Osei (Noodle Circuit, neutral ground), mecha mechanic Tink Okafor (Rustline Mecha Bay, knows Bogey-9), dock fixer Old Brass (Foundry Docks), ripperdoc, club bouncer, arcade owner, precinct desk sergeant, pawn shop keeper, chemist, metrolink driver, and street kids who see everything. Give each a district, site, rumor and simple hook. Use the names and sites in the Sablewake city plan.

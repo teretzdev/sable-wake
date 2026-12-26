@@ -1,0 +1,57 @@
+{
+  "chat": "Mecha Depot Looter Shooter — Raid Loop, Modes, Avatar/Voice Adapter",
+  "thread": null,
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/mecha-depot-raid-handoff",
+      "ref": "main",
+      "commit": "45310ea"
+    },
+    {
+      "kind": "gdrive-file",
+      "url": "https://drive.google.com/file/d/188xSx40w2ukdObuxjbhHBLKMATppnEyi/view"
+    },
+    {
+      "kind": "gdrive-folder",
+      "url": "https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35"
+    }
+  ],
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/mecha-depot-looter-shooter/reply.md"
+    },
+    {
+      "name": "Full conversation export (56,211 bytes, 951 lines)",
+      "source": "Drive file 188xSx40w2ukdObuxjbhHBLKMATppnEyi",
+      "licence": "project",
+      "dest": "planning/chats/mecha-depot-looter-shooter/conversation.md"
+    },
+    {
+      "name": "Raid rules, modes, map zones, interaction timings, location and server switching, voice plan",
+      "source": "conversation.md, turns 9-10 and on-foot/mecha rules in turns 5-6",
+      "licence": "project",
+      "dest": "reference only for now; no port to docs or code yet"
+    },
+    {
+      "name": "PlayerPlatformAdapter.cs",
+      "source": "github teretzdev/mecha-depot-raid-handoff @ 45310ea (script commit ed5c691)",
+      "licence": "none set; do not ship",
+      "dest": "docs/reference/mecha-depot-looter-shooter/PlayerPlatformAdapter.cs"
+    },
+    {
+      "name": "README.md",
+      "source": "github teretzdev/mecha-depot-raid-handoff @ 45310ea (first commit 0ff2cad)",
+      "licence": "none set; do not ship",
+      "dest": "docs/reference/mecha-depot-looter-shooter/README.md"
+    }
+  ],
+  "assets": []
+}

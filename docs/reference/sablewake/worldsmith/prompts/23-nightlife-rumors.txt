@@ -1,0 +1,7 @@
+Folder: Sablewake/10 Loot & Tables
+Generator: Roll Table
+Title: Nightlife Rumors Table
+Use: Random rumors heard across Neon Row and Undertow.
+
+Prompt:
+Create a d12 nightlife rumors table for Sablewake. Rumors should be heard at The Glitch, Static Bloom, Kuro Karaoke, Holovio Arcade, The Drain, Undertow Night Market and The Anchor. Include gang movements, who is skimming PD evidence, VertiCorp's Clean Streets campaign, Old Brass and the sunken skiff, and the dormant frame Bogey-9 at Rustline Yard. Half the rumors are true, half are partly true.

@@ -1,0 +1,15 @@
+{
+  "key": "npcs-street",
+  "title": "Sablewake NPCs — Street Level",
+  "docName": "Sablewake NPCs — Street Level",
+  "contentType": "npc",
+  "order": 15,
+  "generator": "npc",
+  "folder": "08 NPCs",
+  "folderId": "6b2bd26db14e42e43f1ea8d0",
+  "worldsmithItemId": "6b2bd62f2a5ddb2982b1132d",
+  "lastUpdated": "2026-12-23T14:09:51.453Z",
+  "dateCreated": "2026-12-23T14:09:51.453Z",
+  "contentMd": "worldsmith/items/npcs-street/content.md",
+  "boxes": 73
+}

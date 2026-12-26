@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DesertTempest · Verdant AI desert region</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e9b168'/%3E%3C/svg%3E" />
+  <meta name="description" content="DesertTempest: a WorldSmith-generated desert region with draft locations, the Motorhog race night, the Grave of the Cavern Worm and the open dunes." />
+  <link rel="stylesheet" href="/demo/desert-tempest.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="back" href="/demo/index.html">← Verdant AI · Tiny Folk Village</a>
+      <p class="eyebrow" id="eyebrow">WorldSmith-generated desert region</p>
+      <h1 id="title">DesertTempest</h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="intro" id="intro"></div>
+      <ul class="facts" id="facts" aria-label="At a glance"></ul>
+      <p class="draft-note" id="draft-note"></p>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Sections">
+    <div class="topnav-inner" id="topnav-links"></div>
+  </nav>
+
+  <main id="main">
+    <div id="status" class="status panel" role="status">Loading DesertTempest…</div>
+
+    <div id="toolbar" class="toolbar panel" role="search" aria-label="Filter entries" hidden>
+      <label class="tb-field tb-q"><span class="k">Search</span><input id="filter-q" type="search" placeholder="Search entries: title, text, site…" autocomplete="off" /></label>
+      <label class="tb-field"><span class="k">Type</span><select id="filter-kind"></select></label>
+      <label class="tb-field"><span class="k">Site</span><select id="filter-site"></select></label>
+      <span id="filter-count" class="tb-count" aria-live="polite"></span>
+      <button id="filter-clear" class="tb-clear" type="button" hidden>Clear</button>
+    </div>
+
+    <section class="section" id="locations" data-nav="Locations" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Locations</h2>
+          <p class="section-sub">The five sites from the labeled maps plus the open dunes. All are marked draft. Open a map to view it full size, read the keys, and jump to the entries set there.</p>
+        </div>
+        <div id="locations-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="people" data-nav="People" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>The people</h2>
+          <p class="section-sub">The characters of the desert, made with the WorldSmith NPC generator. Open a card to read the full entry.</p>
+        </div>
+        <div class="card-grid" id="people-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="shops" data-nav="Shops" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Shops</h2>
+          <p class="section-sub">Where the desert spends its coin: water, fuel and siege weapons, a dune waystation, festival stalls, and breath tonics.</p>
+        </div>
+        <div class="card-grid" id="shops-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="factions" data-nav="Factions" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Factions</h2>
+          <p class="section-sub">The powers of DesertTempest, made with the WorldSmith Group generator.</p>
+        </div>
+        <div class="card-grid" id="factions-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="events" data-nav="Events" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Events</h2>
+          <p class="section-sub">Things that can happen in the region, made with the WorldSmith Encounter generator: the Festival races, the dungeon fights and the dune chases.</p>
+        </div>
+        <div class="card-grid" id="events-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="dungeons" data-nav="Dungeons" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Dungeons</h2>
+          <p class="section-sub">Battledream Below and the Grave of the Cavern Worm, made with the WorldSmith Dungeon generator.</p>
+        </div>
+        <div class="card-grid" id="dungeons-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="treasures" data-nav="Treasures" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Treasures</h2>
+          <p class="section-sub">Hoards from the buried cistern of A5 to the gear-gate vault of B8.</p>
+        </div>
+        <div class="card-grid" id="treasures-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="traps" data-nav="Traps" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Traps</h2>
+          <p class="section-sub">Hazards and traps, from the Votam-Z catwalk lock to the glass crust on the dune road.</p>
+        </div>
+        <div class="card-grid" id="traps-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quests" data-nav="Quests" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Quests</h2>
+          <p class="section-sub">Story hooks that lead into the region.</p>
+        </div>
+        <div class="card-grid" id="quests-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="story" data-nav="Story" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>The story: DesertTempest</h2>
+          <p class="section-sub">The campaign frame for the region, made with the WorldSmith Story generator.</p>
+        </div>
+        <div id="story-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="bestiary" data-nav="Bestiary" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Bestiary</h2>
+          <p class="section-sub">The monsters of the deep and the dunes, made with the WorldSmith Monster generator.</p>
+        </div>
+        <div class="card-grid" id="bestiary-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="motorhog" data-nav="Motorhog" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>The Motorhog subsystem</h2>
+          <p class="section-sub">The vehicle rules from the Motorhog PDF: three game modes, pilot actions, mounted siege weapons, combustion vehicles and bonus items.</p>
+        </div>
+        <div id="motorhog-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="race-night" data-nav="Race night" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Race night: the Tempest Cup</h2>
+          <p class="section-sub">The three events of the Cup as a run sheet: the Grand Race, the Tempest Death Rally and the Skull Run, with rivals, zones, hazards and payouts. Full sheet: race-night.md.</p>
+        </div>
+        <div id="race-night-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="sources" data-nav="Sources" hidden>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>WorldSmith sources</h2>
+          <p class="section-sub" id="sources-sub">Every generator run used for DesertTempest. Open a row to read the full untouched WorldSmith output.</p>
+        </div>
+        <div id="sources-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>DesertTempest was made with the <a href="https://www.worldsmith.io/generator" target="_blank" rel="noreferrer">WorldSmith</a> homebrew generators on 20 Dec 2026 and shown with the Verdant AI demo. Source maps and the Motorhog Subsystem PDF belong to their authors; locations are draft.</p>
+  </footer>
+
+  <script type="module" src="/demo/desert-tempest.js"></script>
+</body>
+</html>

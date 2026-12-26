@@ -1,0 +1,7 @@
+Folder: Sablewake/06 Quests & Story
+Generator: Quest
+Title: The Fourth Crate
+Use: Central quest line around Warehouse 13 and the neural cores.
+
+Prompt:
+Create the central quest line 'The Fourth Crate' for Sablewake. A cargo sub carrying six crates of military-grade neural cores sank off the Foundry Docks nine days ago. One crate is missing. Both gangs claim the haul. A crate stencil points to Warehouse 13, the player crew's base. The crew has the manifest, not the crate. The missing crate is inside a sealed Tideborn skiff at the bottom of the Foundry slip. Old Brass knows the location. The cores can wake Bogey-9, a pre-collapse defense frame in Rustline Yard. Include scenes for Neon Row, The Anchor, the docks, Rustline Mecha Bay and the Tidefall Festival.

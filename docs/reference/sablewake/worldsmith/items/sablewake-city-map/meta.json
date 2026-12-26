@@ -1,0 +1,16 @@
+{
+  "key": "sablewake-city-map",
+  "title": "Sablewake — City and Bridges Map",
+  "docName": "Sablewake — City and Bridges Map",
+  "contentType": "procgenMap",
+  "order": 2,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd6aa2a5ddb2982b11332",
+  "lastUpdated": "2026-12-23T14:12:07.196Z",
+  "dateCreated": "2026-12-23T14:11:54.218Z",
+  "png": "docs/maps/worldsmith/02-sablewake-city-bridges-map.png",
+  "contentMd": "worldsmith/items/sablewake-city-map/content.md",
+  "boxes": 2
+}

@@ -1,0 +1,15 @@
+{
+  "key": "npcs-major",
+  "title": "Sablewake NPCs — Decision Makers",
+  "docName": "Sablewake NPCs — Decision Makers",
+  "contentType": "npc",
+  "order": 14,
+  "generator": "npc",
+  "folder": "08 NPCs",
+  "folderId": "6b2bd26db14e42e43f1ea8d0",
+  "worldsmithItemId": "6b2bd6292a5ddb2982b1132a",
+  "lastUpdated": "2026-12-23T14:09:45.184Z",
+  "dateCreated": "2026-12-23T14:09:45.184Z",
+  "contentMd": "worldsmith/items/npcs-major/content.md",
+  "boxes": 68
+}

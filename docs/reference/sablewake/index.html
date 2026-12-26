@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050811" />
+    <meta name="description" content="Sablewake — a cyberpunk island city with seven districts, two warring gangs, a mecha bay, and a live Metrolink. Explore the 3D model." />
+    <title>Sablewake — Cyberpunk Island City</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070c16'/%3E%3Cpath d='M8 42 Q20 24 32 36 T56 30' fill='none' stroke='%2313e0ff' stroke-width='5'/%3E%3Cpath d='M20 46 L32 16 L44 46 Z' fill='none' stroke='%23ff2e88' stroke-width='4'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="3D view of Sablewake island city"></div>
+
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40"><path d="M6 44 Q19 22 32 36 T58 28" fill="none" stroke="#13e0ff" stroke-width="4" stroke-linecap="round"/><path d="M20 48 L32 14 L44 48 Z" fill="none" stroke="#ff2e88" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="33" r="3" fill="#ffb020"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Sablewake</h1>
+          <p class="brand-sub">Cyberpunk island city <span>·</span> 2089</p>
+          <div class="chips">
+            <span class="chip">7 districts</span>
+            <span class="chip">2 gangs</span>
+            <span class="chip">9 fuel · liquor · dispensaries</span>
+            <span class="chip">7 metro stops</span>
+            <span class="chip chip-live"><i></i>Metro live</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="quickbar" aria-label="Camera views">
+        <button type="button" class="quick active" data-view="overview">Island</button>
+        <button type="button" class="quick" data-view="square">Square</button>
+        <button type="button" class="quick" data-view="neon">Neon Row</button>
+        <button type="button" class="quick" data-view="mecha">Mecha Bay</button>
+        <button type="button" class="quick" data-view="foundry">Warehouse 13</button>
+        <button type="button" class="quick" data-view="marina">Marina</button>
+      </nav>
+
+      <button type="button" id="panel-toggle" class="panel-toggle" aria-label="Toggle city guide panel">
+        <span></span><span></span><span></span>
+      </button>
+
+      <aside class="panel" id="panel" aria-label="City guide">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="explore" role="tab">Explore</button>
+          <button type="button" class="tab" data-tab="places" role="tab">Places</button>
+          <button type="button" class="tab" data-tab="events" role="tab">Events</button>
+          <button type="button" class="tab" data-tab="transit" role="tab">Metro</button>
+          <button type="button" class="tab" data-tab="mecha" role="tab">Mecha</button>
+        </div>
+        <div class="panel-body">
+          <section class="tabpane active" id="tab-explore" role="tabpanel">
+            <div class="search-wrap">
+              <input id="site-search" type="search" placeholder="Search sites, districts, crews…" autocomplete="off" spellcheck="false" />
+              <span class="search-key">/</span>
+            </div>
+            <div id="explore-list" class="list"></div>
+          </section>
+          <section class="tabpane" id="tab-places" role="tabpanel">
+            <div id="place-filters" class="filter-chips"></div>
+            <div id="places-list" class="list"></div>
+          </section>
+          <section class="tabpane" id="tab-events" role="tabpanel">
+            <div class="pane-intro">
+              <span class="eyebrow">Sablewake 2089</span>
+              <h2>Calendar of events</h2>
+              <p>22 dates on the island calendar. Both gangs plan to move during Tidefall on 30 September.</p>
+            </div>
+            <div id="events-list" class="list"></div>
+          </section>
+          <section class="tabpane" id="tab-transit" role="tabpanel">
+            <div class="pane-intro transit-head">
+              <div>
+                <span class="eyebrow">Sablewake Metro Authority</span>
+                <h2>Metrolink</h2>
+              </div>
+              <button type="button" id="metro-toggle" class="switch on" aria-pressed="true"><i></i><span>Live trains</span></button>
+            </div>
+            <div id="transit-lines" class="line-cards"></div>
+            <div id="transit-list" class="list"></div>
+          </section>
+          <section class="tabpane" id="tab-mecha" role="tabpanel">
+            <div class="pane-intro">
+              <span class="eyebrow">Municipal Code 44-B</span>
+              <h2>Mecha law</h2>
+              <p>Mechs are banned in Sablewake without a Class-M license. Civilians park outside the city limit at Rustline.</p>
+            </div>
+            <div id="mecha-content"></div>
+          </section>
+        </div>
+        <footer class="panel-foot">
+          <span><i class="dot" style="background:#13e0ff"></i>50 sites</span>
+          <span><i class="dot" style="background:#ff2e88"></i>22 events</span>
+          <span><i class="dot" style="background:#ffb020"></i>3 bridges</span>
+        </footer>
+      </aside>
+
+      <section class="detail-card" id="detail-card" aria-live="polite">
+        <button type="button" class="detail-close" id="detail-close" aria-label="Close details">×</button>
+        <div class="detail-kicker" id="detail-kicker"></div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-desc"></p>
+        <div class="detail-meta" id="detail-meta"></div>
+        <div class="detail-actions">
+          <button type="button" class="btn primary" id="detail-focus">Recenter camera</button>
+          <button type="button" class="btn" id="detail-route">Show in list</button>
+        </div>
+      </section>
+
+      <div class="hint" id="hint">
+        <span>Drag to orbit</span><span>Scroll to zoom</span><span>Right-drag to pan</span><span>Click a building for details</span>
+      </div>
+
+      <div class="loader" id="loader">
+        <div class="loader-inner">
+          <div class="loader-mark">SABLEWAKE</div>
+          <div class="loader-tag">CYBERPUNK ISLAND CITY · 2089</div>
+          <div class="loader-bar"><div id="loader-fill"></div></div>
+          <div class="loader-row"><span id="loader-status">Waking the island…</span><span id="loader-pct">0%</span></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

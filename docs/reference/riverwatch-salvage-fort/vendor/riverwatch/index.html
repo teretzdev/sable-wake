@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riverwatch Salvage — crushed-car ramparts</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="hud">
+      <p class="eyebrow" id="eyebrow">Riverwatch Salvage</p>
+      <h1 id="title">Ramparts of crushed cars</h1>
+      <p class="blurb" id="blurb">
+        A scrap fort on the old crossing: six bastions thrown out past curtains of
+        crushed cars, box trucks parked as the gates, a moat and drawbridges. Inside,
+        a ring road follows the wall, a main street runs from the north gate to a muster
+        yard at the middle, and each quarter of the yard is given to a trade.
+      </p>
+      <p class="stats">
+        <span id="cars">—</span> bales · <span id="length">—</span> m of wall ·
+        <span id="gates">—</span> gates
+      </p>
+      <p class="stats" id="ordnance" hidden>
+        <span id="guns">—</span> heavy guns · <span id="flamers">—</span> flamethrowers ·
+        <span id="trucks">—</span> war trucks · <span id="cranes">—</span> cranes
+      </p>
+      <div class="views">
+        <button id="view3d" class="active" type="button">3D</button>
+        <button id="viewWall" type="button">Wall</button>
+        <button id="viewPlan" type="button">Plan</button>
+      </div>
+    </div>
+
+    <p class="hint">drag to orbit · scroll to zoom · right-drag to pan</p>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

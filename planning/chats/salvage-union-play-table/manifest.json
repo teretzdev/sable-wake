@@ -1,0 +1,75 @@
+{
+  "chat": "Salvage Union real-time play table",
+  "thread": "ff48ccf4c9d8c66205049c35",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/salvage-union-play-table/tree/94642e4109f1c977588c36844c8be95f0a466c1b",
+      "ref": "salvage-union-play-table @ 94642e4109f1c977588c36844c8be95f0a466c1b",
+      "note": "Public repo, formerly teretzdev/union-walker. Branch head is 94642e4 (handoff files); its parent 11eba63 is the game code. The repo default branch is main (old Walker site), so the game lives on branch salvage-union-play-table."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/salvage-union-play-table/blob/salvage-union-play-table/handoff/conversation.md",
+      "note": "Fetched from commit 94642e4."
+    }
+  ],
+  "licence": "Rules follow the Salvage Union Beta Quickstart v1.5 under the Salvage Union Open Game Licence 1.0b. The game footer keeps the Leyline Press attribution and 'Powered by Salvage · OGL 1.0b'. No Leyline art or logos; all graphics and audio are code-made. The repo has no repo-wide LICENSE file (GitHub reports no licence). Stick rig angles in src/world/stickRig.ts are ported from Stickman Shorts (github.com/himanshuxoox/stickman-shorts); its licence has not been checked. Reference only.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/salvage-union-play-table/reply.md"
+    },
+    {
+      "name": "Full chat export (handoff/conversation.md, 27,754 bytes, 230 lines, md5 2a2b745ce2d5f096f00761903cd99234)",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4, handoff/conversation.md",
+      "licence": "project; contains Salvage Union quickstart terms under OGL 1.0b",
+      "dest": "planning/chats/salvage-union-play-table/conversation.md"
+    },
+    {
+      "name": "Game source: src/ (92 files, 923,331 bytes): pure engine src/engine/ with 23 test files, data, three (walker model, stick rig), ui, world",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4, src/",
+      "licence": "Salvage Union OGL 1.0b terms; repo has no LICENSE file; reference only",
+      "dest": "docs/reference/salvage-union-play-table/src/"
+    },
+    {
+      "name": "Wreckers frame sheets (3 jpg, 726,683 bytes) and clips (3 webm, 36,627 bytes)",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4, handoff/assets/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/salvage-union-play-table/handoff/assets/"
+    },
+    {
+      "name": "Config and docs: package.json (667), package-lock.json (75,846), tsconfig.json (531), vite.config.ts (1,429), index.html (315), .gitignore (231), GAPS.md (5,661), deploy/manifest.json + deploy/worker.js (279), repo README as UPSTREAM-README.md (1,757)",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4",
+      "licence": "project; reference only",
+      "dest": "docs/reference/salvage-union-play-table/"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "5 Wreckers PNG stills (3,675,786 bytes total)",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4, handoff/assets/",
+      "reason": "Too large for the 2 MB rule with the source. Fetch from GitHub if needed: real-wreckers-both-down.png (753,434), real-wreckers-down-trooper.png (770,187), real-wreckers-fire.png (738,554), real-wreckers-flinch.png (691,569), real-wreckers-stand.png (722,042)."
+    },
+    {
+      "name": "Other repo parts: vendor/ (three, walker-src, riverwatch), files/ (dungeon-town gallery, 55 files), Blender/Python scripts, assets/, union-walker.zip (502,589)",
+      "source": "github teretzdev/salvage-union-play-table @ 94642e4",
+      "reason": "These belong to the older Union Walker site and the dungeon-town/Riverwatch workstreams, not to the play table. Left on GitHub only."
+    }
+  ],
+  "not_copied": [
+    "shots/ (about 150 MB) and reference/ are LOCAL ONLY under another chat folder: /workspace/chats/ff48ccf4c9d8c66205049c35/. Not touched."
+  ],
+  "large_files_added_dec_23": {
+    "added": "handoff/assets/real-wreckers-*.png (5 stills)",
+    "still_remote": "other repo parts (vendor/, files/, scripts, assets/, union-walker.zip)"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

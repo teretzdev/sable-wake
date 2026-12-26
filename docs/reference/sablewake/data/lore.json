@@ -1,0 +1,91 @@
+{
+  "npcs": [
+    {"id":"mara-voss","name":"Captain Mara Voss","role":"Commander, PD Precinct 9","district":"meridian-core","site":"pd","faction":"Sablewake PD","desc":"Silver-haired, tired, exact. She keeps order by letting small crimes breathe. She is secretly taking a cut of Jackal chrome sales and knows Nyx has proof.","hook":"She asks the crew to recover a stolen evidence drone before Internal Affairs finds it."},
+    {"id":"elias-wren","name":"Dr. Elias Wren","role":"Chief trauma surgeon, Sablewake General","district":"meridian-core","site":"hospital","faction":"Sablewake General","desc":"Brilliant, over-caffeinated, kind in a clipped way. He owes the Tideborn for smuggling a rare anti-rejection drug to his daughter.","hook":"A chrome-harvest victim arrives with a Tideborn tattoo and a Jackal data-spike in her spine."},
+    {"id":"juno-vale","name":"Councilor Juno Vale","role":"City Hall councilor","district":"meridian-core","site":"city-hall","faction":"City Council / VertiCorp","desc":"Immaculate coat, warm smile, cold arithmetic. Her family holds VertiCorp stock, and she wrote the mecha licensing law.","hook":"She offers the crew a lucrative security contract for Tidefall — and asks them to keep Warehouse 13 'quiet'."},
+    {"id":"rina-sato","name":"Rina Sato, 'Glitch'","role":"Owner, The Glitch","district":"neon-row","site":"the-glitch","faction":"Chrome Jackals (financier)","desc":"Ex-netrunner with a mirrored eye and a laugh like a dropped modem. She launders Jackal money through the club.","hook":"She wants a rival DJ's sound system sabotaged and will trade a favor for it."},
+    {"id":"kaito-moreno","name":"Kaito Moreno, 'Static'","role":"DJ, Static Bloom","district":"neon-row","site":"static-bloom","faction":"Independent / informant","desc":"Soft-spoken, always wearing headphones, hears everything. Sells rumors to the Ledger and to anyone else with credits.","hook":"He has a recording of Vex and Nyx arguing the night the cargo sub sank."},
+    {"id":"mama-osei","name":"Mama Osei","role":"Owner, Noodle Circuit","district":"neon-row","site":"noodle-circuit","faction":"Neutral","desc":"Former dock medic with forearms like cables and a voice that stops fights. Her counter is neutral ground by unwritten law.","hook":"She patches up a wounded Jackal in the back room and asks the crew to get him out unseen."},
+    {"id":"doc-kwan","name":"Doc Kwan","role":"Ripperdoc","district":"neon-row","site":"chrome-thread","faction":"Independent","desc":"Steady hands, deadpan humor, questionable ethics. Installs chrome above and below the counter.","hook":"He found a serial number on a Tideborn spine implant that matches a crate in Warehouse 13's manifest."},
+    {"id":"vex-alder","name":"Vex Alder","role":"Leader, Chrome Jackals","district":"neon-row","site":"kennel","faction":"Chrome Jackals","desc":"Former mech racer, chrome knee, mirrored jacket. Loud, magnetic, paranoid about being seen as second-best.","hook":"Vex wants the crew to 'hold' the missing core crate for him and will pay in bikes, favors and protection."},
+    {"id":"nyx-marlow","name":"Nyx Marlow","role":"Leader, Tideborn","district":"foundry-flats","site":"anchor","faction":"Tideborn","desc":"More machine than lung below the neck. Speaks slowly because she chooses every word. She has never lost a cargo negotiation twice.","hook":"Nyx offers to clear the crew's dock debt if they let her search Warehouse 13 for the fourth crate."},
+    {"id":"old-brass","name":"Old Brass","role":"Tideborn lieutenant and bartender","district":"foundry-flats","site":"anchor","faction":"Tideborn","desc":"A grandfather of the docks with a brass voice box and a long memory. Tends bar at The Anchor and knows where the sunken skiff is.","hook":"He tells the crew the skiff's location after they help him with a 'small' smuggling favor."},
+    {"id":"tink-okafor","name":"Tink Okafor","role":"Owner, Rustline Mecha Bay","district":"rustline-yard","site":"mecha-bay","faction":"Independent","desc":"Covered in grease and good cheer. Loves mechs more than people. She is the only licensed Class-M inspector on the island.","hook":"A sealed frame in Bay 4 starts drawing power on its own. She calls it Bogey-9 and wants a second opinion."},
+    {"id":"bram-holt","name":"Officer Bram Holt","role":"Gate officer, Rustline Checkpoint","district":"rustline-yard","site":"mech-parking","faction":"Sablewake PD (corrupt)","desc":"Bored, rumpled, fond of long lunches. He waves licensed frames through and unlicensed ones through for a fee.","hook":"He will look away from one mech crossing for 800 credits — or one big favor."},
+    {"id":"lila-chen","name":"Lila Chen, 'Lumen'","role":"Budtender, Cloud Nine","district":"the-stack","site":"cloud-nine","faction":"Independent","desc":"Cheerful, sharp-eyed, keeps a notebook of who visits whom. The Stack's unofficial switchboard.","hook":"She saw two Tideborn carrying a crate stenciled '13' into the old canal access tunnel."},
+    {"id":"silas-grey","name":"Silas Grey","role":"VertiCorp Vice President","district":"glasswater","site":"tideglass-hotel","faction":"VertiCorp","desc":"Silk tie, drone escort, smile like a locked door. Runs the casino mezzanine as a private deal room.","hook":"He hires the crew to 'audit' Warehouse 13's security and casually asks to see the manifest."},
+    {"id":"sister-halo","name":"Sister Halo","role":"Street organizer, soup kitchen","district":"undertow","site":"undertow-kitchen","faction":"Undertow community","desc":"Former corporate lawyer turned street saint. Feeds all comers and remembers every face. She has no fear of either gang.","hook":"She asks the crew to keep the Friday night market safe during a rumored Jackal shakedown."},
+    {"id":"ezra-flint","name":"Ezra Flint","role":"Owner, Pawn Kernel","district":"neon-row","site":"pawn-kernel","faction":"Independent","desc":"Sweaty, fast-talking, honest only about being dishonest. Fences chrome and collects debts for both gangs when paid.","hook":"He accidentally bought a Jackal data-spike still logged into the PD evidence network."},
+    {"id":"nia-quill","name":"Nia Quill","role":"Investigative reporter, The Sablewake Ledger","district":"meridian-core","site":"the-ledger","faction":"The Ledger","desc":"Relentless, rumpled, runs on noodles and spite. She is one source away from proving Voss's evidence-room deal.","hook":"She trades press access and a favor for protection on a midnight walk through Neon Row."},
+    {"id":"rook-calloway","name":"'Rook' Calloway","role":"Quartermaster, The Tally","district":"foundry-flats","site":"warehouse-13","faction":"The Tally (player crew)","desc":"The player crew's fixer and quartermaster. Keeps Warehouse 13 running, knows every dock worker by name, never raises his voice.","hook":"Rook holds the manifest and wants the crew to decide what to do with it before the gangs decide for them."}
+  ],
+  "threats": [
+    {"name":"Chrome Jackal Enforcers","level":"Moderate","where":"Neon Row east, Sulfur Garage, Rustline road","desc":"Fast brawlers with shock batons, rigged bikes and cheap reflex boosters. Dangerous in numbers; quick to flee a losing fight.","baddie":true},
+    {"name":"Tideborn Dock Breakers","level":"Moderate","where":"Foundry Docks, Undertow canals","desc":"Ex-navy smugglers with harpoon guns, diving knives and bio-lung implants. They fight in water, dark and confined spaces.","baddie":true},
+    {"name":"Jackal Rig-Bikes","level":"High","where":"Ring road and Neon Row","desc":"Two-wheeled bikes with monowire rims and a hackable speed governor. Riders work in pairs to box in a target.","baddie":true},
+    {"name":"Tideborn Cargo Skiffs","level":"High","where":"Foundry Docks, Glasswater Marina","desc":"Armored smuggling skiffs with a mounted net launcher. One skiff is hiding the fourth neural-core crate.","baddie":true},
+    {"name":"Rogue Security Drones","level":"Low to Moderate","where":"Glasswater, Meridian Core","desc":"VertiCorp or PD patrol drones with bad IFF. A few have been re-flashed by the Jackals to attack anyone in a dock worker's coat.","baddie":true},
+    {"name":"The Stripper","level":"High","where":"Undertow back alleys","desc":"A chrome harvester who strips implants from isolated victims and sells them through Pawn Kernel. Wears a surgical apron and a blank mirror mask.","baddie":true},
+    {"name":"Bogey-9","level":"Extreme","where":"Rustline Mecha Bay, Bay 4","desc":"A pre-collapse defense frame sleeping under a tarp. It wakes if a neural core is installed. Its IFF recognizes no current flag.","baddie":true},
+    {"name":"Glitch Psychosis Cases","level":"Moderate","where":"Neon Row, The Glitch","desc":"Club-goers and racers on bad combat stims. Paranoid, fast, unpredictable; not evil, but dangerous.","baddie":false},
+    {"name":"VertiCorp Clean Streets Team","level":"High","where":"Glasswater, City Hall","desc":"Licensed corporate security frames that 'assist' the PD during Tidefall. Their real job is to seize the cores.","baddie":true}
+  ],
+  "events": [
+    {"date":"2089-01-09","name":"First Spark Street Party","venue":"Neon Row","district":"neon-row","desc":"New Year warm-up with three stages and a Jackal bike parade.","tags":["nightlife","gang"]},
+    {"date":"2089-01-24","name":"Foundry Auction","venue":"The Anchor","district":"foundry-flats","desc":"Tideborn sell salvaged cargo to invited buyers. Bring a mask and clean credits.","tags":["gang","smuggling"]},
+    {"date":"2089-02-14","name":"Neon Hearts","venue":"Static Bloom","district":"neon-row","desc":"Valentine's rave. Kaito 'Static' Moreno plays a six-hour set.","tags":["nightlife"]},
+    {"date":"2089-03-03","name":"Rustline Mech Expo","venue":"Rustline Mecha Bay","district":"rustline-yard","desc":"Tink opens all four bays. Class-M license exams run all day at the checkpoint.","tags":["mecha"]},
+    {"date":"2089-03-21","name":"Equinox Market","venue":"Meridian Square","district":"meridian-core","desc":"City-wide market day with food stalls, plant sales and a drone light show.","tags":["civic","market"]},
+    {"date":"2089-04-12","name":"Sulfur Circuit Street Race","venue":"Neon Row and Ring Road","district":"neon-row","desc":"Illegal Jackal race. PD looks the other way unless VertiCorp cars enter.","tags":["gang","race"]},
+    {"date":"2089-05-01","name":"Tideborn Salt Run","venue":"Glasswater Marina to Foundry Docks","district":"glasswater","desc":"Boat race through the harbor. The Tideborn always win; the course marshal is a Tideborn cousin.","tags":["gang","race"]},
+    {"date":"2089-05-18","name":"Founders' Gala","venue":"Tideglass Hotel & Casino","district":"glasswater","desc":"VertiCorp and council black-tie fundraiser. Councilor Vale gives the keynote.","tags":["corporate"]},
+    {"date":"2089-06-06","name":"PD Open Day","venue":"Precinct 9","district":"meridian-core","desc":"Drone demos, junior cadet drills and a very controlled tour of the evidence cage.","tags":["civic"]},
+    {"date":"2089-06-21","name":"Solstice Block Party","venue":"Stack Market and Stack One roof","district":"the-stack","desc":"Residents close the street for music, grilled food and the annual rent-strike meeting.","tags":["community"]},
+    {"date":"2089-07-04","name":"Blackout Ball","venue":"The Drain","district":"undertow","desc":"Lights out at midnight. Everyone wears glow-paint. The canals are off limits.","tags":["nightlife"]},
+    {"date":"2089-07-19","name":"Mech Licensing Amnesty Day","venue":"Rustline Checkpoint","district":"rustline-yard","desc":"Reduced fine for unlicensed frames that register and stay parked at the bay.","tags":["mecha","civic"]},
+    {"date":"2089-08-08","name":"Noodle Circuit Eating Contest","venue":"Noodle Circuit","district":"neon-row","desc":"Mama Osei defends her title. Neutral ground is enforced with a wooden spoon.","tags":["community","food"]},
+    {"date":"2089-08-23","name":"Harbor Lights Festival","venue":"Meridian Square and Glasswater Marina","district":"glasswater","desc":"Lantern boats, waterfront fireworks and a charity auction.","tags":["civic","festival"]},
+    {"date":"2089-09-09","name":"The Long Night Market","venue":"Undertow","district":"undertow","desc":"Market runs from dusk to dawn. Both gangs buy supplies and pretend not to see each other.","tags":["market","gang"]},
+    {"date":"2089-09-30","name":"Tidefall Festival","venue":"Meridian Square","district":"meridian-core","desc":"The island's biggest festival. Also the night both gangs plan to move on Warehouse 13's missing crate.","tags":["festival","flashpoint"]},
+    {"date":"2089-10-13","name":"Foundry Flats Fire Sale","venue":"Quay Hardware and Dockside Depot","district":"foundry-flats","desc":"Damaged stock, salvage tools and suspiciously cheap crate locks.","tags":["market"]},
+    {"date":"2089-10-31","name":"Glitchoween","venue":"The Glitch and Neon Row","district":"neon-row","desc":"Costume contest, masked DJs and a city-wide blackout prank that goes too far.","tags":["nightlife"]},
+    {"date":"2089-11-11","name":"Remembrance of the Drowned","venue":"Glasswater Marina","district":"glasswater","desc":"Quiet ceremony for lost sailors and divers. Even the gangs observe a ceasefire until dawn.","tags":["community"]},
+    {"date":"2089-11-23","name":"Last Stop Turkey Run","venue":"Last Stop Fuel","district":"glasswater","desc":"Charity fuel drive and hot meal giveaway for the Stack and Undertow.","tags":["community"]},
+    {"date":"2089-12-12","name":"Cloud Nine Winter Bazaar","venue":"Cloud Nine and Stack Market","district":"the-stack","desc":"Holiday market with heaters, mulled cider and a toy drive.","tags":["market","community"]},
+    {"date":"2089-12-31","name":"New Year's Static","venue":"Meridian Square and Neon Row","district":"meridian-core","desc":"Countdown screen in the square, synchronized fireworks, and free Metrolink after 22:00.","tags":["nightlife","festival"]}
+  ],
+  "weekly": [
+    {"day":"Friday","name":"Undertow Night Market","venue":"Undertow","time":"18:00-01:00"},
+    {"day":"Sunday","name":"Meridian Square Market","venue":"Meridian Square","time":"09:00-16:00"},
+    {"day":"Thursday-Saturday","name":"Club Nights","venue":"The Glitch, Static Bloom, The Drain","time":"21:00-late"},
+    {"day":"First Sunday","name":"Mecha Bay Open Day","venue":"Rustline Mecha Bay","time":"10:00-16:00"}
+  ],
+  "necessities": [
+    {"name":"Power","where":"Volt Yard Substation + VertiCorp Tower backup grid","note":"West side browns out during storms; VertiCorp never does."},
+    {"name":"Water","where":"Sablewake Waterworks","note":"Desalination and treatment for the whole island. Guards are bored, not blind."},
+    {"name":"Healthcare","where":"Sablewake General Hospital, St. Ives Clinic, Doc Kwan, Sister Halo's Kitchen","note":"Trauma, walk-in, black-market chrome and free soup."},
+    {"name":"Law and Fire","where":"PD Precinct 9, Fire Station 1, Rustline Checkpoint","note":"Island police, fire rescue and the mecha checkpoint."},
+    {"name":"Government","where":"City Hall, Municipal Records Annex","note":"Permits, licenses, land titles, impound appeals."},
+    {"name":"Transit","where":"Metrolink Cyan Loop and Causeway Spur; Eastgate Causeway, Tideway Bridge, Rail Span","note":"Seven stations, two road bridges, one rail bridge."},
+    {"name":"Freight and Fuel","where":"Foundry Docks, Dockside Freight Depot, Ember 24, Redline Gas, Last Stop Fuel","note":"Cargo, fuel, charging and cold storage."},
+    {"name":"Food and Community","where":"Noodle Circuit, Synth Sushi 24, Stack Market, Undertow Night Market, Sister Halo's Kitchen","note":"Open late, mostly affordable."},
+    {"name":"Information","where":"Central Library, The Sablewake Ledger, Stack Central rumor net","note":"Offline archives, news and gossip."},
+    {"name":"Mecha Storage","where":"Rustline Mecha Bay + Mech Parking, Redline Gas & Charge","note":"Outside the city limit. Class-M license required to cross the checkpoint."}
+  ],
+  "directory": {
+    "nightlife": ["the-glitch","static-bloom","kuro-karaoke","holovio-arcade","tideglass-hotel","drain-club","anchor"],
+    "shops": ["noodle-circuit","synth-sushi","pawn-kernel","chrome-thread","voltage-tattoo","sulfur-garage","stack-market","the-ledger","meridian-shops","quay-hardware","foundry-depot","glasswater-goods"],
+    "retailNine": ["ember-24","redline-gas","last-stop","quaymart","salt-sin","blackwater","green-hour","cloud-nine","ninth-leaf"],
+    "services": ["hospital","pd","fire-station","city-hall","municipal-annex","central-library","st-ives","waterworks","volt-yard","marina-office","undertow-kitchen","mecha-bay","mech-parking"]
+  },
+  "rumors": [
+    "Old Brass says the sunken skiff is under the second dock crane, not the third.",
+    "A Jackal bike with a Tideborn anchor scratched into the tank was parked outside The Glitch all night.",
+    "Councilor Vale was seen leaving VertiCorp Tower with a mecha license ledger under her coat.",
+    "The checkpoint scanner at Rustline has been 'under repair' for three nights running.",
+    "Doc Kwan installed a spine implant with a Warehouse 13 inventory tag.",
+    "Sister Halo fed a man in a mirror mask on Tuesday. He left a surgical glove on the bench.",
+    "Cloud Nine sold out of its strongest strain the morning after the cargo sub sank.",
+    "A gray corporate frame has been circling the Foundry Docks at low tide."
+  ]
+}

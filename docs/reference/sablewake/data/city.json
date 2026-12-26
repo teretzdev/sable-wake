@@ -1,0 +1,185 @@
+{
+  "name": "Sablewake",
+  "fullName": "Sablewake — Cyberpunk Island City",
+  "year": 2089,
+  "tagline": "The city that never sleeps, because the tide won't let it.",
+  "logline": "A dense island city of seven districts, framed by two road bridges and a rail bridge. Two gangs are one spark away from open war over a sunken neural-core haul, and the player crew's Warehouse 13 sits on the fault line.",
+  "theme": {
+    "mood": "Rain-slick neon, salt air, rust and chrome, late-night noodles, elevated trains, constant surveillance.",
+    "palette": ["#070b14", "#13e0ff", "#ff2e88", "#ffb020", "#9dff5a", "#7a5cff", "#ff6a3d"],
+    "rules": "System-agnostic. Use any cyberpunk tabletop rules. Threat levels are Low, Moderate, High, Extreme."
+  },
+  "districts": [
+    {
+      "id": "meridian-core",
+      "name": "Meridian Core",
+      "role": "Civic heart",
+      "bounds": [-140, -110, 160, 140],
+      "vibe": "Glass-and-concrete civic blocks, clean rails, protest drones, and the glow of Meridian Square.",
+      "landmarks": ["Meridian Square", "City Hall", "Sablewake General Hospital", "Sablewake PD Precinct 9", "Fire Station 1", "Meridian Exchange", "Central Library", "The Sablewake Ledger"],
+      "description": "The seat of city government and emergency services. By day it is permits and traffic. By night it is empty plazas and camera drones. Meridian Square hosts the weekly Sunday Market and the Tidefall Festival."
+    },
+    {
+      "id": "neon-row",
+      "name": "Neon Row",
+      "role": "Nightlife and street commerce",
+      "bounds": [-140, -245, 320, -110],
+      "vibe": "Stacked holograms, bass through wet concrete, noodle steam, and Chrome Jackals watching from every corner.",
+      "landmarks": ["The Glitch", "Static Bloom", "Kuro Karaoke", "Holovio Arcade", "The Kennel (Chrome Jackals HQ)", "Green Hour Dispensary", "Noodle Circuit"],
+      "description": "The island's entertainment strip. Clubs, karaoke, arcades, late food, pawn shops and chrome dealers share three blocks. The Chrome Jackals control the east end around The Kennel; Mama Osei's Noodle Circuit is neutral ground."
+    },
+    {
+      "id": "the-stack",
+      "name": "The Stack",
+      "role": "Residential towers",
+      "bounds": [-360, -245, -140, 20],
+      "vibe": "Laundry lines in the fog, tower canyons, cheap noodles, and thousands of lit windows.",
+      "landmarks": ["The Monolith", "Stack One", "Beacon Heights", "Stack Central", "Stack Market", "Cloud Nine Dispensary", "St. Ives Community Clinic"],
+      "description": "Dense apartment towers for dock workers, nurses, drivers and strivers. The Stack votes as a bloc and remembers who helped during the last blackout. Cloud Nine is the neighborhood's gossip exchange."
+    },
+    {
+      "id": "foundry-flats",
+      "name": "Foundry Flats",
+      "role": "Industry, docks and crew turf",
+      "bounds": [-380, 20, -140, 280],
+      "vibe": "Rust, cranes, container stacks, steam vents, sodium work lights, and the low hum of the waterworks.",
+      "landmarks": ["Warehouse 13 (The Tally crew)", "The Anchor (Tideborn HQ)", "QuayMart Liquor", "Quay Hardware", "Volt Yard Substation", "Sablewake Waterworks", "Foundry Docks"],
+      "description": "The working edge of Sablewake. Cargo comes in, water is made, power is stepped down, and less legal cargo moves after midnight. The Tideborn hold the docks and The Anchor. The player crew owns Warehouse 13 on neutral ground."
+    },
+    {
+      "id": "glasswater",
+      "name": "Glasswater",
+      "role": "Corporate waterfront and marina",
+      "bounds": [160, -110, 430, 280],
+      "vibe": "Blue glass towers, polished promenades, yachts, security drones, and money pretending the rest of the island does not exist.",
+      "landmarks": ["VertiCorp Tower", "Tideglass Hotel & Casino", "Harborview Hotel", "Glasswater Marina", "Salt & Sin Liquor", "Ninth Leaf Dispensary", "Last Stop Fuel"],
+      "description": "VertiCorp's headquarters casts a shadow over the marina. Executives live and play here, far from the neon of Neon Row. VertiCorp wants the sunken neural cores and is quietly funding the Clean Streets mecha-licensing campaign."
+    },
+    {
+      "id": "undertow",
+      "name": "Undertow",
+      "role": "Night market and canal quarter",
+      "bounds": [-140, 140, 160, 280],
+      "vibe": "Steam from street grates, tarps and string lights, canal water against the promenade, food smoke, and whispers.",
+      "landmarks": ["Undertow Night Market", "Blackwater Bottle Shop", "The Drain", "Sister Halo's Kitchen", "Undertow Station"],
+      "description": "A low-lying market quarter built over old storm canals. The night market runs every Friday. Both gangs buy and sell here, so weapons stay holstered inside the market lanterns — usually."
+    },
+    {
+      "id": "rustline-yard",
+      "name": "Rustline Yard",
+      "role": "Mecha bay and city gate (outside city limits)",
+      "bounds": [320, -245, 470, -10],
+      "vibe": "Hydraulic hiss, hazard stripes, gantry lights, parked mechs, and the Eastgate Causeway roaring behind it.",
+      "landmarks": ["Rustline Mecha Bay", "Mech Parking Pads", "Redline Gas & Charge", "Mecha License Checkpoint", "Causeway Gate Station"],
+      "description": "The only legal place on the island where civilian mechs may stand. Mechs are banned inside Sablewake without a special license, so drivers park at Rustline and ride the Metrolink or walk through the checkpoint. The checkpoint arch carries the city-limit warning."
+    }
+  ],
+  "factions": {
+    "gangs": [
+      {
+        "id": "chrome-jackals",
+        "name": "Chrome Jackals",
+        "colors": ["#f5d90a", "#c9d4e0", "#1a1a1f"],
+        "symbol": "Jackal skull with circuit-board teeth",
+        "leader": "Vex Alder",
+        "hq": "The Kennel, 88 Neon Row",
+        "turf": ["Neon Row east", "Rustline road", "Sulfur Garage"],
+        "rackets": ["Chrome theft and resale", "Protection at clubs", "Illegal street races", "Club money laundering"],
+        "strength": "About 40 members; 12 hard-core enforcers; 6 rigged bikes; 2 ex-racing mechs kept at Rustline.",
+        "goal": "Own the neural-core haul and humiliate the Tideborn in public.",
+        "description": "Fast, loud and online. The Jackals recruit from street racers, bouncers and ripperdoc waiting rooms. Vex Alder used to race mechs before a knee replacement ended it. He wants the cores to build a racing rig that can beat a licensed corporate frame."
+      },
+      {
+        "id": "tideborn",
+        "name": "Tideborn",
+        "colors": ["#19d3c5", "#ff6a5a", "#062a33"],
+        "symbol": "Wave curling around an anchor",
+        "leader": "Nyx Marlow",
+        "hq": "The Anchor, 4 Dockside Walk, Foundry Flats",
+        "turf": ["Foundry Docks", "Undertow canals", "The Anchor"],
+        "rackets": ["Dock smuggling", "Cargo theft", "Synthetic-drug trade", "Bribing dock and gate officials"],
+        "strength": "About 35 members; 9 divers; 4 cargo skiffs; 1 stolen police launch; 10 ex-navy enforcers.",
+        "goal": "Keep the neural cores, sell one to VertiCorp and use the rest to buy the docks outright.",
+        "description": "Quiet, patient and everywhere the water is. Nyx Marlow is more machine than lung below the neck after an old diving accident. The Tideborn see the Jackals as noisy children and the city as a landlord that forgot the rent is paid in cargo."
+      }
+    ],
+    "players": {
+      "name": "The Tally",
+      "base": "Warehouse 13, 13 Quay Street, Foundry Flats",
+      "colors": ["#ff9d2e", "#18e0ff"],
+      "description": "The player crew owns Warehouse 13 free and clear. It has three loading bays, a mech-height freight door used only for cargo frames, a hidden armory, a radio room, and a neutral-table rule that both gangs have broken exactly once.",
+      "assets": ["Warehouse 13", "Dockside cargo crane share", "A borrowed flatbed truck", "One encrypted ledger of favors owed", "A safe room under the loading dock"],
+      "leverage": "Both gangs believe the crew knows where the fourth neural-core crate went. The crew actually has the manifest, not the crate."
+    }
+  },
+  "conflict": {
+    "title": "The Sablewake Split",
+    "spark": "A cargo sub carrying six crates of military-grade neural cores sank off the Foundry Docks nine days ago. One crate is missing. Both gangs claim the haul. A crate stencil points to Warehouse 13.",
+    "escalation": [
+      "Tier 1 — Shakedowns: Tideborn tax Undertow stalls; Jackals stop bikes outside clubs.",
+      "Tier 2 — Arson: QuayMart Liquor burns on a Thursday night. Each gang blames the other.",
+      "Tier 3 — Raids: Tideborn cut power at The Kennel; Jackals hit a dock skiff with a drone.",
+      "Tier 4 — Tidefall: both gangs move on Meridian Square during the festival, using the crowd as cover and the missing core crate as the prize."
+    ],
+    "secrets": [
+      "Captain Mara Voss lets some Jackal chrome flow through the PD evidence room to keep the peace. Nyx has photos.",
+      "Councilor Juno Vale's family holds VertiCorp stock. The Clean Streets license law is designed to squeeze independents and favor VertiCorp security frames.",
+      "The missing core crate is inside a sealed Tideborn skiff at the bottom of the Foundry slip. Old Brass knows the location but not what is in it.",
+      "The cores can wake a pre-collapse defense frame sleeping in the Rustline Yard. Tink Okafor calls it Bogey-9 and swears it is dead."
+    ]
+  },
+  "mechaRules": {
+    "law": "Sablewake Municipal Code 44-B: No unlicensed mech or frame may cross the Rustline checkpoint or enter the city proper.",
+    "license": "A Class-M license needs a sponsor, a full chassis scan, 30 days of review, insurance, and a 4,000-credit fee. Most civilians cannot get one.",
+    "enforcement": "Checkpoint barrier arms, scanner arch, license-plate drones, and patrol tow frames. Fines start at 1,500 credits and escalate to impound.",
+    "mechaBay": "Rustline Mecha Bay sits outside the checkpoint. It has 4 service bays, repair gantries, a charging yard, parts shop, and 6 numbered parking pads with power and security locks.",
+    "workaround": "Drivers park at Rustline, take Causeway Gate station, and reach the city in 11 minutes. Smugglers use the docks and the Undertow canals instead."
+  },
+  "bridges": [
+    {"id": "eastgate-causeway", "name": "Eastgate Causeway", "from": "Rustline Yard / Neon Row", "to": "East Mainland", "type": "road", "lanes": 4, "z": -110, "xRange": [448, 660], "note": "North bridge. Lands beside the Rustline checkpoint and the mecha bay."},
+    {"id": "tideway-bridge", "name": "Tideway Bridge", "from": "Foundry Flats / Meridian Core", "to": "West Mainland", "type": "road", "lanes": 4, "z": 140, "xRange": [-660, -444], "note": "South bridge. Carries freight traffic from the docks to the mainland."},
+    {"id": "metrolink-rail-span", "name": "Metrolink Rail Span", "from": "West Mainland", "to": "Sablewake", "type": "rail", "lanes": 2, "z": -20, "xRange": [-660, -462], "note": "Rail-only bridge carrying Metrolink regional trains from the mainland."}
+  ],
+  "metro": {
+    "operator": "Sablewake Metro Authority (SMA)",
+    "lines": [
+      {"id": "cyan-loop", "name": "Cyan Loop", "color": "#13e0ff", "stations": ["stack-central", "neon-row", "glasswater", "undertow", "foundry-flats", "meridian-exchange"], "loop": true, "travelMinutes": 24},
+      {"id": "causeway-spur", "name": "Causeway Spur", "color": "#ffb020", "stations": ["neon-row", "causeway-gate"], "loop": false, "travelMinutes": 5}
+    ],
+    "frequency": {"peak": "Every 5 minutes, 06:00-10:00 and 16:00-20:00", "offPeak": "Every 10 minutes", "night": "Every 15 minutes until 01:00; 24-hour service Friday and Saturday", "fare": "2.50 credits; 6-credit day pass; free with Class-M mecha parking validation"},
+    "stations": [
+      {"id": "causeway-gate", "name": "Causeway Gate", "line": "causeway-spur", "x": 300, "z": -115.5, "side": "N", "district": "Rustline Yard", "note": "Interchange for the mecha bay and Eastgate Causeway. Park, validate, ride."},
+      {"id": "stack-central", "name": "Stack Central", "line": "cyan-loop", "x": -176, "z": -115.5, "side": "N", "district": "The Stack", "note": "Apartment towers and Stack Market."},
+      {"id": "neon-row", "name": "Neon Row", "line": "cyan-loop", "x": 62, "z": -115.5, "side": "N", "district": "Neon Row", "note": "Clubs, food and the Jackals' east end. Also the Causeway Spur transfer."},
+      {"id": "glasswater", "name": "Glasswater", "line": "cyan-loop", "x": 165.5, "z": 58, "side": "E", "district": "Glasswater", "note": "VertiCorp, hotels, and marina promenade."},
+      {"id": "undertow", "name": "Undertow", "line": "cyan-loop", "x": 52, "z": 145.5, "side": "S", "district": "Undertow", "note": "Night market, food kitchens, The Drain."},
+      {"id": "foundry-flats", "name": "Foundry Flats", "line": "cyan-loop", "x": -176, "z": 145.5, "side": "S", "district": "Foundry Flats", "note": "Warehouse 13, docks, and The Anchor."},
+      {"id": "meridian-exchange", "name": "Meridian Exchange", "line": "cyan-loop", "x": -145.5, "z": -4, "side": "W", "district": "Meridian Core", "note": "Central hub beside Meridian Square. Links to the rail span."}
+    ]
+  },
+  "generatorPlan": [
+    {"type": "world", "key": "sablewake-world", "title": "Sablewake — Island City Overview", "use": "Master world overview, factions, tone, districts, mecha law."},
+    {"type": "maps", "key": "sablewake-city-map", "title": "Sablewake — City and Bridges Map", "use": "Top-down city map with bridges, districts, the nine retail sites, mecha bay and Metrolink."},
+    {"type": "maps", "key": "meridian-square-street", "title": "Meridian Square — Street Level", "use": "Street-level tactical map for the civic core and festival."},
+    {"type": "maps", "key": "neon-row-street", "title": "Neon Row — Street Level", "use": "Street-level tactical map for nightlife and Jackals turf."},
+    {"type": "maps", "key": "foundry-docks-street", "title": "Foundry Docks — Street Level", "use": "Street-level tactical map for Warehouse 13, The Anchor and the docks."},
+    {"type": "maps", "key": "rustline-mecha-bay", "title": "Rustline Mecha Bay — Street Level", "use": "Tactical map of the mecha bay, parking pads, checkpoint, Redline Gas."},
+    {"type": "maps", "key": "sablewake-roads", "title": "Sablewake — Road and Metrolink Diagram", "use": "Roads, ring road, three bridges, Cyan Loop and Causeway Spur."},
+    {"type": "group", "key": "chrome-jackals", "title": "The Chrome Jackals", "use": "Rival gang one."},
+    {"type": "group", "key": "tideborn", "title": "The Tideborn", "use": "Rival gang two."},
+    {"type": "group", "key": "the-tally", "title": "The Tally (Player Crew)", "use": "Player group and Warehouse 13."},
+    {"type": "calendar", "key": "sablewake-calendar", "title": "Sablewake 2089 Calendar of Events", "use": "Festival, market and gang flashpoint calendar."},
+    {"type": "encounter", "key": "gang-flashpoints", "title": "Sablewake Gang Flashpoints", "use": "Escalating street encounters for both gangs."},
+    {"type": "quest", "key": "warehouse-13-quest", "title": "The Fourth Crate", "use": "Central quest line around Warehouse 13 and the neural cores."},
+    {"type": "npc", "key": "npcs-major", "title": "Sablewake NPCs — Decision Makers", "use": "Named NPCs for key sites."},
+    {"type": "npc", "key": "npcs-street", "title": "Sablewake NPCs — Street Level", "use": "Fixers, vendors, medics, mechanics, cops and gang members."},
+    {"type": "shop", "key": "shops-neon-row", "title": "Neon Row Shops and Nightlife", "use": "Gear, food, chrome, arcade, clubs."},
+    {"type": "shop", "key": "shops-retail-nine", "title": "The Nine: Fuel, Liquor and Dispensaries", "use": "All nine gas station, liquor store and dispensary sites."},
+    {"type": "shop", "key": "shops-foundry-glasswater", "title": "Foundry and Glasswater Shops", "use": "Hardware, parts, luxury goods, mech mechanic."},
+    {"type": "shop", "key": "shops-services", "title": "Sablewake Services and Necessities", "use": "Hospital, PD, fire, waterworks, power, library, transit."},
+    {"type": "story", "key": "sablewake-story", "title": "Sablewake — Story and Rumors", "use": "Rumor table and hooks for the island."},
+    {"type": "session", "key": "first-night-session", "title": "Session 1 — Last Train to Rustline", "use": "Opening session: the crew, the checkpoint, the missing crate."},
+    {"type": "treasure", "key": "neural-core-loot", "title": "Neural Core Crate and Gang Loot", "use": "Rewards and loot for the arc."},
+    {"type": "rollTable", "key": "nightlife-rumors", "title": "Nightlife Rumors Table", "use": "Random rumors heard across Neon Row and Undertow."}
+  ]
+}

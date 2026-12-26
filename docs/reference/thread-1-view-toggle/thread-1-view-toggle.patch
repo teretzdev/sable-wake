@@ -1,0 +1,156 @@
+diff --git a/index.html b/index.html
+index 6be3a07..5f64850 100644
+--- a/index.html
++++ b/index.html
+@@ -32,6 +32,7 @@
+             <button class="chip-btn" data-speed="2">2x</button>
+             <button class="chip-btn" data-speed="4">4x</button>
+             <button class="chip-btn" id="pauseBtn">Pause</button>
++            <button class="chip-btn" id="viewBtn" title="Switch to first-person view (V)">3rd</button>
+           </div>
+         </header>
+ 
+@@ -56,7 +57,7 @@
+         </section>
+ 
+         <footer class="hud-foot">
+-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> use gate or shop · drag to turn camera · wheel to zoom · <kbd>Esc</kbd> close
++          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> use gate or shop · <kbd>V</kbd> 1st/3rd view · drag to turn camera · wheel to zoom · <kbd>Esc</kbd> close
+         </footer>
+       </aside>
+     </div>
+diff --git a/src/main.ts b/src/main.ts
+index 52b7b11..452e7cf 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -44,6 +44,7 @@ const bannerSub = el<HTMLDivElement>('#bannerSub');
+ const clockTime = el<HTMLDivElement>('#clockTime');
+ const clockPhase = el<HTMLDivElement>('#clockPhase');
+ const pauseBtn = el<HTMLButtonElement>('#pauseBtn');
++const viewBtn = el<HTMLButtonElement>('#viewBtn');
+ const moneyEl = el<HTMLDivElement>('#money');
+ const bagEl = el<HTMLDivElement>('#bag');
+ const bagCount = el<HTMLSpanElement>('#bagCount');
+@@ -470,6 +471,7 @@ window.addEventListener('keydown', (e) => {
+     return;
+   }
+   if (e.code === 'KeyE') interact();
++  if (e.code === 'KeyV') toggleView();
+ });
+ window.addEventListener('keyup', (e) => keys.delete(e.code));
+ window.addEventListener('blur', () => keys.clear());
+@@ -484,6 +486,16 @@ pauseBtn.addEventListener('click', () => {
+   state.paused = !state.paused;
+ });
+ 
++function toggleView(): void {
++  const v = player.toggleView();
++  viewBtn.textContent = v === 'first' ? '1st' : '3rd';
++  viewBtn.title = v === 'first' ? 'Switch to third-person view (V)' : 'Switch to first-person view (V)';
++  addLog(`Camera: ${v === 'first' ? 'first person' : 'third person'}. Press V to switch.`);
++  refreshHud();
++}
++
++viewBtn.addEventListener('click', toggleView);
++
+ const dom = renderer.domElement;
+ let dragging = false;
+ let lastX = 0;
+@@ -501,7 +513,7 @@ dom.addEventListener('pointermove', (e) => {
+   lastX = e.clientX;
+   lastY = e.clientY;
+   player.camYaw -= dx * 0.006;
+-  player.camPitch = THREE.MathUtils.clamp(player.camPitch + dy * 0.004, 0.22, 1.15);
++  player.setPitch(player.camPitch + dy * 0.004);
+ });
+ dom.addEventListener('pointerup', (e) => {
+   dragging = false;
+@@ -518,7 +530,9 @@ dom.addEventListener(
+   'wheel',
+   (e) => {
+     e.preventDefault();
+-    player.camDist = THREE.MathUtils.clamp(player.camDist + e.deltaY * 0.012, 7, 24);
++    if (player.view === 'third') {
++      player.camDist = THREE.MathUtils.clamp(player.camDist + e.deltaY * 0.012, 7, 24);
++    }
+   },
+   { passive: false },
+ );
+@@ -567,6 +581,7 @@ if (import.meta.env.DEV) {
+     refreshHud,
+     openShop,
+     completeCrossing,
++    toggleView,
+   };
+ }
+ 
+diff --git a/src/scene/player.ts b/src/scene/player.ts
+index e198f74..30e52a9 100644
+--- a/src/scene/player.ts
++++ b/src/scene/player.ts
+@@ -22,6 +22,14 @@ export class PlayerRig {
+   camYaw = 0;
+   camPitch = 0.62;
+   camDist = 13;
++  view: 'third' | 'first' = 'third';
++
++  private readonly THIRD_PITCH_MIN = 0.22;
++  private readonly THIRD_PITCH_MAX = 1.15;
++  private readonly FIRST_PITCH_MIN = -1.05;
++  private readonly FIRST_PITCH_MAX = 1.05;
++  private savedThirdPitch = 0.62;
++  private savedFirstPitch = 0.05;
+ 
+   private readonly jacketMat: THREE.MeshStandardMaterial;
+   private readonly accentMat: THREE.MeshStandardMaterial;
+@@ -121,6 +129,29 @@ export class PlayerRig {
+     this.camInit = false;
+   }
+ 
++  // V key: swap between the third-person orbit camera and a first-person eye camera.
++  toggleView(): 'third' | 'first' {
++    if (this.view === 'third') {
++      this.savedThirdPitch = this.camPitch;
++      this.view = 'first';
++      this.camPitch = this.savedFirstPitch;
++      this.group.visible = false;
++    } else {
++      this.savedFirstPitch = this.camPitch;
++      this.view = 'third';
++      this.camPitch = this.savedThirdPitch;
++      this.group.visible = true;
++    }
++    return this.view;
++  }
++
++  setPitch(pitch: number): void {
++    this.camPitch =
++      this.view === 'first'
++        ? THREE.MathUtils.clamp(pitch, this.FIRST_PITCH_MIN, this.FIRST_PITCH_MAX)
++        : THREE.MathUtils.clamp(pitch, this.THIRD_PITCH_MIN, this.THIRD_PITCH_MAX);
++  }
++
+   update(dt: number, input: MoveInput, speed = 7): boolean {
+     const len = Math.hypot(input.forward, input.strafe);
+     let moving = false;
+@@ -157,6 +188,20 @@ export class PlayerRig {
+   }
+ 
+   updateCamera(camera: THREE.PerspectiveCamera, dt: number): void {
++    if (this.view === 'first') {
++      // Eye sits at head height; look along the same yaw as the third-person camera.
++      const cp = Math.cos(this.camPitch);
++      const eyeY = this.y + 1.7;
++      this.camPos.set(this.x, eyeY, this.z);
++      this.camLook.set(
++        this.x - Math.sin(this.camYaw) * cp,
++        eyeY - Math.sin(this.camPitch),
++        this.z - Math.cos(this.camYaw) * cp,
++      );
++      camera.position.copy(this.camPos);
++      camera.lookAt(this.camLook);
++      return;
++    }
+     const ty = this.y + 1.35;
+     const cp = Math.cos(this.camPitch);
+     this.desired.set(

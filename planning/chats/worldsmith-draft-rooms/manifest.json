@@ -1,0 +1,81 @@
+{
+  "chat": "WorldSmith draft-room handoff",
+  "thread": "not available in this session",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/dungeon-town/tree/bcd050bdaf69675c8998e83edc09e6beebf1aeb4",
+      "ref": "main @ bcd050bdaf69675c8998e83edc09e6beebf1aeb4",
+      "note": "Public repo. Files fetched from commit bcd050b, the handoff's reference commit. The branch freebuff/post-apocalyptic-arena-settlement-build is still at bcd050b. Branch main has since moved to 453545c (other workstream commits after the handoff); bcd050b is an ancestor on main through merge b7fc223."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/dungeon-town/blob/bcd050bdaf69675c8998e83edc09e6beebf1aeb4/handoff/worldsmith-draft-rooms-session-log.md",
+      "note": "Same file on branch main: https://github.com/teretzdev/dungeon-town/blob/main/handoff/worldsmith-draft-rooms-session-log.md"
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/dungeon-town; GitHub reports no licence. Reference only in docs/reference/worldsmith-draft-rooms/. Set a licence before shipping.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/worldsmith-draft-rooms/reply.md"
+    },
+    {
+      "name": "Session log (handoff/worldsmith-draft-rooms-session-log.md, 11,588 bytes, 156 lines, md5 feddfc49589fdb37356d6f6a513a211f)",
+      "source": "github teretzdev/dungeon-town @ bcd050b, handoff/worldsmith-draft-rooms-session-log.md",
+      "licence": "project",
+      "dest": "planning/chats/worldsmith-draft-rooms/conversation.md"
+    },
+    {
+      "name": "Draft-room source: src/ (37 files, 640,560 bytes), including the integration files newLevelBuild.js (66,713), showground.js (14,126), expansion.js (53,014), motion.js (9,434), main.js (34,820)",
+      "source": "github teretzdev/dungeon-town @ bcd050b, src/",
+      "licence": "not stated in repo; reference only",
+      "dest": "docs/reference/worldsmith-draft-rooms/src/"
+    },
+    {
+      "name": "WorldSmith parts and docs: worldsmith/ without the map PNG (37 files, 157,583 bytes), including parts.json (26,634), ATTRACTIONS.md (10,956), sessions/riverwatch-big-top-key.md (19,377), 33 generators, README, maps/README.md",
+      "source": "github teretzdev/dungeon-town @ bcd050b, worldsmith/",
+      "licence": "not stated in repo; reference only",
+      "dest": "docs/reference/worldsmith-draft-rooms/worldsmith/"
+    },
+    {
+      "name": "Tests and tools: test/ (2 files, 36,009 bytes: mapWall.test.js, plan.test.js), tools/ (2 files, 25,139 bytes: generated-output.mjs, worldsmith.mjs), package.json, package-lock.json, vite.config.js, new-level.html, index.html",
+      "source": "github teretzdev/dungeon-town @ bcd050b",
+      "licence": "not stated in repo; reference only",
+      "dest": "docs/reference/worldsmith-draft-rooms/"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "shots/ (24 screenshots, 37,009,533 bytes)",
+      "source": "github teretzdev/dungeon-town @ bcd050b, shots/",
+      "reason": "Too large for the 2 MB rule. Listed for reference only."
+    },
+    {
+      "name": "scratch/ (265 files, 39,489,572 bytes: probe scripts, room screenshots, WorldSmith session text)",
+      "source": "github teretzdev/dungeon-town @ bcd050b, scratch/",
+      "reason": "Too large for the 2 MB rule. Listed for reference only."
+    },
+    {
+      "name": "worldsmith/maps/riverwatch-scrapring-klown-keep-run.png (609,936 bytes)",
+      "source": "github teretzdev/dungeon-town @ bcd050b, worldsmith/maps/",
+      "reason": "Left on GitHub only to keep the reference copy under 2 MB. worldsmith/maps/README.md is copied."
+    }
+  ],
+  "not_copied": [
+    "The doc artifact summary /#artifact=01a2a034-300d-73cb-b994-0ab200affe2f: a chat artifact, not a repo file. Open it in the Freebuff chat that made it.",
+    "The rest of the repo: Blender/Python scripts (arena, crawler, quarry, walker, town), assets/, big top-level README.md, SESSION-LOG.md, docs/, .gitignore, export.html, setup.sh."
+  ],
+  "large_files_added_dec_23": {
+    "added": "worldsmith/maps/riverwatch-scrapring-klown-keep-run.png",
+    "still_remote": "shots/ (37 MB), scratch/ (39.5 MB)"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

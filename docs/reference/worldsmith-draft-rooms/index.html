@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riverwatch — the Scrapring</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="hud">
+      <button id="hudToggle" class="hud-toggle" type="button" aria-expanded="true">Hide</button>
+      <p class="eyebrow" id="eyebrow">Riverwatch — the Scrapring</p>
+      <h1 id="title">A settlement built round the ring</h1>
+      <p class="blurb" id="blurb">
+        Inside the crushed-car ramparts: a sunken fighting bowl of scrap tiers,
+        six territories round it — bookmakers, shops, a thrill yard, a crooked
+        house, a camp and a pump house — joined by a crooked covered midway that
+        never runs straight. Two striped tents, a mirror tunnel, a high plank
+        bridge and blacklight murals stand at the loud end of the yard.
+      </p>
+      <p class="stats">
+        <span id="cars">—</span> bales · <span id="length">—</span> m of wall ·
+        <span id="gates">—</span> gates
+      </p>
+      <p class="stats">
+        <span id="sections">—</span> territories ·
+        <span id="portals">—</span> crooked doors · one bowl
+      </p>
+      <p class="quest" id="quest">Key 0/1 · Klown Gate locked</p>
+      <p class="note" id="note" role="status"></p>
+      <p class="stats" id="ordnance" hidden>
+        <span id="guns">—</span> heavy guns · <span id="flamers">—</span> flamethrowers ·
+        <span id="trucks">—</span> box trucks · <span id="cranes">—</span> cranes
+      </p>
+      <div class="views">
+        <button id="view3d" class="active" type="button">3D</button>
+        <button id="viewRing" type="button">Ring</button>
+        <button id="viewMidway" type="button">Midway</button>
+        <button id="viewShow" type="button">Show</button>
+        <button id="viewPlan" type="button">Plan</button>
+      </div>
+
+      <button id="rideHelter" class="ride" type="button">Ride the helter-skelter</button>
+      <button id="rideTunnel" class="ride" type="button">Ride the mirror tunnel</button>
+      <button id="tourPark" class="tour-btn" type="button">Tour the park (T)</button>
+      <button id="duskToggle" class="dusk" type="button" aria-pressed="false">Dusk · blacklight (N)</button>
+      <button id="soundToggle" class="sound" type="button" aria-pressed="false">Sound on (S)</button>
+      <a class="new-level-link" href="/new-level.html">New level draft (WorldSmith) →</a>
+
+      <p class="tour">
+        Tour:
+        <button type="button" data-view="show">big tops</button>
+        <button type="button" data-view="mirror">mirror tunnel</button>
+        <button type="button" data-view="bridge">high bridge</button>
+        <button type="button" data-view="house">funhouse</button>
+        <button type="button" data-view="spook">blacklight</button>
+        <button type="button" data-view="carnival">carnival</button>
+      </p>
+    </div>
+
+    <p class="hint" id="hint">drag to orbit · scroll to zoom · 1–5 views · N dusk · T tour</p>
+
+    <section class="gate-puzzle" id="gatePuzzle" hidden aria-label="The Klownlock Gate riddle">
+      <p class="gp-title">THE KLOWNLOCK GATE</p>
+      <p class="gp-text">
+        Two klown faces hold a yellow padlock. Faded letters read: “NO FREE ENTRY, NO FREE
+        EXIT, NO FUN WITHOUT A KEY.” A hidden speaker whispers: “Riddle me in, riddle me out,
+        sugar.”
+      </p>
+      <p class="gp-riddle" id="gateRiddle">
+        “I laugh without lungs, bite without hunger, and open only for the one who carries me home.”
+      </p>
+      <div class="gp-answers">
+        <button type="button" data-answer="The key">Say: “The key”</button>
+        <button type="button" data-answer="A klown">Say: “A klown”</button>
+        <button type="button" data-answer="A padlock">Say: “A padlock”</button>
+      </div>
+      <div class="gp-actions">
+        <button type="button" id="gatePick">Pick the lock (bad idea)</button>
+        <button type="button" id="gateClose">Step back</button>
+      </div>
+      <p class="gp-status" id="gatePuzzleStatus" role="status"></p>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

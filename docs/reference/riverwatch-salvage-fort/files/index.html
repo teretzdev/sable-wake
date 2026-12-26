@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverwatch salvage — the fort, the war party and the level data</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #ece6da;
+    --muted: #9fa8b3;
+    --dim: #6d7a88;
+    --rust: #c9663a;
+    --line: rgba(140,170,200,.16);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #12171d 0%, #05070a 70%);
+    color: #cfd8e3;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    padding: 40px 20px 60px;
+    box-sizing: border-box;
+  }
+  header { max-width: 1600px; width: 100%; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .hero-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .kicker {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .intro {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #b7c0ca;
+  }
+  .jump {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 11.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .jump a { color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; }
+  .jump a:hover { color: var(--ink); border-bottom-color: var(--line); }
+
+  /* the level files are the point of the page, so they get the only filled buttons */
+  .cta {
+    margin-top: 6px;
+    padding: 18px;
+    border: 1px solid rgba(201,102,58,.45);
+    border-radius: 5px;
+    background: rgba(201,102,58,.08);
+  }
+  .cta-label {
+    margin: 0 0 10px;
+    font-size: 10.5px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .cta-buttons { display: grid; gap: 10px; }
+  .button {
+    display: block;
+    padding: 15px 18px;
+    border-radius: 3px;
+    border: 1px solid rgba(160,200,240,.5);
+    color: #dfeaf6;
+    background: rgba(120,160,200,.14);
+    text-decoration: none;
+    font-size: 12.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .button.primary {
+    border-color: #c9663a;
+    background: #c9663a;
+    color: #17130f;
+    font-weight: 600;
+  }
+  .button.primary:hover { background: #d97a4c; border-color: #d97a4c; }
+  .button span { display: block; font-weight: 400; letter-spacing: .06em; text-transform: none; font-size: 12px; opacity: .85; }
+  .cta-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.7; color: #a9b3be; }
+  .cta-alt { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+  .cta-alt a { color: #9fb6c9; }
+  .hero-figure { margin: 0; min-width: 0; }
+
+  h2 {
+    width: 100%;
+    max-width: 1600px;
+    margin: 28px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #8fa0b1;
+  }
+  .lead {
+    margin: -16px 0 0;
+    align-self: flex-start;
+    max-width: 72ch;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  h3 {
+    width: 100%;
+    max-width: 1600px;
+    margin: 8px 0 0;
+    font-size: 12px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--dim);
+  }
+  figure { margin: 0; width: 100%; max-width: 1600px; min-width: 0; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 26px 70px rgba(0,0,0,.75), 0 0 0 1px rgba(140,170,200,.09);
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 100%; max-width: 1600px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: 100%; max-width: 1600px; }
+  .links {
+    margin: -16px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .links a { color: #9fb6c9; }
+  .links .sep { color: #4d5763; }
+  .credit {
+    margin: 0;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #55616e;
+    text-align: center;
+  }
+  .note { margin: 0; max-width: 70ch; font-size: 12.5px; line-height: 1.8; color: var(--dim); text-align: center; }
+  .viewer {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 12px 22px;
+    border: 1px solid rgba(160,200,240,.5);
+    border-radius: 3px;
+    color: #dfeaf6;
+    text-decoration: none;
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    background: rgba(120,160,200,.14);
+  }
+  .level-box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .level-box figcaption {
+    max-width: 64ch;
+    text-transform: none;
+    letter-spacing: .01em;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--dim);
+    text-align: center;
+  }
+  .back { margin: 0; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
+  .back a { color: var(--dim); }
+  footer {
+    width: 100%;
+    max-width: 1600px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #4f5b67;
+  }
+  footer a { color: #7f8c99; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .intro { max-width: 60ch; }
+  }
+  @media (max-width: 760px) {
+    body { gap: 26px; padding: 24px 14px 44px; }
+    .two, .three { grid-template-columns: 1fr; }
+    .cta { padding: 14px; }
+    .button { padding: 14px 14px; font-size: 12px; }
+    h1 { font-size: clamp(25px, 8vw, 34px); }
+    .intro { font-size: 14px; }
+    .lead { font-size: 13px; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body id="top">
+  <header>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="kicker">Riverwatch salvage</p>
+        <h1>A scrap fort you can look round, read and reuse</h1>
+        <p class="intro">
+          Riverwatch is a walled salvage fort, designed and built in the browser with
+          three.js: six bastions and five gates round a yard laid out on a grid, with a
+          ring road inside the wall, a main street from the north gate, and a muster yard
+          at the middle.
+          It is for anyone who wants to look round the fort, read its plan, or rebuild the
+          place in a game, map or tabletop tool.
+        </p>
+        <div class="cta">
+          <p class="cta-label">Start here: the level data</p>
+          <div class="cta-buttons">
+            <a class="button primary" href="riverwatch-level.json" download>
+              Download the fort — level data
+              <span>JSON, 10.0 kB · base scene</span>
+            </a>
+            <a class="button primary" href="riverwatch-warparty-level.json" download>
+              Download the war party — level data
+              <span>JSON, 14.7 kB · garrisoned scene</span>
+            </a>
+          </div>
+          <p class="cta-note">
+            Both files hold the place in metres: 46 wall corners, the gates and towers,
+            the ring road, the gate spurs, the main street, the muster yard, the four yard
+            quarters and the fixed works — fuel compound, street barriers and bunkers —
+            and every vehicle with its position and facing; the war file
+            also carries every gun and flamethrower. They are data
+            only; this repository does not include a loader yet.
+          </p>
+          <p class="cta-alt">
+            Or look first: <a href="level-3d.html">view both forts in 3D</a>, or
+            <a href="#the-fort">start with the pictures</a>.
+          </p>
+        </div>
+        <nav class="jump" aria-label="Sections">
+          <a href="#the-fort">The fort</a>
+          <a href="#the-war-party">The war party</a>
+          <a href="#the-level">The level</a>
+          <a href="#earlier-work">Earlier work</a>
+        </nav>
+      </div>
+      <figure class="hero-figure">
+        <img src="riverwatch-junkyard-3d.webp?v=6" alt="Aerial view of the base Riverwatch fort: crushed-car ramparts on a raised pad inside a moat, five bridges at the gates, a ring road just inside the wall, a main street from the north gate to a rectangular muster yard at the middle, a chain-link fuel compound and a line of concrete barriers beside the street, two concrete bunkers watching the muster, bale rows in the north-east, drum and tyre racks in the north-west, an open works shed and two cranes in the south-west, and scrap heaps in the south-east">
+        <figcaption>The base fort from the south gate — the ring road, the main street, the stock rows and the muster yard</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <h2 id="the-fort">The fort</h2>
+  <p class="lead">
+    The wall is crushed cars; the plan is the order inside it. Look for the five gates
+    set mid-curtain, the two river bridges, the ring road that ties them together, the one main street from the north gate to the muster yard, the fenced fuel compound,
+    the street barriers and the two concrete bunkers.
+  </p>
+
+  <div class="two">
+    <figure>
+      <img src="riverwatch-junkyard-wall.webp?v=6" alt="Eye-level view across the moat: stepped courses of flattened car bodies stacked as a rampart, some lengths higher than others, with wheels, glass and crumpled roofs still legible, a watchtower on the crest, and a drawbridge at the gate">
+      <figcaption>The wall — baled car bodies in stepped courses above the moat, with a truck parked across each gate</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-junkyard-plan.webp?v=6" alt="Straight-down plan of the stronghold: a six-pointed star fort with bastions at the north prow, the north-east, the south-east, the south, the west shoulder and the north-west, five gates mid-curtain, a moat with five bridges, and inside a ring road with a spur from every gate, a main street from the north gate to a rectangular muster yard at the middle, a fenced fuel compound in the stores, concrete barriers down the last stretch of the street, two bunkers by the muster, bale rows in the north-east, drum and tyre racks in the north-west, the works in the south-west and the scrap yard in the south-east">
+      <figcaption>The plan — a ring road inside the wall, one main street to the muster yard, a fenced fuel compound, street barriers and two bunkers; bales north-east, drums and tyres north-west, the works south-west, scrap south-east</figcaption>
+    </figure>
+  </div>
+  <p class="links">
+    <a href="riverwatch-junkyard.glb">Download the base .glb</a>
+  </p>
+
+  <h2 id="the-war-party">The war party</h2>
+  <p class="lead">
+    The same fort on a war footing, for comparison with the base scene: a .50 cal on
+    every bastion, a motor pool on the works apron, and flamethrowers over the two
+    river approaches.
+  </p>
+
+  <figure>
+    <img src="riverwatch-warparty-3d.webp?v=6" alt="Aerial view of the same crushed-car stronghold on the same circuit, garrisoned: a .50 cal machine gun on every round bastion, armoured box trucks with roof guns parked in two rows on the works apron, flamethrowers sending orange jets out over the moat at the north gate and the old bridge, five heavy cranes, and wrecked trucks outside the wall">
+    <figcaption>The war party — the same circuit, held: a .50 cal on every bastion, a motor pool in the works, and flamers on the river approaches</figcaption>
+  </figure>
+
+  <div class="two">
+    <figure>
+      <img src="riverwatch-warparty-plan.webp?v=6" alt="Straight-down plan of the war-party variant: the same six-bastion circuit, ring road, main street, fuel compound and bunkers, with four gun trucks parked nose to nose in two rows on the works apron, flamethrower trailers at the north gate and the old bridge, and five crane jibs reaching across the yard">
+      <figcaption>The war plan — the motor pool on the works apron and five cranes across the yard, with the muster yard and stock unchanged</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-warparty-wall.webp?v=6" alt="View over the crushed-car wall at the north gate: a flamethrower trailer firing a long orange jet from its lance across the moat, an armoured truck in the gateway, bale racks and drum rows laid out in the yard behind">
+      <figcaption>The north gate — a flamethrower fires across the approach, with a gun truck behind the wall</figcaption>
+    </figure>
+  </div>
+
+  <div class="two">
+    <figure>
+      <img src="riverwatch-warparty-gate.webp?v=6" alt="Close view of the north gate approach: a flamethrower trailer beside the bridge with two fuel tanks on its deck, a long lance and a wide orange flame jet, the plank bridge and the baled wall behind, and a box truck standing in the gateway">
+      <figcaption>The approach — the flamer rig beside the north gate, its jet across the road</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-warparty-guns.webp?v=6" alt="View along the rampart: a .50 cal with slotted cooling jacket, gun shield and spade grips on a steel pedestal on the crown of a round bastion of baled cars, the wall running on to the next bastion, and the moat below">
+      <figcaption>The rampart gun — a .50 cal on the crown of the west bastion, with the wall running on to the next tower</figcaption>
+    </figure>
+  </div>
+  <p class="links">
+    <a href="riverwatch-warparty.glb">Download the war-party .glb</a>
+  </p>
+
+  <h2 id="the-level">The level</h2>
+  <p class="lead">
+    The place is also shipped as plain data, so it can be rebuilt outside this page.
+    The two files are at the top of this page; nothing in this repository reads them
+    yet. The viewer below opens the GLB exports.
+  </p>
+
+  <figure class="level-box">
+    <a class="viewer" href="level-3d.html">Open both forts in the 3D viewer</a>
+    <figcaption>
+      The viewer plays both forts with their 24 s loop: flamethrower jets, slewing cranes
+      and swinging bales. It needs WebGL and a browser that supports the meshopt
+      decompressor that ships with the page.
+    </figcaption>
+    <p class="back"><a href="#top">Back to the level downloads</a></p>
+  </figure>
+
+  <h2 id="earlier-work">Earlier work</h2>
+  <p class="lead">
+    Blender scenes made before Riverwatch, kept here for context. They are not part of
+    this release and are not maintained with it.
+  </p>
+
+  <h3>The town square</h3>
+
+  <figure>
+    <img src="dungeon-town-blender.jpg?v=7" alt="Cycles render of a walled town: a circular paved square with a wide stone fountain at its centre, a colossal bearded founder statue with a carved face and a raised fist standing on its pedestal, six houses with slate hipped roofs and chimneys and three roofless ruins ringing it, and an outer wall with four gates">
+    <figcaption>The town square — the ring plan reopened as a market square, the fountain at its centre, roofed houses and roofless ruins arranged around it</figcaption>
+  </figure>
+  <p class="links">
+    <a href="dungeon-town.blend">Download the town square .blend</a>
+    <span class="sep">·</span>
+    <a href="dungeon-town.glb">Download the town square .glb</a>
+  </p>
+
+  <figure>
+    <img src="dungeon-town-square.jpg?v=7" alt="Eye-level view across the paved square towards the fountain, the colossal bearded founder statue on its pedestal, the bronze plaque standing in the water, and the slate roofs, chimneys and house doorways with the gate towers beyond">
+    <figcaption>On the paving — the fountain and its founder, the plaque in the water, slate roofs closing the square, the gate beyond</figcaption>
+  </figure>
+
+  <figure>
+    <img src="dungeon-town-statue.png?v=1" alt="Close view of the colossal founder statue: the scanned bearded head above a carved torso, draped cape, closed fists, and legs with knee and calf carved in wet limestone">
+    <figcaption>The founder, close up — the scanned head on the rebuilt body: torso, cape, fists and legs</figcaption>
+  </figure>
+
+  <figure>
+    <img src="dungeon-town-plan.jpg?v=7" alt="Straight-down orthographic plan of the town square: a circular paved plaza with a great round fountain basin and its statue at the centre, six roofed houses and three roofless ruins arranged round it in a ring, and an outer wall with four gate towers">
+    <figcaption>Straight down — the same ring, now houses and ruins around the square</figcaption>
+  </figure>
+  <p class="credit">
+    The founder's head is built on a head scan by Lee Perry-Smith (Infinite-Realities), CC BY 3.0
+  </p>
+
+  <h3>The Royal Manor</h3>
+
+  <figure>
+    <img src="dungeon-manor-blender.jpg?v=5" alt="Cycles render of the Royal Manor dungeon, with hand-carved stone walls at the gate and apse">
+    <figcaption>The Royal Manor — carved stone at the gate and apse, procedural erosion elsewhere</figcaption>
+  </figure>
+  <p class="links">
+    <a href="dungeon-manor.blend">Download the manor .blend</a>
+    <span class="sep">·</span>
+    <a href="dungeon-manor.glb">Download the manor .glb</a>
+  </p>
+
+  <div class="two">
+    <figure>
+      <img src="dungeon-manor-nave.jpg?v=1" alt="Eye-level view down the nave of the Royal Manor, past stone columns and coursed walls to the apse steps">
+      <figcaption>Low in the nave — down the aisle to the apse</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-manor-garden.jpg?v=1" alt="Eye-level view into the garden court, with the stone fountain, kerbed moss beds and torchlit walls">
+      <figcaption>Into the garden court — fountain and kerbed beds</figcaption>
+    </figure>
+  </div>
+
+  <h3>The five dungeons</h3>
+
+  <div class="three">
+    <figure>
+      <img src="dungeon-crossroads.jpg?v=1" alt="Dungeon laid out as a branching crossroads with four galleries">
+      <figcaption>I — The Crossroads</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-spiral.jpg?v=1" alt="Dungeon laid out as a spiral coiling around a central sinkhole">
+      <figcaption>II — The Spiral</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-twinloops.jpg?v=1" alt="Dungeon laid out as two loops crossing in a figure of eight">
+      <figcaption>III — The Twin Loops</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-symmetric.jpg?v=1" alt="Dungeon laid out as a symmetrical walled keep with a great hall at the top and two mirrored wings of cells around a courtyard">
+      <figcaption>IV — The Mirror Keep</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-manor.jpg?v=1" alt="Dungeon laid out as a walled manor with a round library tower, long columned hall, royal chambers, gated stair and garden court">
+      <figcaption>V — The Royal Manor</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="knot-v3-layout.jpg?v=1" alt="Three different dungeons in three circular arenas joined by stone causeways, with carved doorway portals">
+    <figcaption>Three dungeons, two causeways each, joined in a triangle</figcaption>
+  </figure>
+
+  <h3>Where it started</h3>
+
+  <figure>
+    <img src="cavern-3d-traced.jpg?v=8" alt="3D cavern built from the drawn map">
+    <figcaption>Cavern — layout traced from the parchment</figcaption>
+  </figure>
+
+  <div class="two">
+    <figure>
+      <img src="maze-3d-v3.jpg" alt="Maze diorama">
+      <figcaption>Maze</figcaption>
+    </figure>
+    <figure>
+      <img src="cavern-3d-kraken.jpg?v=3" alt="Cavern with kraken in the sunken grotto">
+      <figcaption>Cavern — kraken's second lair</figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    <span>Riverwatch salvage — base fort and war party</span>
+    <span><a href="#top">Back to the level downloads</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "key": "the-tally",
+  "title": "The Tally (Player Crew)",
+  "docName": "The Tally (Player Crew)",
+  "contentType": "group",
+  "order": 10,
+  "generator": "group",
+  "folder": "03 Groups & Factions",
+  "folderId": "6b2bd26db14e42e43f1ea894",
+  "worldsmithItemId": "6b2bd5702a5ddb2982b11313",
+  "lastUpdated": "2026-12-23T14:06:40.144Z",
+  "dateCreated": "2026-12-23T14:06:40.145Z",
+  "contentMd": "worldsmith/items/the-tally/content.md",
+  "boxes": 375
+}

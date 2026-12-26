@@ -1,0 +1,15 @@
+{
+  "key": "sablewake-calendar",
+  "title": "Sablewake 2089 Calendar of Events",
+  "docName": "Sablewake 2089 Calendar of Events",
+  "contentType": "calendar",
+  "order": 11,
+  "generator": "calendar",
+  "folder": "04 Calendar",
+  "folderId": "6b2bd26db14e42e43f1ea89e",
+  "worldsmithItemId": "6b2bd58e2a5ddb2982b11318",
+  "lastUpdated": "2026-12-23T14:07:10.050Z",
+  "dateCreated": "2026-12-23T14:07:10.051Z",
+  "contentMd": "worldsmith/items/sablewake-calendar/content.md",
+  "boxes": 21
+}

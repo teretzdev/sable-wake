@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breachline — 3D Slice 1</title>
+  </head>
+  <body data-zone="modern">
+    <div id="app">
+      <main id="stage">
+        <div id="scene"></div>
+        <canvas id="minimap" class="minimap" width="170" height="170" aria-label="Depot minimap"></canvas>
+        <div id="zoneBanner" class="zone-banner">
+          <div class="banner-title" id="bannerTitle">GRAYHAVEN</div>
+          <div class="banner-sub" id="bannerSub">Modern layer</div>
+        </div>
+        <div id="prompt" class="prompt hidden">
+          <span id="promptText"></span>
+          <span id="promptExtra" class="prompt-extra hidden"></span>
+          <div id="promptBar" class="prompt-bar hidden"><i id="promptFill"></i></div>
+        </div>
+        <div id="downedBanner" class="downed-banner hidden" role="status" aria-live="polite">
+          <div class="downed-title">DOWNED</div>
+          <div class="downed-sub" id="downedSub"></div>
+        </div>
+      </main>
+
+      <aside id="hud">
+        <header class="hud-head">
+          <div class="zone-name" id="zoneName">GRAYHAVEN</div>
+          <div class="zone-sub" id="zoneSub">Modern layer</div>
+          <div class="clock-row">
+            <div class="clock" id="clockTime">Day 1 · 00:00</div>
+            <div class="phase" id="clockPhase">LIGHT</div>
+          </div>
+          <div class="health-row" id="healthRow">
+            <span class="health-label">Health</span>
+            <div class="health-bar"><i id="healthFill"></i></div>
+            <span class="health-num" id="healthNum">100 / 100</span>
+          </div>
+          <div class="heat-row" id="heatRow">
+            <span class="heat-label">Heat</span>
+            <div class="heat-bar"><i id="heatFill"></i></div>
+            <span class="heat-num" id="heatNum">0 / 5 · Calm</span>
+          </div>
+          <div class="warrant-line hidden" id="warrantLine"></div>
+          <div class="speed-row">
+            <button class="chip-btn active" data-speed="1">1x</button>
+            <button class="chip-btn" data-speed="2">2x</button>
+            <button class="chip-btn" data-speed="4">4x</button>
+            <button class="chip-btn" id="pauseBtn">Pause</button>
+            <button class="chip-btn" id="viewBtn" title="Switch to first-person view (V)">3rd</button>
+            <button class="chip-btn" id="campBtn" title="Open camp and crawler (C)">Camp</button>
+          </div>
+        </header>
+
+        <section class="hud-sec" id="partySec">
+          <h2>Party <span class="hint" id="partyCount">1 tab</span></h2>
+          <div id="party" class="party"></div>
+        </section>
+
+        <section class="hud-sec" id="purseSec">
+          <h2>Purse</h2>
+          <div id="money" class="money"></div>
+        </section>
+
+        <section class="hud-sec" id="bagSec">
+          <h2>Bag <span class="hint" id="bagCount">0 / 8</span></h2>
+          <div id="bag" class="bag"></div>
+        </section>
+
+        <section class="hud-sec" id="labSec">
+          <h2>Evil plans <span class="hint" id="applauseHint">0 / 5</span></h2>
+          <div id="labHud" class="lab-hud"></div>
+        </section>
+
+        <section class="hud-sec" id="gatesSec">
+          <h2 id="gatesTitle">Gates in this zone</h2>
+          <div id="gates" class="gates"></div>
+        </section>
+
+        <section class="hud-sec log-sec">
+          <h2>Log</h2>
+          <div id="log" class="log"></div>
+        </section>
+
+        <footer class="hud-foot">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> use gate, shop or pickup (hold in a raid) · <kbd>F</kbd> hand off at a timed gate · <kbd>C</kbd> camp &amp; crawler · <kbd>R</kbd> restart raid · <kbd>V</kbd> 1st/3rd view · drag to turn camera · wheel to zoom · <kbd>Esc</kbd> close
+        </footer>
+      </aside>
+    </div>
+
+    <div id="shopOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Breacher shop">
+      <div class="shop-card" id="shopCard"></div>
+    </div>
+
+    <div id="handoffOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Hand-off through breach">
+      <div class="shop-card" id="handoffCard"></div>
+    </div>
+
+    <div id="campOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Camp and crawler">
+      <div class="shop-card" id="campCard"></div>
+    </div>
+
+    <div id="loading" class="loading">Building the city…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

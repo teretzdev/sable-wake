@@ -1,0 +1,93 @@
+{
+  "chat": "Riverwatch salvage fort — yard plan, gallery and level data",
+  "thread": "aaf759821fc893c1cc62798d",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/dungeon-town/tree/901ead31ce538ec5a71b040dbb65e9bad8ad974d",
+      "ref": "freebuff/aaf759821fc893c1cc62798d @ 901ead31ce538ec5a71b040dbb65e9bad8ad974d",
+      "note": "Public repo. 901ead3 is the merge of yard commit 07f8e22 onto d1e4fcf. The branch base is 34 commits ahead of the old gallery main: the root app is now the Salvage Union play table, Riverwatch sits under vendor/riverwatch/, the gallery stays in files/. Branch main @ 453545c does not have this work; the branch README names this branch as the source of truth for Riverwatch."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/dungeon-town/blob/freebuff/aaf759821fc893c1cc62798d/docs/session-log-2026-12-23-riverwatch-yard.md"
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/dungeon-town. The reply says Riverwatch is made in-repo and has no separate asset licence. The branch root is the Salvage Union play table, whose rules stay under the Open Game Licence 1.0b (see the salvage-union-play-table chat); Riverwatch itself is the project's own three.js scene. Reference only in docs/reference/riverwatch-salvage-fort/.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/riverwatch-salvage-fort/reply.md"
+    },
+    {
+      "name": "Session log (docs/session-log-2026-12-23-riverwatch-yard.md, 10,112 bytes, 85 lines, md5 5c58ea14316f401c5de1dfa1ba0bb57a)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, docs/",
+      "licence": "project",
+      "dest": "planning/chats/riverwatch-salvage-fort/conversation.md"
+    },
+    {
+      "name": "Riverwatch scene code and tests: vendor/riverwatch/src/ (16 files, incl. yard.js 12,723, dressing.js 8,441, stronghold.js 16,725, warMachines.js 15,767, mapWall.js 13,478, props.js 10,514, main.js 7,985, carBale.js 7,806, exportGlb.js 5,147, levelData.js 4,199, textures.js 4,998, motion.js 4,545, materials.js 3,518, buildScene.js 2,152, parts.js 1,692, style.css 2,167), vendor/riverwatch/test/ (mapWall.test.js 3,559, yard.test.js 7,713), vendor/riverwatch/index.html (1,613), export.html (419), package.json (463)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, vendor/riverwatch/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/riverwatch-salvage-fort/vendor/riverwatch/"
+    },
+    {
+      "name": "Gallery and viewer pages: files/index.html (20,500), files/level-3d.html (27,591)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/riverwatch-salvage-fort/files/"
+    },
+    {
+      "name": "Level data: files/riverwatch-level.json (9,973), files/riverwatch-warparty-level.json (14,689)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/riverwatch-salvage-fort/files/"
+    },
+    {
+      "name": "WebP stills, 1280x960 (889,354 bytes total): riverwatch-junkyard-3d.webp (90,718), riverwatch-junkyard-plan.webp (86,440), riverwatch-junkyard-wall.webp (126,772), riverwatch-warparty-3d.webp (105,370), riverwatch-warparty-gate.webp (131,622), riverwatch-warparty-guns.webp (100,524), riverwatch-warparty-plan.webp (90,422), riverwatch-warparty-wall.webp (157,486)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/riverwatch-salvage-fort/files/"
+    },
+    {
+      "name": "Riverwatch README as UPSTREAM-README.md (8,000 bytes; plan, yard, gallery, run commands)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, vendor/riverwatch/README.md",
+      "licence": "project; reference only",
+      "dest": "docs/reference/riverwatch-salvage-fort/UPSTREAM-README.md"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "2 compressed GLBs: files/riverwatch-junkyard.glb (832,104 bytes; sha256 2f7680cf60ab4dd423d4a37c1c073ccc77bbe42bd95598ae89953360ebe33a6d), files/riverwatch-warparty.glb (957,968 bytes; sha256 c49573ab2a2eef4eb2faa12a87a7a91fa82ead2d59851c60288511d6484bc7c1)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, files/",
+      "reason": "Both together (1.79 MB) would push the reference copy over the 2 MB rule. Left on GitHub only; meshopt + WebP compressed."
+    },
+    {
+      "name": "8 source PNG stills, 1280x960: vendor/riverwatch/shots/still-{3d,plan,wall,war-3d,war-gate,war-guns,war-plan,war-wall}.png (946 KB to 1.43 MB each, about 9.2 MB total)",
+      "source": "github teretzdev/dungeon-town @ 901ead3, vendor/riverwatch/shots/",
+      "reason": "Over the 2 MB rule. The smaller WebP copies are in this reference copy."
+    },
+    {
+      "name": "Rest of the branch: the Salvage Union play-table app at the branch root (README.md, package.json, index.html, src/, GAPS.md and so on), other gallery renders and .blend/.glb files in files/",
+      "source": "github teretzdev/dungeon-town @ 901ead3",
+      "reason": "Other workstreams. Left on GitHub only."
+    }
+  ],
+  "not_copied": [
+    "LOCAL ONLY: /workspace/chats/aaf759821fc893c1cc62798d/vendor/riverwatch/node_modules/ (git-ignored dependencies; not needed).",
+    "LOCAL ONLY: pre-existing unrelated workspace edits at the original workspace root (renames blender_*.py, town_*.py, statue_*.py, knot_*.py, build_board.py into blender/; compare.py deleted; unused old images deleted from files/), uncommitted and untouched.",
+    "Checks from the reply: npm test 14 pass / 0 fail (13 in test/yard.test.js, 1 in test/mapWall.test.js); npm run build exit 0; level JSONs match window.riverwatch.levelData; viewer check on files/level-3d.html passed before the move, not re-run after it. One-time favicon.ico 404 (no favicon link)."
+  ],
+  "large_files_added_dec_23": {
+    "added": "files/riverwatch-junkyard.glb; files/riverwatch-warparty.glb (sha256 verified); vendor/riverwatch/shots/still-*.png (8)",
+    "still_remote": "rest of branch (other workstreams)"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}
