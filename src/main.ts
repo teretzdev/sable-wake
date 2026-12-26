@@ -304,7 +304,7 @@ renderer.setSize(sceneEl.clientWidth || 1280, sceneEl.clientHeight || 720);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = softwareGL ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 sceneEl.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -2856,8 +2856,8 @@ function applyRaidSky(rs: RaidState): void {
   const fog = scene.fog as THREE.FogExp2;
   fog.color.setHex(storm ? 0x7a3b2c : 0xb3a48f);
   fog.density = storm ? 0.022 : 0.007;
-  scene.environment = zoneWorlds.modern.atmosphere.envDay;
-  scene.environmentIntensity = storm ? 0.15 : 0.35;
+  scene.environment = storm ? raidView.envStorm : raidView.envDay;
+  scene.environmentIntensity = storm ? 0.5 : 0.85;
   const tint = storm ? [1.0, 0.78, 0.66] : [1.03, 0.98, 0.9];
   (gradePass.uniforms.uTint.value as THREE.Color).setRGB(tint[0], tint[1], tint[2]);
   gradePass.uniforms.uVignette.value = storm ? 0.5 : 0.34;
@@ -3544,6 +3544,10 @@ if (import.meta.env.DEV) {
       goal: () => (state.raid ? raidGoalState(state.raid) : null),
       holdE: (down: boolean) => {
         raidDevHold = !!down;
+      },
+      place: (x: number, z: number, camYaw = 0) => {
+        player.placeAt(x, z);
+        player.camYaw = camYaw;
       },
       restart: () => restartRaid(),
     },

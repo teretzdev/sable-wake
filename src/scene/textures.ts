@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Zone } from '../data/town';
+import { RAID_EXITS, RAID_GATES, RAID_REACTOR } from '../data/raid';
 import { makeRng } from '../data/world';
 
 function toTexture(canvas: HTMLCanvasElement): THREE.CanvasTexture {
@@ -874,6 +875,674 @@ export function makeEnvTexture(look: SkyLook, sunDir: [number, number, number], 
   const tex = new THREE.CanvasTexture(canvas);
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ----- Raid depot PBR sheets: colour map plus bump map, all drawn in code -----
+
+export interface PbrSet {
+  map: THREE.CanvasTexture;
+  bump: THREE.CanvasTexture;
+}
+
+function pbrMapTex(canvas: HTMLCanvasElement): THREE.CanvasTexture {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function pbrBumpTex(canvas: HTMLCanvasElement): THREE.CanvasTexture {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function pbrPair(mapCanvas: HTMLCanvasElement, bumpCanvas: HTMLCanvasElement): PbrSet {
+  return { map: pbrMapTex(mapCanvas), bump: pbrBumpTex(bumpCanvas) };
+}
+
+// Worn concrete: mottled base, expansion joints every `joints` cells, cracks, stains.
+export function makeConcreteSet(seed: number, base: [number, number, number] = [204, 202, 197], joints = 4): PbrSet {
+  const size = 256;
+  const mapCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  mapCanvas.width = mapCanvas.height = bumpCanvas.width = bumpCanvas.height = size;
+  const mg = mapCanvas.getContext('2d')!;
+  const bg = bumpCanvas.getContext('2d')!;
+  const imgM = mg.createImageData(size, size);
+  const imgB = bg.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+      const big = fbmTile(u, v, 3, 4);
+      const fine = fbmTile(u, v, 18, 2);
+      const grain = hash2(x * 1.7, y * 2.3);
+      const gu = (u * joints) % 1;
+      const gv = (v * joints) % 1;
+      const joint = gu < 0.016 || gv < 0.016 ? 0.66 : 1;
+      const pit = grain > 0.988 ? 0.8 : 1;
+      const t = (0.88 + 0.22 * (big - 0.5) + 0.14 * (fine - 0.5) + 0.1 * (grain - 0.5)) * joint * pit;
+      const o = (y * size + x) * 4;
+      imgM.data[o] = Math.max(0, Math.min(255, Math.round(base[0] * t)));
+      imgM.data[o + 1] = Math.max(0, Math.min(255, Math.round(base[1] * t)));
+      imgM.data[o + 2] = Math.max(0, Math.min(255, Math.round(base[2] * t)));
+      imgM.data[o + 3] = 255;
+      let h = 128 + (fine - 0.5) * 95 + (grain - 0.5) * 60;
+      if (joint) h *= 0.55;
+      if (pit) h *= 0.45;
+      const hc = Math.max(0, Math.min(255, Math.round(h)));
+      imgB.data[o] = imgB.data[o + 1] = imgB.data[o + 2] = hc;
+      imgB.data[o + 3] = 255;
+    }
+  }
+  mg.putImageData(imgM, 0, 0);
+  bg.putImageData(imgB, 0, 0);
+  // Hairline cracks wander across the sheet.
+  const rng = makeRng(seed);
+  mg.lineCap = 'round';
+  bg.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    let x = rng() * size;
+    let y = rng() * size;
+    let a = rng() * Math.PI * 2;
+    mg.beginPath();
+    bg.beginPath();
+    mg.moveTo(x, y);
+    bg.moveTo(x, y);
+    for (let s = 0; s < 26; s++) {
+      a += (rng() - 0.5) * 0.9;
+      x += Math.cos(a) * 6;
+      y += Math.sin(a) * 6;
+      mg.lineTo(x, y);
+      bg.lineTo(x, y);
+    }
+    mg.strokeStyle = 'rgba(18,16,14,0.42)';
+    mg.lineWidth = 1.1;
+    mg.stroke();
+    bg.strokeStyle = 'rgba(20,20,20,0.75)';
+    bg.lineWidth = 2.2;
+    bg.stroke();
+  }
+  // Dark oil and water stains.
+  for (let i = 0; i < 9; i++) {
+    const sx = rng() * size;
+    const sy = rng() * size;
+    const r = 10 + rng() * 26;
+    const grad = mg.createRadialGradient(sx, sy, 0, sx, sy, r);
+    grad.addColorStop(0, `rgba(24,20,16,${0.12 + rng() * 0.12})`);
+    grad.addColorStop(1, 'rgba(24,20,16,0)');
+    mg.save();
+    mg.translate(sx, sy);
+    mg.scale(1, 0.55 + rng() * 0.4);
+    mg.translate(-sx, -sy);
+    mg.fillStyle = grad;
+    mg.beginPath();
+    mg.arc(sx, sy, r, 0, Math.PI * 2);
+    mg.fill();
+    mg.restore();
+  }
+  return pbrPair(mapCanvas, bumpCanvas);
+}
+
+// Painted steel panels: seams, rivets, grime streaks, rust dabs and scratches.
+export function makeMetalPanelSet(seed: number, panels = 4): PbrSet {
+  const size = 256;
+  const mapCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  mapCanvas.width = mapCanvas.height = bumpCanvas.width = bumpCanvas.height = size;
+  const mg = mapCanvas.getContext('2d')!;
+  const bg = bumpCanvas.getContext('2d')!;
+  const imgM = mg.createImageData(size, size);
+  const imgB = bg.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+      const big = fbmTile(u, v, 2, 3);
+      const fine = fbmTile(u, v, 14, 2);
+      const t = 0.9 + 0.14 * (big - 0.5) + 0.08 * (fine - 0.5);
+      const o = (y * size + x) * 4;
+      imgM.data[o] = Math.round(203 * t);
+      imgM.data[o + 1] = Math.round(206 * t);
+      imgM.data[o + 2] = Math.round(210 * t);
+      imgM.data[o + 3] = 255;
+      const hc = Math.max(0, Math.min(255, Math.round(128 + (fine - 0.5) * 44)));
+      imgB.data[o] = imgB.data[o + 1] = imgB.data[o + 2] = hc;
+      imgB.data[o + 3] = 255;
+    }
+  }
+  mg.putImageData(imgM, 0, 0);
+  bg.putImageData(imgB, 0, 0);
+  const drawSeamV = (x: number): void => {
+    mg.fillStyle = 'rgba(0,0,0,0.46)';
+    mg.fillRect(x - 1, 0, 3, size);
+    mg.fillStyle = 'rgba(255,255,255,0.4)';
+    mg.fillRect(x + 2, 0, 1, size);
+    bg.fillStyle = 'rgba(28,28,28,0.9)';
+    bg.fillRect(x - 1, 0, 4, size);
+  };
+  const drawSeamH = (y: number): void => {
+    mg.fillStyle = 'rgba(0,0,0,0.46)';
+    mg.fillRect(0, y - 1, size, 3);
+    mg.fillStyle = 'rgba(255,255,255,0.36)';
+    mg.fillRect(0, y + 2, size, 1);
+    bg.fillStyle = 'rgba(28,28,28,0.9)';
+    bg.fillRect(0, y - 1, size, 4);
+  };
+  for (let i = 0; i < panels; i++) {
+    const x = Math.round((i * size) / panels);
+    drawSeamV(x);
+    for (let y = 12; y < size; y += 26) {
+      const rx = x + 9;
+      mg.fillStyle = 'rgba(20,22,24,0.6)';
+      mg.beginPath();
+      mg.arc(rx, y, 2.3, 0, Math.PI * 2);
+      mg.fill();
+      mg.fillStyle = 'rgba(255,255,255,0.55)';
+      mg.beginPath();
+      mg.arc(rx - 0.7, y - 0.8, 0.9, 0, Math.PI * 2);
+      mg.fill();
+      bg.fillStyle = 'rgba(235,235,235,0.95)';
+      bg.beginPath();
+      bg.arc(rx, y, 2.3, 0, Math.PI * 2);
+      bg.fill();
+    }
+  }
+  drawSeamH(Math.round(size / 2));
+  drawSeamH(0);
+  const rng = makeRng(seed);
+  // Grime streaks drip down from the seams.
+  for (let i = 0; i < 30; i++) {
+    const x = rng() * size;
+    const y0 = rng() * size * 0.55;
+    const len = 28 + rng() * 110;
+    const w = 3 + rng() * 8;
+    const grad = mg.createLinearGradient(0, y0, 0, y0 + len);
+    grad.addColorStop(0, 'rgba(38,32,24,0.22)');
+    grad.addColorStop(1, 'rgba(38,32,24,0)');
+    mg.fillStyle = grad;
+    mg.fillRect(x, y0, w, len);
+  }
+  // Rust dabs.
+  for (let i = 0; i < 14; i++) {
+    const x = rng() * size;
+    const y = rng() * size;
+    const r = 4 + rng() * 11;
+    const grad = mg.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, 'rgba(150,82,38,0.34)');
+    grad.addColorStop(1, 'rgba(150,82,38,0)');
+    mg.fillStyle = grad;
+    mg.beginPath();
+    mg.arc(x, y, r, 0, Math.PI * 2);
+    mg.fill();
+  }
+  // Scratches.
+  for (let i = 0; i < 34; i++) {
+    const x = rng() * size;
+    const y = rng() * size;
+    const dx = (rng() - 0.5) * 46;
+    const dy = (rng() - 0.5) * 12;
+    mg.strokeStyle = rng() > 0.5 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.2)';
+    mg.lineWidth = 1;
+    mg.beginPath();
+    mg.moveTo(x, y);
+    mg.lineTo(x + dx, y + dy);
+    mg.stroke();
+    bg.strokeStyle = 'rgba(200,200,200,0.5)';
+    bg.beginPath();
+    bg.moveTo(x, y);
+    bg.lineTo(x + dx, y + dy);
+    bg.stroke();
+  }
+  return pbrPair(mapCanvas, bumpCanvas);
+}
+
+// Depot crate: planks, frame, corner plates with bolts, a brace and a stencil mark.
+export function makeCrateSet(seed: number, base: [number, number, number] = [176, 146, 104]): PbrSet {
+  const size = 256;
+  const mapCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  mapCanvas.width = mapCanvas.height = bumpCanvas.width = bumpCanvas.height = size;
+  const mg = mapCanvas.getContext('2d')!;
+  const bg = bumpCanvas.getContext('2d')!;
+  const rng = makeRng(seed);
+  bg.fillStyle = '#969696';
+  bg.fillRect(0, 0, size, size);
+  const planks = 5;
+  const ph = size / planks;
+  for (let r = 0; r < planks; r++) {
+    const tone = 0.88 + rng() * 0.16;
+    mg.fillStyle = `rgb(${Math.round(base[0] * tone)},${Math.round(base[1] * tone)},${Math.round(base[2] * tone)})`;
+    mg.fillRect(0, r * ph, size, ph);
+    for (let i = 0; i < 16; i++) {
+      const y = r * ph + 3 + rng() * (ph - 6);
+      const alpha = 0.1 + rng() * 0.16;
+      mg.strokeStyle = `rgba(62,42,22,${alpha})`;
+      mg.lineWidth = 1;
+      mg.beginPath();
+      mg.moveTo(0, y);
+      mg.bezierCurveTo(size * 0.3, y + (rng() - 0.5) * 5, size * 0.66, y + (rng() - 0.5) * 5, size, y + (rng() - 0.5) * 3);
+      mg.stroke();
+      bg.strokeStyle = `rgba(${rng() > 0.5 ? 168 : 110},${rng() > 0.5 ? 168 : 110},${rng() > 0.5 ? 168 : 110},0.5)`;
+      bg.beginPath();
+      bg.moveTo(0, y);
+      bg.bezierCurveTo(size * 0.3, y + (rng() - 0.5) * 5, size * 0.66, y + (rng() - 0.5) * 5, size, y + (rng() - 0.5) * 3);
+      bg.stroke();
+    }
+    const gap = r * ph + ph - 2;
+    mg.fillStyle = 'rgba(0,0,0,0.58)';
+    mg.fillRect(0, gap, size, 4);
+    bg.fillStyle = 'rgba(30,30,30,0.95)';
+    bg.fillRect(0, gap - 1, size, 6);
+  }
+  // Diagonal brace.
+  mg.strokeStyle = 'rgba(255,232,196,0.18)';
+  mg.lineWidth = 22;
+  mg.beginPath();
+  mg.moveTo(20, size - 20);
+  mg.lineTo(size - 20, 20);
+  mg.stroke();
+  mg.strokeStyle = 'rgba(0,0,0,0.35)';
+  mg.lineWidth = 1.5;
+  mg.beginPath();
+  mg.moveTo(17, size - 17);
+  mg.lineTo(size - 23, 17);
+  mg.moveTo(23, size - 23);
+  mg.lineTo(size - 17, 23);
+  mg.stroke();
+  bg.strokeStyle = '#c8c8c8';
+  bg.lineWidth = 22;
+  bg.beginPath();
+  bg.moveTo(20, size - 20);
+  bg.lineTo(size - 20, 20);
+  bg.stroke();
+  // Frame borders.
+  const frame = 20;
+  mg.fillStyle = 'rgba(0,0,0,0.22)';
+  mg.fillRect(0, 0, size, frame);
+  mg.fillRect(0, size - frame, size, frame);
+  mg.fillRect(0, 0, frame, size);
+  mg.fillRect(size - frame, 0, frame, size);
+  mg.strokeStyle = 'rgba(255,235,205,0.2)';
+  mg.lineWidth = 2;
+  mg.strokeRect(frame, frame, size - frame * 2, size - frame * 2);
+  bg.fillStyle = 'rgba(205,205,205,0.9)';
+  bg.fillRect(0, 0, size, frame);
+  bg.fillRect(0, size - frame, size, frame);
+  bg.fillRect(0, 0, frame, size);
+  bg.fillRect(size - frame, 0, frame, size);
+  // Steel corner plates.
+  for (const [cx, cy] of [[0, 0], [size - 30, 0], [0, size - 30], [size - 30, size - 30]] as Array<[number, number]>) {
+    mg.fillStyle = '#3c4046';
+    mg.fillRect(cx, cy, 30, 30);
+    bg.fillStyle = '#e2e2e2';
+    bg.fillRect(cx, cy, 30, 30);
+    for (const [bx, by] of [[7, 7], [22, 7], [7, 22], [22, 22]] as Array<[number, number]>) {
+      mg.fillStyle = '#a9afb6';
+      mg.beginPath();
+      mg.arc(cx + bx, cy + by, 2.2, 0, Math.PI * 2);
+      mg.fill();
+      bg.fillStyle = '#ffffff';
+      bg.beginPath();
+      bg.arc(cx + bx, cy + by, 2.2, 0, Math.PI * 2);
+      bg.fill();
+    }
+  }
+  // Stencil mark.
+  mg.fillStyle = 'rgba(190,78,30,0.75)';
+  mg.fillRect(98, 58, 60, 20);
+  mg.fillStyle = 'rgba(255,232,204,0.7)';
+  mg.fillRect(102, 63, 36, 3);
+  mg.fillRect(102, 70, 22, 3);
+  mg.font = '900 32px Arial, sans-serif';
+  mg.textAlign = 'center';
+  mg.textBaseline = 'middle';
+  mg.fillStyle = 'rgba(40,28,16,0.62)';
+  mg.fillText('DEPOT', size / 2, size / 2 - 12);
+  mg.fillText('07', size / 2, size / 2 + 22);
+  return { map: pbrMapTex(mapCanvas), bump: pbrBumpTex(bumpCanvas) };
+}
+
+// Painted steel tank: bands, rivets, rust streaks, a hazard strip and a label plate.
+export function makeTankSet(seed: number): PbrSet {
+  const size = 256;
+  const mapCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  mapCanvas.width = mapCanvas.height = bumpCanvas.width = bumpCanvas.height = size;
+  const mg = mapCanvas.getContext('2d')!;
+  const bg = bumpCanvas.getContext('2d')!;
+  const imgM = mg.createImageData(size, size);
+  const imgB = bg.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+      const big = fbmTile(u, v, 2, 3);
+      const fine = fbmTile(u, v, 12, 2);
+      const t = 0.88 + 0.2 * (big - 0.5) + 0.08 * (fine - 0.5);
+      const o = (y * size + x) * 4;
+      imgM.data[o] = Math.round(166 * t);
+      imgM.data[o + 1] = Math.round(177 * t);
+      imgM.data[o + 2] = Math.round(186 * t);
+      imgM.data[o + 3] = 255;
+      const hc = Math.max(0, Math.min(255, Math.round(128 + (fine - 0.5) * 40)));
+      imgB.data[o] = imgB.data[o + 1] = imgB.data[o + 2] = hc;
+      imgB.data[o + 3] = 255;
+    }
+  }
+  mg.putImageData(imgM, 0, 0);
+  bg.putImageData(imgB, 0, 0);
+  const rng = makeRng(seed);
+  for (const y of [42, 200]) {
+    mg.fillStyle = 'rgba(0,0,0,0.34)';
+    mg.fillRect(0, y, size, 12);
+    mg.fillStyle = 'rgba(255,255,255,0.36)';
+    mg.fillRect(0, y - 2, size, 2);
+    mg.fillRect(0, y + 12, size, 2);
+    bg.fillStyle = 'rgba(240,240,240,0.9)';
+    bg.fillRect(0, y, size, 12);
+    bg.fillStyle = 'rgba(20,20,20,0.9)';
+    bg.fillRect(0, y - 2, size, 2);
+    bg.fillRect(0, y + 12, size, 2);
+    for (let x = 8; x < size; x += 22) {
+      for (const ry of [y - 8, y + 20]) {
+        mg.fillStyle = 'rgba(24,26,28,0.55)';
+        mg.beginPath();
+        mg.arc(x, ry, 2, 0, Math.PI * 2);
+        mg.fill();
+        bg.fillStyle = '#ffffff';
+        bg.beginPath();
+        bg.arc(x, ry, 2, 0, Math.PI * 2);
+        bg.fill();
+      }
+    }
+  }
+  // Rust streaks from the bands.
+  for (let i = 0; i < 24; i++) {
+    const x = rng() * size;
+    const y0 = rng() < 0.5 ? 54 : rng() * 100;
+    const len = 22 + rng() * 80;
+    const w = 3 + rng() * 8;
+    const grad = mg.createLinearGradient(0, y0, 0, y0 + len);
+    grad.addColorStop(0, 'rgba(120,66,32,0.4)');
+    grad.addColorStop(1, 'rgba(120,66,32,0)');
+    mg.fillStyle = grad;
+    mg.fillRect(x, y0, w, len);
+  }
+  // Hazard strip.
+  mg.save();
+  mg.beginPath();
+  mg.rect(0, 146, size, 18);
+  mg.clip();
+  mg.fillStyle = 'rgba(216,161,28,0.82)';
+  mg.fillRect(0, 146, size, 18);
+  mg.fillStyle = 'rgba(16,16,18,0.86)';
+  for (let i = -32; i < size + 32; i += 26) {
+    mg.beginPath();
+    mg.moveTo(i, 146);
+    mg.lineTo(i + 13, 146);
+    mg.lineTo(i + 13 + 18, 164);
+    mg.lineTo(i + 18, 164);
+    mg.closePath();
+    mg.fill();
+  }
+  mg.restore();
+  // Label plate.
+  mg.fillStyle = 'rgba(20,23,27,0.82)';
+  mg.fillRect(86, 82, 84, 42);
+  mg.strokeStyle = 'rgba(200,210,220,0.55)';
+  mg.lineWidth = 2;
+  mg.strokeRect(86, 82, 84, 42);
+  mg.fillStyle = 'rgba(220,228,235,0.72)';
+  mg.fillRect(94, 91, 42, 4);
+  mg.fillRect(94, 100, 62, 3);
+  mg.fillRect(94, 108, 30, 3);
+  mg.fillStyle = 'rgba(210,70,40,0.85)';
+  mg.beginPath();
+  mg.arc(154, 100, 5, 0, Math.PI * 2);
+  mg.fill();
+  bg.fillStyle = '#d2d2d2';
+  bg.fillRect(86, 82, 84, 42);
+  return { map: pbrMapTex(mapCanvas), bump: pbrBumpTex(bumpCanvas) };
+}
+
+// Steel grating for catwalks and ramps: bright bars with dark slots.
+export function makeGrateSet(seed: number): PbrSet {
+  const size = 128;
+  const mapCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  mapCanvas.width = mapCanvas.height = bumpCanvas.width = bumpCanvas.height = size;
+  const mg = mapCanvas.getContext('2d')!;
+  const bg = bumpCanvas.getContext('2d')!;
+  mg.fillStyle = '#b6bcc2';
+  mg.fillRect(0, 0, size, size);
+  bg.fillStyle = '#c8c8c8';
+  bg.fillRect(0, 0, size, size);
+  const rng = makeRng(seed);
+  for (let i = 0; i < 260; i++) {
+    mg.fillStyle = rng() > 0.5 ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)';
+    mg.fillRect(rng() * size, rng() * size, 2, 2);
+  }
+  const cells = 4;
+  const step = size / cells;
+  for (let gy = 0; gy < cells; gy++) {
+    for (let gx = 0; gx < cells; gx++) {
+      const x = gx * step + 8;
+      const y = gy * step + 8;
+      const w = step - 16;
+      mg.fillStyle = '#20242a';
+      mg.fillRect(x, y, w, w);
+      mg.strokeStyle = 'rgba(255,255,255,0.28)';
+      mg.lineWidth = 1;
+      mg.strokeRect(x - 1, y - 1, w + 2, w + 2);
+      bg.fillStyle = '#1e1e1e';
+      bg.fillRect(x, y, w, w);
+    }
+  }
+  return { map: pbrMapTex(mapCanvas), bump: pbrBumpTex(bumpCanvas) };
+}
+
+// Yellow and black diagonal hazard paint (tiles seamlessly).
+export function makeHazardTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  g.fillStyle = '#e2ad1c';
+  g.fillRect(0, 0, size, size);
+  g.fillStyle = '#17191c';
+  for (let i = -size; i < size * 2; i += 32) {
+    g.beginPath();
+    g.moveTo(i, 0);
+    g.lineTo(i + 16, 0);
+    g.lineTo(i + 16 + size, size);
+    g.lineTo(i + size, size);
+    g.closePath();
+    g.fill();
+  }
+  const rng = makeRng(6117);
+  for (let i = 0; i < 46; i++) {
+    g.fillStyle = rng() > 0.5 ? 'rgba(60,56,50,0.5)' : 'rgba(255,245,220,0.16)';
+    g.fillRect(rng() * size, rng() * size, 2 + rng() * 5, 1 + rng() * 2);
+  }
+  g.strokeStyle = 'rgba(20,18,14,0.3)';
+  g.lineWidth = 1.2;
+  for (let i = 0; i < 14; i++) {
+    const x = rng() * size;
+    const y = rng() * size;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (rng() - 0.5) * 24, y + (rng() - 0.5) * 8);
+    g.stroke();
+  }
+  return pbrMapTex(canvas);
+}
+
+// Painted ground markings for the whole 120 x 120 m depot (drawn in world metres).
+export function makeRaidMarkingsTexture(): THREE.CanvasTexture {
+  const S = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = S;
+  const g = canvas.getContext('2d')!;
+  const rng = makeRng(90417);
+  const k = S / 120;
+  const px = (x: number): number => (x + 60) * k;
+  const pz = (z: number): number => (z + 60) * k;
+  const m = (v: number): number => v * k;
+  // Wear: oil and dirt blotches, pale scuffs.
+  for (let i = 0; i < 70; i++) {
+    const x = px((rng() - 0.5) * 116);
+    const z = pz((rng() - 0.5) * 116);
+    const r = m(0.6 + rng() * 3.4);
+    const dark = rng() < 0.75;
+    const grad = g.createRadialGradient(x, z, 0, x, z, r);
+    grad.addColorStop(0, dark ? 'rgba(8,8,10,0.2)' : 'rgba(235,225,205,0.08)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad;
+    g.beginPath();
+    g.ellipse(x, z, r, r * (0.55 + rng() * 0.4), rng() * 3.14, 0, Math.PI * 2);
+    g.fill();
+  }
+  // Tyre arcs.
+  g.lineCap = 'round';
+  for (let i = 0; i < 10; i++) {
+    const cx = px((rng() - 0.5) * 70);
+    const cz = pz((rng() - 0.5) * 70);
+    const r = m(7 + rng() * 12);
+    const a0 = rng() * Math.PI * 2;
+    const span = 0.5 + rng() * 0.9;
+    g.strokeStyle = 'rgba(10,10,12,0.13)';
+    g.lineWidth = m(0.28);
+    g.beginPath();
+    g.arc(cx, cz, r, a0, a0 + span);
+    g.stroke();
+    g.beginPath();
+    g.arc(cx + m(0.7), cz + m(0.2), r + m(0.55), a0, a0 + span);
+    g.stroke();
+  }
+  // Worn dashed lane lines in the central yard.
+  g.strokeStyle = 'rgba(226,214,186,0.3)';
+  g.lineWidth = m(0.16);
+  g.setLineDash([m(1.4), m(1.2)]);
+  g.beginPath();
+  g.moveTo(px(0), pz(-35.2));
+  g.lineTo(px(0), pz(35.2));
+  g.stroke();
+  g.beginPath();
+  g.moveTo(px(-17.2), pz(0));
+  g.lineTo(px(17.2), pz(0));
+  g.stroke();
+  g.setLineDash([]);
+  // Thin zone edge lines.
+  g.strokeStyle = 'rgba(226,214,186,0.2)';
+  g.lineWidth = m(0.1);
+  const borders: Array<[number, number, number, number]> = [
+    [-18, -36, -18, 22],
+    [-38, 22, -18, 22],
+    [18, -36, 18, -8],
+    [18, -8, 38, -8],
+    [16, 10, 16, 36],
+    [16, 10, 38, 10],
+  ];
+  for (const [x1, z1, x2, z2] of borders) {
+    g.beginPath();
+    g.moveTo(px(x1), pz(z1));
+    g.lineTo(px(x2), pz(z2));
+    g.stroke();
+  }
+  // Stencil labels.
+  const label = (text: string, x: number, z: number, hM: number, alpha = 0.42): void => {
+    g.save();
+    g.translate(px(x), pz(z));
+    g.font = `900 ${Math.round(m(hM) * 1.18)}px Arial, sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = `rgba(228,216,190,${alpha})`;
+    g.fillText(text, 0, 0);
+    g.restore();
+  };
+  label('DEPOT 07', 0, 21.5, 1.5, 0.3);
+  label('BAY 1', -23.2, -27.4, 1.0, 0.4);
+  label('BAY 2', -23.2, -7.4, 1.0, 0.4);
+  label('BAY 3', -23.2, 10.6, 1.0, 0.4);
+  label('REACTOR', 27.5, 32.4, 1.2, 0.42);
+  label('OLD BAY', 28.5, -9.7, 0.95, 0.42);
+  // Hazard bands across wide gate openings.
+  for (const gate of RAID_GATES) {
+    const halfW = gate.width / 2;
+    g.save();
+    g.beginPath();
+    if (gate.along === 'x') g.rect(px(gate.x - halfW), pz(gate.z - 0.55), m(gate.width), m(1.1));
+    else g.rect(px(gate.x - 0.55), pz(gate.z - halfW), m(1.1), m(gate.width));
+    g.clip();
+    g.fillStyle = 'rgba(224,170,28,0.5)';
+    g.fillRect(0, 0, S, S);
+    g.fillStyle = 'rgba(16,16,18,0.56)';
+    const step = Math.max(4, Math.round(m(0.7)));
+    const half = Math.max(2, Math.round(step / 2));
+    for (let i = -S; i < S * 2; i += step) {
+      g.beginPath();
+      g.moveTo(i, 0);
+      g.lineTo(i + half, 0);
+      g.lineTo(i + half + S, S);
+      g.lineTo(i + S, S);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+  }
+  // Reactor caution ring.
+  const rx = px(RAID_REACTOR.x);
+  const rz = pz(RAID_REACTOR.z);
+  g.strokeStyle = 'rgba(224,170,28,0.36)';
+  g.lineWidth = m(0.2);
+  for (const r of [5.2, 6.2]) {
+    g.beginPath();
+    g.arc(rx, rz, m(r), 0, Math.PI * 2);
+    g.stroke();
+  }
+  g.strokeStyle = 'rgba(16,16,18,0.36)';
+  g.lineWidth = m(0.14);
+  for (let a = 0; a < 48; a++) {
+    g.beginPath();
+    g.arc(rx, rz, m(5.7), (a / 48) * Math.PI * 2, ((a + 0.5) / 48) * Math.PI * 2);
+    g.stroke();
+  }
+  g.strokeStyle = 'rgba(224,170,28,0.32)';
+  g.lineWidth = m(0.12);
+  for (let a = 0; a < 24; a++) {
+    const t = (a / 24) * Math.PI * 2;
+    g.beginPath();
+    g.moveTo(rx + Math.cos(t) * m(5.2), rz + Math.sin(t) * m(5.2));
+    g.lineTo(rx + Math.cos(t) * m(6.2), rz + Math.sin(t) * m(6.2));
+    g.stroke();
+  }
+  // Approach chevrons that point to each exit.
+  g.lineWidth = m(0.22);
+  g.lineJoin = 'miter';
+  for (const e of RAID_EXITS) {
+    g.strokeStyle = 'rgba(140,230,170,0.34)';
+    const dir = e.z > 0 ? 1 : -1;
+    for (let c = 0; c < 2; c++) {
+      const zz = e.z - dir * (4.2 + c * 1.1);
+      g.beginPath();
+      g.moveTo(px(e.x - 1.1), pz(zz - dir * 0.8));
+      g.lineTo(px(e.x), pz(zz + dir * 0.4));
+      g.lineTo(px(e.x + 1.1), pz(zz - dir * 0.8));
+      g.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 8;
   return tex;
 }
 
