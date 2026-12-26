@@ -179,8 +179,7 @@ namespace Breachline.UI
         /// <summary>Gives the keyboard focus (the selected button) to a menu object.</summary>
         public static void Select(GameObject go)
         {
-            EventSystem es = EnsureEventSystem();
-            if (es != null) es.SetSelectedGameObject(go);
+            EnsureEventSystem().SetSelectedGameObject(go);
         }
 
         public static void ClearSelection()
@@ -205,7 +204,6 @@ namespace Breachline.UI
                 nav.selectOnDown = buttons[(i + 1) % buttons.Length];
                 b.navigation = nav;
             }
-            EnsureEventSystem();
             Select((initial != null ? initial : buttons[0]).gameObject);
         }
 

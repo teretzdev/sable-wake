@@ -1,7 +1,7 @@
 // Builds the main menu scene (Assets/Scenes/MainMenu.unity) from code (T41).
 // The scene is the Sable dusk sky (skybox, sun, fill and Sable/Grade on the camera) behind the
 // MainMenuUI canvas, which is built at runtime in the SableUi style. The same script registers the
-// build scene list: MainMenu first, then every gameplay scene that exists on this branch.
+// build scene list: MainMenu first, then Garage, Junkyard and Main.
 // Do not edit MainMenu.unity by hand; change this script and rebuild.
 //
 // Run headless:
@@ -22,14 +22,12 @@ namespace Breachline.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/MainMenu.unity";
 
-        // Build Settings order: the menu boots first, then the gameplay scenes it loads.
+        // Build Settings order: the menu boots first, then the scenes it loads.
         static readonly string[] SceneOrder =
         {
             ScenePath,
             "Assets/Scenes/Garage.unity",
             "Assets/Scenes/Junkyard.unity",
-            "Assets/Scenes/Arena.unity",
-            "Assets/Scenes/Raid_MechaDepot.unity",
             "Assets/Scenes/Main.unity",
         };
 
@@ -37,7 +35,6 @@ namespace Breachline.EditorTools
         public static void Build()
         {
             Directory.CreateDirectory("Assets/Scenes");
-            Directory.CreateDirectory(SableLookBuilder.MaterialDir);
             AssetDatabase.Refresh();
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -68,7 +65,7 @@ namespace Breachline.EditorTools
             Debug.Log("[Breachline] MAIN MENU SCENE BUILT " + ScenePath);
         }
 
-        /// <summary>Put the main menu first and every existing gameplay scene after it in Build Settings.</summary>
+        /// <summary>Put the main menu first and the gameplay scenes after it in Build Settings.</summary>
         public static void RegisterScenes()
         {
             var list = new List<EditorBuildSettingsScene>();

@@ -167,7 +167,7 @@ namespace Breachline.EditorTools
                 scenes.Length >= 4 && HasScene(scenes, "Assets/Scenes/Garage.unity") && HasScene(scenes, "Assets/Scenes/Junkyard.unity")
                 && HasScene(scenes, "Assets/Scenes/Main.unity") && AllEnabled(scenes));
 
-            Scene scene = EditorSceneManager.OpenScene(UIMainMenuBuilder.ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(UIMainMenuBuilder.ScenePath, OpenSceneMode.Single);
             MainMenuUI ui = UnityEngine.Object.FindFirstObjectByType<MainMenuUI>();
             Check("menu: MainMenu scene has the MainMenuUI component", ui != null);
             if (ui == null) return;
@@ -286,7 +286,6 @@ namespace Breachline.EditorTools
             pm.BuildUi();
 
             Button[] buttons = { pm.resumeButton, pm.restartButton, pm.mainMenuButton, pm.quitButton };
-            const string panelPath = "Pause Canvas/PausePanel";
             Transform panel = pm.canvas != null ? pm.canvas.transform.Find("PausePanel") : null;
 
             Check("pause: canvas is a scaled overlay above the HUD canvases (sortingOrder 100)",
@@ -384,7 +383,7 @@ namespace Breachline.EditorTools
                 !PauseMenu.IsPaused && Time.timeScale == 1f && !AudioListener.pause && !pm.canvas.gameObject.activeSelf);
 
             Check("pause: scene labels", PauseMenu.SceneLabel("Garage") == "GARAGE BAY" && PauseMenu.SceneLabel("Junkyard") == "JUNKYARD RUN"
-                && PauseMenu.SceneLabel("Arena") == "ARENA MATCH" && PauseMenu.SceneLabel("MainMenu") == "MAIN MENU");
+                && PauseMenu.SceneLabel("Raid") == "RAID");
         }
 
         // ----- One SableUi style across Garage and Junkyard HUD -----

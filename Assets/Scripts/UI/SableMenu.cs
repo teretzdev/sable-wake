@@ -38,14 +38,13 @@ namespace Breachline.UI
         /// <summary>Moves the keyboard focus by step buttons through the list, wrapping at both ends.</summary>
         public void MoveSelection(int step)
         {
-            if (buttons == null || buttons.Length == 0) return;
             EventSystem es = SableUi.ActiveEventSystem();
-            if (es == null) return;
+            if (es == null || buttons.Length == 0) return;
             int current = -1;
             for (int i = 0; i < buttons.Length; i++)
-                if (buttons[i] != null && buttons[i].gameObject == es.currentSelectedGameObject) { current = i; break; }
+                if (buttons[i].gameObject == es.currentSelectedGameObject) { current = i; break; }
             int next = current < 0 ? 0 : ((current + step) % buttons.Length + buttons.Length) % buttons.Length;
-            if (buttons[next] != null) es.SetSelectedGameObject(buttons[next].gameObject);
+            es.SetSelectedGameObject(buttons[next].gameObject);
         }
 
         /// <summary>Shows the amber mark on the selected button only and clears it from the rest.</summary>
@@ -54,11 +53,7 @@ namespace Breachline.UI
             EventSystem es = SableUi.ActiveEventSystem();
             GameObject selected = es != null ? es.currentSelectedGameObject : null;
             for (int i = 0; i < buttons.Length; i++)
-            {
-                Button b = buttons[i];
-                if (b == null) continue;
-                SableUi.MarkSelected(b, b.gameObject == selected);
-            }
+                SableUi.MarkSelected(buttons[i], buttons[i].gameObject == selected);
         }
     }
 }

@@ -13,6 +13,8 @@ namespace Breachline.UI
     public class MainMenuUI : MonoBehaviour
     {
         public const string MenuScene = "MainMenu";
+        public const string GarageSceneName = "Garage";
+        public const string JunkyardSceneName = "Junkyard";
         public const string Title = "SABLE-WAKE";
         public const string Subtitle = "Loot the Junkyard. Build the mech. Take the Arena.";
         public const string HintText = "Arrow keys or Tab: select  ·  Enter or click: choose";
@@ -72,20 +74,17 @@ namespace Breachline.UI
 
         public void OnGarage()
         {
-            SableUi.LoadScene(MainMenuUI.GarageSceneName);
+            SableUi.LoadScene(GarageSceneName);
         }
 
         public void OnJunkyard()
         {
-            SableUi.LoadScene(MainMenuUI.JunkyardSceneName);
+            SableUi.LoadScene(JunkyardSceneName);
         }
 
         public void OnQuit()
         {
             SableUi.QuitGame();
         }
-
-        public const string GarageSceneName = "Garage";
-        public const string JunkyardSceneName = "Junkyard";
     }
 }

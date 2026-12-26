@@ -39,8 +39,6 @@ namespace Breachline.UI
 
         bool built;
         bool paused;
-        float previousTimeScale = 1f;
-        bool listening;
 
         /// <summary>Creates the one persistent Pause Menu object after the first scene loads.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -57,14 +55,13 @@ namespace Breachline.UI
             Instance = this;
             BuildUi();
             SceneManager.sceneLoaded += OnSceneLoaded;
-            listening = true;
         }
 
         void OnDestroy()
         {
-            if (listening) SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             if (Instance == this) Instance = null;
-            if (paused) RestoreTime();
+            if (paused) Resume();
         }
 
         void Update()
@@ -76,8 +73,8 @@ namespace Breachline.UI
         /// <summary>Called by Unity when a scene finishes loading. Running scene changes always land unpaused.</summary>
         public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (paused) Resume();
-            if (canvas != null && canvas.gameObject.activeSelf) canvas.gameObject.SetActive(false);
+            Resume();
+            if (canvas != null) canvas.gameObject.SetActive(false);
         }
 
         // ----- Build the screen from code -----
@@ -139,29 +136,22 @@ namespace Breachline.UI
             if (!built) BuildUi();
             Instance = this;
             paused = true;
-            previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
             Time.timeScale = 0f;
             AudioListener.pause = true;
             sceneText.text = SceneLabel(SceneManager.GetActiveScene().name);
             canvas.gameObject.SetActive(true);
             SableUi.Select(resumeButton.gameObject);
-            if (menu != null) menu.Sync();
+            menu.Sync();
         }
 
         public void Resume()
         {
             if (!paused) return;
             paused = false;
-            RestoreTime();
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
             if (canvas != null) canvas.gameObject.SetActive(false);
             SableUi.ClearSelection();
-        }
-
-        void RestoreTime()
-        {
-            Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f;
-            AudioListener.pause = false;
-            previousTimeScale = 1f;
         }
 
         /// <summary>Short upper-case name of the paused scene for the menu subtitle.</summary>
@@ -169,8 +159,6 @@ namespace Breachline.UI
         {
             if (sceneName == MainMenuUI.GarageSceneName) return "GARAGE BAY";
             if (sceneName == MainMenuUI.JunkyardSceneName) return "JUNKYARD RUN";
-            if (sceneName == "Arena") return "ARENA MATCH";
-            if (sceneName == MainMenuUI.MenuScene) return "MAIN MENU";
             return string.IsNullOrEmpty(sceneName) ? "" : sceneName.ToUpperInvariant();
         }
 

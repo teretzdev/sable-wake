@@ -8,7 +8,6 @@ using Breachline.Garage;
 using Breachline.Rules;
 using Breachline.World;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Breachline.UI
@@ -68,7 +67,7 @@ namespace Breachline.UI
             if (built) return;
             built = true;
             if (model == null) model = new GarageModel();
-            EnsureEventSystem();
+            SableUi.EnsureEventSystem();
 
             Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
 
@@ -298,13 +297,5 @@ namespace Breachline.UI
             Refresh();
         }
 
-        // ----- Helpers -----
-
-        static void EnsureEventSystem()
-        {
-            if (Object.FindFirstObjectByType<EventSystem>() != null) return;
-            var go = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
-            go.transform.SetParent(null, false);
-        }
     }
 }
