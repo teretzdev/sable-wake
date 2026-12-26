@@ -1,0 +1,272 @@
+{
+ "kindLabel": [
+  {
+   "key": "timed",
+   "value": "Timed"
+  },
+  {
+   "key": "keyed",
+   "value": "Keyed"
+  },
+  {
+   "key": "unstable",
+   "value": "Unstable"
+  }
+ ],
+ "reward": [
+  {
+   "key": "timed",
+   "value": 30
+  },
+  {
+   "key": "keyed",
+   "value": 40
+  },
+  {
+   "key": "unstable",
+   "value": 50
+  }
+ ],
+ "rank2Jobs": 3,
+ "rank3Jobs": 8,
+ "rankTitles": [
+  {
+   "key": "1",
+   "value": "Known face"
+  },
+  {
+   "key": "2",
+   "value": "Regular"
+  },
+  {
+   "key": "3",
+   "value": "Trusted"
+  }
+ ],
+ "hints": [
+  {
+   "key": "modern",
+   "value": [
+    "North bank first: the Modern key card is in Vault Quarter.",
+    "Look at the Vault (L4). The key card waits in the security office.",
+    "Stand at the crystal in the Vault security office and press E to take the key card."
+   ]
+  },
+  {
+   "key": "scifi",
+   "value": [
+    "North of the river: the Sci-fi cipher is in Spire Heights.",
+    "Look at Grand Central Tower (L2). The cipher waits at the data core.",
+    "Stand at the crystal at the Tower data core and press E to take the cipher."
+   ]
+  },
+  {
+   "key": "fantasy",
+   "value": [
+    "South bank: the Fantasy rune is in Market Row.",
+    "Look at the Market (L5). The rune waits at the Guild ledger.",
+    "Stand at the crystal at the Guild ledger by the Market and press E to take the rune."
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "modern-d1-timed",
+   "zone": "modern",
+   "day": 1,
+   "kind": "timed",
+   "gateId": "B01",
+   "gateName": "B01 Old Bridge",
+   "title": "Bridge courier",
+   "desc": "Cross B01 Old Bridge while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "modern-d1-keyed",
+   "zone": "modern",
+   "day": 1,
+   "kind": "keyed",
+   "gateId": "B02",
+   "gateName": "B02 The Vault",
+   "title": "Vault clearance",
+   "desc": "Cross B02 The Vault with the Modern key card or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "modern-d1-unstable",
+   "zone": "modern",
+   "day": 1,
+   "kind": "unstable",
+   "gateId": "B09",
+   "gateName": "B09 Undercroft old line",
+   "title": "Old line sample",
+   "desc": "Cross B09 Undercroft old line into Grayhaven. Hazard: glass dust on arrival.",
+   "reward": 50
+  },
+  {
+   "id": "modern-d2-timed",
+   "zone": "modern",
+   "day": 2,
+   "kind": "timed",
+   "gateId": "B03",
+   "gateName": "B03 The Docks",
+   "title": "Dock delivery",
+   "desc": "Cross B03 The Docks while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "modern-d2-keyed",
+   "zone": "modern",
+   "day": 2,
+   "kind": "keyed",
+   "gateId": "B02",
+   "gateName": "B02 The Vault",
+   "title": "Vault clearance",
+   "desc": "Cross B02 The Vault with the Modern key card or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "modern-d2-unstable",
+   "zone": "modern",
+   "day": 2,
+   "kind": "unstable",
+   "gateId": "B09",
+   "gateName": "B09 Undercroft old line",
+   "title": "Old line sample",
+   "desc": "Cross B09 Undercroft old line into Grayhaven. Hazard: glass dust on arrival.",
+   "reward": 50
+  },
+  {
+   "id": "scifi-d1-timed",
+   "zone": "scifi",
+   "day": 1,
+   "kind": "timed",
+   "gateId": "B01",
+   "gateName": "B01 Old Bridge",
+   "title": "Skybridge relay",
+   "desc": "Cross B01 Old Bridge while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "scifi-d1-keyed",
+   "zone": "scifi",
+   "day": 1,
+   "kind": "keyed",
+   "gateId": "B05",
+   "gateName": "B05 Undercroft server hall",
+   "title": "Server hall errand",
+   "desc": "Cross B05 Undercroft server hall with the Sci-fi cipher or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "scifi-d1-unstable",
+   "zone": "scifi",
+   "day": 1,
+   "kind": "unstable",
+   "gateId": "B07",
+   "gateName": "B07 Market back alley",
+   "title": "Alley static run",
+   "desc": "Cross B07 Market back alley into Neon Grid. Hazard: cold static on arrival.",
+   "reward": 50
+  },
+  {
+   "id": "scifi-d2-timed",
+   "zone": "scifi",
+   "day": 2,
+   "kind": "timed",
+   "gateId": "B10",
+   "gateName": "B10 Harbor Light",
+   "title": "Beacon sync",
+   "desc": "Cross B10 Harbor Light while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "scifi-d2-keyed",
+   "zone": "scifi",
+   "day": 2,
+   "kind": "keyed",
+   "gateId": "B05",
+   "gateName": "B05 Undercroft server hall",
+   "title": "Server hall errand",
+   "desc": "Cross B05 Undercroft server hall with the Sci-fi cipher or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "scifi-d2-unstable",
+   "zone": "scifi",
+   "day": 2,
+   "kind": "unstable",
+   "gateId": "B07",
+   "gateName": "B07 Market back alley",
+   "title": "Alley static run",
+   "desc": "Cross B07 Market back alley into Neon Grid. Hazard: cold static on arrival.",
+   "reward": 50
+  },
+  {
+   "id": "fantasy-d1-timed",
+   "zone": "fantasy",
+   "day": 1,
+   "kind": "timed",
+   "gateId": "B03",
+   "gateName": "B03 The Docks",
+   "title": "Wharf errand",
+   "desc": "Cross B03 The Docks while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "fantasy-d1-keyed",
+   "zone": "fantasy",
+   "day": 1,
+   "kind": "keyed",
+   "gateId": "B06",
+   "gateName": "B06 Docks pier 4",
+   "title": "Pier 4 run",
+   "desc": "Cross B06 Docks pier 4 with the Fantasy rune or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "fantasy-d1-unstable",
+   "zone": "fantasy",
+   "day": 1,
+   "kind": "unstable",
+   "gateId": "B08",
+   "gateName": "B08 The Glasshouse",
+   "title": "Glasshouse test",
+   "desc": "Cross B08 The Glasshouse into Marrowhold. Hazard: rune heat on arrival.",
+   "reward": 50
+  },
+  {
+   "id": "fantasy-d2-timed",
+   "zone": "fantasy",
+   "day": 2,
+   "kind": "timed",
+   "gateId": "B10",
+   "gateName": "B10 Harbor Light",
+   "title": "Watchtower message",
+   "desc": "Cross B10 Harbor Light while its timed window is open.",
+   "reward": 30
+  },
+  {
+   "id": "fantasy-d2-keyed",
+   "zone": "fantasy",
+   "day": 2,
+   "kind": "keyed",
+   "gateId": "B06",
+   "gateName": "B06 Docks pier 4",
+   "title": "Pier 4 run",
+   "desc": "Cross B06 Docks pier 4 with the Fantasy rune or a copy.",
+   "reward": 40
+  },
+  {
+   "id": "fantasy-d2-unstable",
+   "zone": "fantasy",
+   "day": 2,
+   "kind": "unstable",
+   "gateId": "B08",
+   "gateName": "B08 The Glasshouse",
+   "title": "Glasshouse test",
+   "desc": "Cross B08 The Glasshouse into Marrowhold. Hazard: rune heat on arrival.",
+   "reward": 50
+  }
+ ]
+}

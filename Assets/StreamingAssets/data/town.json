@@ -1,0 +1,596 @@
+{
+ "districts": [
+  {
+   "id": "vault-quarter",
+   "name": "VAULT QUARTER",
+   "sub": "L4 · The Vault",
+   "rect": {
+    "x": 100,
+    "y": 150,
+    "w": 330,
+    "h": 372
+   }
+  },
+  {
+   "id": "spire-heights",
+   "name": "SPIRE HEIGHTS",
+   "sub": "L2 · Grand Central Tower",
+   "rect": {
+    "x": 455,
+    "y": 128,
+    "w": 380,
+    "h": 394
+   }
+  },
+  {
+   "id": "foundry-row",
+   "name": "FOUNDRY ROW",
+   "sub": "no landmark · no gate",
+   "rect": {
+    "x": 860,
+    "y": 150,
+    "w": 395,
+    "h": 372
+   }
+  },
+  {
+   "id": "glasshouse-green",
+   "name": "GLASSHOUSE GREEN",
+   "sub": "L7 · The Glasshouse",
+   "rect": {
+    "x": 100,
+    "y": 678,
+    "w": 330,
+    "h": 304
+   }
+  },
+  {
+   "id": "the-rows",
+   "name": "THE ROWS",
+   "sub": "homes · contacts · safehouses",
+   "rect": {
+    "x": 455,
+    "y": 678,
+    "w": 212,
+    "h": 304
+   }
+  },
+  {
+   "id": "market-row",
+   "name": "MARKET ROW",
+   "sub": "L5 · Market · three breacher shops",
+   "rect": {
+    "x": 692,
+    "y": 678,
+    "w": 298,
+    "h": 304
+   }
+  },
+  {
+   "id": "docklands",
+   "name": "DOCKLANDS",
+   "sub": "L3 · The Docks",
+   "rect": {
+    "x": 1015,
+    "y": 668,
+    "w": 248,
+    "h": 314
+   }
+  },
+  {
+   "id": "harbor-light-point",
+   "name": "HARBOR LIGHT POINT",
+   "sub": "",
+   "rect": {
+    "x": 1316,
+    "y": 778,
+    "w": 230,
+    "h": 96
+   },
+   "small": true
+  }
+ ],
+ "mapPanel": {
+  "x": 40,
+  "y": 92,
+  "w": 1520,
+  "h": 943,
+  "r": 18
+ },
+ "roadPaths": [
+  "M 786 200 L 786 522",
+  "M 786 660 L 786 884",
+  "M 786 520 C 640 512, 486 462, 486 356 C 486 250, 620 196, 760 190 C 900 186, 1010 262, 1010 392 C 1010 470, 900 512, 786 520 Z",
+  "M 786 656 C 930 660, 1042 704, 1042 806 C 1042 920, 900 958, 760 962 C 620 966, 486 930, 486 824 C 486 720, 620 664, 786 656 Z",
+  "M 112 452 L 462 452",
+  "M 1050 158 L 1050 522",
+  "M 112 896 L 690 896",
+  "M 600 486 L 760 486",
+  "M 1018 840 L 1318 848",
+  "M 1330 862 L 1540 862"
+ ],
+ "bayPath": "M 1620 60 L 1420 60 C 1420 170, 1400 220, 1370 280 C 1340 340, 1330 420, 1308 500 C 1300 525, 1296 535, 1296 560 L 1296 620 C 1296 655, 1310 690, 1320 712 C 1330 735, 1310 752, 1290 762 L 1288 776 C 1330 762, 1400 764, 1548 768 L 1548 878 C 1400 882, 1330 886, 1298 902 C 1280 950, 1290 1000, 1280 1060 L 1280 1080 L 1620 1080 Z",
+ "bayEdgePaths": [
+  "M 1420 60 C 1420 170, 1400 220, 1370 280 C 1340 340, 1330 420, 1308 500 C 1300 525, 1296 535, 1296 560",
+  "M 1296 620 C 1296 655, 1310 690, 1320 712 C 1330 735, 1310 752, 1290 762 L 1288 776 C 1330 762, 1400 764, 1548 768 L 1548 878 C 1400 882, 1330 886, 1298 902 C 1280 950, 1290 1000, 1280 1060"
+ ],
+ "riverPath": "M 40 536 C 320 528, 760 548, 1320 538 L 1320 648 C 760 656, 320 640, 40 648 Z",
+ "riverEdgePaths": [
+  "M 40 536 C 320 528, 760 548, 1320 538",
+  "M 40 648 C 320 640, 760 656, 1320 648"
+ ],
+ "waterMarks": [
+  "M 1470 330 C 1484 322, 1500 338, 1516 330",
+  "M 1350 470 C 1362 462, 1378 478, 1394 470",
+  "M 1480 620 C 1494 612, 1510 628, 1526 620",
+  "M 1420 960 C 1434 952, 1450 968, 1466 960",
+  "M 240 580 C 262 572, 290 586, 318 578",
+  "M 900 600 C 918 592, 940 606, 960 598"
+ ],
+ "bayPoly": [
+  {
+   "x": 1620,
+   "y": 60
+  },
+  {
+   "x": 1420,
+   "y": 60
+  },
+  {
+   "x": 1420,
+   "y": 170
+  },
+  {
+   "x": 1400,
+   "y": 220
+  },
+  {
+   "x": 1370,
+   "y": 280
+  },
+  {
+   "x": 1340,
+   "y": 340
+  },
+  {
+   "x": 1330,
+   "y": 420
+  },
+  {
+   "x": 1308,
+   "y": 500
+  },
+  {
+   "x": 1300,
+   "y": 525
+  },
+  {
+   "x": 1296,
+   "y": 560
+  },
+  {
+   "x": 1296,
+   "y": 620
+  },
+  {
+   "x": 1296,
+   "y": 655
+  },
+  {
+   "x": 1310,
+   "y": 690
+  },
+  {
+   "x": 1320,
+   "y": 712
+  },
+  {
+   "x": 1330,
+   "y": 735
+  },
+  {
+   "x": 1310,
+   "y": 752
+  },
+  {
+   "x": 1290,
+   "y": 762
+  },
+  {
+   "x": 1288,
+   "y": 776
+  },
+  {
+   "x": 1330,
+   "y": 762
+  },
+  {
+   "x": 1400,
+   "y": 764
+  },
+  {
+   "x": 1548,
+   "y": 768
+  },
+  {
+   "x": 1548,
+   "y": 878
+  },
+  {
+   "x": 1400,
+   "y": 882
+  },
+  {
+   "x": 1330,
+   "y": 886
+  },
+  {
+   "x": 1298,
+   "y": 902
+  },
+  {
+   "x": 1280,
+   "y": 950
+  },
+  {
+   "x": 1290,
+   "y": 1000
+  },
+  {
+   "x": 1280,
+   "y": 1060
+  },
+  {
+   "x": 1280,
+   "y": 1080
+  },
+  {
+   "x": 1620,
+   "y": 1080
+  }
+ ],
+ "bridge": {
+  "x": 764,
+  "y": 524,
+  "w": 44,
+  "h": 140
+ },
+ "shopPos": {
+  "x": 841,
+  "y": 868
+ },
+ "startPos": {
+  "x": 786,
+  "y": 462
+ },
+ "streets": [
+  {
+   "text": "Bridge Street",
+   "x": 798,
+   "y": 238
+  },
+  {
+   "text": "Bridge Street",
+   "x": 798,
+   "y": 754
+  },
+  {
+   "text": "Clockyard",
+   "x": 640,
+   "y": 479
+  },
+  {
+   "text": "Ledger Lane",
+   "x": 120,
+   "y": 444
+  },
+  {
+   "text": "Gear Street",
+   "x": 1062,
+   "y": 232,
+   "rotate": 90
+  },
+  {
+   "text": "Hearth Lane",
+   "x": 512,
+   "y": 889
+  },
+  {
+   "text": "Salt Row",
+   "x": 1072,
+   "y": 830
+  },
+  {
+   "text": "Beacon Walk",
+   "x": 1536,
+   "y": 858,
+   "align": "end"
+  },
+  {
+   "text": "LANTERN RING",
+   "x": 598,
+   "y": 203,
+   "align": "middle",
+   "rotate": -19
+  },
+  {
+   "text": "LANTERN RING",
+   "x": 900,
+   "y": 986,
+   "align": "middle"
+  }
+ ],
+ "gates": [
+  {
+   "id": "B01",
+   "name": "Old Bridge",
+   "place": "L1 · Old Bridge",
+   "link": [
+    "modern",
+    "scifi"
+   ],
+   "pos": {
+    "x": 786,
+    "y": 594
+   },
+   "badge": {
+    "x": 836,
+    "y": 560
+   },
+   "kind": "timed",
+   "period": 12,
+   "window": 1.5,
+   "first": 0
+  },
+  {
+   "id": "B02",
+   "name": "The Vault",
+   "place": "L4 · The Vault",
+   "link": [
+    "modern",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 332,
+    "y": 324
+   },
+   "badge": {
+    "x": 332,
+    "y": 324
+   },
+   "kind": "keyed",
+   "keyItem": "keycard"
+  },
+  {
+   "id": "B03",
+   "name": "The Docks",
+   "place": "L3 · The Docks",
+   "link": [
+    "modern",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 1136,
+    "y": 742
+   },
+   "badge": {
+    "x": 1112,
+    "y": 715
+   },
+   "kind": "timed",
+   "period": 20,
+   "window": 2,
+   "first": 6
+  },
+  {
+   "id": "B04",
+   "name": "Grand Central Tower roof",
+   "place": "L2 · Grand Central Tower",
+   "link": [
+    "modern",
+    "scifi"
+   ],
+   "pos": {
+    "x": 645,
+    "y": 334
+   },
+   "badge": {
+    "x": 667,
+    "y": 316
+   },
+   "kind": "timed",
+   "period": 30,
+   "window": 1,
+   "first": 12
+  },
+  {
+   "id": "B05",
+   "name": "Undercroft server hall",
+   "place": "L6 · The Undercroft",
+   "link": [
+    "modern",
+    "scifi"
+   ],
+   "pos": {
+    "x": 1140,
+    "y": 996
+   },
+   "badge": {
+    "x": 1140,
+    "y": 996
+   },
+   "kind": "keyed",
+   "keyItem": "cipher"
+  },
+  {
+   "id": "B06",
+   "name": "Docks pier 4",
+   "place": "L3 · The Docks",
+   "link": [
+    "scifi",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 1138,
+    "y": 770
+   },
+   "badge": {
+    "x": 1138,
+    "y": 770
+   },
+   "kind": "keyed",
+   "keyItem": "rune"
+  },
+  {
+   "id": "B07",
+   "name": "Market back alley",
+   "place": "L5 · Market Row",
+   "link": [
+    "modern",
+    "scifi"
+   ],
+   "pos": {
+    "x": 906,
+    "y": 786
+   },
+   "badge": {
+    "x": 906,
+    "y": 786
+   },
+   "kind": "unstable",
+   "ward": "thermal-coat",
+   "hazard": "cold static",
+   "hazardZone": "scifi"
+  },
+  {
+   "id": "B08",
+   "name": "The Glasshouse",
+   "place": "L7 · Glasshouse Green",
+   "link": [
+    "modern",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 336,
+    "y": 806
+   },
+   "badge": {
+    "x": 336,
+    "y": 806
+   },
+   "kind": "unstable",
+   "ward": "rune-ward",
+   "hazard": "rune heat",
+   "hazardZone": "fantasy"
+  },
+  {
+   "id": "B09",
+   "name": "Undercroft old line",
+   "place": "L6 · The Undercroft",
+   "link": [
+    "modern",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 1168,
+    "y": 996
+   },
+   "badge": {
+    "x": 1168,
+    "y": 996
+   },
+   "kind": "unstable",
+   "ward": "filter-mask",
+   "hazard": "glass dust",
+   "hazardZone": "modern"
+  },
+  {
+   "id": "B10",
+   "name": "Harbor Light",
+   "place": "L8 · Harbor Light",
+   "link": [
+    "scifi",
+    "fantasy"
+   ],
+   "pos": {
+    "x": 1322,
+    "y": 858
+   },
+   "badge": {
+    "x": 1334,
+    "y": 844
+   },
+   "kind": "timed",
+   "period": 15,
+   "window": 0.75,
+   "first": 9
+  },
+  {
+   "id": "B11",
+   "name": "Market cellar",
+   "place": "L5 · Market Row",
+   "link": [
+    "modern",
+    "scifi"
+   ],
+   "pos": {
+    "x": 841,
+    "y": 818
+   },
+   "badge": {
+    "x": 861,
+    "y": 800
+   },
+   "kind": "crew",
+   "anchors": 3,
+   "window": 3
+  },
+  {
+   "id": "B12",
+   "name": "The Vault, deep door",
+   "place": "L4 · The Vault",
+   "link": [
+    "modern",
+    "scifi",
+    "fantasy"
+   ],
+   "to": "crossing",
+   "pos": {
+    "x": 265,
+    "y": 305
+   },
+   "badge": {
+    "x": 287,
+    "y": 287
+   },
+   "kind": "crew",
+   "anchors": 3,
+   "window": 6,
+   "unlock": "story",
+   "ward": "any"
+  }
+ ],
+ "zoneNotes": [
+  {
+   "key": "modern",
+   "value": {
+    "foundry": "ironworks · machine shops",
+    "undercroft": "L6 THE UNDERCROFT — under every district (subway · sewers · old line)"
+   }
+  },
+  {
+   "key": "scifi",
+   "value": {
+    "foundry": "reactor yards",
+    "undercroft": "L6 THE UNDERCROFT — under every district (server tunnels · static conduits · dead stations)"
+   }
+  },
+  {
+   "key": "fantasy",
+   "value": {
+    "foundry": "forge row",
+    "undercroft": "L6 THE UNDERCROFT — under every district (catacombs · flood drains · sealed vaultways)"
+   }
+  }
+ ]
+}

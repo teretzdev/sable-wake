@@ -1,0 +1,184 @@
+{
+ "balls": 3,
+ "radius": 0.32,
+ "gravity": 26,
+ "friction": 4.6,
+ "bounce": 0.5,
+ "flipperImpulse": 17,
+ "plungerSpeed": 24,
+ "stuckSpeed": 0.35,
+ "stuckSeconds": 2.5,
+ "nudgeImpulse": 6,
+ "nudgeRisk": 0.5,
+ "fieldRx": 20,
+ "fieldRz": 28,
+ "summitHeight": 4.2,
+ "backZ": 28,
+ "frontZ": -28,
+ "spawn": {
+  "x": 0,
+  "z": -24
+ },
+ "flippers": [
+  {
+   "id": "left",
+   "x": -6,
+   "z": -22,
+   "side": -1,
+   "angle": -0.5
+  },
+  {
+   "id": "right",
+   "x": 6,
+   "z": -22,
+   "side": 1,
+   "angle": 0.5
+  }
+ ],
+ "bumpers": [
+  {
+   "id": "b1",
+   "x": -9,
+   "z": -14,
+   "r": 1.4,
+   "kind": "bumper",
+   "score": 50,
+   "xp": 2,
+   "color": "#ff6b6b",
+   "label": "Pop bumper"
+  },
+  {
+   "id": "b2",
+   "x": 9,
+   "z": -14,
+   "r": 1.4,
+   "kind": "bumper",
+   "score": 50,
+   "xp": 2,
+   "color": "#ff6b6b",
+   "label": "Pop bumper"
+  },
+  {
+   "id": "b3",
+   "x": 0,
+   "z": -4,
+   "r": 1.6,
+   "kind": "bumper",
+   "score": 75,
+   "xp": 3,
+   "color": "#feca57",
+   "label": "Bumper"
+  },
+  {
+   "id": "t1",
+   "x": -13,
+   "z": 4,
+   "r": 1.2,
+   "kind": "target",
+   "score": 100,
+   "xp": 5,
+   "color": "#48dbfb",
+   "label": "Target"
+  },
+  {
+   "id": "t2",
+   "x": 13,
+   "z": 4,
+   "r": 1.2,
+   "kind": "target",
+   "score": 100,
+   "xp": 5,
+   "color": "#48dbfb",
+   "label": "Target"
+  },
+  {
+   "id": "r1",
+   "x": -16,
+   "z": 12,
+   "r": 1.8,
+   "kind": "ramp",
+   "score": 200,
+   "xp": 8,
+   "color": "#ff9ff3",
+   "label": "Ramp"
+  },
+  {
+   "id": "r2",
+   "x": 16,
+   "z": 12,
+   "r": 1.8,
+   "kind": "ramp",
+   "score": 200,
+   "xp": 8,
+   "color": "#ff9ff3",
+   "label": "Ramp"
+  },
+  {
+   "id": "boss",
+   "x": 0,
+   "z": 24,
+   "r": 2.6,
+   "kind": "boss",
+   "score": 500,
+   "xp": 25,
+   "color": "#ff4757",
+   "label": "Summit Boss"
+  }
+ ],
+ "quests": [
+  {
+   "id": "pop-five",
+   "title": "Pop five bumpers",
+   "goal": 5,
+   "xp": 30,
+   "repeatable": true
+  },
+  {
+   "id": "hit-targets",
+   "title": "Hit four targets",
+   "goal": 4,
+   "xp": 30,
+   "repeatable": true
+  },
+  {
+   "id": "ride-ramp",
+   "title": "Ride both ramps",
+   "goal": 2,
+   "xp": 40,
+   "repeatable": false
+  },
+  {
+   "id": "summit-boss",
+   "title": "Take down the Summit Boss",
+   "goal": 1,
+   "xp": 80,
+   "repeatable": false
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "flipper-power",
+   "title": "Flipper Power",
+   "cost": 25,
+   "desc": "Stronger flipper impulse."
+  },
+  {
+   "id": "heavy-ball",
+   "title": "Heavy Ball",
+   "cost": 35,
+   "desc": "Ball resists slope drag; keeps speed longer."
+  },
+  {
+   "id": "magnet",
+   "title": "Ball Magnet",
+   "cost": 50,
+   "desc": "Bumpers pull the ball toward targets."
+  },
+  {
+   "id": "extra-ball",
+   "title": "Extra Life",
+   "cost": 70,
+   "desc": "Start each game with one additional ball."
+  }
+ ]
+}
