@@ -5,7 +5,7 @@ Start here. This file tells the next person or agent where the work is and how t
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake
-- Main: https://github.com/teretzdev/sable-wake/tree/main — HEAD `0521e81` (local `main` = `origin/main`)
+- Main: https://github.com/teretzdev/sable-wake/tree/main — local `main` = `origin/main`; last handoff update `1812da4`
 - Chat id: `653e47ef-87a6-422e-a5ee-21c323a37863`
 - Session note: `.session/sessions/s-20261226-1422-b7e4.md`
 - Unity: 6000.3.22f1, Built-in pipeline, Unity CLI 1.4.0
