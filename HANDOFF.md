@@ -3,14 +3,16 @@
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake
-- Branch pushed: `agent/t41-hud-menus` — https://github.com/teretzdev/sable-wake/tree/agent/t41-hud-menus
+- Branch: `agent/t41-hud-menus` — https://github.com/teretzdev/sable-wake/tree/agent/t41-hud-menus
+- Main: https://github.com/teretzdev/sable-wake/tree/main (merge commit `5af8060`)
 - Chat id: `653e47ef-87a6-422e-a5ee-21c323a37863`
 - Main work commit: `d720961` — Add graphics pass, Junkyard cover layout and cover collision checks
 - Unity: 6000.3.22f1, Built-in pipeline, Unity CLI 1.4.0
 
-Note: GitHub `main` in this repo has an older, unrelated history (Unity 6 raid slice).
-This work has no common commit with it, so it is pushed on `agent/t41-hud-menus`.
-Do not force-push over `main` unless the repo owner asks.
+Merge `5af8060` joins this work with the older GitHub `main` history (Unity 6 raid slice).
+Old-only files (`docs/reference`, `planning/chats`, `raw/`, `unity/Breachline`, `src/`) are kept;
+shared files (`README.md`, `LICENSE`, `.gitignore`) use the branch version.
+Backup of the old `main`: branch `backup/main-2026-12-26` (commit `d925f7d`).
 
 ## What was done in this chat
 
@@ -32,6 +34,7 @@ Do not force-push over `main` unless the repo owner asks.
 
 | Check | Command | Result |
 |---|---|---|
+| All 6 self-tests re-run after the `main` merge (26 Dec 2026) | `-executeMethod Breachline.EditorTools.<X>SelfTest.Run` | pass, 0 FAIL, exit 0: Rules 172, Data 78, Garage 100, Junkyard 104, Layout 10, UI 116 PASS |
 | Junkyard self-test | `NODE_OPTIONS= unity run . -- -nographics -executeMethod Breachline.EditorTools.JunkyardSelfTest.Run -logFile Temp/junkyard.log` | `JUNKYARD ALL PASS`, exit 0 |
 | Layout self-test | `NODE_OPTIONS= unity run . -- -nographics -executeMethod Breachline.EditorTools.JunkyardLayoutSelfTest.Run -logFile Temp/junkyard-layout.log` | `JUNKYARD LAYOUT ALL PASS` (10 checks) |
 | Play-mode walk | live Editor, `script eval` on Junkyard scene | stops at (21.42, 0.00) on straight east; pad block 0 at (10.00, -8.58); gate to section 6 in 53.0 s |
