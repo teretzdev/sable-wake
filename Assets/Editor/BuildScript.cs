@@ -1,7 +1,8 @@
 // Build entry points for Sable-Wake (WebGL dev build for the browser preview and T40).
 // Run: NODE_OPTIONS= unity build --target WebGL \
 //        --execute-method Breachline.EditorTools.BuildScript.BuildWebGL .
-// The Garage screen is the first scene so the preview opens on it. Main (starter) is second.
+// MainMenu is the first scene so the web build opens on the main menu. Garage, Junkyard and Main
+// (starter) follow, so the menu buttons can load their scenes.
 
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -22,7 +23,11 @@ namespace Breachline.EditorTools
 
             var opts = new BuildPlayerOptions
             {
-                scenes = new[] { "Assets/Scenes/Garage.unity", "Assets/Scenes/Main.unity" },
+                scenes = new[]
+                {
+                    "Assets/Scenes/MainMenu.unity", "Assets/Scenes/Garage.unity",
+                    "Assets/Scenes/Junkyard.unity", "Assets/Scenes/Main.unity"
+                },
                 locationPathName = WebGLDir,
                 target = BuildTarget.WebGL,
                 options = BuildOptions.None
