@@ -14,8 +14,12 @@ namespace Breachline.UI
     {
         public Button[] buttons = new Button[0];
 
+        /// <summary>True for the confirm dialog's own menu: it is the only menu that takes Tab while a confirm is open.</summary>
+        public bool modal;
+
         void Update()
         {
+            if (SableConfirm.IsOpen && !modal) return; // the confirm dialog owns the keyboard
             if (Input.GetKeyDown(KeyCode.Tab))
             {
                 bool back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
@@ -33,6 +37,33 @@ namespace Breachline.UI
             SableUi.WireVerticalMenu(buttons, initial);
             menu.Sync();
             return menu;
+        }
+
+        /// <summary>
+        /// Replaces the button list and its arrow-key links. The focus stays on the selected button
+        /// when it is still in the list; otherwise the first button gets the focus.
+        /// </summary>
+        public void SetButtons(Button[] list, bool keepFocus = true)
+        {
+            buttons = list ?? new Button[0];
+            if (buttons.Length == 0) return;
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Button b = buttons[i];
+                if (b == null) continue;
+                var nav = new Navigation { mode = Navigation.Mode.Explicit };
+                nav.selectOnUp = buttons[(i - 1 + buttons.Length) % buttons.Length];
+                nav.selectOnDown = buttons[(i + 1) % buttons.Length];
+                b.navigation = nav;
+            }
+            EventSystem es = SableUi.ActiveEventSystem();
+            GameObject selected = es != null ? es.currentSelectedGameObject : null;
+            bool inList = false;
+            if (keepFocus && selected != null)
+                for (int i = 0; i < buttons.Length; i++)
+                    if (buttons[i] != null && buttons[i].gameObject == selected) inList = true;
+            if (!inList) SableUi.Select(buttons[0].gameObject);
+            Sync();
         }
 
         /// <summary>Moves the keyboard focus by step buttons through the list, wrapping at both ends.</summary>

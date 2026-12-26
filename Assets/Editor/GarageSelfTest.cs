@@ -454,10 +454,19 @@ namespace Breachline.EditorTools
                 && !ui.benchButton.interactable && !ui.benchSlotButtons[0].interactable
                 && ui.messageText.text.Contains("Crafted Chassis"));
 
-            // New Game resets the screen and the box mech.
+            // New Game asks for confirm first, then resets the screen and the box mech.
             ui.newGameButton.onClick.Invoke();
-            Check("ui New Game: rating 12, 2 fuel, 0 scrap, empty stash, bench closed",
-                ui.model.Rating == 12 && ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
+            Check("ui New Game: button opens the confirm dialog and keeps the Garage as it is",
+                SableConfirm.IsOpen && ui.confirm != null && ui.confirm.titleText.text == GarageUI.NewGameTitle
+                && ui.confirm.bodyText.text == GarageUI.NewGameBody && Label(ui.confirm.confirmButton) == "New Game"
+                && Label(ui.confirm.cancelButton) == "Cancel" && ui.model.StashEntries().Count == 2 && ui.benchPanel.activeSelf);
+            ui.confirm.cancelButton.onClick.Invoke();
+            Check("ui New Game: Cancel closes the dialog and changes nothing",
+                !SableConfirm.IsOpen && ui.model.StashEntries().Count == 2 && ui.benchPanel.activeSelf);
+            ui.newGameButton.onClick.Invoke();
+            ui.confirm.confirmButton.onClick.Invoke();
+            Check("ui New Game: Confirm resets rating 12, 2 fuel, 0 scrap, empty stash, bench closed",
+                !SableConfirm.IsOpen && ui.model.Rating == 12 && ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
                 && ui.fuelText.text == "FUEL 2" && ui.kitsText.text == "KITS 0"
                 && ui.stashList.childCount == 0 && ui.stashEmptyText.gameObject.activeSelf
                 && !ui.benchPanel.activeSelf && ui.messageText.text == "New game");
@@ -508,6 +517,7 @@ namespace Breachline.EditorTools
 
             // Repair on screen: 60 scrap or 1 kit, buttons blocked while wrecked.
             ui.newGameButton.onClick.Invoke();
+            ui.confirm.confirmButton.onClick.Invoke();
             ui.model.State.wrecked = true;
             ui.model.State.wreckedLeague = ArenaRules.JunkyardBouts;
             ui.model.AddScrap(60);

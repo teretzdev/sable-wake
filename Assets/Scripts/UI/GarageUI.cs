@@ -1,7 +1,11 @@
 // Garage screen (planning/Garage.md). The whole uGUI screen is built from code at runtime.
 // Scene objects: a GarageUI component and a BoxMechView reference (set by GarageSceneBuilder).
 // Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
-// Esc opens the pause menu (PauseMenu, T41); the test keys do nothing while it is open.
+// Esc opens the pause menu (PauseMenu, T41). Keyboard: arrows / Tab move through the usable
+// controls (nav bar shortcuts, Junkyard run, open leagues, bench, Repair, New Game, stash Equip
+// buttons, bench slots while the bench panel is open), Enter chooses. New Game asks for confirm
+// first (SableConfirm). The test keys and the menu do nothing while a menu, a confirm or the nav
+// bar owns the keyboard.
 
 using System.Collections.Generic;
 using Breachline.Garage;
@@ -16,6 +20,8 @@ namespace Breachline.UI
     {
         // Phase A test keys (Garage.md 1.11). T14 removes them at the end of Phase A.
         public const bool PhaseATestKeys = true;
+        public const string NewGameTitle = "Start a new game?";
+        public const string NewGameBody = "Scrap, parts, fuel and stash reset to the starter mech.";
 
         public GarageModel model;
         public BoxMechView mechView;
@@ -40,6 +46,8 @@ namespace Breachline.UI
         public Text[] benchSlotTexts;
         public RectTransform stashList;
         public readonly List<Button> stashEquipButtons = new List<Button>();
+        public SableMenu menu;
+        public SableConfirm confirm; // child of this object, built on first use
 
         bool built;
 
@@ -51,9 +59,19 @@ namespace Breachline.UI
             Refresh();
         }
 
+        void OnEnable()
+        {
+            SableNav.ScreenMenuOwnsKeys = true; // this screen menu gives Tab to the nav bar buttons too
+        }
+
+        void OnDisable()
+        {
+            SableNav.ScreenMenuOwnsKeys = false;
+        }
+
         void Update()
         {
-            if (PauseMenu.IsPaused) return; // the pause menu owns the keyboard while it is open
+            if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused) return; // a menu owns the keyboard
             if (!PhaseATestKeys) return;
             if (Input.GetKeyDown(KeyCode.F1)) AddTestUncommonPart();
             else if (Input.GetKeyDown(KeyCode.F2)) AddTestScrap();
@@ -145,6 +163,10 @@ namespace Breachline.UI
                     new Vector2(22f, -86f - i * 46f), new Vector2(476f, 40f), () => OnBenchSlot(index), out benchSlotTexts[i]);
             }
             benchPanel.SetActive(false);
+
+            // One keyboard list for the whole screen; Refresh fills it again as controls open or close.
+            menu = SableMenu.Wire(gameObject, new[] { junkyardButton }, junkyardButton);
+            RebuildMenu();
         }
 
         // ----- Refresh from the model -----
@@ -187,6 +209,47 @@ namespace Breachline.UI
             RebuildStash();
 
             if (mechView != null) mechView.Build(model.Mech);
+            RebuildMenu();
+        }
+
+        // ----- Keyboard list -----
+
+        /// <summary>
+        /// Lists the controls a keyboard player can use right now: the nav bar shortcuts on screen,
+        /// Junkyard run, open leagues, Part bench, Repair, New Game and the stash Equip buttons; while
+        /// the bench panel is open, its slot buttons and the Part bench button (to close it). The
+        /// selected control keeps the focus when it is still in the list.
+        /// </summary>
+        void RebuildMenu()
+        {
+            if (menu == null) return;
+            var list = new List<Button>();
+            SableNav nav = SableNav.Instance;
+            if (nav != null && nav.canvas != null && nav.canvas.gameObject.activeSelf)
+            {
+                if (nav.menuButton != null && nav.menuButton.interactable) list.Add(nav.menuButton);
+                if (nav.garageButton != null && nav.garageButton.interactable) list.Add(nav.garageButton);
+                if (nav.junkyardButton != null && nav.junkyardButton.interactable) list.Add(nav.junkyardButton);
+            }
+            if (benchPanel != null && benchPanel.activeSelf)
+            {
+                for (int i = 0; i < benchSlotButtons.Length; i++)
+                    if (benchSlotButtons[i] != null && benchSlotButtons[i].interactable) list.Add(benchSlotButtons[i]);
+                if (benchButton != null) list.Add(benchButton);
+            }
+            else
+            {
+                if (junkyardButton != null) list.Add(junkyardButton);
+                for (int i = 0; i < leagueButtons.Length; i++)
+                    if (leagueButtons[i] != null && leagueButtons[i].interactable) list.Add(leagueButtons[i]);
+                if (benchButton != null && benchButton.interactable) list.Add(benchButton);
+                if (repairButton != null && repairButton.gameObject.activeSelf && repairButton.interactable) list.Add(repairButton);
+                if (newGameButton != null && newGameButton.gameObject.activeSelf && newGameButton.interactable) list.Add(newGameButton);
+                for (int i = 0; i < stashEquipButtons.Count; i++)
+                    if (stashEquipButtons[i] != null) list.Add(stashEquipButtons[i]);
+            }
+            if (list.Count == 0) return;
+            menu.SetButtons(list.ToArray(), true);
         }
 
         void RebuildStash()
@@ -232,8 +295,19 @@ namespace Breachline.UI
 
         public void OnBench()
         {
-            benchPanel.SetActive(!benchPanel.activeSelf);
+            bool open = !benchPanel.activeSelf;
+            benchPanel.SetActive(open);
             Refresh();
+            if (menu == null) return;
+            Button target = null;
+            if (open)
+            {
+                for (int i = 0; i < benchSlotButtons.Length; i++)
+                    if (benchSlotButtons[i].interactable) { target = benchSlotButtons[i]; break; }
+            }
+            if (target == null) target = benchButton;
+            if (target != null) SableUi.Select(target.gameObject);
+            menu.Sync();
         }
 
         public void OnBenchSlot(int index)
@@ -267,10 +341,50 @@ namespace Breachline.UI
 
         public void OnNewGame()
         {
+            if (SableConfirm.IsOpen) return;
+            if (menu != null) menu.enabled = false;
+            ConfirmDialog().Open(NewGameTitle, NewGameBody, "New Game", OnNewGameConfirm, OnNewGameCancel);
+        }
+
+        /// <summary>Resets the Garage to the starter mech (called after the New Game confirm).</summary>
+        public void DoNewGame()
+        {
             model.NewGame();
             benchPanel.SetActive(false);
             messageText.text = "New game";
             Refresh();
+        }
+
+        void OnNewGameConfirm()
+        {
+            if (menu != null) menu.enabled = true;
+            DoNewGame();
+            FocusNewGame();
+        }
+
+        void OnNewGameCancel()
+        {
+            if (menu != null) menu.enabled = true;
+            FocusNewGame();
+        }
+
+        void FocusNewGame()
+        {
+            if (newGameButton == null) return;
+            SableUi.Select(newGameButton.gameObject);
+            if (menu != null) menu.Sync();
+        }
+
+        SableConfirm ConfirmDialog()
+        {
+            if (confirm == null)
+            {
+                var go = new GameObject("Confirm Dialog");
+                go.transform.SetParent(transform, false);
+                confirm = go.AddComponent<SableConfirm>();
+                confirm.BuildUi();
+            }
+            return confirm;
         }
 
         // ----- Phase A test keys (Garage.md 1.11) -----

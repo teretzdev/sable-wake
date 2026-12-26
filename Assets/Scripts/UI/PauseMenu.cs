@@ -3,8 +3,11 @@
 // scene loads; it stays hidden in the main menu scene. Esc opens and closes it, Time.timeScale = 0
 // freezes the game, and the buttons work with the keyboard (arrows / Tab move, Enter activates,
 // Esc resumes) and with the mouse. Resume has the keyboard focus when the menu opens.
-// Its canvas has sortingOrder 100, so it always draws above the Garage and Junkyard HUD canvases.
+// Its canvas has sortingOrder 100, so it always draws above the Garage, Junkyard and nav bars.
+// Restart shows only in a run (the Junkyard); it is hidden in the Garage. Restart, Main menu and
+// Quit ask for confirm first (SableConfirm), because progress is not saved yet (T14).
 
+using System;
 using Breachline.World;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,6 +20,13 @@ namespace Breachline.UI
         public const string Title = "PAUSED";
         public const string HintText = "Esc: resume  ·  Arrows / Tab: move  ·  Enter: choose";
         public const int CanvasSortingOrder = 100;
+        public const string RestartTitle = "Restart the run?";
+        public const string RestartBody = "The run starts again. Loot in the bag is lost.";
+        public const string LeaveTitle = "Leave to the main menu?";
+        public const string LeaveRunBody = "The run ends. Loot in the bag is lost.";
+        public const string LeaveGarageBody = "Scrap, parts and fuel are lost.";
+        public const string QuitTitle = "Quit Sable-Wake?";
+        public const string QuitBody = "Loot and progress are lost.";
 
         public static PauseMenu Instance { get; private set; }
 
@@ -36,9 +46,12 @@ namespace Breachline.UI
         public Button mainMenuButton;
         public Button quitButton;
         public SableMenu menu;
+        public SableConfirm confirm; // child of this object, built on first use
 
         bool built;
         bool paused;
+        Button confirmOpener;
+        RectTransform panelRect;
 
         /// <summary>Creates the one persistent Pause Menu object after the first scene loads.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -67,6 +80,7 @@ namespace Breachline.UI
         void Update()
         {
             if (SceneManager.GetActiveScene().name == MainMenuUI.MenuScene) return;
+            if (SableConfirm.IsOpen || SableNav.Focused || SableNav.EscapeHandledThisFrame) return;
             if (Input.GetKeyDown(KeyCode.Escape)) Toggle();
         }
 
@@ -98,6 +112,7 @@ namespace Breachline.UI
             GameObject panel = SableUi.Panel(root, "PausePanel", new Vector2(400f, -150f), new Vector2(480f, 430f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             Transform p = panel.transform;
+            panelRect = panel.GetComponent<RectTransform>();
 
             titleText = SableUi.Label(p, "Title", Title, 40, TextAnchor.MiddleLeft,
                 new Vector2(32f, -26f), new Vector2(416f, 52f), SablePalette.UiText, true);
@@ -138,10 +153,39 @@ namespace Breachline.UI
             paused = true;
             Time.timeScale = 0f;
             AudioListener.pause = true;
-            sceneText.text = SceneLabel(SceneManager.GetActiveScene().name);
+            string sceneName = SceneManager.GetActiveScene().name;
+            sceneText.text = SceneLabel(sceneName);
+            LayoutFor(ShowRestart(sceneName));
             canvas.gameObject.SetActive(true);
             SableUi.Select(resumeButton.gameObject);
             menu.Sync();
+        }
+
+        /// <summary>Restart is for runs only: it shows in the Junkyard and stays hidden in the Garage.</summary>
+        public static bool ShowRestart(string sceneName)
+        {
+            return sceneName == MainMenuUI.JunkyardSceneName;
+        }
+
+        // Restart, Main menu and Quit sit in the first slots. Without Restart the rest moves up and the panel is shorter.
+        void LayoutFor(bool showRestart)
+        {
+            restartButton.gameObject.SetActive(showRestart);
+            Button[] active = showRestart
+                ? new[] { resumeButton, restartButton, mainMenuButton, quitButton }
+                : new[] { resumeButton, mainMenuButton, quitButton };
+            menu.SetButtons(active, false);
+            Move(mainMenuButton, showRestart ? -242f : -182f);
+            Move(quitButton, showRestart ? -302f : -242f);
+            Move(hintText, showRestart ? -374f : -314f);
+            if (panelRect != null) panelRect.sizeDelta = new Vector2(480f, showRestart ? 430f : 360f);
+        }
+
+        static void Move(Component c, float y)
+        {
+            if (c == null) return;
+            RectTransform rt = c.GetComponent<RectTransform>();
+            if (rt != null) rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
         }
 
         public void Resume()
@@ -172,20 +216,65 @@ namespace Breachline.UI
         public void OnRestart()
         {
             string scene = SceneManager.GetActiveScene().name;
-            Resume();
-            SableUi.LoadScene(scene);
+            Ask(RestartTitle, RestartBody, "Restart", () =>
+            {
+                Resume();
+                SableUi.LoadScene(scene);
+            }, restartButton);
         }
 
         public void OnMainMenu()
         {
-            Resume();
-            SableUi.LoadScene(MainMenuUI.MenuScene);
+            string scene = SceneManager.GetActiveScene().name;
+            string body = scene == MainMenuUI.JunkyardSceneName ? LeaveRunBody : LeaveGarageBody;
+            Ask(LeaveTitle, body, "Main menu", () =>
+            {
+                Resume();
+                SableUi.LoadScene(MainMenuUI.MenuScene);
+            }, mainMenuButton);
         }
 
         public void OnQuit()
         {
-            Resume();
-            SableUi.QuitGame();
+            Ask(QuitTitle, QuitBody, "Quit", () =>
+            {
+                Resume();
+                SableUi.QuitGame();
+            }, quitButton);
+        }
+
+        // ----- Confirm before an action that wipes progress -----
+
+        SableConfirm ConfirmDialog()
+        {
+            if (confirm == null)
+            {
+                var go = new GameObject("Confirm Dialog");
+                go.transform.SetParent(transform, false);
+                confirm = go.AddComponent<SableConfirm>();
+                confirm.BuildUi();
+            }
+            return confirm;
+        }
+
+        // The pause menu takes no keys while the dialog shows; on cancel the focus returns to the button that opened it.
+        void Ask(string title, string body, string confirmLabel, Action action, Button opener)
+        {
+            confirmOpener = opener;
+            if (menu != null) menu.enabled = false;
+            ConfirmDialog().Open(title, body, confirmLabel, () =>
+            {
+                if (menu != null) menu.enabled = true;
+                confirmOpener = null;
+                action();
+            }, () =>
+            {
+                if (menu != null) menu.enabled = true;
+                Button back = confirmOpener;
+                confirmOpener = null;
+                if (back != null && back.gameObject.activeInHierarchy) SableUi.Select(back.gameObject);
+                if (menu != null) menu.Sync();
+            });
         }
     }
 }
