@@ -220,7 +220,7 @@ namespace Breachline.UI
 
         public void OnJunkyardRun()
         {
-            messageText.text = "Junkyard run is not built yet (T12).";
+            SableUi.LoadScene(MainMenuUI.JunkyardSceneName);
         }
 
         public void OnLeague(int index)

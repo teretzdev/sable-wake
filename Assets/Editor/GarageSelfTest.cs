@@ -411,9 +411,13 @@ namespace Breachline.EditorTools
                 !ui.repairButton.gameObject.activeSelf && !ui.benchPanel.activeSelf
                 && ui.stashEmptyText.gameObject.activeSelf && ui.stashList.childCount == 0);
 
-            // Junkyard run button shows the T12 placeholder message.
-            ui.junkyardButton.onClick.Invoke();
-            Check("ui: Junkyard run button shows the T12 placeholder", ui.messageText.text.Contains("T12"));
+            // Junkyard run button loads the Junkyard scene.
+            var loaded = new List<string>();
+            Action<string> oldLoad = SableUi.LoadScene;
+            SableUi.LoadScene = s => loaded.Add(s);
+            try { ui.junkyardButton.onClick.Invoke(); }
+            finally { SableUi.LoadScene = oldLoad; }
+            Check("ui: Junkyard run button loads Junkyard", loaded.Count == 1 && loaded[0] == "Junkyard");
 
             // F1 + equip Uncommon chassis -> rating 13, chassis box green.
             PartDef added = ui.AddTestUncommonPart();
