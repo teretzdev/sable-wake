@@ -1,0 +1,560 @@
+{
+  "id": "plan-club-district-nightshade-mile",
+  "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+  "requirements": [
+    {
+      "id": "req-0",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "World",
+      "input_prompt": "Create the map and location key for Nightshade Mile, a PvPvE looter-shooter raid map: a large, labyrinthine cyberpunk club district in the lower city, for 2-6 squads of 1-4 players. Lay it out as nine blocks cut by narrow streets and covered cut-throughs that loop back on themselves: (1) Skyrail Station and the north gate; (2) Club Halcyon, a huge rave warehouse with a dance floor, DJ stage, bars, mezzanine, chill room, breaker room and roof access; (3) The Pit, a cage fight club; (4) the multi-storey Garage Lift; (5) the Canal Dock on the west edge; (6) the Neon Arcade covered market; (7) Hotel Velvet with a lobby, bar, rooms and a penthouse; (8) the Bone Alley tenements, a warren of tiny rooms; (9) the Subway station, the Bassment rave cave and the Cannery / Locker Row. Add dark alleys named Rat Run, Bone Alley and Static Lane, plus a hidden service tunnel from the Cannery basement to the sealed Vault Room under Club Halcyon. Mark five exfils: E1 Skyrail Station, E2 Canal Dock, E3 Garage Lift, E4 Subway Stair, E5 Rooftop Pad. All five are open from the start; squads leave when they choose. Mark the Velvet Jackals' territory: checkpoints, look-out posts, the tag they spray on walls, and the twelve named members' posts. For every block, club, alley and exfil list its contents, entrances, cover, loot nodes and hazards.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Overview",
+        "Themes",
+        "Regions",
+        "Tone"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-1",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "NPC",
+      "input_prompt": "Create the cast of Nightshade Mile, a cyberpunk club district held by the rival gang the Velvet Jackals. Named Jackals (12, one line each plus full profile): Vanta Six, the boss called the Queen of the Mile (Hotel Velvet penthouse); Rook Halloran, door boss and head enforcer (The Pit cage); Moxie Cyan, rave promoter and MC (Club Halcyon stage); Deacon Pale, quartermaster (Cannery / Locker Row; carries the Vault Gate Code); Sister Static, DJ and signals (Club Halcyon DJ booth; carries the Rave Override); Tally Vane, bookkeeper (Hotel Velvet lobby office; carries the Vault Key); Gutter Saint, street boss (Bone Alley); Nyx Caliber, sniper (tenement rooftops); Kilowatt Brask, heavy (Garage Lift); Lace Marrow, chemist who cooks the drug Hush (Club Halcyon chill room); Pup Mendoza, lookout captain (Skyrail Station and Rat Run); Old Cass, fence (Neon Arcade market). Neutrals (5): Mama Ocho, owner of the Bassment rave cave; Splice, market ripperdoc and vendor; Toll, canal boatman who runs exfil E2; Wick, a tunnel rat kid who knows the vault tunnel; Inspector Vale, a corrupt Night Watch cop who wants the Jackals gone. For each give name, role, appearance, personality, gear, a secret, a hook, and for the Jackals what they drop when downed. Say who carries each of the three vault-lock items and where they are posted. Kept tasteful.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Appearance",
+        "Personality",
+        "Stats",
+        "Quotes"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-2",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Group",
+      "input_prompt": "Create the factions of Nightshade Mile, a PvPvE club-district raid map. Factions: the Velvet Jackals (the rival gang that holds the clubs, raves, Hush trade and arms cache); the player squads (rival looter squads, PvP threat, truce or betray); the club owners and staff who just want the night to end; the Night Watch (underfunded city police, paid to stay out); the market fences and ripperdocs of the Neon Arcade; the tunnel rats who live under the district; and the Outfit, an outside buyer paying for the Crown of the Mile. For each give name, purpose, members, territory inside the district, allies, enemies, and how they react to a squad during a raid.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Purpose",
+        "Members",
+        "Allies",
+        "Enemies"
+      ],
+      "depends_on": [
+        "req-1"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-3",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Shop",
+      "input_prompt": "Create the black-market vendor kiosks inside Nightshade Mile, a PvPvE club district: Splice's ripperdoc chair in the Neon Arcade market, Old Cass's fence stall in the market, Toll's boat locker at the Canal Dock, and a vending row in the Subway station. Sell weapons, ammo, armor plates, med-gel, hacker keys, silencers, a one-use jammer and the 'Crown Pinger' that points to the Vault Room. Give prices in chits, stock, and 5 rumors overheard at the stalls about the Jackals, the vault locks and which exfil is quiet tonight.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Proprietor",
+        "Inventory",
+        "Prices",
+        "Rumors"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-4",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Encounter",
+      "input_prompt": "Stage 6 PvPvE encounters across Nightshade Mile, a cyberpunk club district: (1) a firefight on the Club Halcyon dance floor during the rave peak, with strobe, fog and loud bass; (2) a three-way stand-off at the Canal Dock between two player squads, Jackal runners and the boatman Toll; (3) a cage brawl in The Pit; (4) a sniper duel on the Bone Alley tenement roofs; (5) a squad holding the Vault Room door while the Jackals try to break in; (6) a contested exfil at the Subway Stair. For each give setup, enemies, environment, player choices, tactics and reward. Remember exfils are always open and players may walk away from any fight.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Enemies",
+        "Environment",
+        "Tactics",
+        "Reward"
+      ],
+      "depends_on": [
+        "req-1",
+        "req-2"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-5",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Quest",
+      "input_prompt": "Create 5 raid contracts for squads dropping into Nightshade Mile, a PvPvE club district: (1) Total Wipe: down all twelve named Velvet Jackals and exfil; (2) Ditch: steal any marked loot case from a club and leave through any exfil; (3) Crown Run: find the hidden Vault Room under Club Halcyon, collect the Vault Key, the Gate Code and the Rave Override, open the door and exfil with the Crown of the Mile; (4) Night Watch: get Inspector Vale's recorder out of the Hotel Velvet penthouse; (5) Tunnel Rats: escort Wick through the service tunnel before the Jackals seal it. For each give hook, objectives, stages, rewards and complications.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Hook",
+        "Objectives",
+        "Stages",
+        "Rewards",
+        "Complications"
+      ],
+      "depends_on": [
+        "req-1",
+        "req-3"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-6",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Story",
+      "input_prompt": "Create the raid arc for Nightshade Mile, a cyberpunk club district held by the Velvet Jackals on the night of their biggest rave. Build the premise, the ten raid beats from drop-in at 23:00 to the 04:00 shutdown, the four endings and how they branch: Total Wipe (all twelve named Jackals down, then exfil), Ditch (any squad leaves through any exfil by choice, keeping what it carries), Fail (squad wiped, clock runs out, or lockdown meter fills) and the Loot Room ending (open the hidden Vault Room with its three locks and carry the Crown of the Mile out). Give themes and an epilogue for each ending.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Premise",
+        "Beats",
+        "Climax",
+        "Themes",
+        "Epilogue"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-5"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-7",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Monster",
+      "input_prompt": "Create the rank-and-file forces of the Velvet Jackals in Nightshade Mile, a PvPvE club-district raid map: Jackal Runner, Jackal Gunner, Jackal Rave Buzzer (fights in crowds with a shock baton), Jackal Lookout (spike trap caller), Jackal Chemist (throws Hush gas), Jackal Enforcer (shield and shotgun), Jackal Sniper (rooftops), and the Jackal Hound (an attack drone). For each give name, type, description, abilities, AI tactics, where it patrols in the district and what loot it drops.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Description",
+        "Abilities",
+        "Tactics",
+        "Loot"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-8",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Trap",
+      "input_prompt": "Create security hazards for Nightshade Mile, a PvPvE club district: spike strips and Hush-gas vents in Rat Run, a proximity mine at the Bone Alley checkpoint, a strobe-and-shutter lockdown in Club Halcyon that fires when the alarm meter reaches 5, a laser fence in front of the Vault Room, shock grates in the Canal Dock water, a collapsible fire escape on the Hotel Velvet roof, and wanted-scanner cameras on Static Lane. For each give trigger, effect, disarm method, alarm value added and damage.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Trigger",
+        "Effect",
+        "DC",
+        "Disable",
+        "Damage"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-9",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Puzzle",
+      "input_prompt": "Create 5 puzzles for Nightshade Mile, a PvPvE club district: (1) the three locks on the Vault Room door, opened with the Vault Key from Tally Vane, the Gate Code from Deacon Pale and the Rave Override from Sister Static, or by powering three breaker boxes; (2) the DJ light console in Club Halcyon that drops the lockdown shutters if played in the right order; (3) the Canal Dock sluice gate that opens the water route to the Vault Room chute; (4) a hidden door in the Cannery basement marked by a Jackal-ear tag; (5) the four-digit keypad on the Hotel Velvet penthouse lift. Give setup, clues, solution and failure, and say how long each takes while a raid is running.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Clues",
+        "Solution",
+        "Failure"
+      ],
+      "depends_on": [
+        "req-8"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-10",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Magic Item",
+      "input_prompt": "Create 6 signature loot items (cyberware relics) found in Nightshade Mile, a cyberpunk club-district raid: the Crown of the Mile (the Vault Room prize), the Vault Key, the Gate Code chip, the Rave Override, a Jackal-ear tag (proof of a kill) and the Hush vial. Give name, type, appearance, powers, lore and whether it is bound to a squad on pickup. Note which items count toward which ending.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Powers",
+        "Lore",
+        "Attunement"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-11",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Spell",
+      "input_prompt": "Create 4 street-tech abilities used on the dance floors and alleys of Nightshade Mile, a cyberpunk club-district raid: Bass Drop (a shockwave from a speaker stack), Neon Veil (a hologram decoy), Ghost Step (a short dash through smoke and strobe) and Overclock (a 10-second speed boost). Give name, level, school, casting time, effect, components and cooldown.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Level",
+        "School",
+        "Casting Time",
+        "Effect",
+        "Components"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-12",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Deity",
+      "input_prompt": "Create the local legend revered by ravers, club staff and the Velvet Jackals of Nightshade Mile: the Neon Saint, a street spirit of last call, lost keys and second chances. Give name, domain, alignment, tenets, symbols, shrines in the district (the Club Halcyon booth, the Canal Dock shrine, the market wall) and its clergy.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Domain",
+        "Alignment",
+        "Tenets",
+        "Symbols",
+        "Clergy"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-13",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Species",
+      "input_prompt": "Create 4 district cultures for players and gangs in Nightshade Mile, a cyberpunk club district: the Jackal-Born (raised inside the gang's clubs), the Mile Rats (locals who know every cut-through), the Club Kids (ravers and runners who live for the night) and the Wireheads (hackers and signal tappers). Give name, appearance, traits, culture, languages and a starting perk.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Appearance",
+        "Traits",
+        "Culture",
+        "Languages"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-14",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Class",
+      "input_prompt": "Create 4 looter-shooter raid classes for squads in Nightshade Mile: the Breacher (doors, vault locks, shotguns), the Face (talks past checkpoints, pistols), the Runner (fast flanks, extraction runs, SMGs) and the Wirehead (drones, cameras, alarms, the Rave Override). Give name, role, abilities, progression and starting gear.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Abilities",
+        "Progression",
+        "Equipment"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-15",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Feat",
+      "input_prompt": "Create 4 raid perks tied to Nightshade Mile, a PvPvE club district: Crowd Blend (slip through a rave dance floor unseen), Wall Hugger (extra cover in alleys and cut-throughs), Loot Gremlin (carry two more loot cases) and Fast Exfil (cut extraction time at any exfil from 10 seconds to 5). Give name, prerequisite, benefit and description.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Prerequisite",
+        "Benefit",
+        "Description"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-16",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Player",
+      "input_prompt": "Create 4 pre-generated squad members built for a raid on Nightshade Mile, a cyberpunk club district: a Breacher who owes the Jackals money, a Runner who used to deliver for Vanta Six, a Wirehead who helped design the Vault Room locks, and a Face who is really Inspector Vale's informant. Give name, species/culture, class, backstory, gear and a hook for each.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Species",
+        "Class",
+        "Backstory",
+        "Hook"
+      ],
+      "depends_on": [
+        "req-13",
+        "req-14"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-17",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Treasure",
+      "input_prompt": "Create the loot of Nightshade Mile, a PvPvE club-district raid: the Vault Room crates under Club Halcyon, the Club Halcyon bar till and VIP lockers, The Pit betting safe, the Hotel Velvet penthouse safe, the Cannery lockers and the Jackal drop table. Give contents, chit value, notable items, which ending the loot feeds and who guards it.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Contents",
+        "Value",
+        "Notable Items",
+        "Guardian"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-18",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Roll Table",
+      "input_prompt": "Create random d6/d10 tables for Nightshade Mile, a PvPvE club-district raid: 10 things happening on the streets, 10 rave-floor events in Club Halcyon, 8 alley events in Rat Run and Bone Alley, 8 events inside the clubs and Hotels, 8 exfil events (rival squads arriving, a Jackal patrol, the boatman early), and 8 loot drops from downed Jackals. Give table, entries and range.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Table",
+        "Entries",
+        "Range"
+      ],
+      "depends_on": [
+        "req-4"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-19",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Calendar",
+      "input_prompt": "Create the nightlife calendar of Nightshade Mile: the weekly rave nights, the monthly 'Last Call' festival when the Jackals hold the whole Mile, the two quiet nights when the clubs are shut, the city's moon phases and the raid window from 23:00 drop-in to 04:00 shutdown. Give months, holidays, moon phases and year length.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Months",
+        "Holidays",
+        "Moon Phases",
+        "Year Length"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-20",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Mount",
+      "input_prompt": "Create the vehicles of Nightshade Mile, a cyberpunk club-district raid: the squad drop van, the Canal Dock skiff that runs exfil E2, a Jackal interceptor bike, the Skyrail tram at exfil E1, and the rooftop VTOL at exfil E5. Give name, type, appearance, abilities, care and which exfil or patrol each serves.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Abilities",
+        "Care"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    },
+    {
+      "id": "req-21",
+      "goal": "Plan Nightshade Mile, a PvPvE looter-shooter multiplayer raid map: one large labyrinthine cyberpunk club district, a rival gang (the Velvet Jackals) and their territory, raves and night scene, multiple endings (kill all gang members, ditch them, fail, unlock a hidden loot room) and exfils that players choose to use.",
+      "generator": "Familiar",
+      "input_prompt": "Create the companions and drones of Nightshade Mile, a PvPvE club-district raid: a spotter drone, a loot-magnet bot, a stray club cat that lives in Club Halcyon, and a captured Jackal Hound that follows whoever holds its leash. Give name, type, appearance, bond and abilities, and say what each does in a raid.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Bond",
+        "Abilities"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": ""
+    }
+  ],
+  "order": [
+    "req-0",
+    "req-1",
+    "req-2",
+    "req-3",
+    "req-4",
+    "req-5",
+    "req-6",
+    "req-7",
+    "req-8",
+    "req-9",
+    "req-10",
+    "req-11",
+    "req-12",
+    "req-13",
+    "req-14",
+    "req-15",
+    "req-16",
+    "req-17",
+    "req-18",
+    "req-19",
+    "req-20",
+    "req-21"
+  ],
+  "created_at": 1798094123.7343853,
+  "notes": "Nightshade Mile club-district raid plan for a PvPvE looter shooter. Saved elements: one large labyrinthine cyberpunk club district (9 blocks, 9 cut-throughs, 3 alleys, 6 clubs and venues, 5 exfils); the rival gang the Velvet Jackals (12 named members, 8 rank-and-file types) and their territory; raves and night scene; 4 endings (Total Wipe, Ditch, Fail, Loot Room); exfils by choice. Floor plan: map_club_district.svg / map_club_district.txt; interiors: map_club_district_interiors.svg; player handout: map_club_district_handout.svg. Runbook: runbook_club_district.md (offline, no website). Save all 22 generator results in the theme folder saved_items/NightshadeMile/."
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worldsmith Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">WS</div>
+      <div class="name">worldsmith<span class="dot">.</span>planner</div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active" data-section="generators">
+        <span class="icon">⚡</span> Generators
+      </a>
+      <a href="#" class="nav-item" data-section="plan">
+        <span class="icon">🧩</span> New Plan
+      </a>
+      <a href="#" class="nav-item" data-section="library">
+        <span class="icon">📚</span> Plans
+      </a>
+    </nav>
+    <div class="status" id="status">
+      <div class="indicator" id="indicator"></div>
+      <span id="status-text">Checking backend…</span>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <section id="section-generators" class="section active">
+      <header class="section-header">
+        <h1>Generators</h1>
+        <p>Worldsmith generators available for your plans.</p>
+      </header>
+      <div class="generator-grid" id="generator-grid">
+        <!-- generator cards injected here -->
+      </div>
+    </section>
+
+    <section id="section-plan" class="section">
+      <header class="section-header">
+        <h1>New Plan</h1>
+        <p>Decompose a goal into Worldsmith generator requirements.</p>
+      </header>
+      <div class="card plan-form">
+        <form id="plan-form">
+          <div class="form-row">
+            <label class="form-label">Goal</label>
+            <textarea id="goal-input" placeholder="e.g. Create a spooky forest encounter with a ghostly owl for a level 3 party, including a map of the clearing" rows="3" required></textarea>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Backend</label>
+            <select id="backend-select">
+              <option value="ollama">Ollama (qwen3.5:4b, local LLM)</option>
+              <option value="rules">Rules (offline, deterministic)</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="add-image">+ Add image</button>
+            <button type="button" class="btn btn-secondary" id="add-choice">+ Add choice</button>
+          </div>
+          <div id="images-list" class="chip-list"></div>
+          <div id="choices-list" class="chip-list"></div>
+          <div class="form-actions" style="margin-top:1rem;">
+            <button type="submit" class="btn btn-primary">Plan it</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="section-library" class="section">
+      <header class="section-header">
+        <h1>Plans</h1>
+        <p>Your saved plans. Open one to review requirements and export.</p>
+      </header>
+      <div class="card plans-list" id="plans-list">
+        <div class="empty">No plans yet. Create one in New Plan.</div>
+      </div>
+    </section>
+
+    <!-- Plan result panel (slides in after planning) -->
+    <section id="section-result" class="section hidden">
+      <header class="section-header">
+        <h1>Plan Results</h1>
+        <button class="btn btn-ghost" onclick="app.showSection('plan')">← Back</button>
+      </header>
+      <div class="result-wrapper">
+        <div class="result-summary" id="result-summary"></div>
+        <div class="requirements-list" id="requirements-list"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-export-json">Export plan.json</button>
+          <button class="btn btn-secondary" id="btn-export-runbook">Export runbook.md</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<template id="image-chip">
+  <div class="chip">
+    <span class="chip-name" data-path=""></span>
+    <button class="chip-remove" type="button">×</button>
+    <input type="hidden" name="images">
+  </div>
+</template>
+
+<template id="choice-chip">
+  <div class="chip">
+    <span class="chip-name"></span>
+    <button class="chip-remove" type="button">×</button>
+    <input type="hidden" name="choices">
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

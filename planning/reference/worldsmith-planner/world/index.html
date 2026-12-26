@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk City Plan — Preview (worldsmith-planner T16)</title>
+<style>
+  :root { --accent: #00d9ff; --accent-2: #cc00ff; --ink: #1a1a1a;
+           --muted: #5b6570; --line: #d8dee4; --bg: #f7f8fa; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+                 sans-serif;
+    line-height: 1.5; color: var(--ink); background: var(--bg);
+    margin: 0; padding: 0;
+  }
+  header {
+    background: #101418; color: #fff; padding: 1.5rem 1rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; letter-spacing: 0.2px; }
+  header h1 span.accent { color: var(--accent); }
+  .meta { color: #9fb0c0; font-size: 0.95rem; }
+  .meta b { color: #e8edf2; }
+  nav { margin-top: 0.75rem; }
+  nav a {
+    color: var(--accent); text-decoration: none; margin-right: 1rem;
+    font-size: 0.9rem;
+  }
+  nav a:hover { text-decoration: underline; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 {
+    font-size: 1.25rem; margin: 0 0 0.75rem; padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--line); display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  h2 .k { color: var(--accent-2); }
+  .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+  /* requirements grid */
+  .req-grid { display: grid; grid-template-columns: repeat(auto-fit,
+             minmax(300px, 1fr)); gap: 1rem; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 1rem 1.1rem; display: flex; flex-direction: column;
+  }
+  .card-head { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .req-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem; background: #eef2f5; color: var(--ink);
+    padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px solid var(--line);
+  }
+  .gen-badge {
+    font-size: 0.75rem; background: #e8f4fd; color: #0a6a9a;
+    padding: 0.12rem 0.45rem; border-radius: 10px; font-weight: 600;
+  }
+  .gen-badge.cyber { background: #fdeeff; color: #8a009a; }
+  .pri-badge { font-size: 0.75rem; color: var(--muted); margin-left: auto; }
+  h3.goal { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 600; }
+  details.prompt-block {
+    margin-top: 0.4rem; font-size: 0.82rem;
+  }
+  details.prompt-block summary {
+    cursor: pointer; color: var(--accent-2); font-weight: 600;
+    outline: none; list-style: none;
+  }
+  details.prompt-block summary::marker { display: none; }
+  details.prompt-block[open] summary { margin-bottom: 0.4rem; }
+  .prompt-inner { white-space: pre-wrap; word-break: break-word;
+                   background: #f3f5f7; border: 1px solid var(--line);
+                   border-radius: 6px; padding: 0.55rem 0.7rem;
+                   margin-bottom: 0.45rem; max-height: 260px;
+                   overflow: auto; font-family: ui-monospace, SFMono-Regular,
+                   Menlo, monospace; font-size: 0.76rem; line-height: 1.45;
+  }
+  .prompt-shared { color: #8a8f98; }
+  .prompt-own { color: var(--ink); }
+  .prompt-meta { color: var(--muted); font-size: 0.74rem; }
+  .prompt-meta b { color: var(--ink); }
+  /* asset mapping */
+  table.map { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  table.map th, table.map td {
+    border: 1px solid var(--line); padding: 0.45rem 0.6rem;
+    text-align: left; vertical-align: top;
+  }
+  table.map th { background: #eef2f5; color: var(--ink); font-size: 0.8rem; }
+  table.map tr:nth-child(even) td { background: #f7f8fa; }
+  .img-file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+               font-size: 0.78rem; }
+  .purpose { font-weight: 600; color: #0a6a9a; }
+  .status { color: #b36a00; }
+  ul.none { color: var(--muted); padding-left: 1.2rem; margin: 0.4rem 0 0; }
+  ul.none li { margin-bottom: 0.25rem; }
+  /* renders */
+  .render-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  figure.render-figure {
+    margin: 0; background: #fff; border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden; display: flex;
+    flex-direction: column;
+  }
+  figure.render-figure img { width: 100%; height: auto; display: block;
+                              aspect-ratio: auto; }
+  figcaption { padding: 0.6rem 0.7rem; font-size: 0.82rem;
+                background: #f7f8fa; }
+  .render-name { font-weight: 700; color: var(--ink);
+                  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                  font-size: 0.78rem; }
+  .render-size { color: var(--muted); font-size: 0.74rem; margin-top: 0.15rem; }
+  .render-size a { color: var(--accent-2); text-decoration: none; }
+  .render-size a:hover { text-decoration: underline; }
+  .render-desc { color: #33404a; margin-top: 0.3rem; font-size: 0.78rem; }
+  /* notes */
+  .notes { background: #fff; border: 1px solid var(--line); border-radius: 8px;
+            padding: 1rem 1.1rem; }
+  .notes h3 { margin-top: 0; font-size: 1rem; }
+  .notes ul { color: var(--muted); margin: 0.4rem 0 0; padding-left: 1.3rem; }
+  .notes li { margin-bottom: 0.35rem; }
+  .notes b { color: var(--ink); }
+  .sources { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--accent-2); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .container { padding: 0.6rem 0.6rem 2rem; }
+    header { padding: 1rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cyberpunk City Plan <span class="accent">— Preview</span></h1>
+  <div class="meta">
+    <b>Plan:</b> plan-cyberpunk-city-full &nbsp;·&nbsp;
+    <b>22 requirements</b> &nbsp;·&nbsp;
+    <b>22 distinct Worldsmith generators</b> &nbsp;·&nbsp;
+    <b>Generated 2026-12-21 00:35</b> &nbsp;·&nbsp;
+    Self-contained, opens offline (file://)
+  </div>
+  <nav>
+    <a href="#requirements">22 requirements & prompts</a>
+    <a href="#assets">Asset &rarr; generator mapping</a>
+    <a href="#renders">8 map renders</a>
+    <a href="#notes">Notes &amp; limits</a>
+  </nav>
+</header>
+
+<div class="container">
+  <p class="intro">
+    Worldsmith-interpretable generator requirements for a full cyberpunk city
+    plan: every fantasy generator refitted to a cyberpunk equivalent (AI
+    techno-pantheon, cyberware, hacking/drone-control, drone familiars,
+    skycars). Each requirement names its generator, a goal, and a distinct
+    input_prompt — all prompts open with one shared style line (shown muted)
+    followed by generator-specific text, so no two prompts are near-duplicates
+    (max pairwise similarity 0.310, verified at plan build).
+  </p>
+
+  <section id="requirements">
+    <h2><span class="k">§1</span> The 22 requirements — generators and distinct prompts</h2>
+    <div class="req-grid">
+      
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-0</span>
+            <span class="gen-badge">World</span>
+            <span class="pri-badge">priority 1</span>
+          </div>
+          <h3 class="goal">Design the cyberpunk city layout: districts, arena location, shops row, buildings with large oval rooftop skycar patios.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for World</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Deliver the city layout: districts, the arena location, several equipment shops along the town, and buildings topped with large oval rooftop patios where skycars park and rest.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Overview, Themes, Regions, Tone &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-1</span>
+            <span class="gen-badge">Deity</span>
+            <span class="pri-badge">priority 1</span>
+          </div>
+          <h3 class="goal">Define the AI techno-pantheon: corporate AI gods, data deities, algorithmic patron spirits.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Deity</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit the pantheon as an AI techno-pantheon: corporate AI gods, data deities, and algorithmic patron spirits — no supernatural gods. Give each a domain (commerce, data, surveillance, biotech), tenets, symbols, clergy.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Domain, Alignment, Tenets, Symbols, Clergy &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-2</span>
+            <span class="gen-badge">Species</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create augmented/synthetic species: chrome-jacked humans, tailored street folk, synthetic constructs.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Species</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit species as augmented/synthetic peoples of the city: chrome-jacked humans, genetically tailored street folk, synthetic constructs — with traits, culture, languages.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Appearance, Traits, Culture, Languages &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-3</span>
+            <span class="gen-badge">Class</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Class</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit classes as cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer — with abilities, progression, equipment.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Role, Abilities, Progression, Equipment &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-4</span>
+            <span class="gen-badge">NPC</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create named city inhabitants: fixers, shopkeepers, corp executives, street thugs, AI-pantheon clergy, arena champions.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for NPC</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create the city's named inhabitants: fixers, shopkeepers, corporate executives, street thugs, AI-pantheon clergy, and arena champions. Reference the AI techno-pantheon and the city layout.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-0 &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Role, Appearance, Personality, Stats, Quotes &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-5</span>
+            <span class="gen-badge">Monster</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Monster</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit monsters as cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs — with abilities, tactics, loot (tech/data).</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Type, Description, Abilities, Tactics, Loot &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-6</span>
+            <span class="gen-badge">Encounter</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Stage cyberpunk set-pieces: street ambushes, arena bouts, corp security sweeps, drone pack hunts.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Encounter</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Stage cyberpunk encounter set-pieces in the city: street ambushes, arena bouts, corporate security sweeps, drone pack hunts. Use the city's NPCs and cyber threats.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-4, req-5 &nbsp;|&nbsp;
+              <b>Output sections:</b> Setup, Enemies, Environment, Tactics, Reward &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-7</span>
+            <span class="gen-badge">Quest</span>
+            <span class="pri-badge">priority 3</span>
+          </div>
+          <h3 class="goal">Create city quests: fixer jobs, corp heists, arena challenges, AI-pantheon cult plots.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Quest</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create city quests: fixer jobs, corporate heists, arena challenges, AI-pantheon cult plots. Tie them to the named NPCs and encounter set-pieces.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-4, req-6 &nbsp;|&nbsp;
+              <b>Output sections:</b> Hook, Objectives, Stages, Rewards, Complications &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-8</span>
+            <span class="gen-badge">Story</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Craft the campaign arc: rise of the AI techno-pantheon, corp power struggle, the arena's fate.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Story</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Craft the city's campaign arc / narrative thread: the rise of the AI techno-pantheon, a corporate power struggle, the arena's fate. Build on the city layout and quests.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-0, req-7 &nbsp;|&nbsp;
+              <b>Output sections:</b> Premise, Beats, Climax, Themes, Epilogue &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-9</span>
+            <span class="gen-badge">Trap</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create security hazards: laser grids, electrified floors, turrets, alarm triggers.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Trap</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit traps as security hazards: laser-grid corridors, pressure-plate electrified floors, turret ambush points, alarm triggers — with trigger, effect, DC, disable.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Trigger, Effect, DC, Disable, Damage &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-10</span>
+            <span class="gen-badge">Magic Item</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Magic Item</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit magic items as cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods — with powers, lore, attunement.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Type, Appearance, Powers, Lore, Attunement &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-11</span>
+            <span class="gen-badge">Spell</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create hacking/drone-control spell-replacements: drone-control commands, hardwiring, signal jamming, data theft.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Spell</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit spells as cyberware/hacking replacements: drone-control commands, hardwiring, signal-jamming, data-theft effects — with level, effect, components.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Level, School, Casting Time, Effect, Components &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-12</span>
+            <span class="gen-badge">Shop</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Shop</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create several equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts, skycar service. Include inventory and prices.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-0, req-10 &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Proprietor, Inventory, Prices, Rumors &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-13</span>
+            <span class="gen-badge">Puzzle</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create security puzzles: hacking locks, AI-pantheon riddles, door alignment, access-code challenges.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Puzzle</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create security puzzles for the city: hacking locks, AI-pantheon riddles, door-alignment puzzles, access-code challenges — with setup, clues, solution, failure.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-9 &nbsp;|&nbsp;
+              <b>Output sections:</b> Setup, Clues, Solution, Failure &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-14</span>
+            <span class="gen-badge">Feat</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Feat</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit feats as chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks — with prerequisite, benefit, description.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Prerequisite, Benefit, Description &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-15</span>
+            <span class="gen-badge">Treasure</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create tech/data heist caches: corp data cores, black-market goods, prototype cyberware.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Treasure</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit treasure as tech/data heist caches: corporate data cores, black-market goods, prototype cyberware — with contents, value, notable items, guardian.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Contents, Value, Notable Items, Guardian &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-16</span>
+            <span class="gen-badge">Calendar</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create the city calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Calendar</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create the city's calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons — with months, holidays, moon phases.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Months, Holidays, Moon Phases, Year Length &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-17</span>
+            <span class="gen-badge">Roll Table</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create cyberpunk random tables: street, undercity, arena, rooftops encounters.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Roll Table</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create cyberpunk random-encounter tables for the city: street, undercity, arena, rooftops — with table, entries, range.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-6 &nbsp;|&nbsp;
+              <b>Output sections:</b> Table, Entries, Range &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-18</span>
+            <span class="gen-badge">Player</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create player-character aids: netrunner/street scout/fixer PCs with species, class, backstory, hook.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Player</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create cyberpunk player-character aids: netrunner, street scout, and fixer PCs with species, class, backstory, hook.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-2, req-3 &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Species, Class, Backstory, Hook &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-19</span>
+            <span class="gen-badge">Group</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create factions: corps, gangs, AI techno-pantheon clergy, arena guilds.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Group</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Create the city's factions: corporations, gangs, AI techno-pantheon clergy, arena guilds — with purpose, members, allies, enemies.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> req-1, req-4 &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Purpose, Members, Allies, Enemies &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-20</span>
+            <span class="gen-badge">Mount</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create skycars and drones: vehicles that park and rest on rooftop oval patios.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Mount</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit mounts as skycars and drones: vehicles with appearance, abilities, care. They park and rest on the large oval rooftop patios at building tops.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Type, Appearance, Abilities, Care &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+        <article class="card req-card">
+          <div class="card-head">
+            <span class="req-id">req-21</span>
+            <span class="gen-badge">Familiar</span>
+            <span class="pri-badge">priority 2</span>
+          </div>
+          <h3 class="goal">Create drone companions and synthetic familiars: service drones, scout swarms, security helpers.</h3>
+          <details class="prompt-block">
+            <summary>Show input prompt for Familiar</summary>
+            <div class="prompt-inner">
+              <span class="prompt-shared">Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts).</span>
+              <span class="prompt-own">Refit familiars as drone companions and synthetic familiars: service drones, scout swarms, security helpers — with appearance, bond, abilities.</span>
+            </div>
+            <p class="prompt-meta">
+              <b>Depends on:</b> (none) &nbsp;|&nbsp;
+              <b>Output sections:</b> Name, Type, Appearance, Bond, Abilities &nbsp;|&nbsp;
+              <b>Input images:</b> (none — text-only)
+            </p>
+          </details>
+        </article>
+        
+    </div>
+  </section>
+
+  <section id="assets">
+    <h2><span class="k">§2</span> Asset &rarr; generator mapping (supplied art library)</h2>
+    <p class="intro">
+      The 10 supplied images (dashboard_20261218_042324 batch + two
+      unclassified _08_image-7 files) are the art library for the cyberpunk
+      plan. Each image-capable generator below is wired to one supplied image
+      with a specific purpose ("why"). <b>Status:</b> the supplied images live
+      outside this worktree and were not on disk for this (TEXT-ONLY) run, so
+      <code>input_images</code> is empty in plan_cyberpunk_city.json everywhere
+      — nothing was fabricated. Copy the files into assets/user/ (clean names,
+      originals unmodified) and replace <code>input_images=[]</code> with the
+      wired ImageRefs; assert every path exists before generating.
+    </p>
+    <table class="map">
+      <thead>
+        <tr>
+          <th style="width:26%">Supplied image (assets/user/)</th>
+          <th style="width:12%">Generator</th>
+          <th style="width:20%">Purpose</th>
+          <th>Why this image</th>
+          <th style="width:20%">Wiring status</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_Basic-Building-Assets-Preview.png</td>
+            <td class="gen">World</td>
+            <td class="purpose">city_layout_reference</td>
+            <td class="why">Building massing, the equipment-shop row and rooftop skycar patios that the World generator's city layout places.</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_Sacred_Bridge.png</td>
+            <td class="gen">Mount</td>
+            <td class="purpose">skycar_route_reference</td>
+            <td class="why">Elevated bridge as the skycar corridor linking districts and rooftop patios (Mount refit = skycars and drones).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_Hallowed_Hall.png</td>
+            <td class="gen">Deity</td>
+            <td class="purpose">pantheon_sanctum_reference</td>
+            <td class="why">Hall interior as the AI techno-pantheon's temple and clergy seat (Deity refit = corporate AI gods, data deities).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_08_image-7.png</td>
+            <td class="gen">NPC</td>
+            <td class="purpose">character_reference</td>
+            <td class="why">Unclassified supplied image used as a reference for the named inhabitants: fixers, shopkeepers, corp execs, clergy, arena champions.</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_Judgment_Tower.png</td>
+            <td class="gen">Encounter</td>
+            <td class="purpose">setpiece_reference</td>
+            <td class="why">Tower lobby/rooftop as a battlemap for arena bouts and corporate security sweeps (Encounter set-pieces).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_Top-Down-Dungeon_tileset.png</td>
+            <td class="gen">Puzzle</td>
+            <td class="purpose">security_layout_reference</td>
+            <td class="why">Top-down tiles for hacking-lock and door-alignment security puzzles (Puzzle refit).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_parts_tiles.png</td>
+            <td class="gen">Magic Item</td>
+            <td class="purpose">cyberware_component_reference</td>
+            <td class="why">Tech-parts tiles as a reference for neural mods, hacking decks and exo-frames (Magic Item refit = cyberware/tech).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_stone_tiles.png</td>
+            <td class="gen">Treasure</td>
+            <td class="purpose">heist_cache_reference</td>
+            <td class="why">Stone vault flooring for corporate data-core and black-market heist caches (Treasure refit = tech/data caches).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_042324_04_images_wood_tiles.png</td>
+            <td class="gen">Group</td>
+            <td class="purpose">faction_hq_reference</td>
+            <td class="why">Wood-paneled interiors for gang clubs and corporate lounges (Group refit = corps, gangs, clergy, arena guilds).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+          <tr>
+            <td class="img-file">assets/user/dashboard_20261218_08_image-7_2.png</td>
+            <td class="gen">Monster</td>
+            <td class="purpose">threat_reference</td>
+            <td class="why">Second unclassified image as an appearance reference for drones, security turrets and synthetic beasts (Monster refit = cyber threats).</td>
+            <td class="status">Planned — file not on disk this run</td>
+          </tr>
+        
+      </tbody>
+    </table>
+    <h3 style="margin-top:1.4rem;">Generators receiving no image (text-only)</h3>
+    <ul class="none">
+      <li>Calendar — catalog.accepts_images = False (text-only generator)</li><li>Class — catalog.accepts_images = False (text-only generator)</li><li>Feat — catalog.accepts_images = False (text-only generator)</li><li>Quest — catalog.accepts_images = False (text-only generator)</li><li>Roll Table — catalog.accepts_images = False (text-only generator)</li><li>Shop — catalog.accepts_images = False (text-only generator)</li><li>Spell — catalog.accepts_images = False (text-only generator)</li><li>Story — catalog.accepts_images = False (text-only generator)</li><li>Trap — catalog.accepts_images = False (text-only generator)</li>
+      <li>Familiar — accepts images, but no supplied image allocated (10 images wired to 10 other image-capable generators)</li><li>Player — accepts images, but no supplied image allocated (10 images wired to 10 other image-capable generators)</li><li>Species — accepts images, but no supplied image allocated (10 images wired to 10 other image-capable generators)</li>
+    </ul>
+    <p class="intro" style="margin-top:0.6rem;">
+      Image-capable generators per the Worldsmith catalog (accepts_images):
+      World, Deity, Species, NPC, Monster, Encounter, Magic Item, Puzzle,
+      Treasure, Player, Group, Mount, Familiar. Non-image generators
+      (Class, Spell, Trap, Shop, Feat, Calendar, Roll Table) cannot attach
+      images and are correctly left text-only — see the per-requirement cards
+      above ("Input images: none — text-only").
+    </p>
+  </section>
+
+  <section id="renders">
+    <h2><span class="k">§3</span> The 8 renders (renders/)</h2>
+    <p class="intro">
+      Actual PNG rasterizations of the two cyberpunk map SVGs, with captions.
+      Renders are <b>keyed by SVG file name</b> — not by titles inside the SVGs
+      — because the two files' contents are swapped on disk
+      (map_cyberpunk_town.svg depicts the city-scale map; map_cyberpunk_city.svg
+      the town map). Click "source SVG" to open the actual SVG file.
+    </p>
+    <div class="render-grid">
+      
+        <figure class="render-figure">
+          <img src="../renders/town_full.png" alt="town_full.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">town_full.png</div>
+            <div class="render-size">1600 × 1240 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_town.svg">map_cyberpunk_town.svg</a></div>
+            <div class="render-desc">Full town map — rasterization of map_cyberpunk_town.svg: hills with data spires, walled citadel, east harbor, circular Neon Colosseum plaza, maglev skybridge, equipment-shop row, rooftop skycarbares.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/town_plaza.png" alt="town_plaza.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">town_plaza.png</div>
+            <div class="render-size">350 × 360 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_town.svg">map_cyberpunk_town.svg</a></div>
+            <div class="render-desc">Citadel / circular plaza crop — the Neon Colosseum arena at south-center of the town map.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/town_rooftops.png" alt="town_rooftops.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">town_rooftops.png</div>
+            <div class="render-size">620 × 220 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_town.svg">map_cyberpunk_town.svg</a></div>
+            <div class="render-desc">Skycar pad cluster crop — rooftop skycarbares (ovals) atop tall buildings.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/town_bridge.png" alt="town_bridge.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">town_bridge.png</div>
+            <div class="render-size">1330 × 80 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_town.svg">map_cyberpunk_town.svg</a></div>
+            <div class="render-desc">Maglev skybridge crop — crosses the city with supply crates and a drone alcove.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/city_full.png" alt="city_full.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">city_full.png</div>
+            <div class="render-size">1142 × 1492 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_city.svg">map_cyberpunk_city.svg</a></div>
+            <div class="render-desc">Full city render of map_cyberpunk_city.svg: Neon Hollow 4x4 grid with the Neon Colosseum arena, maglev skybridge, secure server room, hab-pods, equipment shops and rooftop skycarbares.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/city_arena.png" alt="city_arena.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">city_arena.png</div>
+            <div class="render-size">394 × 400 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_city.svg">map_cyberpunk_city.svg</a></div>
+            <div class="render-desc">Neon Colosseum arena crop — tiered neon seating, holographic stage, energy rings, dais.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/city_rooftops.png" alt="city_rooftops.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">city_rooftops.png</div>
+            <div class="render-size">520 × 62 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_city.svg">map_cyberpunk_city.svg</a></div>
+            <div class="render-desc">Skycar barns/pads crop — rooftop skycarbares on the city grid tiles.</div>
+          </figcaption>
+        </figure>
+        
+        <figure class="render-figure">
+          <img src="../renders/city_bridge.png" alt="city_bridge.png"
+               loading="lazy">
+          <figcaption>
+            <div class="render-name">city_bridge.png</div>
+            <div class="render-size">402 × 74 &nbsp;·&nbsp; source SVG:
+              <a href="../map_cyberpunk_city.svg">map_cyberpunk_city.svg</a></div>
+            <div class="render-desc">Maglev skybridge crop — crosses the city map with supply crates and a drone alcove.</div>
+          </figcaption>
+        </figure>
+        
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2><span class="k">§4</span> Notes &amp; limits</h2>
+    <div class="notes">
+      <h3>How this page was built</h3>
+      <ul>
+        <li><b>Data source:</b> plan_cyberpunk_city.json — the actual
+          regenerated plan (22 requirements), embedded verbatim as JSON. No
+          mockups anywhere on this page.</li>
+        <li><b>Renders:</b> the actual 8 PNGs in renders/, referenced by
+          relative path; dimensions read from each PNG file.</li>
+        <li><b>Distinctness:</b> every input_prompt starts with the shared
+          cyberpunk style line (muted above) followed by generator-specific
+          text — the only text kept common across all 22 prompts; max pairwise
+          prompt similarity 0.310, well below the 0.85 high-duplicate
+          threshold.</li>
+        <li><b>Images:</b> supplied images are absent from this worktree
+          (T14 TEXT-ONLY run); the mapping in §2 is the intended wiring from
+          the T14 TODO, not fabricated plan data.</li>
+      </ul>
+      <h3>Verification</h3>
+      <ul>
+        <li>This is a single local HTML file with embedded CSS/JS and data —
+          it opens offline in any browser; no network, CDN or external
+          assets required.</li>
+        <li>No browser is available in this environment to visually verify
+          rendering; structure and data fidelity are checked by script
+          (all 22 requirements, all 8 renders, embedded JSON equals the plan
+          file).</li>
+        <li>PNG dimensions are measured from the file headers and may differ
+          from the values noted during rasterization.</li>
+      </ul>
+      <div class="sources">
+        Source files: <a href="../plan_cyberpunk_city.json">plan_cyberpunk_city.json</a>
+        &nbsp;·&nbsp;
+        <a href="../runbook_cyberpunk_city.md">runbook_cyberpunk_city.md</a>
+        &nbsp;·&nbsp;
+        <a href="../map_cyberpunk_town.svg">map_cyberpunk_town.svg</a>
+        &nbsp;·&nbsp;
+        <a href="../map_cyberpunk_city.svg">map_cyberpunk_city.svg</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="plan-data" type="application/json">{
+  "id": "plan-cyberpunk-city-full",
+  "goal": "Full 22-generator cyberpunk city plan: every Worldsmith generator refit from fantasy to cyberpunk equivalents, each with its own distinct goal and input_prompt.",
+  "requirements": [
+    {
+      "id": "req-0",
+      "goal": "Design the cyberpunk city layout: districts, arena location, shops row, buildings with large oval rooftop skycar patios.",
+      "generator": "World",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Deliver the city layout: districts, the arena location, several equipment shops along the town, and buildings topped with large oval rooftop patios where skycars park and rest.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Overview",
+        "Themes",
+        "Regions",
+        "Tone"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-1",
+      "goal": "Define the AI techno-pantheon: corporate AI gods, data deities, algorithmic patron spirits.",
+      "generator": "Deity",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit the pantheon as an AI techno-pantheon: corporate AI gods, data deities, and algorithmic patron spirits \u2014 no supernatural gods. Give each a domain (commerce, data, surveillance, biotech), tenets, symbols, clergy.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Domain",
+        "Alignment",
+        "Tenets",
+        "Symbols",
+        "Clergy"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-2",
+      "goal": "Create augmented/synthetic species: chrome-jacked humans, tailored street folk, synthetic constructs.",
+      "generator": "Species",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit species as augmented/synthetic peoples of the city: chrome-jacked humans, genetically tailored street folk, synthetic constructs \u2014 with traits, culture, languages.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Appearance",
+        "Traits",
+        "Culture",
+        "Languages"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-3",
+      "goal": "Create cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer.",
+      "generator": "Class",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit classes as cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer \u2014 with abilities, progression, equipment.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Abilities",
+        "Progression",
+        "Equipment"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-4",
+      "goal": "Create named city inhabitants: fixers, shopkeepers, corp executives, street thugs, AI-pantheon clergy, arena champions.",
+      "generator": "NPC",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's named inhabitants: fixers, shopkeepers, corporate executives, street thugs, AI-pantheon clergy, and arena champions. Reference the AI techno-pantheon and the city layout.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Appearance",
+        "Personality",
+        "Stats",
+        "Quotes"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-5",
+      "goal": "Create cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs.",
+      "generator": "Monster",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit monsters as cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs \u2014 with abilities, tactics, loot (tech/data).",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Description",
+        "Abilities",
+        "Tactics",
+        "Loot"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-6",
+      "goal": "Stage cyberpunk set-pieces: street ambushes, arena bouts, corp security sweeps, drone pack hunts.",
+      "generator": "Encounter",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Stage cyberpunk encounter set-pieces in the city: street ambushes, arena bouts, corporate security sweeps, drone pack hunts. Use the city's NPCs and cyber threats.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Enemies",
+        "Environment",
+        "Tactics",
+        "Reward"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-5"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-7",
+      "goal": "Create city quests: fixer jobs, corp heists, arena challenges, AI-pantheon cult plots.",
+      "generator": "Quest",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create city quests: fixer jobs, corporate heists, arena challenges, AI-pantheon cult plots. Tie them to the named NPCs and encounter set-pieces.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Hook",
+        "Objectives",
+        "Stages",
+        "Rewards",
+        "Complications"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-6"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-8",
+      "goal": "Craft the campaign arc: rise of the AI techno-pantheon, corp power struggle, the arena's fate.",
+      "generator": "Story",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Craft the city's campaign arc / narrative thread: the rise of the AI techno-pantheon, a corporate power struggle, the arena's fate. Build on the city layout and quests.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Premise",
+        "Beats",
+        "Climax",
+        "Themes",
+        "Epilogue"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-7"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-9",
+      "goal": "Create security hazards: laser grids, electrified floors, turrets, alarm triggers.",
+      "generator": "Trap",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit traps as security hazards: laser-grid corridors, pressure-plate electrified floors, turret ambush points, alarm triggers \u2014 with trigger, effect, DC, disable.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Trigger",
+        "Effect",
+        "DC",
+        "Disable",
+        "Damage"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-10",
+      "goal": "Create cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods.",
+      "generator": "Magic Item",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit magic items as cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods \u2014 with powers, lore, attunement.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Powers",
+        "Lore",
+        "Attunement"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-11",
+      "goal": "Create hacking/drone-control spell-replacements: drone-control commands, hardwiring, signal jamming, data theft.",
+      "generator": "Spell",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit spells as cyberware/hacking replacements: drone-control commands, hardwiring, signal-jamming, data-theft effects \u2014 with level, effect, components.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Level",
+        "School",
+        "Casting Time",
+        "Effect",
+        "Components"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-12",
+      "goal": "Create equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts.",
+      "generator": "Shop",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create several equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts, skycar service. Include inventory and prices.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Proprietor",
+        "Inventory",
+        "Prices",
+        "Rumors"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-10"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-13",
+      "goal": "Create security puzzles: hacking locks, AI-pantheon riddles, door alignment, access-code challenges.",
+      "generator": "Puzzle",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create security puzzles for the city: hacking locks, AI-pantheon riddles, door-alignment puzzles, access-code challenges \u2014 with setup, clues, solution, failure.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Clues",
+        "Solution",
+        "Failure"
+      ],
+      "depends_on": [
+        "req-9"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-14",
+      "goal": "Create chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks.",
+      "generator": "Feat",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit feats as chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks \u2014 with prerequisite, benefit, description.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Prerequisite",
+        "Benefit",
+        "Description"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-15",
+      "goal": "Create tech/data heist caches: corp data cores, black-market goods, prototype cyberware.",
+      "generator": "Treasure",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit treasure as tech/data heist caches: corporate data cores, black-market goods, prototype cyberware \u2014 with contents, value, notable items, guardian.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Contents",
+        "Value",
+        "Notable Items",
+        "Guardian"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-16",
+      "goal": "Create the city calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons.",
+      "generator": "Calendar",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons \u2014 with months, holidays, moon phases.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Months",
+        "Holidays",
+        "Moon Phases",
+        "Year Length"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-17",
+      "goal": "Create cyberpunk random tables: street, undercity, arena, rooftops encounters.",
+      "generator": "Roll Table",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk random-encounter tables for the city: street, undercity, arena, rooftops \u2014 with table, entries, range.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Table",
+        "Entries",
+        "Range"
+      ],
+      "depends_on": [
+        "req-6"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-18",
+      "goal": "Create player-character aids: netrunner/street scout/fixer PCs with species, class, backstory, hook.",
+      "generator": "Player",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk player-character aids: netrunner, street scout, and fixer PCs with species, class, backstory, hook.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Species",
+        "Class",
+        "Backstory",
+        "Hook"
+      ],
+      "depends_on": [
+        "req-2",
+        "req-3"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-19",
+      "goal": "Create factions: corps, gangs, AI techno-pantheon clergy, arena guilds.",
+      "generator": "Group",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's factions: corporations, gangs, AI techno-pantheon clergy, arena guilds \u2014 with purpose, members, allies, enemies.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Purpose",
+        "Members",
+        "Allies",
+        "Enemies"
+      ],
+      "depends_on": [
+        "req-1",
+        "req-4"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-20",
+      "goal": "Create skycars and drones: vehicles that park and rest on rooftop oval patios.",
+      "generator": "Mount",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit mounts as skycars and drones: vehicles with appearance, abilities, care. They park and rest on the large oval rooftop patios at building tops.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Abilities",
+        "Care"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    },
+    {
+      "id": "req-21",
+      "goal": "Create drone companions and synthetic familiars: service drones, scout swarms, security helpers.",
+      "generator": "Familiar",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit familiars as drone companions and synthetic familiars: service drones, scout swarms, security helpers \u2014 with appearance, bond, abilities.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Bond",
+        "Abilities"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": ""
+    }
+  ],
+  "order": [
+    "req-0",
+    "req-1",
+    "req-2",
+    "req-3",
+    "req-4",
+    "req-5",
+    "req-6",
+    "req-7",
+    "req-8",
+    "req-9",
+    "req-10",
+    "req-11",
+    "req-12",
+    "req-13",
+    "req-14",
+    "req-15",
+    "req-16",
+    "req-17",
+    "req-18",
+    "req-19",
+    "req-20",
+    "req-21"
+  ],
+  "created_at": 1797842140.5123332,
+  "notes": "Full 22-generator cyberpunk city plan. All magic generators refitted to cyberpunk equivalents (AI techno-pantheon, cyberware, hacking spells, drone familiars, skycars). Rooftop oval skycar patios at building tops; several equipment shops; an arena in the layout. Image wiring left as a TODO (assets/user/) \u2014 supplied images not on disk this run."
+}</script>
+</body>
+</html>

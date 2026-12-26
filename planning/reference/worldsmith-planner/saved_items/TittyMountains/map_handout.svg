@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" font-family="monospace">
+<rect x="0" y="0" width="1600" height="1130" fill="#0e0810"/>
+<text x="60" y="52" font-size="24" fill="#ffd25a" text-anchor="start" font-weight="bold">TIDDY MOUNTAIN — FLOOR PLAN (PLAYER HANDOUT)</text>
+<text x="60" y="72" font-size="12" fill="#a89ab8" text-anchor="start" font-weight="normal">main floor · 2 very large rooms · 15 small rooms · 4 halls · 4 restrooms</text>
+<rect x="60" y="80" width="1480" height="965" fill="#0b060c" stroke="#5a4a5a" stroke-width="4" rx="6"/>
+<rect x="380" y="100" width="670" height="500" fill="#241019" stroke="#ff5a8a" stroke-width="3" rx="5"/>
+<text x="715.0" y="122" font-size="15" fill="#ff5a8a" text-anchor="middle" font-weight="bold">GRAND STAGE HALL — VERY LARGE ROOM A</text>
+<text x="715.0" y="138" font-size="10.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">main stage + runway · main bar · tables · booths · DJ booth</text>
+<rect x="560" y="150" width="310" height="90" fill="#301428" stroke="#ff5a8a" stroke-width="2.4" rx="6"/>
+<text x="715" y="174" font-size="13" fill="#ffd0dd" text-anchor="middle" font-weight="bold">MAIN STAGE</text>
+<circle cx="640" cy="204" r="5" fill="#ffd25a" stroke="#ff5a8a" stroke-width="1.5"/>
+<line x1="640" y1="192" x2="640" y2="216" stroke="#ffd25a" stroke-width="1.5"/>
+<circle cx="715" cy="204" r="5" fill="#ffd25a" stroke="#ff5a8a" stroke-width="1.5"/>
+<line x1="715" y1="192" x2="715" y2="216" stroke="#ffd25a" stroke-width="1.5"/>
+<circle cx="790" cy="204" r="5" fill="#ffd25a" stroke="#ff5a8a" stroke-width="1.5"/>
+<line x1="790" y1="192" x2="790" y2="216" stroke="#ffd25a" stroke-width="1.5"/>
+
+
+<rect x="678" y="240" width="74" height="164" fill="#301428" stroke="#ff5a8a" stroke-width="2.2" rx="4"/>
+<text x="715" y="310" font-size="11" fill="#ffd0dd" text-anchor="middle" font-weight="bold">RUNWAY</text>
+
+<circle cx="715" cy="268" r="5" fill="#ffd25a" stroke="#ff5a8a" stroke-width="1.5"/>
+<circle cx="715" cy="388" r="5" fill="#ffd25a" stroke="#ff5a8a" stroke-width="1.5"/>
+<circle cx="668" cy="270" r="3.4" fill="#ffcf6a"/>
+<circle cx="762" cy="270" r="3.4" fill="#ffcf6a"/>
+<circle cx="668" cy="300" r="3.4" fill="#ffcf6a"/>
+<circle cx="762" cy="300" r="3.4" fill="#ffcf6a"/>
+<circle cx="668" cy="330" r="3.4" fill="#ffcf6a"/>
+<circle cx="762" cy="330" r="3.4" fill="#ffcf6a"/>
+<circle cx="668" cy="360" r="3.4" fill="#ffcf6a"/>
+<circle cx="762" cy="360" r="3.4" fill="#ffcf6a"/>
+<rect x="890" y="120" width="128" height="58" fill="#2a1830" stroke="#c8a0ff" stroke-width="2" rx="5"/>
+<text x="954" y="143" font-size="11" fill="#c8a0ff" text-anchor="middle" font-weight="bold">DJ BOOTH</text>
+<text x="954" y="160" font-size="9.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">lights · sound</text>
+<rect x="393" y="240" width="7" height="280" fill="#3a1a2a" stroke="#ffd25a" stroke-width="1" rx="2"/><rect x="402" y="240" width="34" height="280" fill="#2a2030" stroke="#ffd25a" stroke-width="2" rx="4"/><line x1="419.0" y1="248" x2="419.0" y2="512" stroke="#6a4a5a" stroke-width="1" stroke-dasharray="4 4"/><circle cx="452" cy="252.0" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="283.25" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="314.5" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="345.75" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="377.0" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="408.25" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="439.5" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="470.75" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/><circle cx="452" cy="502.0" r="5.6" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<text x="419" y="534" font-size="11" fill="#ffd25a" text-anchor="middle" font-weight="bold">MAIN BAR</text>
+
+<rect x="984.0" y="233.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="990.0" y="247.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="994.0" cy="262.0" r="4.2" fill="#ffcf6a"/><circle cx="1030.0" cy="262.0" r="4.2" fill="#ffcf6a"/>
+<rect x="984.0" y="313.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="990.0" y="327.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="994.0" cy="342.0" r="4.2" fill="#ffcf6a"/><circle cx="1030.0" cy="342.0" r="4.2" fill="#ffcf6a"/>
+<rect x="984.0" y="393.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="990.0" y="407.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="994.0" cy="422.0" r="4.2" fill="#ffcf6a"/><circle cx="1030.0" cy="422.0" r="4.2" fill="#ffcf6a"/>
+<rect x="984.0" y="473.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="990.0" y="487.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="994.0" cy="502.0" r="4.2" fill="#ffcf6a"/><circle cx="1030.0" cy="502.0" r="4.2" fill="#ffcf6a"/>
+<circle cx="500" cy="250" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="517.7" cy="232.3" r="4.6" fill="#ffcf6a"/><circle cx="517.7" cy="267.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="267.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="232.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="500" cy="340" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="517.7" cy="322.3" r="4.6" fill="#ffcf6a"/><circle cx="517.7" cy="357.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="357.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="322.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="500" cy="430" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="517.7" cy="412.3" r="4.6" fill="#ffcf6a"/><circle cx="517.7" cy="447.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="447.7" r="4.6" fill="#ffcf6a"/><circle cx="482.3" cy="412.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="570" cy="530" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="587.7" cy="512.3" r="4.6" fill="#ffcf6a"/><circle cx="587.7" cy="547.7" r="4.6" fill="#ffcf6a"/><circle cx="552.3" cy="547.7" r="4.6" fill="#ffcf6a"/><circle cx="552.3" cy="512.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="660" cy="480" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="677.7" cy="462.3" r="4.6" fill="#ffcf6a"/><circle cx="677.7" cy="497.7" r="4.6" fill="#ffcf6a"/><circle cx="642.3" cy="497.7" r="4.6" fill="#ffcf6a"/><circle cx="642.3" cy="462.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="770" cy="500" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="787.7" cy="482.3" r="4.6" fill="#ffcf6a"/><circle cx="787.7" cy="517.7" r="4.6" fill="#ffcf6a"/><circle cx="752.3" cy="517.7" r="4.6" fill="#ffcf6a"/><circle cx="752.3" cy="482.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="860" cy="560" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="877.7" cy="542.3" r="4.6" fill="#ffcf6a"/><circle cx="877.7" cy="577.7" r="4.6" fill="#ffcf6a"/><circle cx="842.3" cy="577.7" r="4.6" fill="#ffcf6a"/><circle cx="842.3" cy="542.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="820" cy="320" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="837.7" cy="302.3" r="4.6" fill="#ffcf6a"/><circle cx="837.7" cy="337.7" r="4.6" fill="#ffcf6a"/><circle cx="802.3" cy="337.7" r="4.6" fill="#ffcf6a"/><circle cx="802.3" cy="302.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="880" cy="400" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="897.7" cy="382.3" r="4.6" fill="#ffcf6a"/><circle cx="897.7" cy="417.7" r="4.6" fill="#ffcf6a"/><circle cx="862.3" cy="417.7" r="4.6" fill="#ffcf6a"/><circle cx="862.3" cy="382.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="940" cy="330" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="957.7" cy="312.3" r="4.6" fill="#ffcf6a"/><circle cx="957.7" cy="347.7" r="4.6" fill="#ffcf6a"/><circle cx="922.3" cy="347.7" r="4.6" fill="#ffcf6a"/><circle cx="922.3" cy="312.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="930" cy="230" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="947.7" cy="212.3" r="4.6" fill="#ffcf6a"/><circle cx="947.7" cy="247.7" r="4.6" fill="#ffcf6a"/><circle cx="912.3" cy="247.7" r="4.6" fill="#ffcf6a"/><circle cx="912.3" cy="212.3" r="4.6" fill="#ffcf6a"/>
+
+<rect x="701" y="597" width="28" height="6" fill="#ffd25a" rx="2"/>
+<text x="715" y="592" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">to Central Hall</text>
+<rect x="1070" y="100" width="430" height="500" fill="#1c1228" stroke="#c8a0ff" stroke-width="3" rx="5"/>
+<text x="1285.0" y="122" font-size="14" fill="#c8a0ff" text-anchor="middle" font-weight="bold">VELVET LOUNGE — VERY LARGE ROOM B</text>
+<text x="1285.0" y="138" font-size="10.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">second stage · oval Velvet Bar · tables · wall booths</text>
+<circle cx="1285" cy="212" r="54" fill="#301428" stroke="#c8a0ff" stroke-width="2.4"/>
+<circle cx="1285" cy="212" r="41" fill="none" stroke="#6a4a8a" stroke-width="1.2"/>
+<text x="1285" y="168" font-size="11" fill="#e0d0ff" text-anchor="middle" font-weight="bold">STAGE 2</text>
+
+<circle cx="1285" cy="212" r="5" fill="#ffd25a" stroke="#c8a0ff" stroke-width="1.5"/>
+<rect x="1269" y="266" width="32" height="44" fill="#301428" stroke="#c8a0ff" stroke-width="2" rx="4"/>
+<circle cx="1285" cy="288" r="4.5" fill="#ffd25a" stroke="#c8a0ff" stroke-width="1.5"/>
+<rect x="1125" y="392" width="320" height="54" fill="#2a2030" stroke="#ffd25a" stroke-width="2.4" rx="26"/>
+<rect x="1140" y="402" width="290" height="34" fill="none" stroke="#6a4a5a" stroke-width="1.2" rx="16" stroke-dasharray="5 5"/>
+<text x="1285" y="425" font-size="11.5" fill="#ffd25a" text-anchor="middle" font-weight="bold">VELVET BAR (OVAL)</text>
+
+<circle cx="1170" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1170" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1216" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1216" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1262" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1262" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1308" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1308" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1354" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1354" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1400" cy="379" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1400" cy="459" r="5.4" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="1125" cy="300" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="1142.7" cy="282.3" r="4.6" fill="#ffcf6a"/><circle cx="1142.7" cy="317.7" r="4.6" fill="#ffcf6a"/><circle cx="1107.3" cy="317.7" r="4.6" fill="#ffcf6a"/><circle cx="1107.3" cy="282.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="1180" cy="505" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="1197.7" cy="487.3" r="4.6" fill="#ffcf6a"/><circle cx="1197.7" cy="522.7" r="4.6" fill="#ffcf6a"/><circle cx="1162.3" cy="522.7" r="4.6" fill="#ffcf6a"/><circle cx="1162.3" cy="487.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="1285" cy="340" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="1302.7" cy="322.3" r="4.6" fill="#ffcf6a"/><circle cx="1302.7" cy="357.7" r="4.6" fill="#ffcf6a"/><circle cx="1267.3" cy="357.7" r="4.6" fill="#ffcf6a"/><circle cx="1267.3" cy="322.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="1440" cy="300" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="1457.7" cy="282.3" r="4.6" fill="#ffcf6a"/><circle cx="1457.7" cy="317.7" r="4.6" fill="#ffcf6a"/><circle cx="1422.3" cy="317.7" r="4.6" fill="#ffcf6a"/><circle cx="1422.3" cy="282.3" r="4.6" fill="#ffcf6a"/>
+<circle cx="1435" cy="500" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="1452.7" cy="482.3" r="4.6" fill="#ffcf6a"/><circle cx="1452.7" cy="517.7" r="4.6" fill="#ffcf6a"/><circle cx="1417.3" cy="517.7" r="4.6" fill="#ffcf6a"/><circle cx="1417.3" cy="482.3" r="4.6" fill="#ffcf6a"/>
+
+
+<rect x="1082.0" y="549.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="1088.0" y="563.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="1092.0" cy="578.0" r="4.2" fill="#ffcf6a"/><circle cx="1128.0" cy="578.0" r="4.2" fill="#ffcf6a"/>
+<rect x="1272.0" y="549.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="1278.0" y="563.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="1282.0" cy="578.0" r="4.2" fill="#ffcf6a"/><circle cx="1318.0" cy="578.0" r="4.2" fill="#ffcf6a"/>
+<rect x="1387.0" y="549.0" width="56" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/><rect x="1393.0" y="563.0" width="44" height="14" fill="#3a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/><circle cx="1397.0" cy="578.0" r="4.2" fill="#ffcf6a"/><circle cx="1433.0" cy="578.0" r="4.2" fill="#ffcf6a"/>
+<rect x="1271" y="597" width="28" height="6" fill="#ffd25a" rx="2"/>
+<text x="1285" y="592" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">to Central Hall</text>
+<rect x="80" y="100" width="280" height="500" fill="#181822" stroke="#9a9ab8" stroke-width="3" rx="5"/>
+<text x="220.0" y="122" font-size="14" fill="#d8d8f0" text-anchor="middle" font-weight="bold">ENTRANCE FOYER</text>
+<text x="220.0" y="138" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">hall · doors, security, coat check, waiting seats</text>
+<rect x="176.0" y="92" width="88" height="10" fill="#ffd25a" rx="2"/>
+<text x="220.0" y="88" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="bold">MAIN ENTRANCE</text>
+<rect x="100" y="140" width="96" height="40" fill="#2a2030" stroke="#6ac8ff" stroke-width="2" rx="4"/>
+<text x="148" y="158" font-size="10" fill="#6ac8ff" text-anchor="middle" font-weight="bold">SECURITY</text>
+<text x="148" y="172" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">DESK / SCAN</text>
+
+<rect x="270" y="140" width="74" height="52" fill="#2a2030" stroke="#ffd25a" stroke-width="2" rx="4"/>
+<text x="307" y="162" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="bold">COAT</text>
+<text x="307" y="177" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="bold">CHECK</text>
+
+<circle cx="225" cy="260" r="11" fill="#2a2030" stroke="#ffd25a" stroke-width="1.8"/>
+<text x="225" y="290" font-size="9.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">host podium</text>
+
+<rect x="100" y="480" width="236" height="14" fill="#3a2a3a" stroke="#9a9ab8" stroke-width="1.4" rx="5"/>
+<circle cx="116" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="145" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="174" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="203" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="232" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="261" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="290" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="319" cy="504" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<rect x="100" y="512" width="236" height="14" fill="#3a2a3a" stroke="#9a9ab8" stroke-width="1.4" rx="5"/>
+<circle cx="116" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="145" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="174" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="203" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="232" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="261" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="290" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<circle cx="319" cy="536" r="5.2" fill="#ffcf6a" stroke="#ffd25a" stroke-width="1"/>
+<text x="218" y="562" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">WAITING SEATS</text>
+<text x="220" y="420" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">open floor / queue</text>
+<text x="220" y="442" font-size="9.5" fill="#ffd25a" text-anchor="middle" font-weight="normal">male door bouncers: outside only</text>
+<rect x="206" y="597" width="28" height="6" fill="#ffd25a" rx="2"/>
+<text x="220" y="592" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">to Central Hall</text>
+<rect x="80" y="620" width="1420" height="72" fill="#181822" stroke="#9a9ab8" stroke-width="2.8" rx="4"/>
+<text x="790" y="650" font-size="14" fill="#d8d8f0" text-anchor="middle" font-weight="bold">CENTRAL HALL</text>
+<text x="790" y="668" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">long corridor joining the Foyer, Grand Stage Hall and Velvet Lounge to the small rooms and Restroom Hall</text>
+<text x="160" y="660" font-size="10" fill="#9a9ab8" text-anchor="middle" font-weight="normal">◀ FOYER</text>
+<text x="1415" y="660" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="normal">STAIRS ▼ to HALL WING</text>
+<rect x="80" y="712" width="140" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="150.0" y="732" font-size="10.5" fill="#ff5a8a" text-anchor="middle" font-weight="bold">VIP ROOM 1</text><text x="150.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">table + seats</text>
+<rect x="136.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="230" y="712" width="140" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="300.0" y="732" font-size="10.5" fill="#ff5a8a" text-anchor="middle" font-weight="bold">VIP ROOM 2</text><text x="300.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">table + seats</text>
+<rect x="286.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="380" y="712" width="140" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="450.0" y="732" font-size="10.5" fill="#ff5a8a" text-anchor="middle" font-weight="bold">VIP ROOM 3</text><text x="450.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">table + seats</text>
+<rect x="436.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="530" y="712" width="140" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="600.0" y="732" font-size="10.5" fill="#ff5a8a" text-anchor="middle" font-weight="bold">VIP ROOM 4</text><text x="600.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">table + seats</text>
+<rect x="586.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="680" y="712" width="130" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="745.0" y="732" font-size="10.5" fill="#ffd25a" text-anchor="middle" font-weight="bold">CHAMPAGNE ROOM</text><text x="745.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">VIP table + service</text>
+<rect x="731.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="820" y="712" width="170" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="905.0" y="732" font-size="10.5" fill="#c8a0ff" text-anchor="middle" font-weight="bold">DRESSING ROOM</text><text x="905.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">vanities · lockers</text>
+<rect x="891.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="1000" y="712" width="160" height="148" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="1080.0" y="732" font-size="10.5" fill="#ffd25a" text-anchor="middle" font-weight="bold">MANAGER&#x27;S OFFICE</text><text x="1080.0" y="747" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">desk · safe</text>
+<rect x="1066.0" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<circle cx="150" cy="790" r="11" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="167.0" cy="773.0" r="4.6" fill="#ffcf6a"/><circle cx="167.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="133.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="133.0" cy="773.0" r="4.6" fill="#ffcf6a"/>
+<rect x="106" y="830" width="88" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+
+<circle cx="300" cy="790" r="11" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="317.0" cy="773.0" r="4.6" fill="#ffcf6a"/><circle cx="317.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="283.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="283.0" cy="773.0" r="4.6" fill="#ffcf6a"/>
+<rect x="256" y="830" width="88" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+
+<circle cx="450" cy="790" r="11" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="467.0" cy="773.0" r="4.6" fill="#ffcf6a"/><circle cx="467.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="433.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="433.0" cy="773.0" r="4.6" fill="#ffcf6a"/>
+<rect x="406" y="830" width="88" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+
+<circle cx="600" cy="790" r="11" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="617.0" cy="773.0" r="4.6" fill="#ffcf6a"/><circle cx="617.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="583.0" cy="807.0" r="4.6" fill="#ffcf6a"/><circle cx="583.0" cy="773.0" r="4.6" fill="#ffcf6a"/>
+<rect x="556" y="830" width="88" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+
+<circle cx="745" cy="790" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="762.7" cy="772.3" r="4.6" fill="#ffcf6a"/><circle cx="762.7" cy="807.7" r="4.6" fill="#ffcf6a"/><circle cx="727.3" cy="807.7" r="4.6" fill="#ffcf6a"/><circle cx="727.3" cy="772.3" r="4.6" fill="#ffcf6a"/>
+<rect x="700" y="834" width="90" height="8" fill="#5a2a3a" stroke="#ffd25a" stroke-width="1" rx="3"/>
+<circle cx="745" cy="780" r="4" fill="#bfefff" stroke="#6ac8ff" stroke-width="1"/>
+
+<rect x="836" y="766" width="36" height="34" fill="#2a2030" stroke="#c8a0ff" stroke-width="1.4" rx="3"/>
+<circle cx="854" cy="783" r="8" fill="#120a10" stroke="#c8a0ff" stroke-width="1"/>
+<rect x="886" y="766" width="36" height="34" fill="#2a2030" stroke="#c8a0ff" stroke-width="1.4" rx="3"/>
+<circle cx="904" cy="783" r="8" fill="#120a10" stroke="#c8a0ff" stroke-width="1"/>
+<rect x="936" y="766" width="36" height="34" fill="#2a2030" stroke="#c8a0ff" stroke-width="1.4" rx="3"/>
+<circle cx="954" cy="783" r="8" fill="#120a10" stroke="#c8a0ff" stroke-width="1"/>
+<rect x="836" y="814" width="134" height="12" fill="#3a2a3a" stroke="#c8a0ff" stroke-width="1.2" rx="3"/>
+<text x="904" y="838" font-size="9.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">racks + mirrors</text>
+
+<rect x="1030" y="762" width="96" height="34" fill="#2a2030" stroke="#ffd25a" stroke-width="1.6" rx="3"/>
+<circle cx="1078" cy="814" r="9" fill="#120a10" stroke="#ffd25a" stroke-width="1.4"/>
+<rect x="1128" y="820" width="28" height="30" fill="#2a2030" stroke="#ffd25a" stroke-width="1.4" rx="3"/>
+<text x="1142" y="862" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">safe</text>
+<rect x="80" y="868" width="1085" height="30" fill="#181822" stroke="#9a9ab8" stroke-width="2.4" rx="3"/>
+<text x="622" y="888" font-size="10.5" fill="#d8d8f0" text-anchor="middle" font-weight="bold">BACK-OF-HOUSE STAFF HALL  (back exit ◀ at west end)</text>
+
+
+<rect x="60" y="871" width="18" height="24" fill="#ffd25a" rx="2"/>
+<rect x="136" y="865" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="1086" y="865" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="1160" y="852" width="30" height="44" fill="#181822" stroke="#9a9ab8" stroke-width="2" rx="3"/>
+<text x="1175" y="846" font-size="8.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">link</text>
+<rect x="80" y="906" width="105" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="132.5" y="926" font-size="10" fill="#ff5a8a" text-anchor="middle" font-weight="bold">DANCE BOOTH 1</text><text x="132.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">seat + table</text>
+<rect x="118.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="195" y="906" width="105" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="247.5" y="926" font-size="10" fill="#ff5a8a" text-anchor="middle" font-weight="bold">DANCE BOOTH 2</text><text x="247.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">seat + table</text>
+<rect x="233.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="310" y="906" width="105" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="362.5" y="926" font-size="10" fill="#ff5a8a" text-anchor="middle" font-weight="bold">DANCE BOOTH 3</text><text x="362.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">seat + table</text>
+<rect x="348.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="425" y="906" width="155" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="502.5" y="926" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="bold">STOCKROOM</text><text x="502.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">bar storage · shelves</text>
+<rect x="488.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="590" y="906" width="155" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="667.5" y="926" font-size="10" fill="#ffd25a" text-anchor="middle" font-weight="bold">KITCHEN / BAR-BACK</text><text x="667.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">back bar · sink</text>
+<rect x="653.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="755" y="906" width="145" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="827.5" y="926" font-size="10" fill="#c8a0ff" text-anchor="middle" font-weight="bold">STAFF BREAK ROOM</text><text x="827.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">table + seats</text>
+<rect x="813.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="910" y="906" width="125" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="972.5" y="926" font-size="10" fill="#6ac8ff" text-anchor="middle" font-weight="bold">FIRST AID ROOM</text><text x="972.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">cot · cabinet</text>
+<rect x="958.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="1045" y="906" width="115" height="134" fill="#1f1724" stroke="#b48a5a" stroke-width="2.6" rx="4"/><text x="1102.5" y="926" font-size="10" fill="#6ac8ff" text-anchor="middle" font-weight="bold">SECURITY / CCTV</text><text x="1102.5" y="941" font-size="10" fill="#a89ab8" text-anchor="middle" font-weight="normal">monitors</text>
+<rect x="1088.5" y="903" width="28" height="6" fill="#ffd25a" rx="2"/>
+<rect x="96" y="948" width="72" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+<circle cx="132" cy="985" r="9" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="147.6" cy="969.4" r="4.6" fill="#ffcf6a"/><circle cx="116.4" cy="1000.6" r="4.6" fill="#ffcf6a"/>
+
+<rect x="211" y="948" width="72" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+<circle cx="247" cy="985" r="9" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="262.6" cy="969.4" r="4.6" fill="#ffcf6a"/><circle cx="231.4" cy="1000.6" r="4.6" fill="#ffcf6a"/>
+
+<rect x="326" y="948" width="72" height="8" fill="#5a2a3a" stroke="#ff5a8a" stroke-width="1" rx="3"/>
+<circle cx="362" cy="985" r="9" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="377.6" cy="969.4" r="4.6" fill="#ffcf6a"/><circle cx="346.4" cy="1000.6" r="4.6" fill="#ffcf6a"/>
+
+<rect x="438" y="962" width="24" height="44" fill="#2a2030" stroke="#ffd25a" stroke-width="1.2" rx="2"/>
+<rect x="472" y="962" width="24" height="44" fill="#2a2030" stroke="#ffd25a" stroke-width="1.2" rx="2"/>
+<rect x="506" y="962" width="24" height="44" fill="#2a2030" stroke="#ffd25a" stroke-width="1.2" rx="2"/>
+<rect x="540" y="962" width="24" height="44" fill="#2a2030" stroke="#ffd25a" stroke-width="1.2" rx="2"/>
+<rect x="602" y="952" width="130" height="14" fill="#2a2030" stroke="#ffd25a" stroke-width="1.4" rx="3"/>
+<text x="667" y="963" font-size="8.5" fill="#ffd25a" text-anchor="middle" font-weight="normal">BACK BAR</text>
+<rect x="602" y="980" width="130" height="12" fill="#2a2030" stroke="#ffd25a" stroke-width="1.2" rx="3"/>
+<rect x="602" y="1004" width="56" height="16" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="3"/>
+<text x="630" y="1016" font-size="8.5" fill="#6ac8ff" text-anchor="middle" font-weight="normal">sink</text>
+<circle cx="827" cy="978" r="12" fill="#3a2030" stroke="#ffd25a" stroke-width="1.4"/><circle cx="844.7" cy="960.3" r="4.6" fill="#ffcf6a"/><circle cx="844.7" cy="995.7" r="4.6" fill="#ffcf6a"/><circle cx="809.3" cy="995.7" r="4.6" fill="#ffcf6a"/><circle cx="809.3" cy="960.3" r="4.6" fill="#ffcf6a"/>
+<rect x="926" y="962" width="26" height="54" fill="#2a2030" stroke="#6ac8ff" stroke-width="1.4" rx="8"/>
+<text x="939" y="994" font-size="8.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">cot</text>
+<rect x="984" y="952" width="24" height="18" fill="#2a2030" stroke="#6ac8ff" stroke-width="1.2" rx="2"/>
+<rect x="1055" y="948" width="22" height="16" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="2"/>
+<rect x="1083" y="948" width="22" height="16" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="2"/>
+<rect x="1111" y="948" width="22" height="16" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="2"/>
+<rect x="1060" y="978" width="86" height="16" fill="#2a2030" stroke="#6ac8ff" stroke-width="1.2" rx="2"/>
+<text x="1102" y="990" font-size="8.5" fill="#a89ab8" text-anchor="middle" font-weight="normal">console</text>
+
+<rect x="1180" y="712" width="320" height="328" fill="#181822" stroke="#9a9ab8" stroke-width="2.4" rx="4"/>
+<rect x="1312" y="730" width="46" height="292" fill="#23232f" stroke="#9a9ab8" stroke-width="2" rx="3"/>
+<rect x="1198" y="850" width="284" height="40" fill="#23232f" stroke="#9a9ab8" stroke-width="2" rx="3"/>
+<text x="1335" y="874" font-size="9.5" fill="#d8d8f0" text-anchor="middle" font-weight="bold">RESTROOM HALL</text>
+<rect x="1188" y="720" width="112" height="122" fill="#0f2029" stroke="#6ac8ff" stroke-width="2.4" rx="4"/><text x="1244.0" y="739" font-size="11.5" fill="#6ac8ff" text-anchor="middle" font-weight="bold">MEN&#x27;S</text><rect x="1201.0" y="748" width="38.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1221.0" cy="766" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1247.0" y="748" width="38.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1267.0" cy="766" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1209.84" y="818" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1223.84" cy="825" r="3" fill="#6ac8ff"/><rect x="1250.16" y="818" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1264.16" cy="825" r="3" fill="#6ac8ff"/>
+<rect x="1370" y="720" width="122" height="122" fill="#0f2029" stroke="#6ac8ff" stroke-width="2.4" rx="4"/><text x="1431.0" y="739" font-size="11.5" fill="#6ac8ff" text-anchor="middle" font-weight="bold">WOMEN&#x27;S</text><rect x="1383.0" y="748" width="43.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1405.5" cy="766" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1434.0" y="748" width="43.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1456.5" cy="766" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1395.04" y="818" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1409.04" cy="825" r="3" fill="#6ac8ff"/><rect x="1438.96" y="818" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1452.96" cy="825" r="3" fill="#6ac8ff"/>
+<rect x="1188" y="900" width="112" height="132" fill="#0f2029" stroke="#6ac8ff" stroke-width="2.4" rx="4"/><text x="1244.0" y="919" font-size="11.5" fill="#6ac8ff" text-anchor="middle" font-weight="bold">ALL-GENDER</text><rect x="1201.0" y="928" width="38.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1221.0" cy="946" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1247.0" y="928" width="38.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1267.0" cy="946" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1209.84" y="1008" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1223.84" cy="1015" r="3" fill="#6ac8ff"/><rect x="1250.16" y="1008" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1264.16" cy="1015" r="3" fill="#6ac8ff"/>
+<rect x="1370" y="900" width="122" height="132" fill="#0f2029" stroke="#6ac8ff" stroke-width="2.4" rx="4"/><text x="1431.0" y="919" font-size="11.5" fill="#6ac8ff" text-anchor="middle" font-weight="bold">STAFF</text><rect x="1383.0" y="928" width="43.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1405.5" cy="946" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1434.0" y="928" width="43.0" height="34" fill="#162e3a" stroke="#3a7a9a" stroke-width="1.2" rx="2"/><circle cx="1456.5" cy="946" r="6" fill="#0c2a36" stroke="#6ac8ff" stroke-width="1.2"/><rect x="1395.04" y="1008" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1409.04" cy="1015" r="3" fill="#6ac8ff"/><rect x="1438.96" y="1008" width="28" height="14" fill="#162e3a" stroke="#6ac8ff" stroke-width="1.2" rx="4"/><circle cx="1452.96" cy="1015" r="3" fill="#6ac8ff"/>
+<rect x="1321" y="709" width="28" height="6" fill="#ffd25a" rx="2"/>
+<text x="1335" y="704" font-size="9" fill="#a89ab8" text-anchor="middle" font-weight="normal">from Central Hall</text>
+<rect x="40" y="1062" width="1520" height="52" fill="#120c14" stroke="#3a2a3a" stroke-width="2" rx="8"/>
+<text x="60" y="1084" font-size="11.5" fill="#ffd25a" text-anchor="start" font-weight="bold">PLAYER HANDOUT — main floor only. Staff names and the lower Dead-End Hall Wing are left off.</text>
+<text x="60" y="1102" font-size="10" fill="#a89ab8" text-anchor="start" font-weight="normal">The stairs at the east end of Central Hall lead down to a lower level (see the GM map).</text>
+</svg>

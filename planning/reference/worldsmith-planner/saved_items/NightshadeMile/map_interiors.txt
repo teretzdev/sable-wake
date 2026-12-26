@@ -1,0 +1,34 @@
+NIGHTSHADE MILE — CLUB INTERIORS & VAULT ROOM (GM)
+
+PANEL A — CLUB HALCYON (C1, block B2) — rave warehouse
+  TICKET DOOR (front, 2 buzzers) · COAT CAGE (2 loot cases)
+  DANCE FLOOR (rave; Stealth advantage, ranged -2) · STAGE (Moxie Cyan)
+  DJ BOOTH (Sister Static, Rave Override) · speaker stacks
+  MAIN BAR (till HAL-BAR) · EAST BAR (quiet side, cover)
+  VIP MEZZANINE (2 lockers HAL-VIP) · CHILL ROOM (Lace Marrow, Hush)
+  KITCHEN (loading door to Static Lane, P2) · KEG ROOM
+  BREAKER ROOM (hatch to vault, 3rd breaker) · ROOF STAIRS (exfil E5 pad)
+
+PANEL B — HOTEL VELVET (C3, block B7) — Jackal HQ
+  LOBBY (2 enforcers, front door on Velvet Row)
+  LOBBY OFFICE (Tally Vane, desk locked DC 14, Vault Key)
+  HOTEL BAR (off-duty Jackals) · LIFT (keypad DC 14)
+  SERVICE STAIR (to Bone Alley, P6) · PENTHOUSE FLOOR (Vanta Six, safe HV-PENT)
+  GUEST ROOMS 1-6 (bunks, med-gel, minibar, room 6 overlooks the lobby)
+
+PANEL C — THE VAULT ROOM & TUNNEL (hidden, GM)
+  CANNERY BASEMENT (B10, P8 hatch, cyan ear, DC 13 Investigation)
+  TUNNEL (crawl hatch, one at a time, 60 ft)
+  ANTEROOM (2 Jackal guards; tripwire DC 13 Perception)
+  VAULT DOOR: Lock 1 Vault Key · Lock 2 Gate Code · Lock 3 Rave Override
+    (or power 3 breaker boxes: Club Halcyon, The Pit cellar, Cannery fuse box)
+    Door opens 20 s, alarm +2
+  VAULT CHAMBER: V1 Crown of the Mile · V2 rifles · V3 armor · V4 Hush · V5 4,000 chits
+  ESCAPE CHUTE: one-way, drops beside the Canal Dock (E2)
+  BREAKER HATCH: second way in, from the Club Halcyon breaker room
+
+PANEL D — LOOT NODES, ENDINGS, ALARM, CLOCK
+  Loot nodes: HAL-BAR, HAL-VIP, DJ, HUSH, OFFICE, PENT, PIT-SAFE, BASS-CLOAK,
+              MKT-LOCKERS, CAN-LOCKERS, V1-V5
+  Endings: 1 TOTAL WIPE · 2 DITCH · 3 FAIL · 4 LOOT ROOM
+  Alarm 0-5; at 5 LOCKDOWN. Clock beats 0-9, 23:00 to 04:00.

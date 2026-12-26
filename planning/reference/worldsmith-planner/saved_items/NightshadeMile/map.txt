@@ -1,0 +1,79 @@
+NIGHTSHADE MILE — CLUB DISTRICT RAID MAP (GM)
+
+A large labyrinthine cyberpunk club district: 9 blocks, 6 venues, 3 alleys,
+2 streets, 9 cut-throughs, 5 exfils and the hidden Vault Room.
+
+BLOCKS
+----------------------------------------------------
+  B1 · SKYRAIL STATION — north gate · exfil E1
+  B2 · CLUB HALCYON (C1) — rave warehouse · roof pad E5
+  B3 · THE PIT (C2) — cage fight club
+  B4 · GARAGE LIFT — car stack · exfil E3
+  B5 · CANAL DOCK — west edge · exfil E2
+  B6 · NEON ARCADE MARKET (C5) — stalls · vendors · lockers
+  B7 · HOTEL VELVET (C3) — Jackal territory · penthouse
+  B8 · BONE ALLEY TENEMENTS — a warren of tiny rooms
+  B9 · SUBWAY STAIR — south edge · exfil E4
+  B10 · CANNERY / LOCKER ROW (C6) — locker rows · loading bay
+  B11 · BASSMENT RAVE CAVE (C4) & STATIC LANE YARD — Mama Ocho's cave · containers
+
+EXFILS (all open from 23:00; exfils are by choice)
+----------------------------------------------------
+  E1  Skyrail Station (B1)
+  E5  Rooftop Pad (B2)
+  E3  Garage Lift (B4)
+  E2  Canal Dock (B5)
+  E4  Subway Stair (B9)
+  Rule: stand in an exfil zone for 10 s to leave with what you carry.
+
+CUT-THROUGHS
+----------------------------------------------------
+  P1 Skyrail Station (B1) <-> Rat Run
+  P2 Club Halcyon kitchen (B2) <-> Static Lane
+  P3 The Pit back office (B3) <-> Hush Street
+  P4 Garage Lift (B4) <-> Static Lane
+  P5 Neon Arcade Market (B6) <-> Hotel Velvet service door (B7)
+  P6 Hotel Velvet service stair (B7) <-> Bone Alley (B8)
+  P7 Bone Alley Tenements (B8) <-> Hush Street / Velvet Row
+  P8 Cannery basement (B9) <-> Vault Room (HIDDEN)
+  P9 Subway Stair (B9) <-> Rat Run
+
+STREETS AND ALLEYS (hazards: see district_club_district.md)
+----------------------------------------------------
+  Rat Run      — north-south, west column; spike strips, Hush vent
+  Bone Alley   — north-south, middle; mine at the checkpoint
+  Static Lane  — north-south, east; wanted-scanner cameras
+  Hush Street  — east-west, between rows 1 and 2; open ground
+  Velvet Row   — east-west, between rows 2 and 3; steam vents
+
+THE VAULT ROOM (hidden, GM)
+----------------------------------------------------
+  Under Club Halcyon (B2). Tunnel from the Cannery basement (B10/P8).
+  Locks: 1 Vault Key (Tally Vane) · 2 Gate Code (Deacon Pale) ·
+         3 Rave Override (Sister Static) or 3 breaker boxes.
+  Inside: Crown of the Mile (8,000 chits) + crates V2-V5 + chute to E2.
+
+ENDINGS
+----------------------------------------------------
+  1 TOTAL WIPE — kill all 12 named Jackals, then reach any exfil.
+  2 DITCH      — leave through any exfil at any time by choice.
+  3 FAIL       — squad wiped, 04:00 shutdown, or alarm meter at 5.
+  4 LOOT ROOM  — open the Vault Room, exfil with the Crown.
+
+THE VELVET JACKALS — 12 NAMED (down all 12 = TOTAL WIPE)
+----------------------------------------------------
+  Vanta Six — boss · Hotel Velvet penthouse
+  Rook Halloran — The Pit cage
+  Moxie Cyan — Club Halcyon stage
+  Deacon Pale — Cannery · Gate Code
+  Sister Static — DJ booth · Rave Override
+  Tally Vane — Hotel lobby office · Vault Key
+  Gutter Saint — Bone Alley
+  Nyx Caliber — tenement roofs
+  Kilowatt Brask — Garage Lift
+  Lace Marrow — Chill Room
+  Pup Mendoza — Skyrail + Rat Run
+  Old Cass — market stall
+
+GM PACK: district_club_district.md · vault_club_district.md · endings_club_district.md
+         night_club_district.md · stats_club_district.md · opening_scene_club_district.md

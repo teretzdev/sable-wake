@@ -1,0 +1,24 @@
+TIDDY MOUNTAIN — player handout floor plan (top-down)
+
+This sheet shows the main floor only. Staff names are not shown.
+The lower Dead-End Hall Wing is not shown: stairs at the east end of
+Central Hall lead down to a lower level that the map does not show.
+
+VERY LARGE ROOMS (2):
+  A  Grand Stage Hall — main stage, runway, DJ booth, long Main Bar with
+     9 stools, 11 tables with chairs, 4 banquette booths.
+  B  Velvet Lounge — Stage 2, oval Velvet Bar with 12 stools, 5 tables,
+     3 banquette booths.
+
+HALLS (4): Entrance Foyer (main doors, security desk, coat check, host podium,
+  waiting seats) · Central Hall · Back-of-House Staff Hall (back exit at the west
+  end) · Restroom Hall (cross-shaped).
+
+SMALL ROOMS (15): VIP Rooms 1-4, Champagne Room, Dressing Room, Manager's Office,
+  Private Dance Booths 1-3, Stockroom, Kitchen/Bar-back, Staff Break Room,
+  First Aid Room, Security/CCTV room.
+
+RESTROOMS (4): Men's, Women's, All-Gender, Staff.
+
+GM note: this is map_strip_club.svg with all staff name tags, the staff roster
+panel and the Dead-End Hall Wing removed.
