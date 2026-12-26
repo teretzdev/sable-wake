@@ -4,6 +4,7 @@
 // to leave, left mouse or Space to fire, Enter starts a new run after the run ends.
 // There are no cheat keys (Junkyard.md test 10).
 // The crusher horn is built in code (no audio files): one 0.6 s beep when the 10 s warning starts.
+// Esc opens the pause menu (PauseMenu, T41); input is ignored while it is open.
 
 using Breachline.Rules;
 using Breachline.UI;
@@ -62,6 +63,7 @@ namespace Breachline.Junkyard
 
         void Update()
         {
+            if (PauseMenu.IsPaused) return; // the pause menu owns the keyboard and mouse while it is open
             if (model == null) return;
             if (model.Ended)
             {

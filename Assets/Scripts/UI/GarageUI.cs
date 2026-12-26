@@ -1,6 +1,7 @@
 // Garage screen (planning/Garage.md). The whole uGUI screen is built from code at runtime.
 // Scene objects: a GarageUI component and a BoxMechView reference (set by GarageSceneBuilder).
 // Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
+// Esc opens the pause menu (PauseMenu, T41); the test keys do nothing while it is open.
 
 using System.Collections.Generic;
 using Breachline.Garage;
@@ -53,6 +54,7 @@ namespace Breachline.UI
 
         void Update()
         {
+            if (PauseMenu.IsPaused) return; // the pause menu owns the keyboard while it is open
             if (!PhaseATestKeys) return;
             if (Input.GetKeyDown(KeyCode.F1)) AddTestUncommonPart();
             else if (Input.GetKeyDown(KeyCode.F2)) AddTestScrap();
