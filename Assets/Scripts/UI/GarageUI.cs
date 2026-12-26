@@ -1,9 +1,11 @@
 // Garage screen (planning/Garage.md). The whole uGUI screen is built from code at runtime.
 // Scene objects: a GarageUI component and a BoxMechView reference (set by GarageSceneBuilder).
+// Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
 
 using System.Collections.Generic;
 using Breachline.Garage;
 using Breachline.Rules;
+using Breachline.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -66,72 +68,82 @@ namespace Breachline.UI
             if (model == null) model = new GarageModel();
             EnsureEventSystem();
 
-            var canvasGo = new GameObject("Garage Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasGo.transform.SetParent(transform, false);
-            canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvasGo.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1280f, 720f);
-            Transform root = canvasGo.transform;
+            Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
 
-            // Top bar.
-            ratingText = MakeText(root, "Rating", "RATING 12", 26, TextAnchor.MiddleLeft, new Vector2(24f, -18f), new Vector2(240f, 40f));
-            scrapText = MakeText(root, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft, new Vector2(270f, -18f), new Vector2(190f, 40f));
-            fuelText = MakeText(root, "Fuel", "FUEL 2", 22, TextAnchor.MiddleLeft, new Vector2(470f, -18f), new Vector2(190f, 40f));
-            kitsText = MakeText(root, "Kits", "KITS 0", 22, TextAnchor.MiddleLeft, new Vector2(670f, -18f), new Vector2(190f, 40f));
+            // Top bar: rating, scrap, fuel, kits and the screen name.
+            GameObject topBar = SableUi.Panel(root, "TopBar", Vector2.zero, new Vector2(1280f, 58f), SablePalette.UiBar);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -56f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
+            ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 26, TextAnchor.MiddleLeft,
+                new Vector2(28f, -8f), new Vector2(240f, 42f), SablePalette.SignalAmber, true);
+            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft,
+                new Vector2(284f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
+            fuelText = SableUi.Label(topBar.transform, "Fuel", "FUEL 2", 22, TextAnchor.MiddleLeft,
+                new Vector2(488f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
+            kitsText = SableUi.Label(topBar.transform, "Kits", "KITS 0", 22, TextAnchor.MiddleLeft,
+                new Vector2(692f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
+            SableUi.Label(topBar.transform, "ScreenTitle", "GARAGE BAY // SABLE-WAKE", 16, TextAnchor.MiddleRight,
+                new Vector2(950f, -8f), new Vector2(304f, 42f), SablePalette.UiTextDim);
 
             // Left column: run and league buttons, bench, repair, New Game.
-            junkyardButton = MakeButton(root, "JunkyardRun", "Junkyard run", new Vector2(24f, -80f), new Vector2(300f, 44f), OnJunkyardRun);
+            GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f), new Vector2(324f, 470f),
+                SablePalette.UiPanel, SablePalette.SignalAmber);
+            Transform col = left.transform;
+            junkyardButton = SableUi.Button(col, "JunkyardRun", "Junkyard run", new Vector2(12f, -14f), new Vector2(300f, 44f),
+                OnJunkyardRun, out Text junkyardLabel, true);
+            junkyardLabel.color = SablePalette.SignalAmber;
 
             leagueButtons = new Button[ArenaRules.Leagues.Length];
             leagueTexts = new Text[ArenaRules.Leagues.Length];
             for (int i = 0; i < leagueButtons.Length; i++)
             {
                 int index = i;
-                leagueButtons[i] = MakeButton(root, "League" + i, ArenaRules.Leagues[i].name,
-                    new Vector2(24f, -132f - i * 52f), new Vector2(300f, 44f), () => OnLeague(index), out leagueTexts[i]);
+                leagueButtons[i] = SableUi.Button(col, "League" + i, ArenaRules.Leagues[i].name,
+                    new Vector2(12f, -66f - i * 52f), new Vector2(300f, 44f), () => OnLeague(index), out leagueTexts[i]);
             }
 
-            benchButton = MakeButton(root, "PartBench", "Part bench (200 scrap)", new Vector2(24f, -340f), new Vector2(300f, 44f), OnBench);
-            benchMessageText = MakeText(root, "BenchMessage", "", 18, TextAnchor.MiddleLeft, new Vector2(28f, -386f), new Vector2(296f, 28f));
-            benchMessageText.color = new Color(1f, 0.85f, 0.4f);
+            benchButton = SableUi.Button(col, "PartBench", "Part bench (200 scrap)", new Vector2(12f, -274f), new Vector2(300f, 44f),
+                OnBench, out _);
+            benchMessageText = SableUi.Label(col, "BenchMessage", "", 17, TextAnchor.MiddleLeft,
+                new Vector2(16f, -320f), new Vector2(292f, 26f), SablePalette.SignalAmber);
 
-            repairButton = MakeButton(root, "Repair", "Repair", new Vector2(24f, -420f), new Vector2(300f, 44f), OnRepair);
+            repairButton = SableUi.Button(col, "Repair", "Repair", new Vector2(12f, -354f), new Vector2(300f, 44f),
+                OnRepair, out Text repairLabel);
+            repairLabel.color = SablePalette.SignalOrange;
             repairButton.gameObject.SetActive(false);
 
-            newGameButton = MakeButton(root, "NewGame", "New Game", new Vector2(24f, -472f), new Vector2(300f, 44f), OnNewGame);
+            newGameButton = SableUi.Button(col, "NewGame", "New Game", new Vector2(12f, -406f), new Vector2(300f, 44f),
+                OnNewGame, out _);
 
             // Right column: stash.
-            Text stashTitle = MakeText(root, "StashTitle", "STASH", 22, TextAnchor.MiddleLeft, new Vector2(950f, -78f), new Vector2(306f, 32f));
-            stashTitle.color = new Color(0.8f, 0.9f, 1f);
-            stashEmptyText = MakeText(root, "StashEmpty", "No spare parts", 18, TextAnchor.MiddleLeft, new Vector2(950f, -118f), new Vector2(306f, 30f));
-            stashEmptyText.color = new Color(0.7f, 0.7f, 0.7f);
-            var stashGo = new GameObject("StashList");
-            stashList = MakeRect(stashGo, root, new Vector2(950f, -116f), new Vector2(306f, 360f));
+            GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f), new Vector2(332f, 470f),
+                SablePalette.UiPanel, SablePalette.UiLine);
+            SableUi.Label(stash.transform, "StashTitle", "STASH", 20, TextAnchor.MiddleLeft,
+                new Vector2(16f, -12f), new Vector2(300f, 32f), SablePalette.UiText, true);
+            stashEmptyText = SableUi.Label(stash.transform, "StashEmpty", "No spare parts", 18, TextAnchor.MiddleLeft,
+                new Vector2(16f, -52f), new Vector2(300f, 30f), SablePalette.UiTextDim);
+            stashList = SableUi.Rect("StashList", stash.transform, new Vector2(16f, -50f), new Vector2(300f, 400f));
 
-            // Bench panel (hidden until the Part bench button is pressed).
-            var panelGo = new GameObject("BenchPanel", typeof(Image));
-            benchPanel = panelGo;
-            MakeRect(panelGo, root, new Vector2(360f, -110f), new Vector2(520f, 380f));
-            panelGo.GetComponent<Image>().color = new Color(0.10f, 0.13f, 0.17f, 0.96f);
-            benchPanelText = MakeText(panelGo.transform, "BenchTitle", "PART BENCH", 24, TextAnchor.MiddleLeft, new Vector2(18f, -12f), new Vector2(320f, 34f));
-            benchPanelText.color = new Color(0.8f, 0.9f, 1f);
-            Text benchPanelStatus = MakeText(panelGo.transform, "BenchStatus", "", 18, TextAnchor.MiddleLeft, new Vector2(18f, -46f), new Vector2(484f, 26f));
-            benchPanelStatus.color = new Color(1f, 0.85f, 0.4f);
-            benchPanelStatus.name = "BenchStatusText";
+            // Bottom message line.
+            GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1248f, 42f), SablePalette.UiBar);
+            messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
+                new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
+
+            // Bench panel (on top, hidden until the Part bench button is pressed).
+            benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f), new Vector2(520f, 400f),
+                SablePalette.UiPanel, SablePalette.SignalAmber);
+            benchPanelText = SableUi.Label(benchPanel.transform, "BenchTitle", "PART BENCH", 24, TextAnchor.MiddleLeft,
+                new Vector2(22f, -14f), new Vector2(320f, 34f), SablePalette.UiText, true);
+            SableUi.Label(benchPanel.transform, "BenchStatusText", "", 18, TextAnchor.MiddleLeft,
+                new Vector2(22f, -50f), new Vector2(476f, 26f), SablePalette.SignalAmber);
             benchSlotButtons = new Button[GarageModel.BenchSlots.Length];
             benchSlotTexts = new Text[GarageModel.BenchSlots.Length];
             for (int i = 0; i < benchSlotButtons.Length; i++)
             {
                 int index = i;
-                benchSlotButtons[i] = MakeButton(panelGo.transform, "BenchSlot" + i, GarageModel.BenchSlotLabel(GarageModel.BenchSlots[i]),
-                    new Vector2(18f, -84f - i * 46f), new Vector2(484f, 40f), () => OnBenchSlot(index), out benchSlotTexts[i]);
+                benchSlotButtons[i] = SableUi.Button(benchPanel.transform, "BenchSlot" + i, GarageModel.BenchSlotLabel(GarageModel.BenchSlots[i]),
+                    new Vector2(22f, -86f - i * 46f), new Vector2(476f, 40f), () => OnBenchSlot(index), out benchSlotTexts[i]);
             }
             benchPanel.SetActive(false);
-
-            // Bottom message line.
-            messageText = MakeText(root, "Message", "", 18, TextAnchor.MiddleLeft, new Vector2(24f, -660f), new Vector2(1000f, 36f));
-            messageText.color = new Color(0.9f, 0.95f, 1f);
         }
 
         // ----- Refresh from the model -----
@@ -151,9 +163,11 @@ namespace Breachline.UI
             {
                 leagueButtons[i].interactable = leagues[i].enabled;
                 leagueTexts[i].text = leagues[i].label;
+                leagueTexts[i].color = leagues[i].enabled ? SablePalette.UiText : SablePalette.UiTextDim;
             }
 
             benchButton.interactable = model.BenchEnabled;
+            benchButton.GetComponentInChildren<Text>().color = model.BenchEnabled ? SablePalette.UiText : SablePalette.UiTextDim;
             benchMessageText.text = model.BenchMessage;
 
             repairButton.gameObject.SetActive(model.ShowRepair);
@@ -165,6 +179,7 @@ namespace Breachline.UI
             for (int i = 0; i < benchSlotButtons.Length; i++)
             {
                 benchSlotButtons[i].interactable = model.BenchEnabled;
+                benchSlotTexts[i].color = model.BenchEnabled ? SablePalette.UiText : SablePalette.UiTextDim;
                 benchSlotTexts[i].text = GarageModel.BenchSlotLabel(GarageModel.BenchSlots[i]) + " (" + GarageRules.BenchUncommonCost + " scrap)";
             }
 
@@ -189,11 +204,14 @@ namespace Breachline.UI
             {
                 StashEntry entry = entries[i];
                 var row = new GameObject("StashRow" + i, typeof(RectTransform));
-                MakeRect(row, stashList, new Vector2(0f, -i * 38f), new Vector2(306f, 34f));
-                MakeText(row.transform, "Label", entry.label, 17, TextAnchor.MiddleLeft, new Vector2(0f, 0f), new Vector2(196f, 34f));
+                SableUi.Rect(row, stashList, new Vector2(0f, -i * 40f), new Vector2(300f, 34f));
+                SableUi.Label(row.transform, "Label", entry.label, 17, TextAnchor.MiddleLeft,
+                    new Vector2(2f, 0f), new Vector2(190f, 34f), SablePalette.UiText);
                 string partId = entry.partId;
-                Button b = MakeButton(row.transform, "Equip", "Equip", new Vector2(202f, -2f), new Vector2(96f, 30f), () => OnEquip(partId), out _);
+                Button b = SableUi.Button(row.transform, "Equip", "Equip", new Vector2(198f, -2f), new Vector2(98f, 30f),
+                    () => OnEquip(partId), out _);
                 stashEquipButtons.Add(b);
+                SableUi.Block(row.transform, "RowLine", new Vector2(0f, -37f), new Vector2(300f, 1f), SablePalette.UiLine);
             }
         }
 
@@ -285,66 +303,6 @@ namespace Breachline.UI
             if (Object.FindFirstObjectByType<EventSystem>() != null) return;
             var go = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
             go.transform.SetParent(null, false);
-        }
-
-        static Font DefaultFont()
-        {
-            Font f = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (f == null) f = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Segoe UI" }, 16);
-            return f;
-        }
-
-        static RectTransform MakeRect(GameObject go, Transform parent, Vector2 topLeft, Vector2 size)
-        {
-            RectTransform rt = go.GetComponent<RectTransform>();
-            if (rt == null) rt = go.AddComponent<RectTransform>();
-            rt.SetParent(parent, false);
-            rt.anchorMin = new Vector2(0f, 1f);
-            rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = topLeft;
-            rt.sizeDelta = size;
-            return rt;
-        }
-
-        static Text MakeText(Transform parent, string name, string text, int fontSize, TextAnchor align, Vector2 pos, Vector2 size)
-        {
-            var go = new GameObject(name);
-            MakeRect(go, parent, pos, size);
-            var t = go.AddComponent<Text>();
-            t.font = DefaultFont();
-            t.fontSize = fontSize;
-            t.alignment = align;
-            t.color = Color.white;
-            t.text = text;
-            t.raycastTarget = false;
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            t.verticalOverflow = VerticalWrapMode.Overflow;
-            return t;
-        }
-
-        static Button MakeButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction onClick)
-        {
-            return MakeButton(parent, name, label, pos, size, onClick, out _);
-        }
-
-        static Button MakeButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction onClick, out Text text)
-        {
-            var go = new GameObject(name);
-            MakeRect(go, parent, pos, size);
-            var img = go.AddComponent<Image>();
-            img.color = new Color(0.18f, 0.22f, 0.28f, 0.95f);
-            var b = go.AddComponent<Button>();
-            b.targetGraphic = img;
-            b.onClick.AddListener(onClick);
-            text = MakeText(go.transform, "Label", label, 20, TextAnchor.MiddleCenter, Vector2.zero, size);
-            RectTransform trt = text.rectTransform;
-            trt.anchorMin = Vector2.zero;
-            trt.anchorMax = Vector2.one;
-            trt.pivot = new Vector2(0.5f, 0.5f);
-            trt.offsetMin = Vector2.zero;
-            trt.offsetMax = Vector2.zero;
-            return b;
         }
     }
 }
