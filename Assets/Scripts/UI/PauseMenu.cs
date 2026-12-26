@@ -131,9 +131,14 @@ namespace Breachline.UI
             hintText = SableUi.Label(p, "Hint", HintText, 15, TextAnchor.MiddleLeft,
                 new Vector2(32f, -374f), new Vector2(416f, 24f), SablePalette.UiTextDim);
 
+            // Building the pause menu at startup must not take the keyboard focus from the open screen:
+            // put back the button that was selected before the menu was wired.
+            var es = SableUi.ActiveEventSystem();
+            GameObject selectedBefore = es != null ? es.currentSelectedGameObject : null;
             menu = SableMenu.Wire(panel, new[] { resumeButton, restartButton, mainMenuButton, quitButton }, resumeButton);
             canvas.gameObject.SetActive(false);
-            SableUi.ClearSelection();
+            if (selectedBefore != null) SableUi.Select(selectedBefore);
+            else SableUi.ClearSelection();
             menu.Sync();
         }
 

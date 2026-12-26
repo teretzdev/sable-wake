@@ -25,12 +25,15 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _Clouds: 0.55
     - _Haze: 0.8
+    - _Stars: 0.35
     m_Colors:
     - _GroundColor: {r: 0.078431375, g: 0.09019608, b: 0.10980392, a: 1}
-    - _HorizonColor: {r: 0.7254902, g: 0.52156866, b: 0.36078432, a: 1}
+    - _HorizonColor: {r: 0.6901961, g: 0.45490196, b: 0.27058825, a: 1}
+    - _MidColor: {r: 0.16470589, g: 0.22745098, b: 0.33333334, a: 1}
     - _SunColor: {r: 1, g: 0.8509804, b: 0.627451, a: 1}
-    - _SunDir: {r: 0.40594172, g: 0.6427876, b: -0.6496426, a: 0}
-    - _TopColor: {r: 0.09411765, g: 0.14901961, b: 0.23921569, a: 1}
+    - _SunDir: {r: 0.29004958, g: 0.52991927, b: 0.79690444, a: 0}
+    - _TopColor: {r: 0.05490196, g: 0.101960786, b: 0.1882353, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

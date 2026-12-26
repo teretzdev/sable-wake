@@ -2,6 +2,7 @@
 // The section x positions and counts come from the doc. The pad sizes, node grid, colours,
 // scavenger spawns, truck and spawn point are a guess (planning/32-decisions-log.md, T12 rows).
 
+using System.Collections.Generic;
 using Breachline.Rules;
 
 namespace Breachline.Junkyard
@@ -28,6 +29,25 @@ namespace Breachline.Junkyard
         public int health;
         public int maxHealth;
         public bool alive;
+    }
+
+    /// <summary>Solid sightline cover placed by the scene builder (guess, sable-map-layout).</summary>
+    public struct JunkyardCover
+    {
+        public float x;
+        public float z;
+        public float sizeX;
+        public float height;
+        public float sizeZ;
+
+        public JunkyardCover(float x, float z, float sizeX, float height, float sizeZ)
+        {
+            this.x = x;
+            this.z = z;
+            this.sizeX = sizeX;
+            this.height = height;
+            this.sizeZ = sizeZ;
+        }
     }
 
     public static class JunkyardLayout
@@ -59,6 +79,18 @@ namespace Breachline.Junkyard
         public const float NodeReach = 2.5f;
         public const float SpawnX = 0f;
         public const float SpawnZ = 0f;
+
+        // Sightline cover (guess): one wall in each gap between pads, open on alternate sides, and
+        // one low block near the edge of each pad. Keeps the centre lane broken every 25 m or less,
+        // leaves a passage of at least 8 m beside each wall, and keeps 2 m clear at every node.
+        public const float CoverBarrierHalfLength = 12.5f; // 25 m span across the 24 m pad depth
+        public const float CoverBarrierCenterOffset = 0.5f; // shifts the span to leave one side open
+        public const float CoverBarrierThickness = 1.2f;
+        public const float CoverBarrierHeight = 2.4f;
+        public const float PadCoverSizeX = 4f;
+        public const float PadCoverHeight = 1.3f;
+        public const float PadCoverSizeZ = 1f;
+        public const float PadCoverZ = 9.5f;
 
         // Player and scavenger model sizes (guess).
         public const float PlayerRadius = 0.4f;
@@ -167,6 +199,24 @@ namespace Breachline.Junkyard
                 }
             }
             return list;
+        }
+
+        /// <summary>11 cover blocks: 5 gap barrier walls between pads, 6 low blocks on pad edges.</summary>
+        public static JunkyardCover[] BuildCover()
+        {
+            var list = new List<JunkyardCover>();
+            for (int g = 0; g < JunkyardRules.SectionCount - 1; g++)
+            {
+                float x = SectionCenter(g + 1) + PadHalfX + 4.5f; // gap mid: 22.5, 47.5, 72.5, 97.5, 122.5
+                float z = (g % 2 == 0 ? 1f : -1f) * CoverBarrierCenterOffset;
+                list.Add(new JunkyardCover(x, z, CoverBarrierThickness, CoverBarrierHeight, CoverBarrierHalfLength * 2f));
+            }
+            for (int s = 1; s <= JunkyardRules.SectionCount; s++)
+            {
+                float z = (s % 2 == 1 ? -1f : 1f) * PadCoverZ;
+                list.Add(new JunkyardCover(SectionCenter(s), z, PadCoverSizeX, PadCoverHeight, PadCoverSizeZ));
+            }
+            return list.ToArray();
         }
     }
 }

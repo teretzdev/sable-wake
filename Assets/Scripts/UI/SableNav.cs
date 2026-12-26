@@ -126,7 +126,6 @@ namespace Breachline.UI
             buttons = new[] { menuButton, garageButton, junkyardButton };
 
             canvas.gameObject.SetActive(false);
-            SableUi.ClearSelection();
         }
 
         /// <summary>True when the bar shows in this scene (every scene but the main menu).</summary>
@@ -138,7 +137,6 @@ namespace Breachline.UI
         public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             focused = false;
-            SableUi.ClearSelection();
             RefreshCurrent();
         }
 
@@ -153,7 +151,18 @@ namespace Breachline.UI
             SetCurrent(menuButton, active == MainMenuUI.MenuScene);
             SetCurrent(garageButton, active == MainMenuUI.GarageSceneName);
             SetCurrent(junkyardButton, active == MainMenuUI.JunkyardSceneName);
+            // The bar handles its own arrow keys: stop the EventSystem from moving the focus a second
+            // time. (The Garage screen menu sets explicit links while it is shown.)
+            DetachNavigation(menuButton);
+            DetachNavigation(garageButton);
+            DetachNavigation(junkyardButton);
             if (!focused) ClearMarks();
+        }
+
+        static void DetachNavigation(Button button)
+        {
+            if (button == null) return;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
         }
 
         static void SetCurrent(Button button, bool current)

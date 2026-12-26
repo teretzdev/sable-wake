@@ -45,6 +45,7 @@ namespace Breachline.Junkyard
 
         public readonly JunkNodeState[] Nodes;
         public readonly ScavengerState[] Scavengers;
+        public readonly JunkyardCover[] Cover;
         public readonly Rng Rng;
 
         public float playerX;
@@ -76,6 +77,7 @@ namespace Breachline.Junkyard
             bag = new Bag(bagCapacity);
             Nodes = JunkyardLayout.BuildNodes();
             Scavengers = JunkyardLayout.BuildScavengers();
+            Cover = JunkyardLayout.BuildCover();
             playerX = JunkyardLayout.SpawnX;
             playerZ = JunkyardLayout.SpawnZ;
             playerHealth = JunkyardRules.PlayerHealth;
@@ -219,24 +221,31 @@ namespace Breachline.Junkyard
 
         void MovePlayer(float dx, float dz)
         {
+            // Move one axis at a time: a solid cover wall, pad block or the truck blocks that axis,
+            // so the player stops at its face and can still slide along it.
             float nx = playerX + dx;
+            if (!BlockedAt(nx, playerZ)) playerX = nx;
             float nz = playerZ + dz;
-            float oldX = playerX, oldZ = playerZ;
-            playerX = nx;
-            playerZ = nz;
+            if (!BlockedAt(playerX, nz)) playerZ = nz;
             ClampPlayer();
-            // The truck and the parked mech are solid: block a step that would end inside them.
-            if (InsideTruck(playerX, playerZ) || (!mounted && InsideParkedMech(playerX, playerZ)))
-            {
-                playerX = oldX;
-                playerZ = oldZ;
-            }
         }
 
-        /// <summary>True when the player body (radius 0.4) at (x, z) overlaps a solid truck or the parked mech.</summary>
+        /// <summary>True when the player body (radius 0.4) at (x, z) overlaps a solid truck or cover box.</summary>
         public bool BlockedAt(float x, float z)
         {
-            return InsideTruck(x, z) || (!mounted && InsideParkedMech(x, z));
+            if (InsideTruck(x, z)) return true;
+            if (!mounted && InsideParkedMech(x, z)) return true;
+            float r = JunkyardLayout.PlayerRadius + (mounted ? MountedPadding : 0f);
+            for (int i = 0; i < Cover.Length; i++)
+            {
+                JunkyardCover c = Cover[i];
+                float dx = Math.Abs(x - c.x) - c.sizeX * 0.5f;
+                float dz = Math.Abs(z - c.z) - c.sizeZ * 0.5f;
+                if (dx < 0f) dx = 0f;
+                if (dz < 0f) dz = 0f;
+                if (dx * dx + dz * dz < r * r) return true;
+            }
+            return false;
         }
 
         void ClampPlayer()

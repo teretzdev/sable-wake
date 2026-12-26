@@ -13,30 +13,38 @@ namespace Breachline.World
         public static readonly Color DeckFloor = Hex(0x1F242B);
         public static readonly Color HullPlate = Hex(0x474D52);
         public static readonly Color HullDark = Hex(0x23282F);
+        public static readonly Color HullDeep = Hex(0x151A20);
         public static readonly Color Rust = Hex(0x7A4A2A);
 
         // Signals: hazard orange and warm amber lamps.
         public static readonly Color SignalOrange = Hex(0xF2801A);
         public static readonly Color SignalAmber = Hex(0xFFC24D);
         public static readonly Color SignalRed = Hex(0xE0452B);
+        public static readonly Color SignalTeal = Hex(0x4FC3D9);
 
         // Light story: low warm sun, cool blue fill and shadow bounce.
-        public static readonly Color KeyLight = Hex(0xFFE6C4);
+        public static readonly Color KeyLight = Hex(0xFFD29A);
         public static readonly Color FillLight = Hex(0x9FBFE6);
-        public static readonly Color AmbientSky = Hex(0x66788F);
-        public static readonly Color AmbientEquator = Hex(0x565452);
-        public static readonly Color AmbientGround = Hex(0x2E241A);
-        public static readonly Color SkyTop = Hex(0x18263D);
-        public static readonly Color SkyHorizon = Hex(0xB9855C);
+        public static readonly Color RimLight = Hex(0x6FC8FF);
+        public static readonly Color PracticalWarm = Hex(0xFFB45A);
+        public static readonly Color PracticalCool = Hex(0x8FD4FF);
+        public static readonly Color AmbientSky = Hex(0x36465C);
+        public static readonly Color AmbientEquator = Hex(0x2E3036);
+        public static readonly Color AmbientGround = Hex(0x1A1510);
+        public static readonly Color SkyTop = Hex(0x0E1A30);
+        public static readonly Color SkyMid = Hex(0x2A3A55);
+        public static readonly Color SkyHorizon = Hex(0xB07445);
         public static readonly Color SkyGround = Hex(0x14171C);
         public static readonly Color SunDisc = Hex(0xFFD9A0);
-        public static readonly Color Fog = Hex(0x5E6C80);
+        public static readonly Color Fog = Hex(0x44526A);
 
         // Surface detail and emission.
         public static readonly Color Grime = Hex(0x110F0D);
         public static readonly Color Rim = new Color(0.20f, 0.28f, 0.38f, 1f);
+        public static readonly Color WearSteel = Hex(0x9CA3A8);
         public static readonly Color LampGlow = new Color(1.00f, 0.68f, 0.28f, 1f);
         public static readonly Color HazardGlow = new Color(0.35f, 0.12f, 0.01f, 1f);
+        public static readonly Color TealGlow = new Color(0.18f, 0.55f, 0.70f, 1f);
 
         // Post grade: cool shadows, warm highlights.
         public static readonly Color ShadowTint = new Color(0.90f, 0.97f, 1.10f, 1f);

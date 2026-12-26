@@ -34,7 +34,7 @@ namespace Breachline.Junkyard
 
         // State (public for the editor self-test).
         public JunkyardModel model;
-        public SaveData save;
+        [System.NonSerialized] public SaveData save; // runtime only: a save stored in the scene would be empty
         public int seed; // 0 = pick a seed at run start
         public Vector3 cameraOffset = new Vector3(0f, 12f, -14f);
 
@@ -56,7 +56,7 @@ namespace Breachline.Junkyard
         /// <summary>Start a fresh run on the same save (the save keeps the haul from an earlier escape).</summary>
         public void StartRun(int newSeed)
         {
-            if (save == null) save = SaveRules.NewGame();
+            if (save == null || save.equipped == null || save.equipped.Length == 0) save = SaveRules.NewGame();
             int useSeed = newSeed != 0 ? newSeed : System.Environment.TickCount;
             model = new JunkyardModel(save, useSeed);
             EnsureMech();

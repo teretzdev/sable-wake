@@ -649,7 +649,13 @@ namespace Breachline.EditorTools
             EditorSceneManager.OpenScene("Assets/Scenes/Junkyard.unity", OpenSceneMode.Single);
             var runGo = new GameObject("Pause Menu (run test)");
             PauseMenu runPm = runGo.AddComponent<PauseMenu>();
+            // Building the pause menu at startup must not take the focus from the open screen's button.
+            Button keepFocus = SableUi.Button(runGo.transform, "KeepFocus", "Keep", Vector2.zero, new Vector2(100f, 30f), () => { }, out _);
+            es = Es();
+            es.SetSelectedGameObject(keepFocus.gameObject);
             runPm.BuildUi();
+            Check("pause: building the pause menu keeps the button the open screen selected", es.currentSelectedGameObject == keepFocus.gameObject);
+            UnityEngine.Object.DestroyImmediate(keepFocus.gameObject);
             loaded.Clear();
             SableUi.LoadScene = s => loaded.Add(s);
             Time.timeScale = 1f;

@@ -151,6 +151,7 @@ namespace Breachline.EditorTools
             try
             {
                 LayoutChecks();
+                CoverMovementChecks();
                 SalvageChecks();
                 ScavengerChecks();
                 CrusherChecks();
@@ -235,12 +236,115 @@ namespace Breachline.EditorTools
             Check("layout: exit truck reach is 4 m (truck at x = -5)", nearTruck && !m.NearTruck()
                 && Near(JunkyardLayout.TruckX, -5) && Near(JunkyardLayout.TruckReach, 4));
 
+            // sable-map-layout: cover walls sit between pads, keep 2 m clear at every node,
+            // leave a passage of at least 8 m beside each wall and keep lanes at 25 m or less.
+            JunkyardCover[] cover = JunkyardLayout.BuildCover();
+            bool coverOk = cover.Length == 11;
+            float nearestNode = 999f;
+            bool laneOk = true;
+            for (int i = 0; i < cover.Length && coverOk; i++)
+            {
+                JunkyardCover c = cover[i];
+                bool barrier = c.sizeZ > 10f;
+                if (barrier)
+                {
+                    if (JunkyardLayout.SectionOf(c.x - c.sizeX * 0.5f, 0f) != 0 || JunkyardLayout.SectionOf(c.x + c.sizeX * 0.5f, 0f) != 0) coverOk = false;
+                    float openWidth = JunkyardLayout.GroundHalfZ - (Math.Abs(c.z) + c.sizeZ * 0.5f);
+                    if (openWidth < 8f) coverOk = false;
+                }
+                else if (JunkyardLayout.SectionOf(c.x, c.z) == 0) coverOk = false;
+                for (int n = 0; n < nodes.Length; n++)
+                {
+                    float dx = (float)Math.Max(Math.Abs(nodes[n].x - c.x) - c.sizeX * 0.5f, 0);
+                    float dz = (float)Math.Max(Math.Abs(nodes[n].z - c.z) - c.sizeZ * 0.5f, 0);
+                    float d = (float)Math.Sqrt(dx * dx + dz * dz);
+                    if (d < nearestNode) nearestNode = d;
+                    if (d < 2f) coverOk = false;
+                }
+            }
+            // Barriers sit in the pad gaps, so the free centre lane is the 9 m gap or the 16 m pad.
+            for (int s = 1; s < JunkyardRules.SectionCount; s++)
+            {
+                float gap = JunkyardLayout.SectionCenter(s + 1) - JunkyardLayout.SectionCenter(s) - JunkyardLayout.PadHalfX * 2f;
+                if (gap > 10f) laneOk = false;
+            }
+            Check("layout: 5 gap cover walls + 6 pad cover blocks, 2 m clear at nodes, >= 8 m passages, lanes <= 25 m",
+                coverOk && nearestNode >= 2f && laneOk, "nearestNode=" + nearestNode.ToString("0.0"));
+
             Check("bag: base bag has 8 slots; the model takes a bag capacity (Backpack Rig later in T32)",
                 m.bag.capacity == 8 && m.bag.used == 0 && new JunkyardModel(null, 12, 12).bag.capacity == 12);
 
             Check("clock text formats 10:00, 09:05, 00:59 and 00:00",
                 JunkyardModel.ClockText(600) == "10:00" && JunkyardModel.ClockText(545) == "09:05"
                 && JunkyardModel.ClockText(59) == "00:59" && JunkyardModel.ClockText(0) == "00:00");
+        }
+
+        // ----- Cover movement (sable-map-layout rows 39, 40, 43) -----
+
+        static void CoverMovementChecks()
+        {
+            JunkyardCover[] cover = JunkyardLayout.BuildCover();
+            bool allStop = true;
+            string bad = "";
+            for (int i = 0; i < cover.Length; i++)
+            {
+                JunkyardCover c = cover[i];
+                bool barrier = c.sizeZ > 10f;
+                var m = new JunkyardModel(SaveRules.NewGame(), 700 + i);
+                float expectX, expectZ;
+                if (barrier)
+                {
+                    // Walk west into the gap wall from the east side.
+                    float startX = c.x + c.sizeX * 0.5f + JunkyardLayout.PlayerRadius + 0.6f;
+                    m.Warp(startX, c.z);
+                    Step(m, Move(-1f, 0f), 1.5, 0.01);
+                    expectX = c.x + c.sizeX * 0.5f + JunkyardLayout.PlayerRadius;
+                    expectZ = c.z;
+                }
+                else
+                {
+                    // Walk into the pad block from the yard side.
+                    float side = c.z >= 0f ? 1f : -1f;
+                    m.Warp(c.x, c.z + side * (c.sizeZ * 0.5f + JunkyardLayout.PlayerRadius + 0.6f));
+                    Step(m, Move(0f, -side), 1.5, 0.01);
+                    expectX = c.x;
+                    expectZ = c.z + side * (c.sizeZ * 0.5f + JunkyardLayout.PlayerRadius);
+                }
+                if (!Near(m.playerX, expectX, 0.06) || !Near(m.playerZ, expectZ, 0.06) || m.BlockedAt(m.playerX, m.playerZ))
+                {
+                    allStop = false;
+                    bad += i + "(" + m.playerX.ToString("0.00") + "," + m.playerZ.ToString("0.00") + ") ";
+                }
+            }
+            Check("movement: all 5 gap walls and 6 pad blocks stop the player at their face (no pass through)",
+                allStop, bad.Trim());
+
+            // Straight walk along z = 0 stops at the first gap barrier face, it does not reach pad 2.
+            var straight = new JunkyardModel(SaveRules.NewGame(), 721);
+            straight.Warp(16f, 0f);
+            Step(straight, Move(1f, 0f), 5.0, 0.01);
+            Check("movement: straight lane along z = 0 is stopped by gap wall 0 at x = 21.5",
+                Near(straight.playerX, 21.5, 0.06) && Near(straight.playerZ, 0f, 0.001)
+                && !straight.BlockedAt(straight.playerX, straight.playerZ),
+                "x=" + straight.playerX.ToString("0.00"));
+
+            // The north opening of gap 0 (z = 20) lets the player walk through to pad 2.
+            var open = new JunkyardModel(SaveRules.NewGame(), 722);
+            open.Warp(16f, 20f);
+            Step(open, Move(1f, 0f), 3.5, 0.01);
+            Check("movement: gap 0 north opening lets the player walk from pad 1 to pad 2",
+                open.playerX > 26f && Near(open.playerZ, 20f, 0.001)
+                && !open.BlockedAt(open.playerX, open.playerZ),
+                "x=" + open.playerX.ToString("0.00"));
+
+            // Sliding: a diagonal step into a wall keeps the free axis moving along the wall face.
+            var slide = new JunkyardModel(SaveRules.NewGame(), 723);
+            slide.Warp(20f, 0f);
+            Step(slide, Move(1f, -1f), 2.0, 0.01);
+            Check("movement: diagonal step into gap wall 0 slides along the wall face",
+                Near(slide.playerX, 21.5, 0.06) && slide.playerZ < -2.0f
+                && !slide.BlockedAt(slide.playerX, slide.playerZ),
+                "pos=" + slide.playerX.ToString("0.00") + "," + slide.playerZ.ToString("0.00"));
         }
 
         // ----- Checklist 1-3: salvage, bag full -----
@@ -1002,6 +1106,8 @@ namespace Breachline.EditorTools
                 run != null && hud != null && run.cameraTransform == cam.transform && run.hud == hud
                 && run.nodeObjects.Length == 48 && run.scavengerObjects.Length == 8
                 && run.crusher == (crusher != null ? crusher.transform : null) && run.crusherRenderer == cr);
+            Check("scene: JunkyardRunController stores no save in the scene, so the run starts from SaveRules.NewGame (starter mech, 6 parts)",
+                run != null && run.save == null);
             if (run == null || hud == null || player == null) return;
 
             // HUD built from code (edit mode: call BuildUi and Refresh by hand).

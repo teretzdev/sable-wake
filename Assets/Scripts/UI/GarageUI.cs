@@ -59,6 +59,18 @@ namespace Breachline.UI
             Refresh();
         }
 
+        void Start()
+        {
+            // The nav bar shows for this scene after Awake: put its buttons in the keyboard list now.
+            RebuildMenu();
+            // The Garage always opens with the focus on its first control, whatever screen came before.
+            if (menu != null && junkyardButton != null)
+            {
+                SableUi.Select(junkyardButton.gameObject);
+                menu.Sync();
+            }
+        }
+
         void OnEnable()
         {
             SableNav.ScreenMenuOwnsKeys = true; // this screen menu gives Tab to the nav bar buttons too
@@ -89,8 +101,8 @@ namespace Breachline.UI
 
             Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
 
-            // Top bar: rating, scrap, fuel, kits and the screen name.
-            GameObject topBar = SableUi.Panel(root, "TopBar", Vector2.zero, new Vector2(1280f, 58f), SablePalette.UiBar);
+            // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 58f), SablePalette.UiBar);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -56f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 26, TextAnchor.MiddleLeft,
                 new Vector2(28f, -8f), new Vector2(240f, 42f), SablePalette.SignalAmber, true);
@@ -104,7 +116,7 @@ namespace Breachline.UI
                 new Vector2(950f, -8f), new Vector2(304f, 42f), SablePalette.UiTextDim);
 
             // Left column: run and league buttons, bench, repair, New Game.
-            GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f), new Vector2(324f, 470f),
+            GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f - SableNav.BarHeight), new Vector2(324f, 470f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             Transform col = left.transform;
             junkyardButton = SableUi.Button(col, "JunkyardRun", "Junkyard run", new Vector2(12f, -14f), new Vector2(300f, 44f),
@@ -134,7 +146,7 @@ namespace Breachline.UI
                 OnNewGame, out _);
 
             // Right column: stash.
-            GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f), new Vector2(332f, 470f),
+            GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f - SableNav.BarHeight), new Vector2(332f, 470f),
                 SablePalette.UiPanel, SablePalette.UiLine);
             SableUi.Label(stash.transform, "StashTitle", "STASH", 20, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(300f, 32f), SablePalette.UiText, true);
@@ -148,7 +160,7 @@ namespace Breachline.UI
                 new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
 
             // Bench panel (on top, hidden until the Part bench button is pressed).
-            benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f), new Vector2(520f, 400f),
+            benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f - SableNav.BarHeight), new Vector2(520f, 400f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             benchPanelText = SableUi.Label(benchPanel.transform, "BenchTitle", "PART BENCH", 24, TextAnchor.MiddleLeft,
                 new Vector2(22f, -14f), new Vector2(320f, 34f), SablePalette.UiText, true);
