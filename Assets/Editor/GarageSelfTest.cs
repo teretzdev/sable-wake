@@ -1,0 +1,579 @@
+// Headless check for the Garage screen, box mech and GarageModel (T11).
+// Covers the Garage.md test checklist: starter state, equip, league gates 0/18/28/40, bench
+// 200/250/500, repair 60 scrap or 1 kit, New Game reset, tier tint grey/green/blue/purple,
+// and the uGUI screen built from code in Assets/Scenes/Garage.unity.
+// Run: NODE_OPTIONS= unity run . -- -nographics \
+//        -executeMethod Breachline.EditorTools.GarageSelfTest.Run -logFile Temp/garage-selftest.log
+// Prints GARAGE ALL PASS and exits 0 when every check passes. Exits 1 on a failure.
+
+using System;
+using System.Collections.Generic;
+using Breachline.Garage;
+using Breachline.Rules;
+using Breachline.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Breachline.EditorTools
+{
+    public static class GarageSelfTest
+    {
+        static int failed;
+
+        static void Check(string name, bool cond, string extra = "")
+        {
+            if (cond) Debug.Log("PASS " + name + (extra.Length > 0 ? " " + extra : ""));
+            else { failed++; Debug.LogError("FAIL " + name + (extra.Length > 0 ? " " + extra : "")); }
+        }
+
+        static bool Near(float a, float b) => Math.Abs(a - b) < 0.01f;
+
+        static bool NearColor(Color a, Color b)
+        {
+            return Near(a.r, b.r) && Near(a.g, b.g) && Near(a.b, b.b);
+        }
+
+        static string Label(Button b)
+        {
+            Text t = b != null ? b.GetComponentInChildren<Text>() : null;
+            return t != null ? t.text : "";
+        }
+
+        static string[] TierIds(PartTier tier)
+        {
+            Mech m = Mech.AllTier(tier);
+            var ids = new string[PartRules.SlotCount];
+            for (int i = 0; i < ids.Length; i++) ids[i] = PartRules.PartId(m.Get((PartSlot)i));
+            return ids;
+        }
+
+        public static void Run()
+        {
+            failed = 0;
+            try
+            {
+                ModelChecks();
+                BenchAndBlueprintChecks();
+                RepairChecks();
+                TestKeyChecks();
+                SceneChecks();
+            }
+            catch (Exception e)
+            {
+                failed++;
+                Debug.LogError("FAIL exception: " + e);
+            }
+            Debug.Log(failed == 0 ? "GARAGE ALL PASS" : failed + " GARAGE FAILED");
+            EditorApplication.Exit(failed == 0 ? 0 : 1);
+        }
+
+        // ----- GarageModel: starter state, equip, league gates -----
+
+        static void ModelChecks()
+        {
+            var model = new GarageModel();
+            Check("model: starter rating 12, fuel 2, scrap 0, kits 0, not wrecked, full mech",
+                model.Rating == 12 && model.FuelCells == 2 && model.Scrap == 0 && model.RepairKits == 0
+                && !model.Wrecked && model.Mech.IsFull && model.Mech.Rating == 12);
+            Check("model: starter stash is empty", model.StashEntries().Count == 0);
+
+            List<LeagueButton> starter = model.LeagueButtons();
+            Check("leagues: 4 buttons in league order",
+                starter.Count == 4 && starter[0].name == "Junkyard Bouts" && starter[1].name == "Circuit"
+                && starter[2].name == "Prime Circuit" && starter[3].name == "Championship");
+            Check("leagues at rating 12: Circuit/Prime/Championship locked 18/28/40",
+                !starter[0].locked && starter[1].locked && starter[1].minRating == 18
+                && starter[2].locked && starter[2].minRating == 28 && starter[3].locked && starter[3].minRating == 40
+                && starter[1].label.Contains("LOCKED") && starter[1].label.Contains("18")
+                && starter[2].label.Contains("28") && starter[3].label.Contains("40"));
+            Check("leagues at 0 scrap: Junkyard Bouts open by rating but disabled (need 50 scrap)",
+                starter[0].enabled == false && starter[0].reason == "Need 50 scrap" && starter[0].label.Contains("1 fuel"));
+            Check("leagues: overdrive button label shows 2 fuel and needs 2 fuel",
+                model.LeagueButtons(true)[0].fuelCost == 2 && model.LeagueButtons(true)[0].label.Contains("2 fuel"));
+
+            model.AddScrap(500);
+            starter = model.LeagueButtons();
+            Check("leagues at rating 12 + 500 scrap: only Junkyard Bouts enabled",
+                starter[0].enabled && !starter[1].enabled && !starter[2].enabled && !starter[3].enabled);
+
+            model.State.equipped = TierIds(PartTier.Uncommon);
+            Check("equip all Uncommon: rating 18", model.Rating == 18);
+            starter = model.LeagueButtons();
+            Check("leagues at rating 18: Circuit enabled, Prime and Championship locked",
+                !starter[1].locked && starter[1].enabled && starter[2].locked && starter[3].locked);
+
+            model.State.equipped = TierIds(PartTier.Rare);
+            Check("equip all Rare: rating 30", model.Rating == 30);
+            starter = model.LeagueButtons();
+            Check("leagues at rating 30: Prime enabled (200 wager), Championship locked",
+                !starter[2].locked && starter[2].enabled && starter[3].locked && !starter[3].enabled);
+
+            model.State.equipped = TierIds(PartTier.Epic);
+            Check("equip all Epic: rating 48", model.Rating == 48);
+            model.AddScrap(500);
+            starter = model.LeagueButtons();
+            Check("leagues at rating 48: Championship enabled",
+                !starter[3].locked && starter[3].enabled);
+
+            // Entry: 1 fuel + wager, overdrive 2 fuel.
+            var entry = new GarageModel();
+            entry.AddScrap(50);
+            string msg;
+            Check("entry: Junkyard Bouts takes 1 fuel and 50 scrap",
+                entry.TryEnterLeague(0, false, out msg) && msg == "Enter Junkyard Bouts"
+                && entry.FuelCells == 1 && entry.Scrap == 0);
+
+            var lockedEntry = new GarageModel();
+            lockedEntry.AddScrap(500);
+            Check("entry: locked Circuit refused with LOCKED and 18",
+                !lockedEntry.TryEnterLeague(1, false, out msg) && msg.Contains("LOCKED") && msg.Contains("18")
+                && lockedEntry.FuelCells == 2 && lockedEntry.Scrap == 500);
+
+            var over = new GarageModel();
+            over.State.fuelCells = 1;
+            over.AddScrap(50);
+            Check("entry: overdrive needs 2 fuel cells",
+                !over.TryEnterLeague(0, true, out msg) && msg == "Need 2 fuel cells"
+                && over.FuelCells == 1 && over.Scrap == 50);
+            over.AddFuel(1);
+            Check("entry: overdrive takes 2 fuel and 50 scrap",
+                over.TryEnterLeague(0, true, out msg) && msg == "Enter Junkyard Bouts"
+                && over.FuelCells == 0 && over.Scrap == 0);
+
+            var wreck = new GarageModel();
+            wreck.AddScrap(500);
+            wreck.State.wrecked = true;
+            wreck.State.wreckedLeague = 0;
+            List<LeagueButton> wreckButtons = wreck.LeagueButtons();
+            Check("wrecked: league buttons disabled and show Mech is wrecked",
+                !wreckButtons[0].enabled && wreckButtons[0].label.Contains("Mech is wrecked")
+                && !wreck.TryEnterLeague(0, false, out msg) && msg == "Mech is wrecked");
+
+            // Equip from stash changes rating and old part returns to stash.
+            var eq = new GarageModel();
+            var legs = new PartDef(PartSlot.Legs, PartTier.Uncommon);
+            GarageRules.AddPart(eq.State, legs);
+            Check("stash: one Uncommon legs entry labelled",
+                eq.StashEntries().Count == 1 && eq.StashEntries()[0].label == "Uncommon Legs"
+                && eq.StashEntries()[0].rating == 3 && eq.StashEntries()[0].partId == "legs:uncommon");
+            Check("equip: Uncommon legs raises rating 12 -> 13 and starter legs go to stash",
+                eq.TryEquip("legs:uncommon") && eq.Rating == 13
+                && eq.Mech.Get(PartSlot.Legs).tier == PartTier.Uncommon
+                && eq.StashEntries().Count == 1 && eq.StashEntries()[0].partId == "legs:common");
+            Check("equip: unknown part is refused", !eq.TryEquip("legs:epic") && !eq.TryEquip("") && eq.Rating == 13);
+        }
+
+        // ----- Part bench: Uncommon 200, Rare 250, Epic 500 -----
+
+        static void BenchAndBlueprintChecks()
+        {
+            var model = new GarageModel();
+            Check("bench: disabled at 0 scrap with Need 200 scrap",
+                !model.BenchEnabled && model.BenchMessage == "Need 200 scrap"
+                && GarageModel.CraftBlockMessage(CraftBlock.NeedScrap, PartTier.Uncommon) == "Need 200 scrap");
+            Check("bench: 6 slots in order, labels, Phase A weapon families",
+                GarageModel.BenchSlots.Length == 6
+                && GarageModel.BenchSlotLabel(PartSlot.Chassis) == "Chassis"
+                && GarageModel.BenchSlotLabel(PartSlot.WeaponL) == "Weapon L - Machine Gun"
+                && GarageModel.BenchSlotLabel(PartSlot.WeaponR) == "Weapon R - Scatter Cannon"
+                && GarageModel.BenchFamily(PartSlot.WeaponL) == WeaponFamily.MachineGun
+                && GarageModel.BenchFamily(PartSlot.WeaponR) == WeaponFamily.ScatterCannon);
+            Check("bench: cannot craft at 0 scrap", !model.TryCraftUncommon(PartSlot.Chassis) && model.Scrap == 0);
+
+            model.AddScrap(100);
+            Check("bench: still disabled at 100 scrap until 200", !model.BenchEnabled && model.Scrap == 100);
+            model.AddScrap(100);
+            Check("bench: enabled at 200 scrap, message clears", model.BenchEnabled && model.BenchMessage == "");
+
+            Check("bench: Uncommon craft takes 200 scrap and adds part to stash",
+                model.TryCraftUncommon(PartSlot.WeaponR) && model.Scrap == 0
+                && model.StashEntries().Count == 1 && model.StashEntries()[0].partId == "weaponR:scatter-cannon:uncommon");
+            model.AddScrap(400);
+            Check("bench: Uncommon WeaponL makes a Machine Gun",
+                model.TryCraftUncommon(PartSlot.WeaponL) && model.Scrap == 200
+                && model.State.stash.parts.Contains("weaponL:machine-gun:uncommon"));
+
+            // Rare blueprint: needs unlock, then 250 scrap.
+            var rare = new GarageModel();
+            Check("blueprints: Rare chassis blueprint locked with Need blueprint",
+                rare.CanCraftBlueprint("rare:chassis", PartSlot.Chassis) == CraftBlock.NeedBlueprint
+                && GarageModel.CraftBlockMessage(CraftBlock.NeedBlueprint, PartTier.Rare) == "Need blueprint"
+                && !rare.TryCraftBlueprint("rare:chassis", PartSlot.Chassis));
+            BlueprintRules.Unlock(rare.State, "rare:chassis");
+            Check("blueprints: Rare unlocked at 0 scrap needs 250 scrap",
+                rare.CanCraftBlueprint("rare:chassis", PartSlot.Chassis) == CraftBlock.NeedScrap
+                && GarageModel.CraftBlockMessage(CraftBlock.NeedScrap, PartTier.Rare) == "Need 250 scrap");
+            rare.AddScrap(250);
+            Check("blueprints: Rare chassis crafts for 250 scrap and the blueprint stays",
+                rare.TryCraftBlueprint("rare:chassis", PartSlot.Chassis) && rare.Scrap == 0
+                && rare.State.stash.parts.Contains("chassis:rare") && BlueprintRules.IsUnlocked(rare.State, "rare:chassis"));
+            Check("blueprints: wrong slot is InvalidPart",
+                rare.CanCraftBlueprint("rare:chassis", PartSlot.Core) == CraftBlock.InvalidPart
+                && !rare.TryCraftBlueprint("rare:chassis", PartSlot.Core));
+
+            // Epic blueprint: needs unlock, then 500 scrap.
+            var epic = new GarageModel();
+            BlueprintRules.Unlock(epic.State, "epic:rocket-pod");
+            Check("blueprints: Epic Rocket Pod at 0 scrap needs 500 scrap",
+                epic.CanCraftBlueprint("epic:rocket-pod", PartSlot.WeaponL) == CraftBlock.NeedScrap
+                && GarageModel.CraftBlockMessage(CraftBlock.NeedScrap, PartTier.Epic) == "Need 500 scrap");
+            Check("blueprints: weapon blueprint refuses a non-weapon slot",
+                epic.CanCraftBlueprint("epic:rocket-pod", PartSlot.Arms) == CraftBlock.InvalidPart);
+            epic.AddScrap(500);
+            Check("blueprints: Epic Rocket Pod crafts for 500 scrap",
+                epic.TryCraftBlueprint("epic:rocket-pod", PartSlot.WeaponL) && epic.Scrap == 0
+                && epic.State.stash.parts.Contains("weaponL:rocket-pod:epic"));
+            Check("blueprints: bad blueprint id is InvalidPart",
+                epic.CanCraftBlueprint("rare:nope", PartSlot.Chassis) == CraftBlock.InvalidPart
+                && epic.CanCraftBlueprint(null, PartSlot.Chassis) == CraftBlock.InvalidPart);
+            Check("bench: cost table 200/250/500", GarageRules.BenchUncommonCost == 200
+                && GarageRules.BenchRareCost == 250 && GarageRules.BenchEpicCost == 500);
+        }
+
+        // ----- Repair: 60 scrap or 1 kit; repair cost by league 60/120/220/350 -----
+
+        static void RepairChecks()
+        {
+            var model = new GarageModel();
+            Check("repair: hidden when not wrecked", !model.ShowRepair && !model.TryRepair());
+
+            model.State.wrecked = true;
+            model.State.wreckedLeague = ArenaRules.JunkyardBouts;
+            Check("repair: Junkyard wreck shows Repair (60 scrap)",
+                model.ShowRepair && model.RepairCost == 60 && model.RepairLabel == "Repair (60 scrap)");
+            model.AddScrap(59);
+            Check("repair: refused at 59 scrap, still wrecked", !model.TryRepair() && model.Wrecked && model.Scrap == 59);
+            model.AddScrap(1);
+            Check("repair: 60 scrap repairs and clears the wreck",
+                model.TryRepair() && !model.Wrecked && model.Scrap == 0 && model.State.wreckedLeague == -1
+                && !model.ShowRepair);
+
+            var kit = new GarageModel();
+            kit.State.wrecked = true;
+            kit.State.wreckedLeague = ArenaRules.Circuit;
+            kit.State.repairKits = 1;
+            Check("repair: kit first, label Repair (1 kit), no scrap needed",
+                kit.RepairCost == 120 && kit.RepairLabel == "Repair (1 kit)");
+            Check("repair: kit repairs for free",
+                kit.TryRepair() && !kit.Wrecked && kit.RepairKits == 0 && kit.Scrap == 0);
+
+            var costs = new[] { 60, 120, 220, 350 };
+            bool costOk = true;
+            for (int i = 0; i < costs.Length; i++)
+            {
+                var c = new GarageModel();
+                c.State.wrecked = true;
+                c.State.wreckedLeague = i;
+                if (c.RepairCost != costs[i] || c.RepairLabel != "Repair (" + costs[i] + " scrap)") costOk = false;
+            }
+            Check("repair: league costs 60/120/220/350 scrap", costOk);
+
+            var champ = new GarageModel();
+            champ.State.wrecked = true;
+            champ.State.wreckedLeague = ArenaRules.Championship;
+            champ.AddScrap(60);
+            Check("repair: Championship wreck refused at 60 scrap (needs 350)",
+                !champ.TryRepair() && champ.Wrecked && champ.Scrap == 60);
+            champ.AddScrap(290);
+            Check("repair: Championship wreck repaired for 350 scrap",
+                champ.TryRepair() && !champ.Wrecked && champ.Scrap == 0);
+        }
+
+        // ----- Test keys F1/F2/F3 via GarageModel -----
+
+        static void TestKeyChecks()
+        {
+            var model = new GarageModel();
+            var expectedIds = new[]
+            {
+                "chassis:uncommon", "core:uncommon", "legs:uncommon", "arms:uncommon",
+                "weaponL:machine-gun:uncommon", "weaponR:scatter-cannon:uncommon",
+            };
+            bool cycleOk = true;
+            for (int i = 0; i < 6; i++)
+            {
+                PartDef p = model.AddTestUncommonPart();
+                if (p.Id != expectedIds[i]) cycleOk = false;
+            }
+            Check("F1: adds one Uncommon part per press, cycling all 6 slots", cycleOk && model.State.stash.parts.Count == 6);
+            Check("F1: 7th press wraps back to chassis:uncommon", model.AddTestUncommonPart().Id == "chassis:uncommon");
+            Check("F1: does not equip by itself (still rating 12)", model.Rating == 12);
+
+            model.AddScrap(100);
+            model.AddScrap(100);
+            Check("F2: +100 scrap per press", model.Scrap == 200);
+            model.AddFuel(1);
+            Check("F3: +1 fuel cell per press", model.FuelCells == 3);
+            model.AddScrap(-50);
+            model.AddFuel(-5);
+            Check("test keys: negative amounts ignored", model.Scrap == 200 && model.FuelCells == 3);
+
+            // New Game reset.
+            model.State.wrecked = true;
+            model.State.repairKits = 3;
+            model.NewGame();
+            Check("New Game: starter rating 12, fuel 2, scrap 0, kits 0, not wrecked, empty stash",
+                model.Rating == 12 && model.FuelCells == 2 && model.Scrap == 0 && model.RepairKits == 0
+                && !model.Wrecked && model.StashEntries().Count == 0 && model.Mech.IsFull);
+            Check("New Game: F1 cycle restarts at Chassis",
+                model.AddTestUncommonPart().Id == "chassis:uncommon");
+        }
+
+        // ----- Scene, box mech and uGUI screen -----
+
+        static void SceneChecks()
+        {
+            GarageSceneBuilder.Build();
+            Check("scene: Garage.unity exists on disk", System.IO.File.Exists(GarageSceneBuilder.ScenePath));
+
+            var scene = EditorSceneManager.OpenScene(GarageSceneBuilder.ScenePath, OpenSceneMode.Single);
+            Check("scene: Garage.unity opened with a root object", scene.IsValid() && scene.rootCount > 0);
+
+            GameObject root = GameObject.Find("GarageRoot");
+            Check("scene: GarageRoot has GarageUI and a BoxMechView child", root != null
+                && root.GetComponent<GarageUI>() != null
+                && root.GetComponentInChildren<BoxMechView>() != null);
+            if (root == null) return;
+
+            var ui = root.GetComponent<GarageUI>();
+            var view = root.GetComponentInChildren<BoxMechView>();
+            Check("scene: GarageUI.mechView points at the box mech view", ui.mechView == view);
+
+            GameObject cam = GameObject.FindGameObjectWithTag("MainCamera");
+            Check("scene: camera, light and Ground floor exist",
+                cam != null && cam.GetComponent<Camera>() != null && cam.GetComponent<AudioListener>() != null
+                && UnityEngine.Object.FindFirstObjectByType<Light>() != null
+                && GameObject.Find("Garage Floor") != null
+                && GameObject.Find("Garage Floor").layer == Breachline.World.Layers.Ground
+                && GameObject.Find("Garage Floor").GetComponent<BoxCollider>() != null);
+
+            // Saved starter box mech: 8 boxes, doc sizes, all Common grey (child objects in the scene).
+            Color commonGrey = BoxMechView.ColorForTier(PartTier.Common);
+            var expectedSizes = new Dictionary<string, Vector3>
+            {
+                { "Chassis", new Vector3(2f, 1.5f, 1.5f) },
+                { "Leg L", new Vector3(0.4f, 1.5f, 0.4f) }, { "Leg R", new Vector3(0.4f, 1.5f, 0.4f) },
+                { "Arm L", new Vector3(0.4f, 0.8f, 0.4f) }, { "Arm R", new Vector3(0.4f, 0.8f, 0.4f) },
+                { "Core", new Vector3(0.6f, 0.6f, 0.6f) },
+                { "WeaponL", new Vector3(0.3f, 0.3f, 1.5f) }, { "WeaponR", new Vector3(0.3f, 0.3f, 1.5f) },
+            };
+            Check("box mech: 8 boxes saved in the scene under Box Mech",
+                BoxMechView.BoxCount == 8 && view.transform.childCount == BoxMechView.BoxCount);
+            bool savedBoxesOk = view.transform.childCount == BoxMechView.BoxCount;
+            int matchedNames = 0;
+            for (int i = 0; i < view.transform.childCount; i++)
+            {
+                Transform t = view.transform.GetChild(i);
+                if (!expectedSizes.ContainsKey(t.name) || t.localScale != expectedSizes[t.name]) savedBoxesOk = false;
+                else matchedNames++;
+                if (t.gameObject.layer != Breachline.World.Layers.Mech) savedBoxesOk = false;
+                if (t.GetComponent<BoxCollider>() == null) savedBoxesOk = false;
+                MeshRenderer r = t.GetComponent<MeshRenderer>();
+                if (r == null || r.sharedMaterial == null || !NearColor(r.sharedMaterial.color, commonGrey)) savedBoxesOk = false;
+            }
+            Check("box mech: saved boxes match Garage.md sizes, Mech layer, Common grey material",
+                savedBoxesOk && matchedNames == 8, "matched=" + matchedNames);
+
+            // Tier colours: grey / green / blue / purple.
+            Color grey = BoxMechView.ColorForTier(PartTier.Common);
+            Color green = BoxMechView.ColorForTier(PartTier.Uncommon);
+            Color blue = BoxMechView.ColorForTier(PartTier.Rare);
+            Color purple = BoxMechView.ColorForTier(PartTier.Epic);
+            Check("tint: Common grey (r=g=b)", Near(grey.r, grey.g) && Near(grey.g, grey.b));
+            Check("tint: Uncommon green (g highest)", green.g > green.r && green.g > green.b);
+            Check("tint: Rare blue (b highest)", blue.b > blue.r && blue.b > blue.g);
+            Check("tint: Epic purple (r and b above g)", purple.r > purple.g && purple.b > purple.g);
+
+            // Build the UI in edit mode with a fresh model (Awake does not run in edit mode).
+            ui.model = new GarageModel();
+            ui.BuildUi();
+            ui.Refresh();
+            Check("box mech: Refresh replaces the saved boxes (8 boxes, no duplicates)",
+                view.Boxes.Count == BoxMechView.BoxCount && view.transform.childCount == BoxMechView.BoxCount);
+
+            Check("ui: top bar shows RATING 12 / SCRAP 0 / FUEL 2 / KITS 0",
+                ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
+                && ui.fuelText.text == "FUEL 2" && ui.kitsText.text == "KITS 0");
+            Check("ui: buttons Junkyard run, 4 leagues, Part bench (200 scrap), New Game",
+                Label(ui.junkyardButton) == "Junkyard run" && ui.leagueButtons.Length == 4
+                && Label(ui.benchButton) == "Part bench (200 scrap)" && Label(ui.newGameButton) == "New Game");
+            Check("ui: league labels at starter: Junkyard Bouts (1 fuel), Circuit LOCKED (18+), Prime LOCKED (28+), Championship LOCKED (40+)",
+                ui.leagueTexts[0].text == "Junkyard Bouts (1 fuel)" && ui.leagueTexts[1].text == "Circuit LOCKED (18+)"
+                && ui.leagueTexts[2].text == "Prime Circuit LOCKED (28+)" && ui.leagueTexts[3].text == "Championship LOCKED (40+)");
+            Check("ui: league buttons disabled at 0 scrap and locked gates not interactable",
+                !ui.leagueButtons[0].interactable && !ui.leagueButtons[1].interactable
+                && !ui.leagueButtons[2].interactable && !ui.leagueButtons[3].interactable);
+            Check("ui: bench disabled at 0 scrap with message Need 200 scrap",
+                !ui.benchButton.interactable && ui.benchMessageText.text == "Need 200 scrap");
+            Check("ui: repair hidden, bench panel closed, stash empty text shown",
+                !ui.repairButton.gameObject.activeSelf && !ui.benchPanel.activeSelf
+                && ui.stashEmptyText.gameObject.activeSelf && ui.stashList.childCount == 0);
+
+            // Junkyard run button shows the T12 placeholder message.
+            ui.junkyardButton.onClick.Invoke();
+            Check("ui: Junkyard run button shows the T12 placeholder", ui.messageText.text.Contains("T12"));
+
+            // F1 + equip Uncommon chassis -> rating 13, chassis box green.
+            PartDef added = ui.AddTestUncommonPart();
+            Check("ui F1: adds chassis:uncommon to the stash as one row",
+                added.Id == "chassis:uncommon" && ui.stashList.childCount == 1
+                && ui.stashEquipButtons.Count == 1 && !ui.stashEmptyText.gameObject.activeSelf);
+            ui.stashEquipButtons[0].onClick.Invoke();
+            Check("ui equip: rating 13 and stash holds the old chassis:common",
+                ui.model.Rating == 13 && ui.ratingText.text == "RATING 13" && ui.stashList.childCount == 1
+                && ui.model.State.stash.parts.Contains("chassis:common") && ui.messageText.text.Contains("Equipped"));
+            BoxPart chassis = view.FindBox(PartSlot.Chassis);
+            Check("ui equip: chassis box turns green",
+                chassis != null && chassis.tier == PartTier.Uncommon && chassis.renderer != null
+                && NearColor(chassis.renderer.sharedMaterial.color, green));
+            BoxPart legsBox = view.FindBox(PartSlot.Legs);
+            Check("ui equip: legs box stays Common grey",
+                legsBox != null && NearColor(legsBox.renderer.sharedMaterial.color, grey));
+
+            // F2 x2 -> 200 scrap -> bench enabled -> open bench -> craft Uncommon chassis.
+            ui.AddTestScrap();
+            ui.AddTestScrap();
+            Check("ui F2: 200 scrap enables the bench and clears the message",
+                ui.model.Scrap == 200 && ui.scrapText.text == "SCRAP 200"
+                && ui.benchButton.interactable && ui.benchMessageText.text == "");
+            ui.benchButton.onClick.Invoke();
+            Check("ui bench: panel opens with 6 slot buttons",
+                ui.benchPanel.activeSelf && ui.benchSlotButtons.Length == 6
+                && ui.benchSlotTexts[0].text == "Chassis (200 scrap)"
+                && ui.benchSlotButtons[0].interactable);
+            ui.benchSlotButtons[0].onClick.Invoke();
+            Check("ui bench: crafting Uncommon chassis takes 200 scrap and adds a stash row",
+                ui.model.Scrap == 0 && ui.scrapText.text == "SCRAP 0"
+                && ui.model.State.stash.parts.Contains("chassis:uncommon") && ui.stashList.childCount == 2
+                && !ui.benchButton.interactable && !ui.benchSlotButtons[0].interactable
+                && ui.messageText.text.Contains("Crafted Chassis"));
+
+            // New Game resets the screen and the box mech.
+            ui.newGameButton.onClick.Invoke();
+            Check("ui New Game: rating 12, 2 fuel, 0 scrap, empty stash, bench closed",
+                ui.model.Rating == 12 && ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
+                && ui.fuelText.text == "FUEL 2" && ui.kitsText.text == "KITS 0"
+                && ui.stashList.childCount == 0 && ui.stashEmptyText.gameObject.activeSelf
+                && !ui.benchPanel.activeSelf && ui.messageText.text == "New game");
+            chassis = view.FindBox(PartSlot.Chassis);
+            Check("ui New Game: chassis box grey again",
+                chassis != null && NearColor(chassis.renderer.sharedMaterial.color, grey));
+
+            // F3 fuel cell button update.
+            ui.AddTestFuel();
+            ui.Refresh();
+            Check("ui F3: fuel goes to 3", ui.model.FuelCells == 3 && ui.fuelText.text == "FUEL 3");
+
+            // League gates on screen: 12 / 18 / 28 / 40.
+            ui.model.AddScrap(1000);
+            ui.Refresh();
+            Check("ui leagues at 12: only Junkyard Bouts interactable",
+                ui.leagueButtons[0].interactable && !ui.leagueButtons[1].interactable
+                && !ui.leagueButtons[2].interactable && !ui.leagueButtons[3].interactable);
+            ui.leagueButtons[0].onClick.Invoke();
+            Check("ui leagues: Junkyard Bouts entry takes 1 fuel and 50 scrap",
+                ui.model.FuelCells == 2 && ui.model.Scrap == 950 && ui.messageText.text == "Enter Junkyard Bouts");
+
+            ui.model.State.equipped = TierIds(PartTier.Uncommon);
+            ui.Refresh();
+            Check("ui leagues at 18: Circuit opens (1 fuel), Prime and Championship still locked",
+                ui.ratingText.text == "RATING 18" && ui.leagueButtons[1].interactable
+                && ui.leagueTexts[1].text == "Circuit (1 fuel)"
+                && !ui.leagueButtons[2].interactable && ui.leagueTexts[2].text == "Prime Circuit LOCKED (28+)"
+                && !ui.leagueButtons[3].interactable);
+            Check("all Uncommon box mech: boxes green",
+                view.Boxes.Count == 8 && AllBoxesTint(view, green));
+
+            ui.model.State.equipped = TierIds(PartTier.Rare);
+            ui.Refresh();
+            Check("ui leagues at 30: Prime Circuit opens, Championship locked",
+                ui.ratingText.text == "RATING 30" && ui.leagueButtons[2].interactable
+                && ui.leagueTexts[2].text == "Prime Circuit (1 fuel)" && !ui.leagueButtons[3].interactable);
+            Check("all Rare box mech: boxes blue, sizes from Garage.md", AllBoxesTint(view, blue));
+            CheckBoxSizes(view, PartTier.Rare, "all Rare");
+
+            ui.model.State.equipped = TierIds(PartTier.Epic);
+            ui.Refresh();
+            Check("ui leagues at 48: Championship opens",
+                ui.ratingText.text == "RATING 48" && ui.leagueButtons[3].interactable
+                && ui.leagueTexts[3].text == "Championship (1 fuel)");
+            Check("all Epic box mech: boxes purple, sizes from Garage.md", AllBoxesTint(view, purple));
+            CheckBoxSizes(view, PartTier.Epic, "all Epic");
+
+            // Repair on screen: 60 scrap or 1 kit, buttons blocked while wrecked.
+            ui.newGameButton.onClick.Invoke();
+            ui.model.State.wrecked = true;
+            ui.model.State.wreckedLeague = ArenaRules.JunkyardBouts;
+            ui.model.AddScrap(60);
+            ui.Refresh();
+            Check("ui repair: button appears with Repair (60 scrap)",
+                ui.repairButton.gameObject.activeSelf && Label(ui.repairButton) == "Repair (60 scrap)");
+            Check("ui wrecked: league buttons disabled with Mech is wrecked, bench disabled at 0 spare scrap",
+                !ui.leagueButtons[0].interactable && ui.leagueTexts[0].text == "Junkyard Bouts - Mech is wrecked"
+                && !ui.leagueButtons[3].interactable && ui.leagueTexts[3].text == "Championship LOCKED (40+)"
+                && !ui.benchButton.interactable && ui.benchMessageText.text == "Need 200 scrap");
+            ui.repairButton.onClick.Invoke();
+            Check("ui repair: 60 scrap repairs, button hides, scrap 0",
+                !ui.model.Wrecked && ui.model.Scrap == 0 && ui.scrapText.text == "SCRAP 0"
+                && !ui.repairButton.gameObject.activeSelf && ui.messageText.text == "Mech repaired");
+
+            ui.model.State.wrecked = true;
+            ui.model.State.wreckedLeague = ArenaRules.Circuit;
+            ui.model.State.repairKits = 1;
+            ui.Refresh();
+            Check("ui repair: Repair (1 kit) label with a kit and 0 scrap",
+                ui.repairButton.gameObject.activeSelf && Label(ui.repairButton) == "Repair (1 kit)"
+                && ui.kitsText.text == "KITS 1");
+            ui.repairButton.onClick.Invoke();
+            Check("ui repair: kit used, wreck cleared, kits 0",
+                !ui.model.Wrecked && ui.model.RepairKits == 0 && ui.kitsText.text == "KITS 0"
+                && !ui.repairButton.gameObject.activeSelf);
+
+            // Leave no dirty scene behind.
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
+
+        static bool AllBoxesTint(BoxMechView view, Color color)
+        {
+            if (view.Boxes.Count != BoxMechView.BoxCount) return false;
+            for (int i = 0; i < view.Boxes.Count; i++)
+            {
+                BoxPart b = view.Boxes[i];
+                if (b.renderer == null || !NearColor(b.renderer.sharedMaterial.color, color)) return false;
+            }
+            return true;
+        }
+
+        static void CheckBoxSizes(BoxMechView view, PartTier tier, string tag)
+        {
+            Vector3 chassis = new Vector3(2f, 1.5f, 1.5f);
+            Vector3 leg = new Vector3(0.4f, 1.5f, 0.4f);
+            Vector3 arm = new Vector3(0.4f, 0.8f, 0.4f);
+            Vector3 core = new Vector3(0.6f, 0.6f, 0.6f);
+            Vector3 weapon = new Vector3(0.3f, 0.3f, 1.5f);
+            int chassisN = 0, legN = 0, armN = 0, coreN = 0, weaponN = 0;
+            bool ok = view.Boxes.Count == BoxMechView.BoxCount;
+            for (int i = 0; i < view.Boxes.Count; i++)
+            {
+                BoxPart b = view.Boxes[i];
+                if (b.tier != tier || b.go == null) ok = false;
+                if (b.go != null)
+                {
+                    if (b.localPosition != b.go.transform.localPosition) ok = false;
+                    if (b.go.layer != Breachline.World.Layers.Mech) ok = false;
+                    if (b.go.GetComponent<BoxCollider>() == null) ok = false;
+                }
+                if (b.slot == PartSlot.Chassis) { chassisN++; if (b.size != chassis) ok = false; }
+                else if (b.slot == PartSlot.Legs) { legN++; if (b.size != leg) ok = false; }
+                else if (b.slot == PartSlot.Arms) { armN++; if (b.size != arm) ok = false; }
+                else if (b.slot == PartSlot.Core) { coreN++; if (b.size != core) ok = false; }
+                else if (b.slot == PartSlot.WeaponL || b.slot == PartSlot.WeaponR) { weaponN++; if (b.size != weapon) ok = false; }
+            }
+            ok = ok && chassisN == 1 && legN == 2 && armN == 2 && coreN == 1 && weaponN == 2;
+            Check("box mech: sizes and counts match Garage.md (" + tag + ")", ok,
+                "chassis=" + chassisN + " legs=" + legN + " arms=" + armN + " core=" + coreN + " weapons=" + weaponN);
+        }
+    }
+}
