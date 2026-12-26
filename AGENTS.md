@@ -41,6 +41,7 @@ code exists here.
 2. `planning/Game_Overview.md` — the idea and quick numbers
 3. The planning files named in your task ("Read" column)
 4. `planning/32-decisions-log.md` before you make a new choice
+5. Account skill `sable-map-layout` — use it by default for every layout, level, room, arena, junkyard or raid map change (rule 38 in `planning/32-decisions-log.md`)
 
 ## 3. Commands and checks
 
