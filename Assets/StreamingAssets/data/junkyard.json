@@ -1,0 +1,38 @@
+{
+  "tables": [
+    {
+      "kind": "common",
+      "name": "Common junk",
+      "sections": "1-3",
+      "outcomes": [
+        { "chance": 0.55, "kind": "scrap", "scrapMin": 100, "scrapMax": 200, "fuelCells": 0, "repairKits": 0, "partTier": "" },
+        { "chance": 0.20, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "common" },
+        { "chance": 0.20, "kind": "fuelCell", "scrapMin": 0, "scrapMax": 0, "fuelCells": 1, "repairKits": 0, "partTier": "" },
+        { "chance": 0.05, "kind": "scrap", "scrapMin": 50, "scrapMax": 50, "fuelCells": 0, "repairKits": 0, "partTier": "" }
+      ]
+    },
+    {
+      "kind": "deep",
+      "name": "Deep junk",
+      "sections": "4-5",
+      "outcomes": [
+        { "chance": 0.45, "kind": "scrap", "scrapMin": 200, "scrapMax": 350, "fuelCells": 0, "repairKits": 0, "partTier": "" },
+        { "chance": 0.25, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "uncommon" },
+        { "chance": 0.20, "kind": "fuelCell", "scrapMin": 0, "scrapMax": 0, "fuelCells": 2, "repairKits": 0, "partTier": "" },
+        { "chance": 0.05, "kind": "repairKit", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 1, "partTier": "" },
+        { "chance": 0.05, "kind": "scrap", "scrapMin": 50, "scrapMax": 50, "fuelCells": 0, "repairKits": 0, "partTier": "" }
+      ]
+    },
+    {
+      "kind": "wreck",
+      "name": "Wreck node",
+      "sections": "6",
+      "outcomes": [
+        { "chance": 0.37, "kind": "scrap", "scrapMin": 300, "scrapMax": 500, "fuelCells": 0, "repairKits": 0, "partTier": "" },
+        { "chance": 0.35, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "uncommon" },
+        { "chance": 0.08, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "rare" },
+        { "chance": 0.20, "kind": "fuelCell", "scrapMin": 0, "scrapMax": 0, "fuelCells": 2, "repairKits": 0, "partTier": "" }
+      ]
+    }
+  ]
+}

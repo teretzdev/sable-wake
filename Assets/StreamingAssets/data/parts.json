@@ -1,0 +1,56 @@
+{
+  "slots": [
+    { "key": "chassis", "name": "Chassis", "stat": "Health" },
+    { "key": "core", "name": "Core", "stat": "Energy" },
+    { "key": "legs", "name": "Legs", "stat": "Speed" },
+    { "key": "arms", "name": "Arms", "stat": "Punch" },
+    { "key": "weaponL", "name": "Weapon L", "stat": "Left weapon damage" },
+    { "key": "weaponR", "name": "Weapon R", "stat": "Right weapon damage" }
+  ],
+  "tiers": [
+    { "key": "common", "name": "Common", "rating": 2, "health": 1000, "energy": 60, "speed": 5, "punch": 40, "weaponMultiplier": 1.0 },
+    { "key": "uncommon", "name": "Uncommon", "rating": 3, "health": 1250, "energy": 80, "speed": 6, "punch": 60, "weaponMultiplier": 1.2 },
+    { "key": "rare", "name": "Rare", "rating": 5, "health": 1600, "energy": 110, "speed": 7, "punch": 90, "weaponMultiplier": 1.45 },
+    { "key": "epic", "name": "Epic", "rating": 8, "health": 2000, "energy": 150, "speed": 8, "punch": 130, "weaponMultiplier": 1.8 }
+  ],
+  "parts": [
+    { "id": "chassis:common", "name": "Common Chassis", "slot": "chassis", "tier": "common", "weapon": "", "rating": 2 },
+    { "id": "chassis:uncommon", "name": "Uncommon Chassis", "slot": "chassis", "tier": "uncommon", "weapon": "", "rating": 3 },
+    { "id": "chassis:rare", "name": "Rare Chassis", "slot": "chassis", "tier": "rare", "weapon": "", "rating": 5 },
+    { "id": "chassis:epic", "name": "Epic Chassis", "slot": "chassis", "tier": "epic", "weapon": "", "rating": 8 },
+    { "id": "core:common", "name": "Common Core", "slot": "core", "tier": "common", "weapon": "", "rating": 2 },
+    { "id": "core:uncommon", "name": "Uncommon Core", "slot": "core", "tier": "uncommon", "weapon": "", "rating": 3 },
+    { "id": "core:rare", "name": "Rare Core", "slot": "core", "tier": "rare", "weapon": "", "rating": 5 },
+    { "id": "core:epic", "name": "Epic Core", "slot": "core", "tier": "epic", "weapon": "", "rating": 8 },
+    { "id": "legs:common", "name": "Common Legs", "slot": "legs", "tier": "common", "weapon": "", "rating": 2 },
+    { "id": "legs:uncommon", "name": "Uncommon Legs", "slot": "legs", "tier": "uncommon", "weapon": "", "rating": 3 },
+    { "id": "legs:rare", "name": "Rare Legs", "slot": "legs", "tier": "rare", "weapon": "", "rating": 5 },
+    { "id": "legs:epic", "name": "Epic Legs", "slot": "legs", "tier": "epic", "weapon": "", "rating": 8 },
+    { "id": "arms:common", "name": "Common Arms", "slot": "arms", "tier": "common", "weapon": "", "rating": 2 },
+    { "id": "arms:uncommon", "name": "Uncommon Arms", "slot": "arms", "tier": "uncommon", "weapon": "", "rating": 3 },
+    { "id": "arms:rare", "name": "Rare Arms", "slot": "arms", "tier": "rare", "weapon": "", "rating": 5 },
+    { "id": "arms:epic", "name": "Epic Arms", "slot": "arms", "tier": "epic", "weapon": "", "rating": 8 },
+    { "id": "machine-gun:common", "name": "Common Machine Gun", "slot": "weapon", "tier": "common", "weapon": "machine-gun", "rating": 2 },
+    { "id": "machine-gun:uncommon", "name": "Uncommon Machine Gun", "slot": "weapon", "tier": "uncommon", "weapon": "machine-gun", "rating": 3 },
+    { "id": "machine-gun:rare", "name": "Rare Machine Gun", "slot": "weapon", "tier": "rare", "weapon": "machine-gun", "rating": 5 },
+    { "id": "machine-gun:epic", "name": "Epic Machine Gun", "slot": "weapon", "tier": "epic", "weapon": "machine-gun", "rating": 8 },
+    { "id": "scatter-cannon:common", "name": "Common Scatter Cannon", "slot": "weapon", "tier": "common", "weapon": "scatter-cannon", "rating": 2 },
+    { "id": "scatter-cannon:uncommon", "name": "Uncommon Scatter Cannon", "slot": "weapon", "tier": "uncommon", "weapon": "scatter-cannon", "rating": 3 },
+    { "id": "scatter-cannon:rare", "name": "Rare Scatter Cannon", "slot": "weapon", "tier": "rare", "weapon": "scatter-cannon", "rating": 5 },
+    { "id": "scatter-cannon:epic", "name": "Epic Scatter Cannon", "slot": "weapon", "tier": "epic", "weapon": "scatter-cannon", "rating": 8 }
+  ],
+  "championChassis": {
+    "id": "chassis:champion",
+    "name": "Champion's Chassis",
+    "slot": "chassis",
+    "tier": "epic",
+    "rating": 8,
+    "health": 2200
+  },
+  "benchCosts": [
+    { "tier": "common", "scrap": 0, "needsBlueprint": false },
+    { "tier": "uncommon", "scrap": 200, "needsBlueprint": false },
+    { "tier": "rare", "scrap": 250, "needsBlueprint": true },
+    { "tier": "epic", "scrap": 500, "needsBlueprint": true }
+  ]
+}

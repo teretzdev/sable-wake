@@ -1,0 +1,30 @@
+{
+  "minSpotSpacing": 15,
+  "vaultMinDistance": 40,
+  "cyberpunkVaultMinDistance": 30,
+  "raiderSpawns": 6,
+  "raiderSpawnMinDistance": 50,
+  "maps": [
+    { "key": "mecha-depot", "name": "Mecha Depot", "floorWidth": 90, "floorDepth": 90, "spots": 12, "armorySpots": 8, "motorPoolSpots": 6, "enemies": "6 raiders", "trait": "None" },
+    { "key": "raiders-base", "name": "Raiders Base", "floorWidth": 90, "floorDepth": 90, "spots": 14, "armorySpots": 10, "motorPoolSpots": 7, "enemies": "8 raiders, 4 turrets", "trait": "Fortified" },
+    { "key": "cyberpunk-city", "name": "Cyberpunk City", "floorWidth": 120, "floorDepth": 90, "spots": 18, "armorySpots": 12, "motorPoolSpots": 9, "enemies": "10 raiders, 2 turrets", "trait": "Crowded: vaults >=30 m apart; hot exfil at 10:00" },
+    { "key": "mad-scientist-lab", "name": "Mad Scientist's Lab", "floorWidth": 90, "floorDepth": 90, "spots": 12, "armorySpots": 8, "motorPoolSpots": 6, "enemies": "4 raiders, 4 creatures", "trait": "Rare parts: secondary vault always rare mech part" },
+    { "key": "goblin-town", "name": "Goblin Town", "floorWidth": 90, "floorDepth": 90, "spots": 14, "armorySpots": 10, "motorPoolSpots": 6, "enemies": "10 goblins", "trait": "Low risk: standard exfil 01:30-16:00; 2 side rooms trader stalls" },
+    { "key": "dungeon", "name": "Dungeon", "floorWidth": 90, "floorDepth": 120, "spots": 16, "armorySpots": 11, "motorPoolSpots": 8, "enemies": "6 creatures, 1 boss", "trait": "Boss in vault; container locked until boss dies" },
+    { "key": "klown-playground", "name": "Klown Playground + Funhouse", "floorWidth": 90, "floorDepth": 90, "spots": 10, "armorySpots": 7, "motorPoolSpots": 5, "enemies": "6 klowns", "trait": "At 06:00 standard/quiet exfil close, hot exfil opens" }
+  ],
+  "mechaDepotSpots": [
+    { "index": 0, "x": 36.0, "z": 0.0 },
+    { "index": 1, "x": 31.2, "z": 18.0 },
+    { "index": 2, "x": 18.0, "z": 31.2 },
+    { "index": 3, "x": 0.0, "z": 36.0 },
+    { "index": 4, "x": -18.0, "z": 31.2 },
+    { "index": 5, "x": -31.2, "z": 18.0 },
+    { "index": 6, "x": -36.0, "z": 0.0 },
+    { "index": 7, "x": -31.2, "z": -18.0 },
+    { "index": 8, "x": -18.0, "z": -31.2 },
+    { "index": 9, "x": 0.0, "z": -36.0 },
+    { "index": 10, "x": 18.0, "z": -31.2 },
+    { "index": 11, "x": 31.2, "z": -18.0 }
+  ]
+}

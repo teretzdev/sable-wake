@@ -1,0 +1,9 @@
+{
+  "leagues": [
+    { "key": "junkyard-bouts", "name": "Junkyard Bouts", "minRating": 0, "prizeMin": 150, "prizeMax": 300, "wager": 50, "repairCost": 60, "blueprintChance": 0.05, "blueprintTier": "rare", "prizeTierMin": "common", "prizeTierMax": "uncommon", "championChassis": false },
+    { "key": "circuit", "name": "Circuit", "minRating": 18, "prizeMin": 400, "prizeMax": 700, "wager": 100, "repairCost": 120, "blueprintChance": 0.15, "blueprintTier": "rare", "prizeTierMin": "rare", "prizeTierMax": "rare", "championChassis": false },
+    { "key": "prime-circuit", "name": "Prime Circuit", "minRating": 28, "prizeMin": 900, "prizeMax": 1500, "wager": 200, "repairCost": 220, "blueprintChance": 0.35, "blueprintTier": "epic", "prizeTierMin": "epic", "prizeTierMax": "epic", "championChassis": false },
+    { "key": "championship", "name": "Championship", "minRating": 40, "prizeMin": 2000, "prizeMax": 3000, "wager": 500, "repairCost": 350, "blueprintChance": 0.60, "blueprintTier": "epic", "prizeTierMin": "epic", "prizeTierMax": "epic", "championChassis": true }
+  ],
+  "prizePartKinds": 5
+}

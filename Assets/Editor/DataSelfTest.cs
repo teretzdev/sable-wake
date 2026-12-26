@@ -1,92 +1,22 @@
-// Headless check for the design data in Assets/StreamingAssets/data (T01).
+// Headless check for the Sable-Wake design data in Assets/StreamingAssets/data (T01).
 // Run: NODE_OPTIONS= unity run . -- -nographics \
 //        -executeMethod Breachline.EditorTools.DataSelfTest.Run -logFile Temp/data-selftest.log
 // Prints DATA ALL PASS and exits 0 when every check passes. Exits 1 on a failure.
+// Covers parts (6 slots x 4 tiers), 6 mech weapons, 4 leagues, junkyard node tables, raid loot
+// tables, blueprints, 4 card types, 12 Mecha Depot spots, 7 raid maps and save defaults.
+// Also checks that the JSON tables agree with the C# rules in Assets/Scripts/Rules.
+// WebGL uses SableData.LoadRoutine (UnityWebRequest) instead of SableData.Load; this test is editor-only.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Breachline.Data;
+using Breachline.Rules;
 using UnityEditor;
 using UnityEngine;
 
 namespace Breachline.EditorTools
 {
-    // Small shapes for raid-config.json, raid-map.json and raid-loot.json.
-    // T03 adds the full RaidData.cs loader; these checks only read counts and key values.
-
-    [Serializable]
-    public class RaidPropsCheck
-    {
-        public int humansPerSession, teamsPerSession, teamSize;
-        public int raidSecondsFirstTest, heavyExitOpensAtSeconds, stormClosesHeavyExitBeforeEndSeconds;
-        public int pickupSeconds, startOldMechaSeconds, boardMechaSeconds, callSmallExitSeconds, callHeavyExitSeconds;
-        public int bagSmallOnFoot, bagHeavyInMecha, mapSizeMeters;
-        public int commonLootBoxes, rareLootBoxes, heavyLootSpots, fuelCells, oldMechas;
-        public int enemyAi, enemyAiActiveAtOnce, smallExits, heavyExits, spawnPointsFoot, spawnPointsMecha;
-    }
-
-    [Serializable]
-    public class RaidAiCheck
-    {
-        public int maxTotal, maxActive, footHp, mechaHp;
-    }
-
-    [Serializable]
-    public class RaidPosCheck
-    {
-        public float x, z;
-    }
-
-    [Serializable]
-    public class RaidOldMechaCheck
-    {
-        public float x, z, rot;
-    }
-
-    [Serializable]
-    public class RaidConfigCheck
-    {
-        public RaidPropsCheck props;
-        public RaidAiCheck ai;
-        public RaidOldMechaCheck oldMecha;
-        public RaidPosCheck reactor;
-    }
-
-    [Serializable]
-    public class RaidWallCheck { public float x1, z1, x2, z2, h; public string tone; }
-    [Serializable] public class RaidDoorCheck { public float x, z, width; public string along, tone; }
-    [Serializable] public class RaidGateCheck { public float x, z, width; public string along; }
-    [Serializable] public class RaidVentCheck { public float x, z1, z2; }
-    [Serializable] public class RaidCoverCheck { public string kind; public float x, z, rot, w, d, h; }
-    [Serializable] public class RaidRectCheck { public float x1, z1, x2, z2; }
-    [Serializable] public class RaidZoneCheck { public string id, name; public RaidRectCheck[] rects; }
-    [Serializable] public class RaidExitCheck { public string id, kind, name; public float x, z; }
-    [Serializable] public class RaidSpawnCheck { public string id, zone; public float x, z; }
-
-    [Serializable]
-    public class RaidMapCheck
-    {
-        public RaidWallCheck[] walls;
-        public RaidDoorCheck[] doors;
-        public RaidGateCheck[] gates;
-        public RaidVentCheck[] vents;
-        public RaidCoverCheck[] cover;
-        public RaidZoneCheck[] zones;
-        public RaidExitCheck[] exits;
-        public RaidSpawnCheck[] spawnsFoot, spawnsMecha;
-    }
-
-    [Serializable] public class RaidLootCheck { public string id, kind; public float x, z; }
-    [Serializable] public class RaidLootMetaCheck { public string kind, name, bag; }
-
-    [Serializable]
-    public class RaidLootFileCheck
-    {
-        public RaidLootCheck[] loot;
-        public RaidLootMetaCheck[] meta;
-        public RaidSpawnCheck[] enemySpawns;
-    }
-
     public static class DataSelfTest
     {
         static int failed;
@@ -97,18 +27,66 @@ namespace Breachline.EditorTools
             else { failed++; Debug.LogError("FAIL " + name + (extra.Length > 0 ? " " + extra : "")); }
         }
 
-        static bool Near(float a, float b) => Mathf.Abs(a - b) < 0.001f;
+        static bool Near(double a, double b) => Math.Abs(a - b) < 0.001;
 
-        static int CountKind(GateDef[] gates, string kind)
+        static double Sum(LootEntryDef[] entries)
         {
-            int n = 0;
-            foreach (var g in gates) if (g.kind == kind) n++;
-            return n;
+            double total = 0;
+            if (entries == null) return -1;
+            foreach (LootEntryDef e in entries) total += e.chance;
+            return total;
         }
 
-        static T ReadRaid<T>(string name)
+        static bool HasEntry(LootEntryDef[] entries, string id, double chance)
         {
-            return JsonUtility.FromJson<T>(File.ReadAllText(Path.Combine(UniverseData.DefaultDir, name)));
+            if (entries == null) return false;
+            foreach (LootEntryDef e in entries) if (e.id == id && Near(e.chance, chance)) return true;
+            return false;
+        }
+
+        static bool OutcomeOk(JunkyardOutcomeDef o, string kind, double chance, int scrapMin, int scrapMax, int fuelCells, int repairKits, string partTier)
+        {
+            return o != null && o.kind == kind && Near(o.chance, chance) && o.scrapMin == scrapMin && o.scrapMax == scrapMax
+                && o.fuelCells == fuelCells && o.repairKits == repairKits && o.partTier == partTier;
+        }
+
+        static NodeRewardKind RuleKind(string kind)
+        {
+            switch (kind)
+            {
+                case "scrap": return NodeRewardKind.Scrap;
+                case "part": return NodeRewardKind.Part;
+                case "fuelCell": return NodeRewardKind.FuelCell;
+                default: return NodeRewardKind.RepairKit;
+            }
+        }
+
+        static bool TableMatchesRules(JunkyardTableDef table, JunkyardOutcome[] ruleTable)
+        {
+            if (table == null || table.outcomes == null || ruleTable == null || table.outcomes.Length != ruleTable.Length) return false;
+            for (int i = 0; i < ruleTable.Length; i++)
+            {
+                JunkyardOutcomeDef o = table.outcomes[i];
+                JunkyardOutcome r = ruleTable[i];
+                if (o == null || !Near(o.chance, r.chance)) return false;
+                if (RuleKind(o.kind) != r.kind) return false;
+                if (o.kind == "scrap" && (o.scrapMin != r.scrapMin || o.scrapMax != r.scrapMax)) return false;
+                if (o.kind == "fuelCell" && o.fuelCells != r.fuelCells) return false;
+                if (o.kind == "repairKit" && o.repairKits != r.repairKits) return false;
+                if (o.kind == "part")
+                {
+                    if (!PartRules.TryParseTier(o.partTier, out PartTier tier) || tier != r.partTier) return false;
+                }
+            }
+            return true;
+        }
+
+        static bool TableMatchesRules(LootEntryDef[] defs, double sum, LootTable ruleTable)
+        {
+            if (defs == null || ruleTable == null) return false;
+            if (defs.Length != ruleTable.entries.Length || !Near(Sum(defs), sum)) return false;
+            foreach (LootEntry e in ruleTable.entries) if (!HasEntry(defs, e.id, e.chance)) return false;
+            return true;
         }
 
         public static void Run()
@@ -116,224 +94,444 @@ namespace Breachline.EditorTools
             failed = 0;
             try
             {
-                UniverseData.Load();
-                var town = UniverseData.Town;
-                var world = UniverseData.World;
-                var lab = UniverseData.Lab;
-                var shops = UniverseData.Shops;
-                var jobs = UniverseData.Jobs;
-                var palettes = UniverseData.Palettes;
-                var pinball = UniverseData.Pinball;
-                var camp = UniverseData.Camp;
-                var net = UniverseData.Net;
+                string dir = SableData.DefaultDir;
+                bool filesOk = true;
+                foreach (string name in SableData.FileNames)
+                    if (!File.Exists(Path.Combine(dir, name))) filesOk = false;
+                Check("data files: all 9 Sable-Wake JSON files exist", filesOk && SableData.FileNames.Length == 9, "dir=" + dir);
 
-                Debug.Log("[DataSelfTest] town: districts=" + town.districts.Length + " gates=" + town.gates.Length + " streets=" + town.streets.Length + " roads=" + town.roadPaths.Length);
-                Debug.Log("[DataSelfTest] world: buildings=" + world.buildings.Length + " trees=" + world.trees.Length + " landmarks=" + world.landmarks.Length + " gatePos=" + world.gatePos.Length + " keyPickups=" + world.keyPickups.Length + " roadStrips=" + world.roadStrips.Length);
-                Debug.Log("[DataSelfTest] lab: capers=" + lab.capers.Length + " backDoors=" + lab.backDoors.Length + " lockSockets=" + lab.lockSockets.Length + " dialMarks=" + lab.dialMarks.Length);
-                Debug.Log("[DataSelfTest] shops: shops=" + shops.shops.Length + " items=" + shops.items.Length + " kindLabel=" + shops.kindLabel.Length);
-                Debug.Log("[DataSelfTest] jobs: jobs=" + jobs.jobs.Length + " hints=" + jobs.hints.Length + " rankTitles=" + jobs.rankTitles.Length);
-                Debug.Log("[DataSelfTest] palettes: palettes=" + palettes.palettes.Length + " districtFills=" + palettes.palettes[0].districtFills.Length);
-                Debug.Log("[DataSelfTest] pinball: flippers=" + pinball.flippers.Length + " bumpers=" + pinball.bumpers.Length + " quests=" + pinball.quests.Length + " upgrades=" + pinball.upgrades.Length);
-                Debug.Log("[DataSelfTest] camp: kits=" + camp.kits.Length + " goals=" + camp.goals.Length + " stashLabel=" + camp.stashLabel.Length);
-                Debug.Log("[DataSelfTest] net: modes=" + net.modes.Length + " locations=" + net.locations.Length + " teamSize=" + net.teamSize + " maxHumans=" + net.maxHumans);
+                SableData.Load();
+                Check("load: SableData.Load reads all 9 files and sets Loaded",
+                    SableData.Loaded && SableData.Parts != null && SableData.Weapons != null && SableData.Leagues != null
+                    && SableData.Junkyard != null && SableData.LootTables != null && SableData.Blueprints != null
+                    && SableData.Cards != null && SableData.RaidMaps != null && SableData.SaveDefaults != null);
+                SableData.Load(dir);
+                Check("load: a second Load gives the same data", SableData.Loaded && SableData.Parts.parts.Length == 24);
 
-                // ----- Town and breaches (planning/03) -----
-                Check("town 8 districts", town.districts.Length == 8);
-                Check("town 12 gates B01..B12 in order", gateIdsOk(town.gates));
-                Check("town gate kinds 4 timed, 3 keyed, 3 unstable, 2 crew",
-                    CountKind(town.gates, "timed") == 4 && CountKind(town.gates, "keyed") == 3
-                    && CountKind(town.gates, "unstable") == 3 && CountKind(town.gates, "crew") == 2);
+                var parts = SableData.Parts;
+                var weapons = SableData.Weapons;
+                var leagues = SableData.Leagues;
+                var junkyard = SableData.Junkyard;
+                var loot = SableData.LootTables;
+                var blueprints = SableData.Blueprints;
+                var cards = SableData.Cards;
+                var maps = SableData.RaidMaps;
+                var save = SableData.SaveDefaults;
 
-                var b01 = UniverseData.Gate("B01");
-                var b03 = UniverseData.Gate("B03");
-                var b04 = UniverseData.Gate("B04");
-                var b10 = UniverseData.Gate("B10");
-                Check("timed gates: B01 12/1.5/0, B03 20/2/6, B04 30/1/12, B10 15/0.75/9",
-                    b01 != null && Near(b01.period, 12f) && Near(b01.window, 1.5f) && Near(b01.first, 0f)
-                    && b03 != null && Near(b03.period, 20f) && Near(b03.window, 2f) && Near(b03.first, 6f)
-                    && b04 != null && Near(b04.period, 30f) && Near(b04.window, 1f) && Near(b04.first, 12f)
-                    && b10 != null && Near(b10.period, 15f) && Near(b10.window, 0.75f) && Near(b10.first, 9f));
+                Debug.Log("[DataSelfTest] parts: slots=" + parts.slots.Length + " tiers=" + parts.tiers.Length + " parts=" + parts.parts.Length);
+                Debug.Log("[DataSelfTest] weapons: mech=" + weapons.mechWeapons.Length + " phaseA=" + weapons.phaseAFamilies.Length);
+                Debug.Log("[DataSelfTest] leagues: " + leagues.leagues.Length + " prizePartKinds=" + leagues.prizePartKinds);
+                Debug.Log("[DataSelfTest] junkyard tables=" + junkyard.tables.Length + " loot vaults=" + loot.vaults.Length);
+                Debug.Log("[DataSelfTest] blueprints sources=" + blueprints.sources.Length + " bench=" + blueprints.bench.Length + " cards=" + cards.cards.Length);
+                Debug.Log("[DataSelfTest] raid maps=" + maps.maps.Length + " mechaDepotSpots=" + maps.mechaDepotSpots.Length);
 
-                var b02 = UniverseData.Gate("B02");
-                var b05 = UniverseData.Gate("B05");
-                var b06 = UniverseData.Gate("B06");
-                Check("keyed gates: B02 keycard, B05 cipher, B06 rune",
-                    b02 != null && b02.keyItem == "keycard" && b05 != null && b05.keyItem == "cipher"
-                    && b06 != null && b06.keyItem == "rune");
-
-                var b07 = UniverseData.Gate("B07");
-                var b08 = UniverseData.Gate("B08");
-                var b09 = UniverseData.Gate("B09");
-                Check("unstable gates: B07 thermal-coat, B08 rune-ward, B09 filter-mask",
-                    b07 != null && b07.ward == "thermal-coat" && b08 != null && b08.ward == "rune-ward"
-                    && b09 != null && b09.ward == "filter-mask");
-                Check("unstable gates carry hazard and hazard zone",
-                    b07 != null && b07.hazard == "cold static" && b07.hazardZone == "scifi"
-                    && b08 != null && b08.hazard == "rune heat" && b08.hazardZone == "fantasy"
-                    && b09 != null && b09.hazard == "glass dust" && b09.hazardZone == "modern");
-
-                var b11 = UniverseData.Gate("B11");
-                var b12 = UniverseData.Gate("B12");
-                Check("B11 crew, 3 anchors, M<->S, open 3 min",
-                    b11 != null && b11.kind == "crew" && b11.anchors == 3 && Near(b11.window, 3f)
-                    && b11.link != null && b11.link.Length == 2);
-                Check("B12 crew, all three to Crossing, story unlock, 6 min, any ward",
-                    b12 != null && b12.kind == "crew" && b12.anchors == 3 && Near(b12.window, 6f)
-                    && b12.to == "crossing" && b12.unlock == "story" && b12.ward == "any"
-                    && b12.link != null && b12.link.Length == 3);
-
-                bool linksOk = true;
-                foreach (var g in town.gates)
+                // ----- parts.json (Garage.md 1.2-1.4, Mechanics_and_Parts.md 3.2) -----
+                Check("parts: 6 slots chassis, core, legs, arms, weaponL, weaponR",
+                    parts.slots.Length == 6 && parts.slots[0].key == "chassis" && parts.slots[1].key == "core"
+                    && parts.slots[2].key == "legs" && parts.slots[3].key == "arms"
+                    && parts.slots[4].key == "weaponL" && parts.slots[5].key == "weaponR");
+                Check("parts: 4 tiers with rating 2/3/5/8",
+                    parts.tiers.Length == 4 && parts.tiers[0].key == "common" && parts.tiers[0].rating == 2
+                    && parts.tiers[1].key == "uncommon" && parts.tiers[1].rating == 3
+                    && parts.tiers[2].key == "rare" && parts.tiers[2].rating == 5
+                    && parts.tiers[3].key == "epic" && parts.tiers[3].rating == 8);
+                Check("parts: tier stats health 1000/1250/1600/2000, energy 60/80/110/150, speed 5/6/7/8, punch 40/60/90/130",
+                    parts.tiers[0].health == 1000 && parts.tiers[1].health == 1250 && parts.tiers[2].health == 1600 && parts.tiers[3].health == 2000
+                    && parts.tiers[0].energy == 60 && parts.tiers[1].energy == 80 && parts.tiers[2].energy == 110 && parts.tiers[3].energy == 150
+                    && parts.tiers[0].speed == 5 && parts.tiers[1].speed == 6 && parts.tiers[2].speed == 7 && parts.tiers[3].speed == 8
+                    && parts.tiers[0].punch == 40 && parts.tiers[1].punch == 60 && parts.tiers[2].punch == 90 && parts.tiers[3].punch == 130);
+                Check("parts: weapon multiplier x1.0/x1.2/x1.45/x1.8",
+                    Near(parts.tiers[0].weaponMultiplier, 1.0) && Near(parts.tiers[1].weaponMultiplier, 1.2)
+                    && Near(parts.tiers[2].weaponMultiplier, 1.45) && Near(parts.tiers[3].weaponMultiplier, 1.8));
+                Check("parts: 24 part entries = 4 slots x 4 tiers + 2 weapon families x 4 tiers", parts.parts.Length == 24);
+                bool partsOk = true, idsOk = true;
+                var seenIds = new HashSet<string>();
+                foreach (PartEntry p in parts.parts)
                 {
-                    if (g.link == null || g.link.Length == 0) { linksOk = false; continue; }
-                    foreach (var z in g.link)
-                        if (z != "modern" && z != "scifi" && z != "fantasy") linksOk = false;
+                    if (!seenIds.Add(p.id)) idsOk = false;
+                    TierDef tier = SableData.Tier(p.tier);
+                    if (tier == null || p.rating != tier.rating || string.IsNullOrEmpty(p.name)) partsOk = false;
+                    if (p.slot == "weapon")
+                    {
+                        if (SableData.Weapon(p.weapon) == null || p.id != p.weapon + ":" + p.tier) partsOk = false;
+                    }
+                    else if (SableData.Slot(p.slot) == null || p.weapon != "" || p.id != p.slot + ":" + p.tier) partsOk = false;
                 }
-                Check("all gate links use modern / scifi / fantasy", linksOk);
-
-                Check("town 3 zone notes", town.zoneNotes.Length == 3);
-                Check("town bay polygon", town.bayPoly.Length > 10);
-                Check("town 10 streets, 10 road paths", town.streets.Length == 10 && town.roadPaths.Length == 10);
-
-                // ----- World (planning/03, 10) -----
-                Check("world has buildings", world.buildings.Length > 50, "n=" + world.buildings.Length);
-                Check("world 20 trees", world.trees.Length == 20);
-                bool landmarkKeysOk = world.landmarks.Length == 8;
-                foreach (var want in new[] { "bridge", "vault", "tower", "glasshouse", "market", "shop", "docks", "harbor" })
+                Check("parts: ids unique and well formed (slot:tier, family:tier)", idsOk && partsOk);
+                int slotPartCount = 0, weaponPartCount = 0;
+                bool gridOk = true;
+                foreach (SlotDef slot in parts.slots)
                 {
-                    bool found = false;
-                    foreach (var l in world.landmarks) if (l.key == want && l.value != null) found = true;
-                    if (!found) landmarkKeysOk = false;
+                    if (slot.key == "weaponL" || slot.key == "weaponR") continue;
+                    foreach (TierDef tier in parts.tiers)
+                    {
+                        PartEntry p = SableData.Part(slot.key + ":" + tier.key);
+                        if (p == null) gridOk = false; else slotPartCount++;
+                    }
                 }
-                Check("world 8 landmarks with coords", landmarkKeysOk);
-                var tower = UniverseData.Landmark("tower");
-                Check("landmark tower coords parse", tower != null && Near(tower.x, -15.5f) && Near(tower.z, -22.6f),
-                    tower == null ? "null" : "(" + tower.x + ", " + tower.z + ")");
+                foreach (string family in weapons.phaseAFamilies)
+                    foreach (TierDef tier in parts.tiers)
+                    {
+                        PartEntry p = SableData.Part(family + ":" + tier.key);
+                        if (p == null) gridOk = false; else weaponPartCount++;
+                    }
+                Check("parts: 6 slots x 4 tiers are all filled (16 slot parts + 8 Phase A weapon parts)",
+                    gridOk && slotPartCount == 16 && weaponPartCount == 8 && slotPartCount + weaponPartCount == 24);
+                Check("parts: Champion's Chassis is Epic, rating 8, health 2200, id chassis:champion",
+                    parts.championChassis.id == "chassis:champion" && parts.championChassis.slot == "chassis"
+                    && parts.championChassis.tier == "epic" && parts.championChassis.rating == 8
+                    && parts.championChassis.health == 2200);
+                Check("parts: bench costs Uncommon 200, Rare 250, Epic 500 (blueprint for Rare and Epic)",
+                    parts.benchCosts.Length == 4
+                    && SableData.BenchCost("uncommon").scrap == 200 && !SableData.BenchCost("uncommon").needsBlueprint
+                    && SableData.BenchCost("rare").scrap == 250 && SableData.BenchCost("rare").needsBlueprint
+                    && SableData.BenchCost("epic").scrap == 500 && SableData.BenchCost("epic").needsBlueprint);
 
-                bool gatePosOk = world.gatePos.Length == 12;
-                foreach (var g in town.gates)
+                // ----- weapons.json (Arena.md 1.3) -----
+                Check("weapons: 6 mech weapons with names",
+                    weapons.mechWeapons.Length == 6 && weapons.mechWeapons[0].key == "machine-gun" && weapons.mechWeapons[0].name == "Machine Gun"
+                    && weapons.mechWeapons[1].key == "autocannon" && weapons.mechWeapons[2].key == "scatter-cannon"
+                    && weapons.mechWeapons[3].key == "plasma-repeater" && weapons.mechWeapons[4].key == "rocket-pod"
+                    && weapons.mechWeapons[5].key == "rail-cannon" && weapons.mechWeapons[5].name == "Rail Cannon");
+                Check("weapons: Machine Gun 12 / 8 per s / 25 m / heat 3",
+                    WeaponOk(SableData.Weapon("machine-gun"), "Machine Gun", 12, 1, 8, 25, 3, 0));
+                Check("weapons: Autocannon 30 / 2 per s / 45 m / heat 9",
+                    WeaponOk(SableData.Weapon("autocannon"), "Autocannon", 30, 1, 2, 45, 9, 0));
+                Check("weapons: Scatter Cannon 18 x 5 pellets / 0.8 per s / 15 m / heat 22",
+                    WeaponOk(SableData.Weapon("scatter-cannon"), "Scatter Cannon", 18, 5, 0.8, 15, 22, 0));
+                Check("weapons: Plasma Repeater 45 / 1.2 per s / 35 m / heat 15",
+                    WeaponOk(SableData.Weapon("plasma-repeater"), "Plasma Repeater", 45, 1, 1.2, 35, 15, 0));
+                Check("weapons: Rocket Pod 80 + 4 m splash / 0.5 per s / 60 m / heat 25",
+                    WeaponOk(SableData.Weapon("rocket-pod"), "Rocket Pod", 80, 1, 0.5, 60, 25, 4));
+                Check("weapons: Rail Cannon 180 / 0.4 per s / 90 m / heat 40",
+                    WeaponOk(SableData.Weapon("rail-cannon"), "Rail Cannon", 180, 1, 0.4, 90, 40, 0));
+                Check("weapons: Phase A families are Machine Gun and Scatter Cannon",
+                    weapons.phaseAFamilies.Length == 2 && weapons.phaseAFamilies[0] == "machine-gun" && weapons.phaseAFamilies[1] == "scatter-cannon");
+
+                // ----- leagues.json (Game Design Document 3.1, Arena.md) -----
+                Check("leagues: 4 leagues Junkyard Bouts, Circuit, Prime Circuit, Championship",
+                    leagues.leagues.Length == 4 && leagues.leagues[0].name == "Junkyard Bouts" && leagues.leagues[1].name == "Circuit"
+                    && leagues.leagues[2].name == "Prime Circuit" && leagues.leagues[3].name == "Championship");
+                Check("leagues: rating gates 0 / 18 / 28 / 40",
+                    leagues.leagues[0].minRating == 0 && leagues.leagues[1].minRating == 18
+                    && leagues.leagues[2].minRating == 28 && leagues.leagues[3].minRating == 40);
+                Check("leagues: prize scrap 150-300, 400-700, 900-1500, 2000-3000",
+                    leagues.leagues[0].prizeMin == 150 && leagues.leagues[0].prizeMax == 300
+                    && leagues.leagues[1].prizeMin == 400 && leagues.leagues[1].prizeMax == 700
+                    && leagues.leagues[2].prizeMin == 900 && leagues.leagues[2].prizeMax == 1500
+                    && leagues.leagues[3].prizeMin == 2000 && leagues.leagues[3].prizeMax == 3000);
+                Check("leagues: wagers 50/100/200/500 and repair 60/120/220/350",
+                    leagues.leagues[0].wager == 50 && leagues.leagues[1].wager == 100 && leagues.leagues[2].wager == 200 && leagues.leagues[3].wager == 500
+                    && leagues.leagues[0].repairCost == 60 && leagues.leagues[1].repairCost == 120
+                    && leagues.leagues[2].repairCost == 220 && leagues.leagues[3].repairCost == 350);
+                Check("leagues: blueprint chance 5/15/35/60%, Rare/Rare/Epic/Epic",
+                    Near(leagues.leagues[0].blueprintChance, 0.05) && Near(leagues.leagues[1].blueprintChance, 0.15)
+                    && Near(leagues.leagues[2].blueprintChance, 0.35) && Near(leagues.leagues[3].blueprintChance, 0.60)
+                    && leagues.leagues[0].blueprintTier == "rare" && leagues.leagues[1].blueprintTier == "rare"
+                    && leagues.leagues[2].blueprintTier == "epic" && leagues.leagues[3].blueprintTier == "epic");
+                Check("leagues: prize part tiers C/U, R, E, E; Champion's Chassis on Championship only",
+                    leagues.leagues[0].prizeTierMin == "common" && leagues.leagues[0].prizeTierMax == "uncommon"
+                    && leagues.leagues[1].prizeTierMin == "rare" && leagues.leagues[1].prizeTierMax == "rare"
+                    && leagues.leagues[2].prizeTierMin == "epic" && leagues.leagues[2].prizeTierMax == "epic"
+                    && leagues.leagues[3].prizeTierMin == "epic" && leagues.leagues[3].prizeTierMax == "epic"
+                    && !leagues.leagues[0].championChassis && !leagues.leagues[1].championChassis
+                    && !leagues.leagues[2].championChassis && leagues.leagues[3].championChassis);
+                Check("leagues: 5 prize part kinds", leagues.prizePartKinds == 5);
+
+                // ----- junkyard.json (Junkyard.md 1.3, LootTables.md 1) -----
+                Check("junkyard: 3 node tables common, deep, wreck",
+                    junkyard.tables.Length == 3 && junkyard.tables[0].kind == "common" && junkyard.tables[1].kind == "deep"
+                    && junkyard.tables[2].kind == "wreck"
+                    && junkyard.tables[0].sections == "1-3" && junkyard.tables[1].sections == "4-5" && junkyard.tables[2].sections == "6");
+                var common = SableData.JunkyardTable("common");
+                Check("junkyard common: 55% 100-200 scrap, 20% common part, 20% 1 fuel cell, 5% 50 scrap",
+                    common.outcomes.Length == 4
+                    && OutcomeOk(common.outcomes[0], "scrap", 0.55, 100, 200, 0, 0, "")
+                    && OutcomeOk(common.outcomes[1], "part", 0.20, 0, 0, 0, 0, "common")
+                    && OutcomeOk(common.outcomes[2], "fuelCell", 0.20, 0, 0, 1, 0, "")
+                    && OutcomeOk(common.outcomes[3], "scrap", 0.05, 50, 50, 0, 0, ""));
+                var deep = SableData.JunkyardTable("deep");
+                Check("junkyard deep: 45% 200-350 scrap, 25% uncommon part, 20% 2 fuel, 5% repair kit, 5% 50 scrap",
+                    deep.outcomes.Length == 5
+                    && OutcomeOk(deep.outcomes[0], "scrap", 0.45, 200, 350, 0, 0, "")
+                    && OutcomeOk(deep.outcomes[1], "part", 0.25, 0, 0, 0, 0, "uncommon")
+                    && OutcomeOk(deep.outcomes[2], "fuelCell", 0.20, 0, 0, 2, 0, "")
+                    && OutcomeOk(deep.outcomes[3], "repairKit", 0.05, 0, 0, 0, 1, "")
+                    && OutcomeOk(deep.outcomes[4], "scrap", 0.05, 50, 50, 0, 0, ""));
+                var wreck = SableData.JunkyardTable("wreck");
+                Check("junkyard wreck: 37% 300-500 scrap, 35% uncommon part, 8% rare part, 20% 2 fuel cells",
+                    wreck.outcomes.Length == 4
+                    && OutcomeOk(wreck.outcomes[0], "scrap", 0.37, 300, 500, 0, 0, "")
+                    && OutcomeOk(wreck.outcomes[1], "part", 0.35, 0, 0, 0, 0, "uncommon")
+                    && OutcomeOk(wreck.outcomes[2], "part", 0.08, 0, 0, 0, 0, "rare")
+                    && OutcomeOk(wreck.outcomes[3], "fuelCell", 0.20, 0, 0, 2, 0, ""));
+                bool sumsOne = true;
+                foreach (JunkyardTableDef t in junkyard.tables)
                 {
-                    var p = UniverseData.GatePos(g.id);
-                    if (p == null) { gatePosOk = false; continue; }
-                    float wx = (g.pos.x - world.cx) * world.scale;
-                    float wz = (g.pos.y - world.cy) * world.scale;
-                    if (Mathf.Abs(wx - p.x) > 0.15f || Mathf.Abs(wz - p.z) > 0.15f) gatePosOk = false;
+                    double total = 0;
+                    foreach (JunkyardOutcomeDef o in t.outcomes) total += o.chance;
+                    if (!Near(total, 1.0)) sumsOne = false;
                 }
-                Check("world 12 gate positions match the town map", gatePosOk);
+                Check("junkyard: each node table adds up to 100%", sumsOne);
 
-                bool keyZonesOk = world.keyPickups.Length == 3;
-                foreach (var want in new[] { "modern", "scifi", "fantasy" })
+                // ----- loot-tables.json (Raid.md 2, Phase B) -----
+                Check("loot: 2 vault tables primary and secondary",
+                    loot.vaults.Length == 2 && loot.vaults[0].id == "primary" && loot.vaults[1].id == "secondary");
+                var primary = SableData.LootVault("primary");
+                Check("loot primary top: 1 roll, Blueprint 30% (Rare 50 / Epic 50), Epic Core/Chassis 35%, Epic personal weapon 20%, Primary Vault Card 15%",
+                    primary.topRolls == 1 && primary.bonusRolls == 2 && primary.top.Length == 4 && Near(Sum(primary.top), 100)
+                    && HasEntry(primary.top, "blueprint", 30) && BlueprintRareShare(primary.top, "blueprint", 0.50)
+                    && HasEntry(primary.top, "epic-core-chassis", 35) && HasEntry(primary.top, "epic-personal-weapon", 20)
+                    && HasEntry(primary.top, "primary-card", 15));
+                Check("loot primary bonus: 2 rolls, 6 entries adding to 100%",
+                    primary.bonus.Length == 6 && Near(Sum(primary.bonus), 100)
+                    && HasEntry(primary.bonus, "rare-mech-part", 30) && HasEntry(primary.bonus, "rare-personal-weapon", 25)
+                    && HasEntry(primary.bonus, "rare-gear", 15) && HasEntry(primary.bonus, "primary-card", 5)
+                    && HasEntry(primary.bonus, "secondary-card", 10) && HasEntry(primary.bonus, "scrap", 15));
+                Check("loot primary scrap 300-600", primary.scrapMin == 300 && primary.scrapMax == 600);
+                var secondary = SableData.LootVault("secondary");
+                Check("loot secondary main: 1 roll, Rare mech part 35%, Rare weapon 30%, Rare gear 20%, Secondary Vault Card 15%",
+                    secondary.fillRolls == 2 && secondary.main.Length == 4 && Near(Sum(secondary.main), 100)
+                    && HasEntry(secondary.main, "rare-mech-part", 35) && HasEntry(secondary.main, "rare-weapon", 30)
+                    && HasEntry(secondary.main, "rare-gear", 20) && HasEntry(secondary.main, "secondary-card", 15));
+                Check("loot secondary fill: 2 rolls, 5 entries adding to 100%",
+                    secondary.fill.Length == 5 && Near(Sum(secondary.fill), 100)
+                    && HasEntry(secondary.fill, "uncommon-gear", 30) && HasEntry(secondary.fill, "uncommon-weapon", 25)
+                    && HasEntry(secondary.fill, "fuel-cell", 15) && HasEntry(secondary.fill, "secondary-card", 10)
+                    && HasEntry(secondary.fill, "scrap", 20));
+                Check("loot secondary scrap 150-300", secondary.scrapMin == 150 && secondary.scrapMax == 300);
+                Check("loot placeholders: armory 50-100 scrap + 1 Armor Plate U + 2 Armory cards",
+                    loot.armoryPlaceholder.scrapMin == 50 && loot.armoryPlaceholder.scrapMax == 100
+                    && loot.armoryPlaceholder.items.Length == 3 && loot.armoryPlaceholder.items[0] == "armor-plate-uncommon"
+                    && loot.armoryPlaceholder.items[1] == "armory-card" && loot.armoryPlaceholder.items[2] == "armory-card");
+                Check("loot placeholders: motor pool 50-150 scrap, part U 55 / R 40 / E 5, 1 fuel cell",
+                    loot.motorPoolPlaceholder.scrapMin == 50 && loot.motorPoolPlaceholder.scrapMax == 150
+                    && Near(loot.motorPoolPlaceholder.partUncommon, 0.55) && Near(loot.motorPoolPlaceholder.partRare, 0.40)
+                    && Near(loot.motorPoolPlaceholder.partEpic, 0.05) && loot.motorPoolPlaceholder.fuelCells == 1);
+                Check("loot placeholders: side room 50-150 scrap, 20% card",
+                    loot.sideRoomPlaceholder.scrapMin == 50 && loot.sideRoomPlaceholder.scrapMax == 150
+                    && Near(loot.sideRoomPlaceholder.cardChance, 0.20));
+
+                // ----- blueprints.json (Blueprints.md 1, LootTables.md) -----
+                Check("blueprints: tiers Rare and Epic, 5 kinds, carry 1 slot",
+                    blueprints.tierKeys.Length == 2 && blueprints.tierKeys[0] == "rare" && blueprints.tierKeys[1] == "epic"
+                    && blueprints.kinds.Length == 5 && blueprints.carrySlots == 1);
+                Check("blueprints: bench Uncommon 200 (no blueprint), Rare 250, Epic 500",
+                    blueprints.bench.Length == 3
+                    && blueprints.bench[0].tier == "uncommon" && blueprints.bench[0].scrap == 200 && !blueprints.bench[0].needsBlueprint
+                    && blueprints.bench[1].tier == "rare" && blueprints.bench[1].scrap == 250 && blueprints.bench[1].needsBlueprint
+                    && blueprints.bench[2].tier == "epic" && blueprints.bench[2].scrap == 500 && blueprints.bench[2].needsBlueprint);
+                Check("blueprints: 6 sources with chances 30/5/5/15/35/60%",
+                    blueprints.sources.Length == 6
+                    && SourceOk(SableData.BlueprintSource("primary-vault-top"), 0.30, 0.50, 0.50)
+                    && SourceOk(SableData.BlueprintSource("office-safe"), 0.05, 0.75, 0.25)
+                    && SourceOk(SableData.BlueprintSource("arena-junkyard-bouts"), 0.05, 1.0, 0.0)
+                    && SourceOk(SableData.BlueprintSource("arena-circuit"), 0.15, 1.0, 0.0)
+                    && SourceOk(SableData.BlueprintSource("arena-prime-circuit"), 0.35, 0.0, 1.0)
+                    && SourceOk(SableData.BlueprintSource("arena-championship"), 0.60, 0.0, 1.0));
+
+                // ----- cards.json (Raid.md 1.3) -----
+                Check("cards: 4 card types in rule key order",
+                    cards.cards.Length == 4
+                    && cards.cards[0].key == "primary-vault-card" && cards.cards[0].name == "Primary Vault Card"
+                    && cards.cards[1].key == "secondary-vault-card" && cards.cards[2].key == "armory-card"
+                    && cards.cards[3].key == "motor-pool-card" && cards.cards[3].name == "Motor Pool Card");
+                Check("cards: bring-in cap 2, 1 slot per card, each card has drops and risk",
+                    cards.bringInCap == 2 && cards.cardSlots == 1);
+                bool cardTextOk = true;
+                foreach (CardDef c in cards.cards)
+                    if (string.IsNullOrEmpty(c.drops) || string.IsNullOrEmpty(c.room) || string.IsNullOrEmpty(c.risk)) cardTextOk = false;
+                Check("cards: all cards name a room, drops and risk", cardTextOk);
+
+                // ----- raid-maps.json (Maps.md 1) -----
+                Check("maps: 7 raid maps in doc order",
+                    maps.maps.Length == 7 && maps.maps[0].key == "mecha-depot" && maps.maps[1].key == "raiders-base"
+                    && maps.maps[2].key == "cyberpunk-city" && maps.maps[3].key == "mad-scientist-lab"
+                    && maps.maps[4].key == "goblin-town" && maps.maps[5].key == "dungeon" && maps.maps[6].key == "klown-playground");
+                Check("maps: Mecha Depot 90x90, 12 spots, 8 armory, 6 motor pool, 6 raiders, trait None",
+                    MapOk(SableData.Map("mecha-depot"), "Mecha Depot", 90, 90, 12, 8, 6, "6 raiders", "None"));
+                Check("maps: Raiders Base 90x90, 14/10/7, 8 raiders + 4 turrets, Fortified",
+                    MapOk(SableData.Map("raiders-base"), "Raiders Base", 90, 90, 14, 10, 7, "8 raiders, 4 turrets", "Fortified"));
+                Check("maps: Cyberpunk City 120x90, 18/12/9, 10 raiders + 2 turrets, vaults >=30 m",
+                    MapOk(SableData.Map("cyberpunk-city"), "Cyberpunk City", 120, 90, 18, 12, 9, "10 raiders, 2 turrets", "Crowded: vaults >=30 m apart; hot exfil at 10:00"));
+                Check("maps: Mad Scientist's Lab 90x90, 12/8/6, 4 raiders + 4 creatures, rare parts",
+                    MapOk(SableData.Map("mad-scientist-lab"), "Mad Scientist's Lab", 90, 90, 12, 8, 6, "4 raiders, 4 creatures", "Rare parts: secondary vault always rare mech part"));
+                Check("maps: Goblin Town 90x90, 14/10/6, 10 goblins, exfil 01:30-16:00 + trader stalls",
+                    MapOk(SableData.Map("goblin-town"), "Goblin Town", 90, 90, 14, 10, 6, "10 goblins", "Low risk: standard exfil 01:30-16:00; 2 side rooms trader stalls"));
+                Check("maps: Dungeon 90x120, 16/11/8, 6 creatures + 1 boss, boss in vault",
+                    MapOk(SableData.Map("dungeon"), "Dungeon", 90, 120, 16, 11, 8, "6 creatures, 1 boss", "Boss in vault; container locked until boss dies"));
+                Check("maps: Klown Playground + Funhouse 90x90, 10/7/5, 6 klowns, 06:00 exfil twist",
+                    MapOk(SableData.Map("klown-playground"), "Klown Playground + Funhouse", 90, 90, 10, 7, 5, "6 klowns", "At 06:00 standard/quiet exfil close, hot exfil opens"));
+
+                // ----- 12 Mecha Depot spots -----
+                Check("spots: 12 Mecha Depot candidate spots, index 0..11", maps.mechaDepotSpots.Length == 12 && SpotsIndexed(maps.mechaDepotSpots));
+                var spotList = new List<MapSpot>();
+                foreach (RaidSpotDef s in maps.mechaDepotSpots) spotList.Add(new MapSpot(s.index, s.x, s.z));
+                Check("spots: at least 15 m apart", maps.minSpotSpacing == 15 && RaidMapRules.SpotsValid(spotList));
+                bool inFloor = true, farOk = true;
+                foreach (RaidSpotDef s in maps.mechaDepotSpots)
                 {
-                    bool found = false;
-                    foreach (var k in world.keyPickups) if (k.zone == want) found = true;
-                    if (!found) keyZonesOk = false;
+                    if (Math.Abs(s.x) > 45 || Math.Abs(s.z) > 45) inFloor = false;
+                    int farCount = 0;
+                    double farVault = 0;
+                    foreach (RaidSpotDef o in maps.mechaDepotSpots)
+                    {
+                        if (o == s) continue;
+                        double d = Math.Sqrt((s.x - o.x) * (s.x - o.x) + (s.z - o.z) * (s.z - o.z));
+                        if (d >= 50 - 1e-9) farCount++;
+                        if (d > farVault) farVault = d;
+                    }
+                    if (farCount < 6 || farVault < 40) farOk = false;
                 }
-                Check("world 3 key pickups, one per zone", keyZonesOk);
-                Check("world 8 road strips, 2 road rings", world.roadStrips.Length == 8 && world.roadRings.Length == 2);
-                Check("world hinge front", Near(world.hingeFront.x, 18.5f) && Near(world.hingeFront.z, -9.8f),
-                    "(" + world.hingeFront.x + ", " + world.hingeFront.z + ")");
+                Check("spots: all inside the 90x90 floor; each spot has 6 spots >=50 m away and one >=40 m away", inFloor && farOk);
+                Check("spots: raid map constants match Maps.md (spacing 15, vault 40, cyberpunk 30, 6 raiders at >=50 m)",
+                    Near(maps.minSpotSpacing, 15) && Near(maps.vaultMinDistance, 40) && Near(maps.cyberpunkVaultMinDistance, 30)
+                    && maps.raiderSpawns == 6 && Near(maps.raiderSpawnMinDistance, 50));
 
-                // ----- Lab (planning/13) -----
-                Check("lab 2 capers with 3 jobs each", lab.capers.Length == 2 && lab.capers[0].jobs.Length == 3 && lab.capers[1].jobs.Length == 3);
-                Check("lab 8 back doors", lab.backDoors.Length == 8);
-                Check("lab 3 lock sockets", lab.lockSockets.Length == 3);
-                Check("lab 7 suspicion titles, 5 dial marks, 6 applause titles",
-                    lab.suspicionTitles.Length == 7 && lab.dialMarks.Length == 5 && lab.applauseTitles.Length == 6);
-                Check("lab lock window 30 s, cooldown 2 min", lab.lockWindowSeconds == 30 && lab.lockCooldownMinutes == 2);
-                Check("lab room origins parse", lab.roomOrigin.Length == 2 && lab.roomOrigin[0].value != null
-                    && Near(lab.roomOrigin[0].value.x, 60f) && Near(lab.roomOrigin[0].value.z, -230f));
-
-                // ----- Shops and items (planning/04) -----
-                Check("shops 3 shops", shops.shops.Length == 3);
-                Check("shops 24 items", shops.items.Length == 24, "n=" + shops.items.Length);
-                Check("shops 3 key kinds + 3 ward kinds", shops.keyKinds.Length == 3 && shops.wardKinds.Length == 3);
-                Check("shops exchange 1:1 with 10% fee, 50 at a time", shops.exchangeAmount == 50 && Near(shops.exchangeFee, 0.1f));
-
-                // ----- Jobs (planning/04) -----
-                Check("jobs 18 (3 zones x 2 days x 3)", jobs.jobs.Length == 18, "n=" + jobs.jobs.Length);
-                Check("jobs 3 hints per zone", jobs.hints.Length == 3 && jobs.hints[0].value.Length == 3);
-                Check("jobs ranks: rank 2 at 3 jobs, rank 3 at 8 jobs", jobs.rank2Jobs == 3 && jobs.rank3Jobs == 8);
-
-                // ----- Palettes (planning/10) -----
-                Check("palettes 3 zones, 8 district fills each", palettes.palettes.Length == 3
-                    && palettes.palettes[0].districtFills.Length == 8 && palettes.palettes[1].districtFills.Length == 8
-                    && palettes.palettes[2].districtFills.Length == 8);
-                Check("palette modern pageBg", UniverseData.Palette("modern").pageBg == "#fbf8f1");
-                Check("palette icons market 3", palettes.palettes[0].icons.market.Length == 3);
-
-                // ----- Pinball -----
-                Check("pinball 2 flippers, 8 bumpers, 4 quests, 4 upgrades",
-                    pinball.flippers.Length == 2 && pinball.bumpers.Length == 8 && pinball.quests.Length == 4 && pinball.upgrades.Length == 4);
-                Check("pinball 3 balls, field 20 x 28", pinball.balls == 3 && Near(pinball.fieldRx, 20f) && Near(pinball.fieldRz, 28f));
-
-                // ----- Camp and net (planning/23, 27, 29) -----
-                Check("camp 3 kits, 3 goals, 5 stash labels",
-                    camp.kits.Length == 3 && camp.goals.Length == 3 && camp.stashLabel.Length == 5);
-                Check("camp garage cost 2/2/1 and starter stash 1 mecha",
-                    camp.garageCost.heavy == 2 && camp.garageCost.rare == 2 && camp.garageCost.fuel == 1
-                    && camp.starterStash.mecha == 1 && camp.kits[0].id == "scout" && Near(camp.kits[1].footSpeedBonus, -0.5f));
-                Check("net 3 modes, 3 locations, 2 teams of 3, 6 humans",
-                    net.modes.Length == 3 && net.locations.Length == 3 && net.teamSize == 3 && net.maxHumans == 6);
-                Check("net friendly fire defaults: off inside, on between, off solo",
-                    !net.friendlyFire.insideTeam && net.friendlyFire.betweenTeams && !net.friendlyFire.solo);
-                Check("net room code prefix and 6 public slots",
-                    net.net.prefix == "blw-" && net.net.codeLen == 4 && net.net.publicSlots.Length == 6);
-
-                // ----- Raid files (counts from planning/23, 27, 29) -----
-                var cfg = ReadRaid<RaidConfigCheck>("raid-config.json");
-                var map = ReadRaid<RaidMapCheck>("raid-map.json");
-                var loot = ReadRaid<RaidLootFileCheck>("raid-loot.json");
-
-                Check("raid config: 5:00 clock, 120 m map, 24 AI / 12 active",
-                    cfg.props.raidSecondsFirstTest == 300 && cfg.props.mapSizeMeters == 120
-                    && cfg.props.enemyAi == 24 && cfg.props.enemyAiActiveAtOnce == 12
-                    && cfg.ai.maxTotal == 24 && cfg.ai.maxActive == 12);
-                Check("raid config: 60/12/8/3 loot, 1 old mecha, 2 small + 1 heavy exit",
-                    cfg.props.commonLootBoxes == 60 && cfg.props.rareLootBoxes == 12 && cfg.props.heavyLootSpots == 8
-                    && cfg.props.fuelCells == 3 && cfg.props.oldMechas == 1 && cfg.props.smallExits == 2
-                    && cfg.props.heavyExits == 1 && cfg.props.spawnPointsFoot == 6 && cfg.props.spawnPointsMecha == 2);
-                Check("raid config: hold times 1/2/30/10/25 s and bags 10/4",
-                    cfg.props.pickupSeconds == 1 && cfg.props.boardMechaSeconds == 2 && cfg.props.startOldMechaSeconds == 30
-                    && cfg.props.callSmallExitSeconds == 10 && cfg.props.callHeavyExitSeconds == 25
-                    && cfg.props.bagSmallOnFoot == 10 && cfg.props.bagHeavyInMecha == 4);
-                Check("raid config: heavy exit opens at 2:00, storm closes it 60 s before end",
-                    cfg.props.heavyExitOpensAtSeconds == 120 && cfg.props.stormClosesHeavyExitBeforeEndSeconds == 60);
-                Check("raid config: two teams of 3, 6 humans per session",
-                    cfg.props.humansPerSession == 6 && cfg.props.teamsPerSession == 2 && cfg.props.teamSize == 3);
-                Check("raid config: old mecha (29, -22), reactor (27, 23)",
-                    Near(cfg.oldMecha.x, 29f) && Near(cfg.oldMecha.z, -22f) && Near(cfg.reactor.x, 27f) && Near(cfg.reactor.z, 23f));
-
-                Check("raid map: 30 walls, 2 doors, 7 gates, 1 vent, 61 cover, 7 zones",
-                    map.walls.Length == 30 && map.doors.Length == 2 && map.gates.Length == 7
-                    && map.vents.Length == 1 && map.cover.Length == 61 && map.zones.Length == 7);
-                int smallExits = 0, heavyExits = 0;
-                foreach (var e in map.exits)
+                bool rollsOk = true;
+                for (int i = 0; i < 100; i++)
                 {
-                    if (e.kind == "small") smallExits++;
-                    else if (e.kind == "heavy") heavyExits++;
+                    MissionRoll roll = RaidMapRules.Roll(spotList, new Rng(i + 1));
+                    if (roll == null) { rollsOk = false; continue; }
+                    if (roll.primarySpot < 0 || roll.primarySpot >= 12) rollsOk = false;
+                    if (roll.secondarySpots.Count != 1) rollsOk = false;
+                    if (roll.armorySpots.Count < 1 || roll.armorySpots.Count > 2) rollsOk = false;
+                    if (roll.motorPoolSpots.Count < 1 || roll.motorPoolSpots.Count > 2) rollsOk = false;
+                    if (roll.sideRoomSpots.Count < 2 || roll.sideRoomSpots.Count > 4) rollsOk = false;
+                    if (roll.raiderSpawns.Count != 6) rollsOk = false;
+                    var used = new HashSet<int> { roll.primarySpot };
+                    foreach (int id in roll.secondarySpots)
+                    {
+                        if (!used.Add(id)) rollsOk = false;
+                        else if (RaidMapRules.Distance(spotList[roll.primarySpot], spotList[id]) < 40 - 1e-9) rollsOk = false;
+                    }
+                    foreach (int id in roll.armorySpots) if (!used.Add(id)) rollsOk = false;
+                    foreach (int id in roll.motorPoolSpots) if (!used.Add(id)) rollsOk = false;
+                    foreach (int id in roll.sideRoomSpots) if (!used.Add(id)) rollsOk = false;
+                    // Raider spawns may share a room spot; they must be 6 different spots at least 50 m from the primary.
+                    var spawnSeen = new HashSet<int>();
+                    foreach (int id in roll.raiderSpawns)
+                    {
+                        if (id == roll.primarySpot || !spawnSeen.Add(id)) rollsOk = false;
+                        if (RaidMapRules.Distance(spotList[roll.primarySpot], spotList[id]) < 50 - 1e-9) rollsOk = false;
+                    }
                 }
-                Check("raid map: 2 small + 1 heavy exit, 6 foot + 2 mecha spawns",
-                    map.exits.Length == 3 && smallExits == 2 && heavyExits == 1
-                    && map.spawnsFoot.Length == 6 && map.spawnsMecha.Length == 2);
+                Check("spots: 100 mission rolls on the loaded spots follow the Raid.md map rules", rollsOk);
 
-                int cCommon = 0, cRare = 0, cHeavy = 0, cFuel = 0;
-                foreach (var l in loot.loot)
+                // ----- save-defaults.json (SaveSystem.md 2, 4) -----
+                Check("save defaults: saveVersion 1, starter rating 12, 2 fuel cells, 0 scrap, 0 kits, not wrecked",
+                    save.saveVersion == 1 && save.starterRating == 12 && save.fuelCells == 2 && save.scrap == 0
+                    && save.repairKits == 0 && !save.wrecked);
+                Check("save defaults: 6 starter equipped ids in Chassis..WeaponR order",
+                    save.equipped.Length == 6 && save.equipped[0] == "chassis:common" && save.equipped[1] == "core:common"
+                    && save.equipped[2] == "legs:common" && save.equipped[3] == "arms:common"
+                    && save.equipped[4] == "weaponL:machine-gun" && save.equipped[5] == "weaponR:scatter-cannon");
+                bool equipParseOk = true;
+                foreach (string id in save.equipped)
+                    if (!PartRules.TryParsePart(id, out _)) equipParseOk = false;
+                Check("save defaults: every equipped id parses with PartRules and gives rating 12",
+                    equipParseOk && Mech.FromEquipped(save.equipped).Rating == save.starterRating && Mech.FromEquipped(save.equipped).IsFull);
+                Check("save defaults: empty stash parts, cards, blueprints, gear; loadout empty",
+                    save.stash.parts != null && save.stash.parts.Length == 0 && save.stash.cards != null && save.stash.cards.Length == 0
+                    && save.stash.blueprints != null && save.stash.blueprints.Length == 0 && save.stash.gear != null && save.stash.gear.Length == 0
+                    && string.IsNullOrEmpty(save.stash.loadout));
+
+                // ----- Data agrees with the C# rules (Assets/Scripts/Rules) -----
+                bool tiersMatch = true;
+                foreach (TierDef t in parts.tiers)
                 {
-                    if (l.kind == "common") cCommon++;
-                    else if (l.kind == "rare") cRare++;
-                    else if (l.kind == "heavy") cHeavy++;
-                    else if (l.kind == "fuel") cFuel++;
+                    if (!PartRules.TryParseTier(t.key, out PartTier tier)) { tiersMatch = false; continue; }
+                    if (PartRules.TierRating(tier) != t.rating || PartRules.Health(tier) != t.health || PartRules.Energy(tier) != t.energy
+                        || PartRules.Speed(tier) != t.speed || PartRules.Punch(tier) != t.punch
+                        || !Near(PartRules.WeaponMultiplier(tier), t.weaponMultiplier)) tiersMatch = false;
                 }
-                Check("raid loot: 83 spots (60 common, 12 rare, 8 heavy, 3 fuel)",
-                    loot.loot.Length == 83 && cCommon == 60 && cRare == 12 && cHeavy == 8 && cFuel == 3);
-                Check("raid loot: 4 meta kinds, 24 enemy spawns",
-                    loot.meta.Length == 4 && loot.enemySpawns.Length == 24);
+                Check("rules match: part tiers and stats match PartRules", tiersMatch);
+
+                bool weaponsMatch = true;
+                foreach (MechWeaponDef w in weapons.mechWeapons)
+                {
+                    if (!WeaponCatalog.TryParseKey(w.key, out WeaponFamily family)) { weaponsMatch = false; continue; }
+                    WeaponDef r = WeaponCatalog.Get(family);
+                    if (r == null || r.name != w.name || !Near(r.damage, w.damage) || r.pellets != w.pellets || !Near(r.rate, w.rate)
+                        || !Near(r.range, w.range) || r.heatPerShot != w.heatPerShot || !Near(r.splashRadius, w.splashRadius)) weaponsMatch = false;
+                }
+                Check("rules match: 6 mech weapons match WeaponCatalog", weaponsMatch && weapons.mechWeapons.Length == WeaponCatalog.All.Length);
+
+                bool leaguesMatch = leagues.leagues.Length == ArenaRules.Leagues.Length;
+                for (int i = 0; leaguesMatch && i < ArenaRules.Leagues.Length; i++)
+                {
+                    LeagueDataDef d = leagues.leagues[i];
+                    LeagueDef r = ArenaRules.Leagues[i];
+                    if (d.name != r.name || d.minRating != r.minRating || d.prizeMin != r.prizeMin || d.prizeMax != r.prizeMax
+                        || d.wager != r.wager || d.repairCost != r.repairCost || !Near(d.blueprintChance, r.blueprintChance)
+                        || d.championChassis != r.championChassis) leaguesMatch = false;
+                    if (!PartRules.TryParseTier(d.blueprintTier, out PartTier bpTier) || bpTier != (r.epicBlueprint ? PartTier.Epic : PartTier.Rare)) leaguesMatch = false;
+                    if (!PartRules.TryParseTier(d.prizeTierMin, out PartTier minTier) || minTier != r.prizeTierMin) leaguesMatch = false;
+                    if (!PartRules.TryParseTier(d.prizeTierMax, out PartTier maxTier) || maxTier != r.prizeTierMax) leaguesMatch = false;
+                }
+                Check("rules match: 4 leagues match ArenaRules.Leagues", leaguesMatch);
+
+                Check("rules match: junkyard node tables match JunkyardRules",
+                    TableMatchesRules(common, JunkyardRules.CommonTable) && TableMatchesRules(deep, JunkyardRules.DeepTable)
+                    && TableMatchesRules(wreck, JunkyardRules.WreckTable));
+                Check("rules match: loot vault tables match RaidLootRules",
+                    TableMatchesRules(primary.top, 100, RaidLootRules.PrimaryTop)
+                    && TableMatchesRules(primary.bonus, 100, RaidLootRules.PrimaryBonus)
+                    && TableMatchesRules(secondary.main, 100, RaidLootRules.SecondaryMain)
+                    && TableMatchesRules(secondary.fill, 100, RaidLootRules.SecondaryFill));
+                Check("rules match: loot scrap ranges and Phase B placeholders match RaidLootRules",
+                    primary.scrapMin == RaidLootRules.PrimaryScrapMin && primary.scrapMax == RaidLootRules.PrimaryScrapMax
+                    && secondary.scrapMin == RaidLootRules.SecondaryScrapMin && secondary.scrapMax == RaidLootRules.SecondaryScrapMax
+                    && loot.armoryPlaceholder.scrapMin == RaidLootRules.ArmoryPlaceholderScrapMin
+                    && loot.armoryPlaceholder.scrapMax == RaidLootRules.ArmoryPlaceholderScrapMax
+                    && loot.armoryPlaceholder.items.Length == RaidLootRules.ArmoryPlaceholderArmorCount + RaidLootRules.ArmoryPlaceholderCardCount
+                    && loot.motorPoolPlaceholder.scrapMin == RaidLootRules.MotorPoolPlaceholderScrapMin
+                    && loot.motorPoolPlaceholder.scrapMax == RaidLootRules.MotorPoolPlaceholderScrapMax
+                    && Near(loot.motorPoolPlaceholder.partUncommon, RaidLootRules.MotorPoolPlaceholderUncommon)
+                    && Near(loot.motorPoolPlaceholder.partRare, RaidLootRules.MotorPoolPlaceholderRare)
+                    && Near(loot.motorPoolPlaceholder.partEpic, RaidLootRules.MotorPoolPlaceholderEpic)
+                    && loot.sideRoomPlaceholder.scrapMin == RaidLootRules.SideRoomPlaceholderScrapMin
+                    && loot.sideRoomPlaceholder.scrapMax == RaidLootRules.SideRoomPlaceholderScrapMax
+                    && Near(loot.sideRoomPlaceholder.cardChance, RaidLootRules.SideRoomPlaceholderCardChance));
+                Check("rules match: bench costs match GarageRules (200/250/500)",
+                    SableData.BenchCost("uncommon").scrap == GarageRules.BenchUncommonCost
+                    && SableData.BenchCost("rare").scrap == GarageRules.BenchRareCost
+                    && SableData.BenchCost("epic").scrap == GarageRules.BenchEpicCost
+                    && blueprints.bench[1].scrap == GarageRules.BenchRareCost && blueprints.bench[2].scrap == GarageRules.BenchEpicCost);
+                Check("rules match: blueprint arena sources match league blueprint chances",
+                    Near(SableData.BlueprintSource("arena-junkyard-bouts").chance, ArenaRules.Leagues[0].blueprintChance)
+                    && Near(SableData.BlueprintSource("arena-circuit").chance, ArenaRules.Leagues[1].blueprintChance)
+                    && Near(SableData.BlueprintSource("arena-prime-circuit").chance, ArenaRules.Leagues[2].blueprintChance)
+                    && Near(SableData.BlueprintSource("arena-championship").chance, ArenaRules.Leagues[3].blueprintChance));
+                bool cardKeysOk = cards.cards.Length == RaidRules.CardTypeCount;
+                for (int i = 0; cardKeysOk && i < RaidRules.CardTypeCount; i++)
+                    if (cards.cards[i].key != RaidRules.CardKey((CardType)i)) cardKeysOk = false;
+                Check("rules match: 4 card keys match RaidRules, cap 2 and 1 slot",
+                    cardKeysOk && cards.bringInCap == RaidRules.MaxBringInCards && cards.cardSlots == RaidRules.CardSlots);
+                Check("rules match: raid map constants match RaidMapRules",
+                    Near(maps.minSpotSpacing, RaidMapRules.MinSpotSpacing) && Near(maps.vaultMinDistance, RaidMapRules.MinVaultDistance)
+                    && Near(maps.cyberpunkVaultMinDistance, RaidMapRules.CyberpunkMinVaultDistance)
+                    && maps.raiderSpawns == RaidMapRules.RaiderCount && Near(maps.raiderSpawnMinDistance, RaidMapRules.RaiderSpawnMinDistance)
+                    && maps.mechaDepotSpots.Length == RaidMapRules.MechaDepotSpots);
+
+                SaveData starter = SaveRules.NewGame();
+                Check("rules match: save defaults match SaveRules.NewGame",
+                    save.saveVersion == SaveRules.SaveVersion && save.fuelCells == starter.fuelCells
+                    && save.scrap == starter.scrap && save.repairKits == starter.repairKits && save.wrecked == starter.wrecked
+                    && save.equipped.Length == starter.equipped.Length && save.equipped.Length == SaveRules.StarterEquipped.Length);
+                bool equipSame = true;
+                for (int i = 0; i < starter.equipped.Length; i++)
+                    if (save.equipped[i] != starter.equipped[i]) equipSame = false;
+                Check("rules match: starter equipped ids equal SaveRules.NewGame", equipSame);
 
                 // ----- Lookup helpers -----
-                Check("lookup helpers",
-                    UniverseData.District("docklands") != null && UniverseData.Item("medkit") != null
-                    && UniverseData.Palette("modern") != null && UniverseData.Value(shops.kindLabel, "stabilizer") == "Stabilizer"
-                    && UniverseData.Gate("B12").kind == "crew" && UniverseData.GatePos("B04") != null);
+                Check("lookups: Slot, Tier, Part, BenchCost, Weapon, League, JunkyardTable, LootVault, BlueprintSource, Card, Map",
+                    SableData.Slot("weaponR") != null && SableData.Tier("rare") != null && SableData.Part("core:epic") != null
+                    && SableData.BenchCost("rare") != null && SableData.Weapon("rail-cannon") != null
+                    && SableData.League("circuit") != null && SableData.JunkyardTable("deep") != null
+                    && SableData.LootVault("primary") != null && SableData.BlueprintSource("office-safe") != null
+                    && SableData.Card("armory-card") != null && SableData.Map("dungeon") != null
+                    && SableData.Part("nope") == null && SableData.Map(null) == null);
             }
             catch (Exception e)
             {
@@ -344,11 +542,32 @@ namespace Breachline.EditorTools
             EditorApplication.Exit(failed == 0 ? 0 : 1);
         }
 
-        static bool gateIdsOk(GateDef[] gates)
+        static bool BlueprintRareShare(LootEntryDef[] entries, string id, double share)
         {
-            if (gates == null || gates.Length != 12) return false;
-            for (int i = 0; i < gates.Length; i++)
-                if (gates[i].id != "B" + (i + 1).ToString("00")) return false;
+            foreach (LootEntryDef e in entries) if (e.id == id && Near(e.rareShare, share)) return true;
+            return false;
+        }
+
+        static bool SourceOk(BlueprintSourceDef s, double chance, double rareShare, double epicShare)
+        {
+            return s != null && Near(s.chance, chance) && Near(s.rareShare, rareShare) && Near(s.epicShare, epicShare);
+        }
+
+        static bool WeaponOk(MechWeaponDef w, string name, double damage, int pellets, double rate, double range, int heat, double splash)
+        {
+            return w != null && w.name == name && Near(w.damage, damage) && w.pellets == pellets && Near(w.rate, rate)
+                && Near(w.range, range) && w.heatPerShot == heat && Near(w.splashRadius, splash);
+        }
+
+        static bool MapOk(RaidMapDef m, string name, int width, int depth, int spots, int armory, int motorPool, string enemies, string trait)
+        {
+            return m != null && m.name == name && m.floorWidth == width && m.floorDepth == depth && m.spots == spots
+                && m.armorySpots == armory && m.motorPoolSpots == motorPool && m.enemies == enemies && m.trait == trait;
+        }
+
+        static bool SpotsIndexed(RaidSpotDef[] spots)
+        {
+            for (int i = 0; i < spots.Length; i++) if (spots[i].index != i) return false;
             return true;
         }
     }

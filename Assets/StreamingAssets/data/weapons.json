@@ -1,0 +1,11 @@
+{
+  "mechWeapons": [
+    { "key": "machine-gun", "name": "Machine Gun", "damage": 12, "pellets": 1, "rate": 8, "range": 25, "heatPerShot": 3, "splashRadius": 0 },
+    { "key": "autocannon", "name": "Autocannon", "damage": 30, "pellets": 1, "rate": 2, "range": 45, "heatPerShot": 9, "splashRadius": 0 },
+    { "key": "scatter-cannon", "name": "Scatter Cannon", "damage": 18, "pellets": 5, "rate": 0.8, "range": 15, "heatPerShot": 22, "splashRadius": 0 },
+    { "key": "plasma-repeater", "name": "Plasma Repeater", "damage": 45, "pellets": 1, "rate": 1.2, "range": 35, "heatPerShot": 15, "splashRadius": 0 },
+    { "key": "rocket-pod", "name": "Rocket Pod", "damage": 80, "pellets": 1, "rate": 0.5, "range": 60, "heatPerShot": 25, "splashRadius": 4 },
+    { "key": "rail-cannon", "name": "Rail Cannon", "damage": 180, "pellets": 1, "rate": 0.4, "range": 90, "heatPerShot": 40, "splashRadius": 0 }
+  ],
+  "phaseAFamilies": [ "machine-gun", "scatter-cannon" ]
+}

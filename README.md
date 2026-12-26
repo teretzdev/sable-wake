@@ -5,8 +5,7 @@ the **Arena**, and run the **Raid** for rare parts, cards and blueprints. The th
 other: junk pays for repairs and fuel, the arena pays scrap and prizes, and the raid brings rare
 parts and blueprints.
 
-The spec is the Sable-Wake planning in `planning/`. The older Breachline planning files are gone;
-some code and data from that baseline are still in the tree (see the table below).
+The spec is the Sable-Wake planning in `planning/`. The older Breachline planning files are gone.
 
 ## Main build target: Unity
 
@@ -36,7 +35,7 @@ It is not part of the build.
 | `Assets/Scripts/UI/GarageUI.cs` | Garage screen (uGUI built from code at runtime). |
 | `Assets/Scripts/World/WorldBuild.cs` | Collider-first helpers: `Box`, `Cyl`, `Mesh`, `Part`, `Layers`. |
 | `Assets/Scripts/Starter/StarterPlayer.cs` | Small WASD starter player on a CharacterController. |
-| `Assets/Scripts/Data/`, `Assets/StreamingAssets/data/` | Data loader and JSON tables. Still the old Breachline export; T01 replaces them with the Sable-Wake tables. |
+| `Assets/Scripts/Data/`, `Assets/StreamingAssets/data/` | `SableData` loader (`Load` for Editor/desktop, `LoadRoutine` for WebGL) and 9 Sable-Wake JSON tables: parts, weapons, leagues, junkyard node tables, raid loot tables, blueprints, cards, raid maps, save defaults. |
 | `Assets/Editor/` | Scene builders (`StarterSceneBuilder`, `GarageSceneBuilder`) and self-tests (`RulesSelfTest`, `GarageSelfTest`, `DataSelfTest`). |
 | `Assets/Scenes/` | `Main.unity` (starter scene) and `Garage.unity` (Garage screen). |
 | `Packages/` | `manifest.json` (with `com.unity.pipeline` 1.2.0), `packages-lock.json`. |
@@ -86,6 +85,10 @@ NODE_OPTIONS= unity run . -- -nographics \
   -logFile Temp/rules-selftest.log
 
 NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.DataSelfTest.Run \
+  -logFile Temp/data-selftest.log
+
+NODE_OPTIONS= unity run . -- -nographics \
   -executeMethod Breachline.EditorTools.GarageSelfTest.Run \
   -logFile Temp/garage-selftest.log
 ```
@@ -128,7 +131,7 @@ The planning files in `planning/` are the spec:
 - `unity recompile .` reports no compile errors.
 - Headless runs print `Exiting batchmode successfully` and no `error CS`.
 - Rule tasks add an editor self-test under `Assets/Editor/` and it must pass. Test logs print
-  `RULES ALL PASS` or `GARAGE ALL PASS` on success, and the process exits 0.
+  `RULES ALL PASS`, `DATA ALL PASS` or `GARAGE ALL PASS` on success, and the process exits 0.
 - Scene builders rebuild their scene from the script and log `SCENE BUILT`.
 - Only one Unity process can use the project at a time. Close any open Editor on this project
   before a one-shot `unity run`.
