@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repair Bay — Shift Rush</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<style>
+  :root {
+    --bg: #060b11; --panel: rgba(9, 13, 19, 0.92); --card: #0d1621; --line: #223142; --line-soft: #1a2735;
+    --ink: #dbe5ee; --dim: #8aa0b4; --faint: #66798c; --amber: #ffb347; --amber-deep: #e08a1e;
+    --cyan: #5ec8ff; --good: #86e08f; --bad: #ff6a5c; --ink-dark: #1a1206;
+    --num: "tabular-nums";
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; touch-action: none; }
+
+  /* ---- left dock panel: the tool surface ---- */
+  #panel { position: fixed; top: 12px; left: 12px; width: 336px; max-height: calc(100vh - 24px); overflow-y: auto;
+    padding: 12px 12px 14px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04); z-index: 4;
+    scrollbar-width: thin; scrollbar-color: #2a3a4a transparent; }
+  .panelTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panelBtns { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  /* minimized: the header row stays as a compact bar (title, sound, Show), the body folds away */
+  #panel.min { width: auto; max-width: calc(100vw - 24px); padding: 8px 10px; overflow: visible; }
+  #panel.min #panelBody { display: none; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: 0.16em; font-weight: 800; color: #f4f8fc; text-transform: uppercase; }
+  h1 span { color: var(--amber); }
+  .sub { margin: 2px 0 10px; color: var(--dim); font-size: 11.5px; }
+  h2 { margin: 14px 0 6px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--dim);
+    border-bottom: 1px solid var(--line-soft); padding-bottom: 4px; font-weight: 700; }
+  label { display: block; margin: 0 0 3px; color: var(--dim); font-size: 11px; letter-spacing: 0.03em; }
+  select, button { font: inherit; color: var(--ink); background: #111c28; border: 1px solid #2a3c4e; border-radius: 3px; padding: 5px 8px; }
+  select { width: 100%; }
+  button { cursor: pointer; transition: border-color 0.12s, background 0.12s, color 0.12s, transform 0.08s; }
+  button:hover:not(:disabled) { border-color: var(--amber); color: #ffe3ba; background: #16283a; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.42; cursor: default; }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+  button.primary { background: linear-gradient(180deg, #ffbe5c, var(--amber-deep)); color: var(--ink-dark); border-color: #ffd28a;
+    font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 10px; }
+  button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #ffd083, #f09a2a); color: var(--ink-dark); border-color: #ffe0ab; }
+  button.ghost { padding: 2px 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); background: transparent; border-color: var(--line-soft); }
+  .row { display: flex; gap: 6px; align-items: center; margin: 6px 0 0; }
+  .row .grow { flex: 1; min-width: 0; }
+  #pageInfo { flex: 1; color: var(--dim); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* ---- shift card: the objective ---- */
+  #shiftCard { margin: 0 0 10px; padding: 10px; border: 1px solid #2b3e52; border-radius: 4px;
+    background: linear-gradient(180deg, #121d29 0%, #0b131c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+  #shiftCard h2 { margin-top: 0; border-bottom: 0; padding-bottom: 0; }
+  #shiftCard .copy { margin: 0 0 8px; color: #b9c8d6; font-size: 12px; }
+  #shiftCard .small { margin: 6px 0 0; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .orderHead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+  .orderHead h2 { margin: 0; color: var(--amber); }
+  #orderTitle { font-size: 11px; letter-spacing: 0.12em; color: var(--amber); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .orderRows { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+  .orderRow { display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left;
+    padding: 6px 8px; background: #0e1823; border: 1px solid #26384a; border-radius: 3px; }
+  .orderRow .oSlot { color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.25; }
+  .orderRow .oName { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+  .orderRow .oGo { color: var(--amber); font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+  .orderRow:hover:not(:disabled) .oGo { color: #ffe3ba; }
+  .orderRow.fixed { border-color: #2d5a3e; background: #0e1c17; opacity: 1; }
+  .orderRow.fixed .oSlot, .orderRow.fixed .oName { color: #9fc9aa; }
+  .orderRow.fixed .oGo { color: var(--good); }
+  .orderRow.wait { opacity: 0.55; }
+
+  /* ---- robot status strip ---- */
+  #status { position: relative; margin: 0 0 4px; padding: 6px 9px 6px 22px; border: 1px solid var(--line-soft); border-radius: 3px;
+    background: #0c151f; color: #c8d6e3; min-height: 30px; font-size: 11.5px; }
+  #status::before { content: ""; position: absolute; left: 9px; top: 11px; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  #status.busy::before { animation: blink 0.7s steps(2) infinite; }
+
+  /* ---- rack and mech lists ---- */
+  .list { display: flex; flex-direction: column; gap: 3px; }
+  .item { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%;
+    padding: 4px 8px; background: #0f1923; border-color: #1b2a39; }
+  .item small { color: #7f93a6; font-size: 10.5px; }
+  .item.legendary span { color: #ffcf6b; }
+  .slot { display: grid; grid-template-columns: 96px 1fr auto; gap: 6px; align-items: center; padding: 3px 5px; border-radius: 3px; }
+  .slot.current { background: #12212f; outline: 1px solid #2c4257; }
+  .slot.target { outline: 1px solid rgba(255, 179, 71, 0.65); background: #171d21; }
+  .slotLabel { color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .slotName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slotName.empty { color: var(--faint); }
+  .slot button { padding: 2px 6px; font-size: 11px; }
+  #cutBtn { width: 100%; }
+  .hint { margin: 12px 0 0; color: var(--faint); font-size: 11px; }
+
+  /* ---- top-right HUD: clock, score, streak, order ---- */
+  #hud { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; align-items: stretch; pointer-events: none; z-index: 5; }
+  .hudBox { padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+  .hudBox.off { display: none !important; }
+  .hudLabel { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--dim); }
+  #clockBox { min-width: 128px; text-align: right; }
+  #clock { display: block; font-size: 36px; line-height: 1.05; font-weight: 800; letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums; color: #f6fafd; }
+  #clockBar { display: block; height: 4px; margin-top: 5px; background: #1a2836; border-radius: 2px; overflow: hidden; }
+  #clockFill { display: block; height: 100%; width: 100%; background: var(--amber); border-radius: 2px; }
+  #clockBox.low #clock { color: var(--bad); }
+  #clockBox.low #clockFill { background: var(--bad); }
+  #clockBox.low { animation: pulse 0.8s ease-in-out infinite; }
+  #scoreBox { display: flex; gap: 16px; align-items: center; }
+  #scoreBox .cell { text-align: right; }
+  #scoreBox .num { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  #combo { color: var(--amber); }
+  #scoreBox.punch { animation: punch 0.2s ease-out; }
+
+  /* ---- event banner ---- */
+  #banner { position: fixed; top: 16px; left: 50%; transform: translate(-50%, -8px); padding: 8px 18px; z-index: 6;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 3px;
+    border: 1px solid var(--line); background: rgba(8, 12, 18, 0.92); opacity: 0; pointer-events: none; white-space: nowrap; }
+  #banner.show { animation: bannerPop 1.6s ease-out forwards; }
+  #banner.good { color: var(--cyan); border-color: rgba(94, 200, 255, 0.55); box-shadow: 0 0 24px rgba(94, 200, 255, 0.18); }
+  #banner.bad { color: var(--bad); border-color: rgba(255, 106, 92, 0.6); box-shadow: 0 0 24px rgba(255, 106, 92, 0.2); }
+
+  @keyframes bannerPop {
+    0% { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
+    10% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+    24% { transform: translate(-50%, 0) scale(1); }
+    72% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -4px) scale(1); }
+  }
+  @keyframes punch { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @keyframes pulse { 50% { border-color: rgba(255, 106, 92, 0.75); } }
+  @keyframes blink { 50% { opacity: 0.25; } }
+
+  /* ---- small screens: the panel docks to the bottom, HUD stays top right ---- */
+  @media (max-width: 760px) {
+    #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 54vh; border-radius: 8px 8px 0 0;
+      border-left: 0; border-right: 0; border-bottom: 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+    #panel.min { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+    #hud { top: 8px; right: 8px; }
+    #clock { font-size: 28px; }
+    #clockBox { min-width: 104px; }
+    #scoreBox { gap: 10px; padding: 6px 9px; }
+    #scoreBox .num { font-size: 16px; }
+    .hint { display: none; }
+    .orderRow { gap: 6px; padding: 6px 7px; }
+    .orderRow .oSlot { letter-spacing: 0.04em; }
+    #banner { top: auto; bottom: calc(54vh + 10px); font-size: 11.5px; padding: 6px 12px; white-space: normal; text-align: center; max-width: 92vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #banner.show { animation-duration: 0.01s; opacity: 1; }
+    #clockBox.low, #status.busy::before { animation: none; }
+    #scoreBox.punch { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="view"></div>
+
+<div id="hud">
+  <div id="clockBox" class="hudBox off">
+    <span class="hudLabel">Shift clock</span>
+    <span id="clock" class="num">2:00</span>
+    <span id="clockBar"><i id="clockFill"></i></span>
+  </div>
+  <div id="scoreBox" class="hudBox off">
+    <div class="cell"><span class="hudLabel">Score</span><span id="score" class="num">0</span></div>
+    <div class="cell"><span class="hudLabel">Streak</span><span id="combo" class="num">×1</span></div>
+    <div class="cell"><span class="hudLabel">Order</span><span id="orderHud" class="num">1/3</span></div>
+  </div>
+</div>
+<div id="banner" role="status" aria-live="polite"></div>
+
+<aside id="panel">
+  <div class="panelTop">
+    <h1>Repair <span>Bay</span></h1>
+    <div class="panelBtns">
+      <button type="button" id="muteBtn" class="ghost" title="Sound on or off" aria-pressed="false">Sound on</button>
+      <button type="button" id="panelToggle" class="ghost" title="Minimize the panel (H)" aria-expanded="true" aria-controls="panelBody" aria-keyshortcuts="H">Hide</button>
+    </div>
+  </div>
+  <div id="panelBody">
+  <p class="sub">Service dock: two component cabinets (12 rack bays) and the ceiling ring robot with a gripper arm and a saw arm.</p>
+
+  <section id="shiftCard" aria-label="Shift mode">
+    <div id="shiftIdle">
+      <h2>Rush orders</h2>
+      <p class="copy">Take a shift: three rush orders, 2:00 on the clock. Fit each part the order asks for with the ring robot. The right part pays score and builds a streak. A wrong part costs 10 seconds and resets the streak.</p>
+      <div class="row"><button type="button" id="startShift" class="primary grow">Start shift</button></div>
+      <p class="small" id="bestScore">Best shift: —</p>
+    </div>
+
+    <div id="shiftPlay" hidden>
+      <div class="orderHead">
+        <h2>Work order</h2>
+        <span id="orderTitle">Order 1 / 3</span>
+      </div>
+      <p class="copy" id="orderHint">Fit these parts on the mech:</p>
+      <div id="orderRows" class="orderRows"></div>
+      <div class="row"><button type="button" id="leaveShift" class="grow">Leave shift (free play)</button></div>
+    </div>
+
+    <div id="shiftEnd" hidden>
+      <h2 id="endTitle">Shift complete</h2>
+      <p class="copy" id="endStats"></p>
+      <div class="row">
+        <button type="button" id="againShift" class="primary grow">Run shift again</button>
+        <button type="button" id="freePlayBtn">Free play</button>
+      </div>
+      <p class="small" id="endBest"></p>
+    </div>
+  </section>
+
+  <div id="status" role="status">Loading the bay…</div>
+
+  <h2>Bay mech</h2>
+  <select id="presetSel" aria-label="Bay mech preset"></select>
+  <div class="row"><button type="button" id="resetBtn" class="grow">Reset bay (default mech)</button></div>
+
+  <h2>Racks</h2>
+  <label for="groupSel">Kit group on the racks</label>
+  <select id="groupSel" aria-label="Kit group on the racks"></select>
+  <div class="row">
+    <button type="button" id="prevPage" title="Previous page (←)" aria-label="Previous page">◀</button>
+    <span id="pageInfo"></span>
+    <button type="button" id="nextPage" title="Next page (→)" aria-label="Next page">▶</button>
+  </div>
+  <div id="rackList" class="list"></div>
+  <div class="row"><button type="button" id="cutBtn">Cut off</button></div>
+
+  <h2>On the mech</h2>
+  <div id="mechList"></div>
+
+  <p class="hint">Click a rack part (in the list or in 3D) to saw off the old part and fit the new one. Click a mech part in 3D, or a Cut off button, to park it on the salvage pallet. Drag to orbit, scroll to zoom. ← → rack page, ↑ ↓ kit group. H hides or shows the panel.</p>
+  </div>
+</aside>
+<script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
