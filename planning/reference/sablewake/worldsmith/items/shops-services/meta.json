@@ -1,0 +1,15 @@
+{
+  "key": "shops-services",
+  "title": "Sablewake Services and Necessities",
+  "docName": "Sablewake Services and Necessities",
+  "contentType": "shop",
+  "order": 19,
+  "generator": "shop",
+  "folder": "09 Shops",
+  "folderId": "6b2bd26db14e42e43f1ea8df",
+  "worldsmithItemId": "6b2bd7d62a5ddb2982b1135d",
+  "lastUpdated": "2026-12-23T14:16:54.783Z",
+  "dateCreated": "2026-12-23T14:16:54.784Z",
+  "contentMd": "worldsmith/items/shops-services/content.md",
+  "boxes": 1049
+}

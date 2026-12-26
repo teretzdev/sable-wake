@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern APC — Blender build</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(circle at 50% -10%, #1a2130 0%, #0c1018 45%, #06080c 100%);
+    color: #cdd6e4; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 56px 22px 90px; display: flex; flex-direction: column; align-items: center; gap: 54px;
+  }
+  header { text-align: center; max-width: 640px; }
+  h1 { margin: 0 0 12px; font-size: 14px; letter-spacing: .42em; text-transform: uppercase; font-weight: 500; color: #7fa6d6; }
+  header p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #8a95a8; }
+  figure { margin: 0; width: 100%; max-width: 1320px; }
+  img { display: block; width: 100%; height: auto; border-radius: 3px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(120,160,220,.08); }
+  figcaption { margin-top: 14px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #6e7a8c;
+    display: flex; justify-content: space-between; gap: 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; max-width: 1320px; }
+  .pair figure { max-width: none; }
+  footer { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #4a5360; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } body { padding: 34px 14px 60px; gap: 34px; } figcaption { flex-direction: column; gap: 4px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Modern APC</h1>
+  <p>A modern armoured personnel carrier variant: eight wheels, sealed hull, water jets and bilge keels for sea, road and land. Amphibious 8x8 APC, rendered in Cycles.</p>
+</header>
+
+<figure>
+  <img src="apc-hero.png" alt="Aerial view of the modern APC">
+  <figcaption><span>Hero — low three-quarter from the south-east</span><span>Cycles, 1500 px</span></figcaption>
+</figure>
+
+<div class="pair">
+  <figure>
+    <img src="apc-side.png" alt="Side view of the APC">
+    <figcaption><span>Side profile</span><span>1500 px</span></figcaption>
+  </figure>
+  <figure>
+    <img src="apc-front.png" alt="Front view of the APC">
+    <figcaption><span>Front</span><span>1500 px</span></figcaption>
+  </figure>
+</div>
+
+<div class="pair">
+  <figure>
+    <img src="apc-plan.png" alt="Orthographic plan view of the APC">
+    <figcaption><span>Plan</span><span>orthographic</span></figcaption>
+  </figure>
+  <figure>
+    <a href="apc-vtt.png"><img src="apc-vtt.png" alt="Top-down tabletop view of the APC"></a>
+    <figcaption><span>Tabletop — top down</span><span>1500 px</span></figcaption>
+  </figure>
+</div>
+
+<footer>Blender 5.2.3 · Cycles CPU · procedural · Salvage Union</footer>
+</body>
+</html>

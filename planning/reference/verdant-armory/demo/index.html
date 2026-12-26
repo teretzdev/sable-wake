@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verdant AI · Tiny Folk Village</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2357d6b3'/%3E%3C/svg%3E" />
+  <meta name="description" content="A tiny village diorama with little procedural people who see, hear, chase, flee and remember, powered by the Verdant AI behavior toolkit." />
+  <link rel="stylesheet" href="/demo/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Tiny folk village diorama"></canvas>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="ui">
+      <header class="brand panel">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div class="brand-copy">
+          <p class="eyebrow">Behavior AI · Three.js showcase</p>
+          <h1>Verdant&nbsp;AI</h1>
+          <p class="tagline">A tiny village of little folk who see, hear, chase, flee and remember. Wren and Pip hold the square while raiders press in.</p>
+        </div>
+      </header>
+
+      <aside class="hud panel" aria-label="Battle status">
+        <div class="hud-row">
+          <span id="hud-time" class="hud-time">day 1 · 0:00</span>
+          <span id="hud-status" class="hud-status">1× speed</span>
+        </div>
+        <div class="hud-stats">
+          <span class="hud-stat"><i class="dot" id="hud-dot-village" style="background:#57d6b3"></i><span id="hud-label-village">Village</span> <b id="hud-village">0/7</b></span>
+          <span class="hud-stat"><i class="dot" id="hud-dot-raiders" style="background:#f07f56"></i><span id="hud-label-raiders">Raiders</span> <b id="hud-raiders">0/6</b></span>
+          <span class="hud-stat" id="hud-fallen">0 down</span>
+        </div>
+      </aside>
+
+      <aside class="roster-panel panel" aria-label="Who is about">
+        <div class="roster-head">
+          <h2 id="roster-title">Who's about</h2>
+          <p id="roster-sub">Live behavior state for every tiny person</p>
+        </div>
+        <div id="roster" class="roster"></div>
+      </aside>
+
+      <div id="spar-panel" class="spar-panel panel" hidden aria-live="polite"></div>
+      <div id="showcase-panel" class="showcase-panel panel" hidden aria-live="polite"></div>
+      <div id="dummy-panel" class="dummy-panel panel" hidden aria-live="polite"></div>
+      <div id="matrix-panel" class="matrix-panel panel" hidden aria-live="polite"></div>
+      <div id="cup-panel" class="cup-panel panel" hidden aria-live="polite"></div>
+      <div id="help-panel" class="help-panel panel" hidden></div>
+
+      <div id="killfeed" class="killfeed" aria-live="polite"></div>
+
+      <div id="banner" class="banner" role="status">
+        <strong>Wren has fallen</strong>
+        <span>Wren has fallen · returning in 3s</span>
+      </div>
+
+      <footer class="controls panel">
+        <div class="buttons">
+          <button id="btn-pause" class="chip primary" type="button" title="Pause or resume (Space)">❚❚ Pause</button>
+          <button id="btn-speed" class="chip" type="button" title="Cycle simulation speed">1× Speed</button>
+          <button id="btn-reset" class="chip" type="button" title="Restart the skirmish (R)">↺ Reset</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button id="btn-labels" class="chip toggle active" type="button" aria-pressed="true" title="Show or hide name tags (L)">Labels</button>
+          <button id="btn-vision" class="chip toggle" type="button" aria-pressed="false" title="Show or hide vision cones (V)">Vision</button>
+          <button id="btn-armory" class="chip toggle" type="button" aria-pressed="false" title="Open the weapon test bench (T)">⚔ Armory</button>
+          <button id="btn-spar" class="chip toggle" type="button" aria-pressed="false" title="Spar: pick two testers and let them fight with real combat rules">⚔ Spar</button>
+          <button id="btn-showcase" class="chip toggle" type="button" aria-pressed="false" title="Showcase: freeze one tester up close to inspect the weapon">✦ Showcase</button>
+          <button id="btn-dummy" class="chip toggle" type="button" aria-pressed="false" title="Dummy: test one weapon against a straw dummy with real hits, stun and death">◉ Dummy</button>
+          <button id="btn-matrix" class="chip toggle" type="button" aria-pressed="false" title="Fight-all: run all 45 weapon pairs and show win rate and average round time per pair">▦ Fight-all</button>
+          <button id="btn-cup" class="chip toggle" type="button" aria-pressed="false" title="Cup: run a knockout bracket with all ten weapons and crown a champion">🏆 Cup</button>
+          <button id="btn-help" class="chip toggle" type="button" aria-pressed="false" title="How to test: open a short guide to the Armory">? Help</button>
+          <button id="btn-sound" class="chip toggle" type="button" aria-pressed="false" title="Toggle procedural sound effects">Sound: off</button>
+          <a class="chip" href="/demo/bandit-base.html" title="Open Blackthorn Hollow, a populated bandit base made with WorldSmith">🏴 Bandit base</a>
+          <a class="chip" href="/demo/desert-tempest.html" title="Open DesertTempest, a desert region made with WorldSmith">🏜 DesertTempest</a>
+        </div>
+        <p class="hint">
+          <kbd>Click</kbd> the meadow to send Wren · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk ·
+          drag to orbit · scroll to zoom · <kbd>Space</kbd> pause · <kbd>T</kbd> armory
+        </p>
+      </footer>
+    </div>
+
+    <div id="fatal" class="fatal" hidden role="alert"></div>
+  </div>
+
+  <script type="module" src="/demo/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "key": "sablewake-world",
+  "title": "Sablewake — Island City Overview",
+  "docName": "Sablewake",
+  "contentType": "world",
+  "order": 1,
+  "generator": "world",
+  "folder": "01 World Overview",
+  "folderId": "6b2bd26cb14e42e43f1ea883",
+  "worldsmithItemId": "6b2bd3482a5ddb2982b112ff",
+  "lastUpdated": "2026-12-23T13:57:28.221Z",
+  "dateCreated": "2026-12-23T13:57:28.221Z",
+  "contentMd": "worldsmith/items/sablewake-world/content.md",
+  "boxes": 12
+}

@@ -1,0 +1,16 @@
+{
+  "key": "foundry-docks-street",
+  "title": "Foundry Docks — Street Level",
+  "docName": "Foundry Docks — Street Level",
+  "contentType": "procgenMap",
+  "order": 5,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd7172a5ddb2982b11348",
+  "lastUpdated": "2026-12-23T14:13:54.898Z",
+  "dateCreated": "2026-12-23T14:13:43.830Z",
+  "png": "docs/maps/worldsmith/05-foundry-docks-street.png",
+  "contentMd": "worldsmith/items/foundry-docks-street/content.md",
+  "boxes": 2
+}

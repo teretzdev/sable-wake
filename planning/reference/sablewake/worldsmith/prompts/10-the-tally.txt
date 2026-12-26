@@ -1,0 +1,7 @@
+Folder: Sablewake/03 Groups & Factions
+Generator: Group
+Title: The Tally (Player Crew)
+Use: Player group and Warehouse 13.
+
+Prompt:
+Create The Tally, the player crew in Sablewake. Base: Warehouse 13, 13 Quay Street, Foundry Flats, owned free and clear. Three loading bays, a mech-height freight door used only for cargo frames, a hidden armory, a radio room, and a neutral-table rule both gangs have broken once. Assets: Warehouse 13, a share in a dockside cargo crane, a borrowed flatbed truck, an encrypted ledger of favors owed, a safe room under the loading dock. Both gangs think the crew knows where the fourth neural-core crate went. The crew has the manifest, not the crate.

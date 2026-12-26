@@ -1,0 +1,16 @@
+{
+  "key": "sablewake-roads",
+  "title": "Sablewake — Road and Metrolink Diagram",
+  "docName": "Sablewake — Road and Metrolink Diagram",
+  "contentType": "procgenMap",
+  "order": 7,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd7502a5ddb2982b11355",
+  "lastUpdated": "2026-12-23T14:14:52.832Z",
+  "dateCreated": "2026-12-23T14:14:40.760Z",
+  "png": "docs/maps/worldsmith/07-sablewake-roads-metro.png",
+  "contentMd": "worldsmith/items/sablewake-roads/content.md",
+  "boxes": 2
+}

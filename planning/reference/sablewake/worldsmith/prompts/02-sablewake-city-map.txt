@@ -1,0 +1,7 @@
+Folder: Sablewake/02 Maps
+Generator: Maps
+Title: Sablewake — City and Bridges Map
+Use: Top-down city map with bridges, districts, the nine retail sites, mecha bay and Metrolink.
+
+Prompt:
+Top-down cyberpunk map of Sablewake island. Show the whole island, the three bridges to the mainland (Eastgate Causeway to the east, Tideway Bridge to the southwest, Metrolink Rail Span to the west), seven labeled districts, the nine fuel/liquor/dispensary sites, Rustline Mecha Bay and its parking pads outside the checkpoint, the ring road, and the Cyan Loop and Causeway Spur metro lines with stations. Neon dark palette, readable labels, grid.

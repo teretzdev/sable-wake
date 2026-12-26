@@ -1,0 +1,16 @@
+{
+  "key": "meridian-square-street",
+  "title": "Meridian Square — Street Level",
+  "docName": "Meridian Square — Street Level",
+  "contentType": "procgenMap",
+  "order": 3,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd6dc2a5ddb2982b11337",
+  "lastUpdated": "2026-12-23T14:12:54.965Z",
+  "dateCreated": "2026-12-23T14:12:44.295Z",
+  "png": "docs/maps/worldsmith/03-meridian-square-street.png",
+  "contentMd": "worldsmith/items/meridian-square-street/content.md",
+  "boxes": 2
+}

@@ -1,0 +1,884 @@
+{
+  "format": "riverwatch-level/1",
+  "name": "riverwatch-war-party",
+  "variant": "war",
+  "units": "metres",
+  "groundY": 1.6,
+  "wall": {
+    "length": 441.95,
+    "corners": [
+      {
+        "x": 6,
+        "z": -64
+      },
+      {
+        "x": 16.55,
+        "z": -57.55
+      },
+      {
+        "x": 27.11,
+        "z": -51.12
+      },
+      {
+        "x": 38.04,
+        "z": -45.35
+      },
+      {
+        "x": 49.86,
+        "z": -41.18
+      },
+      {
+        "x": 60,
+        "z": -34
+      },
+      {
+        "x": 56.73,
+        "z": -25.65
+      },
+      {
+        "x": 53.43,
+        "z": -17.32
+      },
+      {
+        "x": 50.67,
+        "z": -8.75
+      },
+      {
+        "x": 46,
+        "z": -1
+      },
+      {
+        "x": 49.36,
+        "z": 7.87
+      },
+      {
+        "x": 54.18,
+        "z": 15.95
+      },
+      {
+        "x": 59.07,
+        "z": 23.98
+      },
+      {
+        "x": 64,
+        "z": 32
+      },
+      {
+        "x": 54.11,
+        "z": 34.53
+      },
+      {
+        "x": 43.86,
+        "z": 35.32
+      },
+      {
+        "x": 33.96,
+        "z": 37.79
+      },
+      {
+        "x": 24,
+        "z": 40
+      },
+      {
+        "x": 19.2,
+        "z": 47.63
+      },
+      {
+        "x": 13.45,
+        "z": 54.64
+      },
+      {
+        "x": 10.13,
+        "z": 63.25
+      },
+      {
+        "x": 4,
+        "z": 70
+      },
+      {
+        "x": -1.24,
+        "z": 62.11
+      },
+      {
+        "x": -6.88,
+        "z": 54.52
+      },
+      {
+        "x": -12.43,
+        "z": 46.87
+      },
+      {
+        "x": -19,
+        "z": 40
+      },
+      {
+        "x": -27.94,
+        "z": 38.63
+      },
+      {
+        "x": -36.35,
+        "z": 34.89
+      },
+      {
+        "x": -45.18,
+        "z": 33.03
+      },
+      {
+        "x": -54.02,
+        "z": 31.2
+      },
+      {
+        "x": -63,
+        "z": 30
+      },
+      {
+        "x": -56.72,
+        "z": 21.48
+      },
+      {
+        "x": -50.83,
+        "z": 12.71
+      },
+      {
+        "x": -46.1,
+        "z": 3.24
+      },
+      {
+        "x": -41,
+        "z": -6
+      },
+      {
+        "x": -42.6,
+        "z": -15.83
+      },
+      {
+        "x": -46.37,
+        "z": -25.22
+      },
+      {
+        "x": -47.96,
+        "z": -35.05
+      },
+      {
+        "x": -49,
+        "z": -45
+      },
+      {
+        "x": -40,
+        "z": -45.96
+      },
+      {
+        "x": -31,
+        "z": -44.39
+      },
+      {
+        "x": -22,
+        "z": -45.66
+      },
+      {
+        "x": -13,
+        "z": -45
+      },
+      {
+        "x": -8.72,
+        "z": -50.22
+      },
+      {
+        "x": -3.13,
+        "z": -54.13
+      },
+      {
+        "x": 1.57,
+        "z": -58.93
+      }
+    ]
+  },
+  "gates": [
+    {
+      "name": "North Gate",
+      "x": 25.91,
+      "z": -51.85,
+      "radius": 5.6,
+      "main": true,
+      "onWall": {
+        "x": 25.91,
+        "z": -51.85,
+        "gap": 0
+      },
+      "facing": {
+        "x": 0.854,
+        "z": 0.52
+      }
+    },
+    {
+      "name": "Mid Bridge",
+      "x": 54.79,
+      "z": 16.95,
+      "radius": 5.2,
+      "main": false,
+      "onWall": {
+        "x": 54.79,
+        "z": 16.95,
+        "gap": 0
+      },
+      "facing": {
+        "x": 0.52,
+        "z": 0.854
+      }
+    },
+    {
+      "name": "The Old Bridge",
+      "x": 43.95,
+      "z": 35.32,
+      "radius": 5.2,
+      "main": false,
+      "onWall": {
+        "x": 43.95,
+        "z": 35.32,
+        "gap": 0
+      },
+      "facing": {
+        "x": -0.997,
+        "z": 0.077
+      }
+    },
+    {
+      "name": "South Gate",
+      "x": -7.04,
+      "z": 54.3,
+      "radius": 4.8,
+      "main": false,
+      "onWall": {
+        "x": -7.04,
+        "z": 54.3,
+        "gap": 0
+      },
+      "facing": {
+        "x": -0.587,
+        "z": -0.81
+      }
+    },
+    {
+      "name": "West Gate",
+      "x": -46.1,
+      "z": -24.56,
+      "radius": 4.8,
+      "main": false,
+      "onWall": {
+        "x": -46.1,
+        "z": -24.56,
+        "gap": 0
+      },
+      "facing": {
+        "x": -0.372,
+        "z": -0.928
+      }
+    }
+  ],
+  "yard": {
+    "centre": {
+      "x": 1.54,
+      "z": 1.18
+    },
+    "muster": {
+      "width": 22,
+      "depth": 16,
+      "x0": -9.46,
+      "x1": 12.54,
+      "z0": -6.82,
+      "z1": 9.18
+    },
+    "roads": {
+      "ring": {
+        "near": 11,
+        "far": 15,
+        "width": 4
+      },
+      "avenue": {
+        "gate": "North Gate",
+        "width": 6.2,
+        "from": {
+          "x": 22.37,
+          "z": -46.04
+        },
+        "to": {
+          "x": 5.02,
+          "z": -6.7
+        }
+      },
+      "spurs": [
+        {
+          "gate": "North Gate",
+          "width": 7,
+          "from": {
+            "x": 25.28,
+            "z": -50.83
+          },
+          "to": {
+            "x": 19.88,
+            "z": -41.94
+          }
+        },
+        {
+          "gate": "Mid Bridge",
+          "width": 5.6,
+          "from": {
+            "x": 53.76,
+            "z": 17.58
+          },
+          "to": {
+            "x": 44.88,
+            "z": 22.99
+          }
+        },
+        {
+          "gate": "The Old Bridge",
+          "width": 5.6,
+          "from": {
+            "x": 43.85,
+            "z": 34.12
+          },
+          "to": {
+            "x": 43.05,
+            "z": 23.75
+          }
+        },
+        {
+          "gate": "South Gate",
+          "width": 5.6,
+          "from": {
+            "x": -6.07,
+            "z": 53.6
+          },
+          "to": {
+            "x": 2.35,
+            "z": 47.49
+          }
+        },
+        {
+          "gate": "West Gate",
+          "width": 5.6,
+          "from": {
+            "x": -44.99,
+            "z": -25
+          },
+          "to": {
+            "x": -35.33,
+            "z": -28.87
+          }
+        }
+      ]
+    },
+    "zones": [
+      {
+        "kind": "bales",
+        "area": "north-east"
+      },
+      {
+        "kind": "stores",
+        "area": "north-west"
+      },
+      {
+        "kind": "works",
+        "area": "south-west"
+      },
+      {
+        "kind": "scrap",
+        "area": "south-east"
+      }
+    ],
+    "structures": {
+      "bunkers": [
+        {
+          "name": "works bunker",
+          "kind": "bunker",
+          "x": -6,
+          "z": 16,
+          "yaw": 2.671,
+          "width": 6,
+          "depth": 4.2,
+          "height": 2.4
+        },
+        {
+          "name": "muster pillbox",
+          "kind": "pillbox",
+          "x": 15.2,
+          "z": 6,
+          "yaw": -1.91,
+          "width": 3.8,
+          "depth": 3.8,
+          "height": 1.8
+        }
+      ],
+      "fence": {
+        "x0": -14,
+        "z0": -16,
+        "x1": -4,
+        "z1": -7,
+        "height": 2.15,
+        "gate": {
+          "z": -11,
+          "width": 3.2
+        }
+      },
+      "barriers": [
+        {
+          "name": "main street west",
+          "count": 5,
+          "from": {
+            "x": 17.1,
+            "z": -23.93
+          },
+          "to": {
+            "x": 9.64,
+            "z": -7.01
+          }
+        },
+        {
+          "name": "main street east",
+          "count": 5,
+          "from": {
+            "x": 9.6,
+            "z": -27.24
+          },
+          "to": {
+            "x": 2.13,
+            "z": -10.32
+          }
+        }
+      ]
+    }
+  },
+  "towers": [
+    {
+      "x": 6,
+      "z": -64,
+      "radius": 3.6,
+      "role": "bastion"
+    },
+    {
+      "x": 60,
+      "z": -34,
+      "radius": 3.6,
+      "role": "bastion"
+    },
+    {
+      "x": 64,
+      "z": 32,
+      "radius": 3.6,
+      "role": "bastion"
+    },
+    {
+      "x": 4,
+      "z": 70,
+      "radius": 3.4,
+      "role": "bastion"
+    },
+    {
+      "x": -63,
+      "z": 30,
+      "radius": 4.2,
+      "role": "bastion"
+    },
+    {
+      "x": -49,
+      "z": -45,
+      "radius": 3.6,
+      "role": "bastion"
+    },
+    {
+      "x": 17.12,
+      "z": -57.2,
+      "radius": 3.2,
+      "role": "gate tower"
+    },
+    {
+      "x": 34.98,
+      "z": -46.96,
+      "radius": 3.2,
+      "role": "gate tower"
+    },
+    {
+      "x": 36.54,
+      "z": 37.14,
+      "radius": 3.2,
+      "role": "gate tower"
+    }
+  ],
+  "objects": [
+    {
+      "kind": "truck",
+      "name": "North Gate gate truck",
+      "x": 18.57,
+      "y": 1.6,
+      "z": -54.8,
+      "yaw": -0.602
+    },
+    {
+      "kind": "truck",
+      "name": "North Gate gate truck",
+      "x": 31.9,
+      "y": 1.6,
+      "z": -46.68,
+      "yaw": 2.563
+    },
+    {
+      "kind": "truck",
+      "name": "Mid Bridge gate truck",
+      "x": 49.83,
+      "y": 1.6,
+      "z": 11.31,
+      "yaw": -1.02
+    },
+    {
+      "kind": "truck",
+      "name": "Mid Bridge gate truck",
+      "x": 57.53,
+      "y": 1.6,
+      "z": 23.95,
+      "yaw": 2.151
+    },
+    {
+      "kind": "truck",
+      "name": "The Old Bridge gate truck",
+      "x": 51.22,
+      "y": 1.6,
+      "z": 33.45,
+      "yaw": -3.089
+    },
+    {
+      "kind": "truck",
+      "name": "The Old Bridge gate truck",
+      "x": 36.47,
+      "y": 1.6,
+      "z": 34.59,
+      "yaw": 0.098
+    },
+    {
+      "kind": "truck",
+      "name": "South Gate gate truck",
+      "x": -1.88,
+      "y": 1.6,
+      "z": 59.21,
+      "yaw": 2.192
+    },
+    {
+      "kind": "truck",
+      "name": "South Gate gate truck",
+      "x": -10.1,
+      "y": 1.6,
+      "z": 47.87,
+      "yaw": 5.397
+    },
+    {
+      "kind": "truck",
+      "name": "West Gate gate truck",
+      "x": -42.29,
+      "y": 1.6,
+      "z": -18.54,
+      "yaw": 1.983
+    },
+    {
+      "kind": "truck",
+      "name": "West Gate gate truck",
+      "x": -46.85,
+      "y": 1.6,
+      "z": -31.8,
+      "yaw": 5.051
+    },
+    {
+      "kind": "crane",
+      "name": "yard crane",
+      "x": -10,
+      "y": 1.6,
+      "z": 22,
+      "yaw": 1.047
+    },
+    {
+      "kind": "crane",
+      "name": "yard crane",
+      "x": -4,
+      "y": 1.6,
+      "z": 26,
+      "yaw": 1.356
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 6.15,
+      "y": 7.23,
+      "z": -66.23,
+      "yaw": 4.581
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 61.91,
+      "y": 7.23,
+      "z": -35.15,
+      "yaw": 3.518
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 66,
+      "y": 7.23,
+      "z": 32.99,
+      "yaw": 2.685
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 4.08,
+      "y": 7.23,
+      "z": 72.11,
+      "yaw": 1.835
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": -65.38,
+      "y": 8.16,
+      "z": 31.06,
+      "yaw": 0.315
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": -50.65,
+      "y": 7.23,
+      "z": -46.51,
+      "yaw": 5.605
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 17.63,
+      "y": 7.23,
+      "z": -59.12,
+      "yaw": 4.579
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 36.11,
+      "y": 7.23,
+      "z": -48.59,
+      "yaw": 4.26
+    },
+    {
+      "kind": "gun",
+      "name": "bastion fifty cal",
+      "x": 37.92,
+      "y": 7.23,
+      "z": 38.57,
+      "yaw": 2.206
+    },
+    {
+      "kind": "truck",
+      "name": "gun truck",
+      "x": -22.26,
+      "y": 1.6,
+      "z": 8.33,
+      "yaw": 0.105
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -23.2,
+      "y": 5.52,
+      "z": 8.43,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "gun truck",
+      "x": -16.7,
+      "y": 1.6,
+      "z": 7.6,
+      "yaw": 0.117
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -17.65,
+      "y": 5.52,
+      "z": 7.71,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "gun truck",
+      "x": -23.3,
+      "y": 1.6,
+      "z": 0.4,
+      "yaw": 3.255
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -22.35,
+      "y": 5.52,
+      "z": 0.29,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "gun truck",
+      "x": -17.74,
+      "y": 1.6,
+      "z": -0.33,
+      "yaw": 3.278
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -16.8,
+      "y": 5.52,
+      "z": -0.46,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "North Gate gun truck",
+      "x": 28.92,
+      "y": 1.6,
+      "z": -46.03,
+      "yaw": 1.024
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": 28.43,
+      "y": 5.52,
+      "z": -45.22,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "The Old Bridge gun truck",
+      "x": 38.42,
+      "y": 1.6,
+      "z": 32.33,
+      "yaw": -1.493
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": 38.35,
+      "y": 5.52,
+      "z": 31.39,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "South Gate gun truck",
+      "x": -7.2,
+      "y": 1.6,
+      "z": 48.29,
+      "yaw": -2.514
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -6.43,
+      "y": 5.52,
+      "z": 47.74,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "wrecked box truck",
+      "x": -44.28,
+      "y": 1.6,
+      "z": 49.13,
+      "yaw": -2.029
+    },
+    {
+      "kind": "gun",
+      "name": "roof fifty cal",
+      "x": -47.38,
+      "y": 2.9,
+      "z": 46.55,
+      "yaw": 0
+    },
+    {
+      "kind": "truck",
+      "name": "wrecked box truck",
+      "x": 69.8,
+      "y": 0,
+      "z": -48.13,
+      "yaw": 0.949
+    },
+    {
+      "kind": "truck",
+      "name": "wrecked box truck",
+      "x": -49.03,
+      "y": 1.6,
+      "z": -58.96,
+      "yaw": 1.496
+    },
+    {
+      "kind": "flamer",
+      "name": "North Gate flamethrower",
+      "x": 39.58,
+      "y": 0,
+      "z": -55.47,
+      "yaw": 1.774
+    },
+    {
+      "kind": "flamer",
+      "name": "The Old Bridge flamethrower",
+      "x": 35.36,
+      "y": 0,
+      "z": 46.21,
+      "yaw": -0.743
+    },
+    {
+      "kind": "flamer",
+      "name": "spare flamethrower",
+      "x": -10,
+      "y": 1.6,
+      "z": -10,
+      "yaw": -0.435
+    },
+    {
+      "kind": "flamer",
+      "name": "spare flamethrower",
+      "x": -6,
+      "y": 1.6,
+      "z": -14,
+      "yaw": -0.816
+    },
+    {
+      "kind": "crane",
+      "name": "work crane",
+      "x": -28,
+      "y": 1.6,
+      "z": 12,
+      "yaw": 0.349
+    },
+    {
+      "kind": "crane",
+      "name": "work crane",
+      "x": 22,
+      "y": 1.6,
+      "z": 4,
+      "yaw": 3.017
+    },
+    {
+      "kind": "crane",
+      "name": "work crane",
+      "x": 12,
+      "y": 1.6,
+      "z": -16,
+      "yaw": -2.141
+    }
+  ],
+  "counts": {
+    "gun": 17,
+    "flamer": 4,
+    "truck": 20,
+    "crane": 5
+  }
+}

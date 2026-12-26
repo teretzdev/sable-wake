@@ -1,0 +1,20 @@
+{
+  "name": "riverwatch-salvage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Riverwatch's town wall rebuilt as a 3D junkyard rampart of crushed cars",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "test": "node --test",
+    "worldsmith": "node tools/worldsmith.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

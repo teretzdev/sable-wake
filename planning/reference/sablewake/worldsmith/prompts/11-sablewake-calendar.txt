@@ -1,0 +1,7 @@
+Folder: Sablewake/04 Calendar
+Generator: Calendar
+Title: Sablewake 2089 Calendar of Events
+Use: Festival, market and gang flashpoint calendar.
+
+Prompt:
+Create a 2089 calendar of events for Sablewake. Include 22 dated events: First Spark Street Party (Jan 9, Neon Row), Foundry Auction (Jan 24, The Anchor), Neon Hearts (Feb 14, Static Bloom), Rustline Mech Expo (Mar 3, Rustline Mecha Bay), Equinox Market (Mar 21, Undertow), Quay Run (Apr 12, Foundry Docks), Chrome Bloom (May 1, Neon Row), Tideglass Gala (May 22, Tideglass Hotel), Summer Surge (Jun 18, Glasswater Marina), Blackout Party (Jul 9, The Drain), Harbor Regatta (Jul 28, Glasswater Marina), Foundry Fire Sale (Aug 13, Quay Hardware), Neon Night Market (Aug 30, Undertow), Stack Towers Open (Sep 9, Stack One), Equinox Riot (Sep 22, Neon Row), Tidefall Festival (Sep 30, Meridian Square; both gangs plan to move; flashpoint), Dockworkers' Strike (Oct 11, Foundry Docks), Halloween in Undertow (Oct 31), Static Bloom Anniversary (Nov 14), Winter Lights (Dec 1, Meridian Square), Last Train to Rustline (Dec 20, Rustline Mecha Bay), New Year's Static (Dec 31, Neon Row). Also add weekly events: Sunday Market in Meridian Square, Friday Undertow Night Market, Wednesday Fight Night at The Anchor, Saturday Static Bloom all-nighters.

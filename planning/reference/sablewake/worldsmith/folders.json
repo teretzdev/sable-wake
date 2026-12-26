@@ -1,0 +1,16 @@
+{
+  "main": { "id": "6b2bd26cb14e42e43f1ea84f", "name": "Sablewake" },
+  "subfolders": {
+    "01 World Overview": "6b2bd26cb14e42e43f1ea883",
+    "02 Maps": "6b2bd26db14e42e43f1ea88b",
+    "03 Groups & Factions": "6b2bd26db14e42e43f1ea894",
+    "04 Calendar": "6b2bd26db14e42e43f1ea89e",
+    "05 Encounters": "6b2bd26db14e42e43f1ea8a9",
+    "06 Quests & Story": "6b2bd26db14e42e43f1ea8b5",
+    "07 Sessions": "6b2bd26db14e42e43f1ea8c2",
+    "08 NPCs": "6b2bd26db14e42e43f1ea8d0",
+    "09 Shops": "6b2bd26db14e42e43f1ea8df",
+    "10 Loot & Tables": "6b2bd26eb14e42e43f1ea8ef",
+    "11 Design Docs": "6b2bd7dfb14e42e43f1ebfff"
+  }
+}

@@ -5,9 +5,10 @@ Read it before you change anything.
 
 ## 1. What this repo is
 
-Breachline (working title) is one 3D town with three layers: **Grayhaven** (Modern),
-**Neon Grid** (Sci-fi), **Marrowhold** (Fantasy). Players move between layers through breach gates.
-The core loop is the **mecha depot raid** (`planning/23-raid-basis.md`).
+**Sable-Wake** (working title) is a 3D mech game. Scavenge parts in the **Junkyard**, build a
+mech in the **Garage**, fight rivals in the **Arena**, and run the **Raid** for rare parts,
+cards and blueprints. The three loops feed each other: junk pays for repairs and fuel, the
+arena pays scrap and prizes, and the raid brings rare parts and blueprints.
 
 The main build target is **Unity 6000.3.22f1** at the repo root. Render pipeline: Built-in
 (Standard shader). Input: the old Input Manager. The **Unity CLI** and the **Pipeline package**
@@ -15,17 +16,31 @@ The main build target is **Unity 6000.3.22f1** at the repo root. Render pipeline
 terminal. The old Vite + Three.js starter in `reference/web-starter/` is **reference only**.
 Do not add features there.
 
-The planning files in `planning/` are the spec. Earlier prototypes named in them are **not** in
-this tree. Do not assume a file named in them exists.
+The planning files in `planning/` are the spec:
+
+- `Game_Overview.md` — the idea, the three loops and the quick numbers.
+- `Game Design Document.md` — core loops, mech system, leagues, phases and technical plan.
+- `Mechanics_and_Parts.md` — part tiers, stats, personal weapons, attachments and gear.
+- `Garage.md` — part slots, stat rules, bench, league gates, repair and stash.
+- `Junkyard.md` — sections, junk nodes, salvage, scavengers, crusher, exit and payout.
+- `Arena.md` — match rules, controls, weapons, heat, punch, match flow.
+- `Raid.md` — raid flow, rooms, cards, exfil, alarm, map roll, enemies and loot.
+- `Maps.md` — the seven raid maps and their traits.
+- `LootTables.md` — junkyard, vault, armory, motor pool, side room and crate tables.
+- `Blueprints.md` — blueprint items, sources, carry rules and crafting bench.
+- `SaveSystem.md` — save file, core state, phase state and transitions.
+- `32-decisions-log.md` — new decisions made while building in this repo.
+
+`planning/reference/` (earlier prototypes) and `planning/screenshots/` are reference only.
+Earlier prototypes named in the planning files are **not** in this tree. Do not assume that
+code exists here.
 
 ## 2. Read first
 
-1. `README.md`
-2. `TASKS.md` — pick one open task, or take the user's request
-3. `planning/README.md` — index of design files
-4. The planning files named in your task ("Read" column)
-5. `planning/02-zone-rules.md` when your task touches a rule
-6. `planning/32-decisions-log.md` before you make a new choice
+1. `TASKS.md` — pick one open task, or take the user's request
+2. `planning/Game_Overview.md` — the idea and quick numbers
+3. The planning files named in your task ("Read" column)
+4. `planning/32-decisions-log.md` before you make a new choice
 
 ## 3. Commands and checks
 
@@ -54,9 +69,10 @@ unity run . -- -nographics -executeMethod Breachline.EditorTools.StarterSceneBui
   self-tests (`Assets/Editor/*.cs`).
 - Check the log for `error CS` and for `Exiting batchmode successfully`.
 - Rule tests in this repo are **editor self-tests** (static methods with `-executeMethod`), like
-  `RaidSelfTest` in `planning/29`. They print PASS/FAIL and exit non-zero on failure.
+  `RulesSelfTest.Run` in `Assets/Editor/RulesSelfTest.cs`. They print PASS/FAIL and exit non-zero
+  on failure.
 - WebGL build: `unity build --target WebGL .` (also clear `NODE_OPTIONS`). Check that the WebGL
-  output loads with no console errors and that physics colliders work (planning/29, 31).
+  output loads with no console errors and that physics colliders work.
 - Servers listen on `127.0.0.1` only.
 
 **Project lock:** only one Unity process can use this project at a time. Before a one-shot
@@ -73,71 +89,103 @@ user's own Editor windows.
 - Put editor-only code under `Assets/Editor/`. Put runtime code under `Assets/Scripts/`.
 - Data tables ship as JSON in `Assets/StreamingAssets/data/`. Rule classes are plain C# with no
   `UnityEngine` types where possible. Views and components read data and rules.
-- Save format is plain JSON with `saveVersion: 1` (`planning/22-data-shapes.md`).
+- Save format is plain JSON with `saveVersion: 1` (`planning/SaveSystem.md`).
 
 ## 4. Hard rules (do not break)
 
-### World and breaches (`planning/02`, `03`, `10`)
+### Junkyard (`planning/Junkyard.md`, `planning/LootTables.md`)
 
-- R1–R3: all three layers share one map shape and the same landmark spots.
-  The 8 landmarks (L1–L8) never move and are never fully blocked.
-- Names: Grayhaven (Modern), Neon Grid (Sci-fi), Marrowhold (Fantasy).
-- R11: a stabilizer is needed to cross any breach.
-- R12: during an open timed window, a small item can pass through the breach without crossing.
-- R13: crossing takes 4 seconds of standing still at the breach. Damage cancels it.
-- R14: a timed breach opens at the same clock time in every zone.
-- R15: a keyed gate needs its key item. The key recharges for 10 game minutes after use.
-- R16: unstable gates are always open. Without the matching ward you take damage each second.
-- R17: a crew gate needs 3 players with anchors from 3 different zones. It stays open 3 minutes.
-- B01–B12 types, links, gear and schedule are fixed in `planning/03-breach-map.md`.
+- The Junkyard is always open. No locked doors and no vaults. It is the only safe income.
+- Run clock: 10:00. A 60 s warning shows on the HUD. The gate closes at 10:00 and the haul is
+  lost. A death or a crusher slam also loses the haul.
+- 6 sections at x = 10, 35, 60, 85, 110, 135. 8 junk nodes per section. Sections 1–3 are common
+  junk, 4–5 are deep junk, section 6 has the wreck node.
+- Hold F for 2.5 s to salvage. Release F or move more than 0.5 m to cancel. Common and deep nodes
+  fill 2 slots; the wreck node fills 4 slots. Bag full: show «Bag full» and take nothing.
+- Base bag: 8 slots. Backpack Rig adds +2 / +3 / +4 slots (C / U / R).
+- Exit truck: hold 5 s to leave. On exit, scrap goes to the save, and parts, fuel cells and repair
+  kits go to the stash. The bag is cleared.
+- 8 scavengers (2 per section in sections 3–6): 60 HP, 3 m/s, 10 damage/s at 2 m. Three pistol
+  hits kill one.
+- Crusher: a 90 s cycle per section, sections 1→6 in order. 10 s warning, 3 s slam. A player on
+  the section pad at slam loses the run.
+- Player on foot: 100 HP, 5 m/s. Pistol: 20 damage, 2 shots/s, 30 m.
 
-### Character, money, time
+### Parts, mech, Garage and Arena (`planning/Garage.md`, `planning/Mechanics_and_Parts.md`, `planning/Arena.md`, `planning/Blueprints.md`)
 
-- R7: 8 shared bag slots + 4 local pocket slots.
-- R8: heat is local to one zone. A cross-zone warrant lasts 8 game hours (about 24 minutes of play).
-- R19–R20: at 0 health you are downed for 30 s. Then you wake at that zone's breacher shop,
-  keep the shared bag, and lose pocket items and 10% of that zone's currency.
-- R22: breacher shops are safe spots.
-- R23–R25: three currencies (dollar, chip, crown) at 1:1. Each shop exchanges at a 10% fee.
-  Local resource costs 10, other zones' resources cost 20. No zone is stronger.
-- R29: one game day is 72 minutes: 36 light, then 36 dark. Same clock in all zones.
-- R30: Wait at a safe spot skips to the next dawn or dusk. Blocked during a chase or an open
-  gate window. A party needs a vote.
+- 6 part slots: Chassis, Core, Legs, Arms, WeaponL, WeaponR. 4 tiers: Common, Uncommon, Rare,
+  Epic. Tier ratings: 2, 3, 5, 8. Starter mech: all Common, rating 12. All Uncommon: 18. All Rare:
+  30. All Epic: 48.
+- Stat tables: Chassis health 1000 / 1250 / 1600 / 2000; Core energy 60 / 80 / 110 / 150; Legs
+  speed 5 / 6 / 7 / 8 m/s; Arms punch 40 / 60 / 90 / 130; weapon damage x1.0 / x1.2 / x1.45 / x1.8.
+- Champion's Chassis: Epic, rating 8, health 2200. First Championship win only.
+- Leagues: Junkyard Bouts, Circuit, Prime Circuit, Championship. Rating gates 0 / 18 / 28 / 40.
+  Wagers 50 / 100 / 200 / 500. Repair costs 60 / 120 / 220 / 350. Blueprint chance 5 / 15 / 35 / 60%.
+- Arena entry: 1 fuel cell (2 with overdrive), unwrecked mech, all 6 slots filled, rating ≥ league
+  minimum, wager in scrap. Win: 2× stake + prize. Draw: no prize, no wreck, stake returns. Lose:
+  no prize, mech wrecked, repair cost by the league that wrecked it.
+- Repair: use 1 repair kit if you hold one, else pay the scrap cost. Blocked while wrecked: «Mech
+  is wrecked».
+- Match: 3:00 clock. Reduce the rival to 0 health, or have the higher health percent at the clock.
+  Equal health percent is a draw.
+- Heat: cool 10/s after 1.2 s without firing. Lock at 100%, unlock at 40% while cooling 20/s. A full
+  lock lasts 3 s. Each weapon has its own heat.
+- Overdrive: 4 s, +40% fire rate, +25% speed, no heat, needs 1 extra fuel cell.
+- Punch: 4 m range, 1.5 s cooldown, arms punch damage, pushes the rival 3 m.
+- Part bench: Uncommon 200 scrap (no blueprint); Rare 250 scrap + blueprint; Epic 500 scrap +
+  blueprint. The blueprint is not consumed. A blueprint only crafts its own part kind; weapons fit
+  WeaponL or WeaponR.
+- Blueprints: carry 1 slot. On exfil, the blueprint unlocks its part in the save. Death loses it.
+  Duplicates have no effect. A blueprint picked up in a raid cannot be crafted until the raid ends.
+- Weapon table (`Arena.md`): Machine Gun 12 / 8 per s / 25 m / heat 3; Autocannon 30 / 2 per s /
+  45 m / heat 9; Scatter Cannon 18 x 5 / 0.8 per s / 15 m / heat 22; Plasma Repeater 45 / 1.2 per s
+  / 35 m / heat 15; Rocket Pod 80 + 4 m splash / 0.5 per s / 60 m / heat 25; Rail Cannon 180 / 0.4
+  per s / 90 m / heat 40.
 
-### Party and network (`planning/23`, `29`)
+### Raid (`planning/Raid.md`, `planning/Maps.md`, `planning/LootTables.md`, `planning/SaveSystem.md`)
 
-- Max 6 humans: **two teams of 3**. Solo is a team of one.
-- Friendly fire defaults: off inside a team, on between teams, none in solo. The host can set it.
-- The host (server) decides health, loot, doors, exits and hits. Players send input only.
-- The town is the safe hub. No town heat inside a raid.
+- Raid clock: 18:00. Standard exfil: 03:00–15:00, 10 s channel. Quiet exfil: all raid, 15 s channel.
+  Hot exfil: opens at the primary vault alarm or at 12:00, 10 s channel. Last call at 16:00. At
+  18:00 the raid ends and players still inside lose the haul.
+- Damage of 1+ or stepping out resets the exfil hold. Entry costs 1 fuel cell (not refunded).
+- Bring-in cap: 2 cards. 4 card types: Primary Vault, Secondary Vault, Armory, Motor Pool. Cards
+  fill 1 slot each. Unmatched cards return to the stash at exfil; on death cards are lost.
+- Room holds: Primary Vault 20 s, Secondary Vault 5 s, Armory 8 s, Motor Pool 15 s, Side Room 3–5 s.
+- Primary vault alarm: fires once on door open. 4 s banner, 30 s map marker, vault container
+  spawns at the open moment.
+- Mecha Depot map roll: 12 spots at least 15 m apart. 1 primary vault and 1 secondary vault at
+  least 40 m apart (30 m on Cyberpunk City). 1–2 armories (50/50), 1–2 motor pools (50/50), 2–4 side
+  rooms (equal odds). No spot twice. 6 raider spawns, the spots farthest from the primary vault
+  (nearest at least 50 m away).
+- Raid enemy stats: raider and goblin 60 HP, 3 m/s, 10 dmg/s at 2 m; klown 60 HP, 4 m/s; creature
+  90 HP, 4 m/s; turret 40 HP, 10 dmg every 0.8 s, 20 m, 90°/s; boss 500 HP, 4 m/s, 20 dmg every
+  1.5 s at 3 m. Alert rule: 25 m with clear line of sight, or a shot within 25 m.
+- On exfil: carried items, unused cards and scrap go to the stash. Blueprints unlock. Fuel is not
+  refunded. Death or 18:00: carried items and cards are lost; the stash is not touched.
+- Values marked **guess** in the planning files may change after a test.
 
-### Raid basis (`planning/23`, `27`, `29`)
+### Save (`planning/SaveSystem.md`)
 
-- Map about 120 × 120 m. Raid clock 5:00 for the first test.
-- Small exits open at the start. Heavy exit opens at 2:00. The storm closes it at 4:00.
-  At 0:00 the raid ends and the loot is lost.
-- Counts: 60 common, 12 rare, 8 heavy, 3 fuel cells, 1 old mecha, 24 enemy posts
-  (about 12 active at once), 2 small exits, 1 heavy exit, 6 foot spawns, 2 mecha spawns.
-- Bags: 10 small items on foot, 4 heavy items in a mecha.
-- Hold times: loot 1 s, board or leave a mecha 2 s, start the old mecha 30 s,
-  small exit 10 s, heavy exit 25 s.
-- Hit the numbers through one config table; values marked **guess** may change after a test.
+- Path: `Application.persistentDataPath/save.json`. JSON, `saveVersion: 1`. Write on every change.
+  Load on boot. A bad file starts a new save. Missing fields get defaults. New Game resets
+  everything.
+- Starter save: all 6 Common parts equipped, rating 12, 2 fuel cells, 0 scrap, 0 repair kits, not
+  wrecked.
 
-### Unity and colliders (`planning/30`, `31`)
+### Unity and colliders
 
-- Layers 8–16: `Ground`, `Wall`, `Cover`, `Door`, `Character`, `Mech`, `Interact`, `Breach`,
-  `Debris`. `Interact` and `Breach` are overlap-only.
+- Layers 8–16 (set in `ProjectSettings/TagManager.asset`): `Ground`, `Wall`, `Cover`, `Door`,
+  `Character`, `Mech`, `Interact`, `Breach`, `Debris`. `Interact` and `Breach` are overlap-only.
 - NavMesh is baked from `Ground`, `Wall`, `Cover`, `Door` only.
 - MeshCollider only on static objects. No collider on each bone of a rig.
-- Humanoid combat uses Emerald AI 2025; town life uses CIVIL-AI-SYSTEM when it is added. Do not
-  write walking animation code until the user adds Moveen (T34 is blocked on it).
+- Humanoid enemies and mech rivals use Emerald AI 2025 (owned Unity asset). Do not add it to the
+  repo until the user confirms. No downloaded art.
 
 ### Licence, content, secrets
 
 - Licence: all rights reserved, Jason James, 2026.
-- No downloaded models, animations, textures or audio. Art is built in code.
-  Check the licence of any outside asset (rule W6 in `planning/08`).
-- Do not copy WorldSmith text as final text. Rewrite it.
+- No downloaded models, animations, textures or audio in the game. Art is built in code. Check the
+  licence of any outside asset before you add it.
 - Never commit secrets, tokens or `.env*` files. Do not commit `Library/`, `Temp/`, `Logs/`,
   `UserSettings/`, `Build/` or `reference/web-starter/node_modules/`.
 

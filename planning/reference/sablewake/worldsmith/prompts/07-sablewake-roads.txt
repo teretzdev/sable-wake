@@ -1,0 +1,7 @@
+Folder: Sablewake/02 Maps
+Generator: Maps
+Title: Sablewake — Road and Metrolink Diagram
+Use: Roads, ring road, three bridges, Cyan Loop and Causeway Spur.
+
+Prompt:
+Clean diagram of Sablewake's roads and Metrolink. Show the island ring road, five north-south roads, four east-west roads, Eastgate Causeway, Tideway Bridge and the Metrolink Rail Span to the mainland. Show the Cyan Loop with six stations (Stack Central, Neon Row, Glasswater, Undertow, Foundry Flats, Meridian Exchange) and the Causeway Spur (Neon Row to Causeway Gate). Label bridges, roads, stations and districts. Dark blueprint style.

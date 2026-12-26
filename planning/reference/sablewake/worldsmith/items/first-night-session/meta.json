@@ -1,0 +1,15 @@
+{
+  "key": "first-night-session",
+  "title": "Session 1 — Last Train to Rustline",
+  "docName": "Session 1 — Last Train to Rustline",
+  "contentType": "session",
+  "order": 21,
+  "generator": "session",
+  "folder": "07 Sessions",
+  "folderId": "6b2bd26db14e42e43f1ea8c2",
+  "worldsmithItemId": "6b2bd83b2a5ddb2982b11368",
+  "lastUpdated": "2026-12-23T14:18:35.406Z",
+  "dateCreated": "2026-12-23T14:18:35.407Z",
+  "contentMd": "worldsmith/items/first-night-session/content.md",
+  "boxes": 673
+}

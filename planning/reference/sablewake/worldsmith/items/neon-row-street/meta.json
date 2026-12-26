@@ -1,0 +1,16 @@
+{
+  "key": "neon-row-street",
+  "title": "Neon Row — Street Level",
+  "docName": "Neon Row — Street Level",
+  "contentType": "procgenMap",
+  "order": 4,
+  "generator": "maps",
+  "folder": "02 Maps",
+  "folderId": "6b2bd26db14e42e43f1ea88b",
+  "worldsmithItemId": "6b2bd6f82a5ddb2982b11341",
+  "lastUpdated": "2026-12-23T14:13:25.900Z",
+  "dateCreated": "2026-12-23T14:13:12.488Z",
+  "png": "docs/maps/worldsmith/04-neon-row-street.png",
+  "contentMd": "worldsmith/items/neon-row-street/content.md",
+  "boxes": 2
+}

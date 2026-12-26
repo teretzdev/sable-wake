@@ -1,0 +1,7 @@
+Folder: Sablewake/07 Sessions
+Generator: Session
+Title: Session 1 — Last Train to Rustline
+Use: Opening session: the crew, the checkpoint, the missing crate.
+
+Prompt:
+Create an opening session for Sablewake, 'Last Train to Rustline'. Start with the crew at Warehouse 13. A contact asks them to meet at the Rustline Mecha Bay outside the classified zone, or to collect a mech parked on pad P4 and ride the Causeway Spur to Neon Row. Include an encounter with Chrome Jackal bikers on the Eastgate Causeway, a checkpoint license inspection under SMC 44-B, a meeting at Noodle Circuit, and a clue that leads to the sunken skiff. End with the Tidefall Festival invitation.

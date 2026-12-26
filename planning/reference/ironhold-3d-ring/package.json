@@ -1,0 +1,24 @@
+{
+  "name": "ironhold-hubspoke",
+  "private": true,
+  "description": "IRONHOLD MECHA DEPOT 3D levels: ring level (layout of record) and Hub & Spoke level (map 52, superseded reference level)",
+  "scripts": {
+    "map": "node draw-hubspoke-map.mjs",
+    "build": "node build-hubspoke-3d.mjs",
+    "validate": "node validate-glb.mjs worldsmith/mecha-depot/3d/ironhold-mecha-depot-hubspoke-v2.glb",
+    "render": "node render-hubspoke.mjs",
+    "serve": "node serve.mjs",
+    "all": "npm run build && npm run validate && npm run render",
+    "ring:build": "node build-ring3d.mjs",
+    "ring:validate": "node validate-glb.mjs worldsmith/mecha-depot/3d-ring/ironhold-mecha-depot-ring.glb",
+    "ring:render": "node render-ring.mjs",
+    "ring:all": "npm run ring:build && npm run ring:validate && npm run ring:render"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}

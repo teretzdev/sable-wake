@@ -1,0 +1,15 @@
+{
+  "key": "sablewake-story",
+  "title": "Sablewake — Story and Rumors",
+  "docName": "Sablewake — Story and Rumors",
+  "contentType": "story",
+  "order": 20,
+  "generator": "story",
+  "folder": "06 Quests & Story",
+  "folderId": "6b2bd26db14e42e43f1ea8b5",
+  "worldsmithItemId": "6b2bd80a2a5ddb2982b11365",
+  "lastUpdated": "2026-12-23T14:17:46.523Z",
+  "dateCreated": "2026-12-23T14:17:46.523Z",
+  "contentMd": "worldsmith/items/sablewake-story/content.md",
+  "boxes": 727
+}

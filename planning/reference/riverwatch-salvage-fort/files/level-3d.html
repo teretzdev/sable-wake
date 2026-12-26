@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeons — 3D models</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #070a0d; overflow: hidden;
+    color: #cfd8e3; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { display: block; }
+  #bar { position: fixed; left: 0; right: 0; top: 0; display: flex; gap: 8px; justify-content: center;
+    padding: 14px; z-index: 2; flex-wrap: wrap; pointer-events: none; }
+  #bar button { pointer-events: auto; background: rgba(18,24,30,.82); border: 1px solid rgba(140,170,200,.22);
+    color: #9fb0c0; padding: 9px 13px; border-radius: 3px; font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); }
+  #bar button:hover { border-color: rgba(180,210,240,.45); color: #e2ebf4; }
+  #bar button.on { background: rgba(120,160,200,.16); border-color: rgba(160,200,240,.55); color: #eaf2fa; }
+  #hint { position: fixed; left: 0; right: 0; bottom: 13px; text-align: center; font-size: 10.5px;
+    letter-spacing: .22em; text-transform: uppercase; color: #4f5d69; z-index: 2; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 11px;
+    letter-spacing: .3em; text-transform: uppercase; color: #5c6a77; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="bar"></div>
+<div id="hint">Drag to orbit &middot; scroll to zoom</div>
+<div id="loading">building models</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+/* ------------------------------------------------------------------ renderer */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070a0d);
+scene.fog = new THREE.FogExp2(0x070a0d, 0.0062);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.5, 600);
+camera.position.set(38, 44, 54);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI * 0.475;
+controls.minDistance = 14;
+controls.maxDistance = 150;
+
+const clock = new THREE.Clock();
+
+/* ------------------------------------------------------------------ textures */
+function stoneTexture(tint, dark, light) {
+  const s = 512, c = document.createElement("canvas");
+  c.width = c.height = s;
+  const g = c.getContext("2d");
+  g.fillStyle = tint;
+  g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 7000; i++) {
+    g.fillStyle = i % 2 ? "rgba(0,0,0," + (Math.random() * 0.07) + ")" : "rgba(255,255,255," + (Math.random() * 0.05) + ")";
+    g.beginPath();
+    g.arc(Math.random() * s, Math.random() * s, Math.random() * 12 + 1.5, 0, 7);
+    g.fill();
+  }
+  const rows = 7, rh = s / rows;
+  g.strokeStyle = dark; g.lineWidth = 3;
+  for (let r = 0; r < rows; r++) {
+    const y = r * rh;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(s, y); g.stroke();
+    const off = (r % 2) * rh * 0.95;
+    for (let x = off; x < s; x += rh * 1.75) {
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rh); g.stroke();
+    }
+  }
+  g.strokeStyle = light; g.lineWidth = 1.2;
+  for (let i = 0; i < 90; i++) {
+    const x = Math.random() * s, y = Math.random() * s;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.random() * 30 - 15, y + Math.random() * 30 - 15); g.stroke();
+  }
+
+  /* hairline cracks and chipped stone */
+  g.strokeStyle = "rgba(0,0,0,.34)"; g.lineWidth = 2;
+  for (let i = 0; i < 34; i++) {
+    let x = Math.random() * s, y = Math.random() * s;
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { x += Math.random() * 30 - 15; y += Math.random() * 30 - 4; g.lineTo(x, y); }
+    g.stroke();
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = "rgba(0,0,0," + (Math.random() * 0.22) + ")";
+    g.beginPath();
+    g.arc(Math.random() * s, Math.random() * s, Math.random() * 5 + 0.6, 0, 7);
+    g.fill();
+  }
+
+  /* damp moss creeping up the base of the wall */
+  for (let i = 0; i < 340; i++) {
+    const x = Math.random() * s;
+    const y = s * (0.55 + Math.random() * 0.45);
+    const rad = 5 + Math.random() * 26;
+    const a = 0.05 + Math.random() * 0.26;
+    const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+    grd.addColorStop(0, "rgba(74,96,44," + a + ")");
+    grd.addColorStop(0.7, "rgba(78,98,48," + a * 0.4 + ")");
+    grd.addColorStop(1, "rgba(78,98,48,0)");
+    g.fillStyle = grd;
+    g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+  }
+  /* grime darkening the top course */
+  const top = g.createLinearGradient(0, 0, 0, s * 0.35);
+  top.addColorStop(0, "rgba(0,0,0,.20)");
+  top.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = top;
+  g.fillRect(0, 0, s, s * 0.35);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+const wallTex = stoneTexture("#8b8377", "rgba(0,0,0,.24)", "rgba(255,255,255,.16)");
+const floorTex = stoneTexture("#7b7466", "rgba(0,0,0,.30)", "rgba(255,255,255,.10)");
+
+const mossCanvas = document.createElement("canvas");
+mossCanvas.width = mossCanvas.height = 256;
+{
+  const mg = mossCanvas.getContext("2d");
+  mg.fillStyle = "#3d4c24";
+  mg.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 4200; i++) {
+    mg.fillStyle = i % 2
+      ? "rgba(18,26,9," + (Math.random() * 0.28) + ")"
+      : "rgba(118,138,66," + (Math.random() * 0.2) + ")";
+    mg.beginPath();
+    mg.arc(Math.random() * 256, Math.random() * 256, Math.random() * 7 + 1, 0, 7);
+    mg.fill();
+  }
+}
+const mossTex = new THREE.CanvasTexture(mossCanvas);
+mossTex.wrapS = mossTex.wrapT = THREE.RepeatWrapping;
+mossTex.repeat.set(2, 2);
+mossTex.colorSpace = THREE.SRGBColorSpace;
+
+const matWall = new THREE.MeshStandardMaterial({ map: wallTex, color: 0xe0d5bd, roughness: 0.93, metalness: 0.02 });
+const matFloor = new THREE.MeshStandardMaterial({ map: floorTex, color: 0xcbc1ab, roughness: 0.96 });
+const matMoss = new THREE.MeshStandardMaterial({ map: mossTex, color: 0x9aa585, roughness: 1 });
+const matMossDecal = new THREE.MeshStandardMaterial({ color: 0x39461f, roughness: 1,
+  transparent: true, opacity: 0.78, depthWrite: false });
+const matWater = new THREE.MeshStandardMaterial({ color: 0x354e59, roughness: 0.08, metalness: 0.5 });
+const matPuddle = new THREE.MeshStandardMaterial({ color: 0x3a5460, roughness: 0.14, metalness: 0.35,
+  transparent: true, opacity: 0.82, depthWrite: false });
+const matRock = new THREE.MeshStandardMaterial({ color: 0x555149, roughness: 1 });
+const matGold = new THREE.MeshStandardMaterial({ color: 0xa8843c, roughness: 0.42, metalness: 0.72 });
+const matCarpet = new THREE.MeshStandardMaterial({ color: 0x17233c, roughness: 0.97 });
+const matDark = new THREE.MeshStandardMaterial({ color: 0x3a352d, roughness: 0.95 });
+
+const matCache = new Map();
+function wallMat(len, h) {
+  const rx = Math.max(1, Math.round(len / 3));
+  const ry = Math.max(1, Math.round(h / 3));
+  const k = rx + "x" + ry;
+  if (!matCache.has(k)) {
+    const m = matWall.clone();
+    m.map = wallTex.clone();
+    m.map.needsUpdate = true;
+    m.map.repeat.set(rx, ry);
+    matCache.set(k, m);
+  }
+  return matCache.get(k);
+}
+
+/* ------------------------------------------------------------------ builders */
+const H = 3.6;
+const T = 0.42;
+
+function box(g, x, y, z, w, h, d, mat) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+
+function slab(g, x, z, w, d) {
+  const m = box(g, x, -0.07, z, w, 0.14, d, matFloor);
+  m.castShadow = false;
+  return m;
+}
+
+function seg(g, x1, z1, x2, z2, h = H, t = T) {
+  const dx = x2 - x1, dz = z2 - z1;
+  const len = Math.hypot(dx, dz);
+  if (len < 0.02) return null;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(len, h, t), wallMat(len, h));
+  m.position.set((x1 + x2) / 2, h / 2, (z1 + z2) / 2);
+  m.rotation.y = -Math.atan2(dz, dx);
+  m.castShadow = m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+
+function wallX(g, x1, x2, z, gap) {
+  if (!gap) return seg(g, x1, z, x2, z);
+  seg(g, x1, z, gap[0], z);
+  seg(g, gap[1], z, x2, z);
+}
+
+function wallZ(g, z1, z2, x, gap) {
+  if (!gap) return seg(g, x, z1, x, z2);
+  seg(g, x, z1, x, gap[0]);
+  seg(g, x, gap[1], x, z2);
+}
+
+function room(g, cx, cz, w, d, doors = {}, h = H) {
+  slab(g, cx, cz, w, d);
+  const x1 = cx - w / 2, x2 = cx + w / 2, z1 = cz - d / 2, z2 = cz + d / 2;
+  const g2 = 1.05;
+  wallX(g, x1, x2, z1, doors.n ? [cx - g2, cx + g2] : null);
+  wallX(g, x1, x2, z2, doors.s ? [cx - g2, cx + g2] : null);
+  wallZ(g, z1, z2, x1, doors.w ? [cz - g2, cz + g2] : null);
+  wallZ(g, z1, z2, x2, doors.e ? [cz - g2, cz + g2] : null);
+}
+
+function ring(g, cx, cz, r, n, openings, gapA, h = H, t = T) {
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * Math.PI * 2;
+    const a1 = ((i + 1) / n) * Math.PI * 2;
+    const am = (a0 + a1) / 2;
+    let skip = false;
+    for (const o of openings) {
+      const dif = Math.abs(Math.atan2(Math.sin(am - o), Math.cos(am - o)));
+      if (dif < gapA) skip = true;
+    }
+    if (skip) continue;
+    seg(g, cx + Math.cos(a0) * r, cz + Math.sin(a0) * r,
+        cx + Math.cos(a1) * r, cz + Math.sin(a1) * r, h, t);
+  }
+}
+
+function disc(g, cx, cz, r) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.14, 48), matFloor);
+  m.position.set(cx, -0.07, cz);
+  m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+
+function steps(g, cx, cz, r, sh, n) {
+  for (let i = 0; i < n; i++) {
+    const rad = r - i * 0.55;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, sh, 44), matFloor);
+    m.position.set(cx, sh / 2 + i * sh, cz);
+    m.castShadow = m.receiveShadow = true;
+    g.add(m);
+  }
+}
+
+function column(g, x, z, h = H) {
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.72, 0.3, 14), matFloor);
+  base.position.set(x, 0.15, z);
+  base.receiveShadow = base.castShadow = true;
+  g.add(base);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, h - 0.55, 14), wallMat(2, h));
+  shaft.position.set(x, 0.3 + (h - 0.55) / 2, z);
+  shaft.castShadow = shaft.receiveShadow = true;
+  g.add(shaft);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.52, 0.26, 14), matFloor);
+  cap.position.set(x, h - 0.13, z);
+  cap.castShadow = true;
+  g.add(cap);
+}
+
+function tower(g, cx, cz, r, h, openings) {
+  disc(g, cx, cz, r);
+  ring(g, cx, cz, r, Math.max(26, Math.round(r * 5)), openings, 0.26, h);
+}
+
+const FLAMES = [];
+
+function torch(g, x, z, y = 2.55) {
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xff9a3a }));
+  f.position.set(x, y, z);
+  g.add(f);
+  const l = new THREE.PointLight(0xffa860, 46, 22, 2);
+  l.position.set(x, y, z);
+  g.add(l);
+  FLAMES.push({ f, l, base: 46, ph: Math.random() * 9 });
+}
+
+function rock(g, x, z, s) {
+  const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), matRock);
+  m.position.set(x, s * 0.25, z);
+  m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+  m.castShadow = m.receiveShadow = true;
+  g.add(m);
+}
+
+function stalagmite(g, x, z, r, h) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), matRock);
+  m.position.set(x, h / 2, z);
+  m.castShadow = m.receiveShadow = true;
+  g.add(m);
+}
+
+function puddle(g, x, z, r) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 14), matPuddle);
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, 0.05, z);
+  g.add(m);
+}
+
+function mossBlob(g, x, z, r) {
+  const n = 3 + ((Math.random() * 4) | 0);
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(r * (0.45 + Math.random() * 0.8), 9), matMossDecal);
+    m.rotation.x = -Math.PI / 2;
+    m.rotation.z = Math.random() * 3;
+    m.position.set(x + (Math.random() - 0.5) * r * 1.4, 0.034, z + (Math.random() - 0.5) * r * 1.4);
+    g.add(m);
+  }
+}
+
+function weatherFloor(g, cx, cz, rx, rz, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const d = Math.sqrt(Math.random());
+    const x = cx + Math.cos(a) * rx * d;
+    const z = cz + Math.sin(a) * rz * d;
+    const t = Math.random();
+    if (t < 0.4) mossBlob(g, x, z, 0.7 + Math.random() * 1.7);
+    else if (t < 0.67) {
+      for (let k = 0; k < 3; k++)
+        rock(g, x + (Math.random() - 0.5) * 2.2, z + (Math.random() - 0.5) * 2.2, 0.16 + Math.random() * 0.3);
+    } else if (t < 0.86) stalagmite(g, x, z, 0.18 + Math.random() * 0.3, 0.5 + Math.random() * 1.5);
+    else if (t < 0.96) puddle(g, x, z, 0.7 + Math.random() * 1.2);
+  }
+}
+
+function basePlate(g, r) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.94, 1.1, 56), matRock);
+  m.position.set(0, -0.72, 0);
+  m.receiveShadow = true;
+  g.add(m);
+}
+
+/* ------------------------------------------------------------------ I crossroads */
+function modelCrossroads() {
+  const g = new THREE.Group();
+  basePlate(g, 30);
+  disc(g, 0, 0, 10.6);
+  ring(g, 0, 0, 9.4, 34, [0, Math.PI / 2, Math.PI, -Math.PI / 2], 0.24);
+  steps(g, 0, 0, 3.8, 0.3, 3);
+  const pool = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.12, 34), matWater);
+  pool.position.set(0, 0.98, 0);
+  g.add(pool);
+
+  const arm = new THREE.Group();
+  room(arm, 15.5, 0, 13, 6, { w: true, e: true });
+  room(arm, 23, 0, 6.5, 9, { w: true });
+  room(arm, 12, -5.4, 5, 4.6, { s: true });
+  room(arm, 18.5, -5.4, 5.4, 4.6, { s: true });
+  room(arm, 12, 5.4, 5, 4.6, { n: true });
+  room(arm, 18.5, 5.4, 5.4, 5.8, { n: true });
+  torch(arm, 15.5, -2.5);
+  torch(arm, 15.5, 2.5);
+  stalagmite(arm, 23, -3.2, 0.5, 2.1);
+  for (let k = 0; k < 4; k++) {
+    const c = arm.clone();
+    c.rotation.y = -k * Math.PI / 2;
+    g.add(c);
+  }
+  weatherFloor(g, 0, 0, 25, 25, 52);
+  return g;
+}
+
+/* ------------------------------------------------------------------ II spiral */
+function modelSpiral() {
+  const g = new THREE.Group();
+  basePlate(g, 30);
+  disc(g, 0, 0, 22);
+  ring(g, 0, 0, 21.2, 52, [0.5, 3.4], 0.2);
+  ring(g, 0, 0, 4.7, 22, [0, Math.PI], 0.2);
+
+  const water = new THREE.Mesh(new THREE.RingGeometry(5.0, 6.6, 64), matWater);
+  water.rotation.x = -Math.PI / 2;
+  water.position.y = 0.06;
+  g.add(water);
+
+  const N = 190, turns = 1.85;
+  for (let i = 0; i < N; i++) {
+    const t0 = (i / N) * turns * Math.PI * 2;
+    const t1 = ((i + 1) / N) * turns * Math.PI * 2;
+    const r0 = 7.0 + (i / N) * 13.4;
+    const r1 = 7.0 + ((i + 1) / N) * 13.4;
+    seg(g, Math.cos(t0) * r0, Math.sin(t0) * r0, Math.cos(t1) * r1, Math.sin(t1) * r1, 3.3, 0.46);
+  }
+
+  room(g, 14, -14.5, 7, 5.5, { s: true });
+  room(g, -13.5, 15, 7.5, 5.5, { n: true });
+  room(g, 18.5, 6, 5, 5, { w: true });
+  torch(g, 14, -11.6);
+  torch(g, -13.5, 12.2);
+
+  for (let i = 0; i < 12; i++) {
+    const a = Math.random() * Math.PI * 2, r = 9 + Math.random() * 11;
+    if (Math.random() > 0.5) stalagmite(g, Math.cos(a) * r, Math.sin(a) * r, 0.55, 2.0 + Math.random() * 1.5);
+    else rock(g, Math.cos(a) * r, Math.sin(a) * r, 0.6 + Math.random() * 0.6);
+  }
+  weatherFloor(g, 0, 0, 21, 21, 58);
+  return g;
+}
+
+/* ------------------------------------------------------------------ III twin loops */
+function modelTwin() {
+  const g = new THREE.Group();
+  basePlate(g, 30);
+  disc(g, 0, 0, 24);
+
+  const loop = new THREE.Group();
+  disc(loop, 0, 0, 9.2);
+  ring(loop, 0, 0, 9.0, 34, [0, Math.PI], 0.22);
+  steps(loop, 0, 0, 2.6, 0.28, 2);
+  room(loop, 0, -11.5, 8, 5.6, { s: true });
+  torch(loop, 0, -3.2);
+
+  const a = loop.clone(); a.position.x = -9.4;
+  const b = loop.clone(); b.position.x = 9.4;
+  g.add(a, b);
+
+  slab(g, 0, 0, 8, 9);
+  wallX(g, -4, 4, -4.5, [-1.4, 1.4]);
+  wallX(g, -4, 4, 4.5, [-1.4, 1.4]);
+
+  room(g, -9.4, 12, 7, 5, { n: true });
+  room(g, 9.4, 12, 7, 5, { n: true });
+  torch(g, -9.4, 9);
+  torch(g, 9.4, 9);
+  for (let i = 0; i < 10; i++) {
+    const ang = Math.random() * Math.PI * 2, r = 14 + Math.random() * 8;
+    stalagmite(g, Math.cos(ang) * r, Math.sin(ang) * r, 0.5, 1.8 + Math.random() * 1.7);
+  }
+  weatherFloor(g, 0, 0, 23, 23, 56);
+  return g;
+}
+
+/* ------------------------------------------------------------------ IV mirror keep */
+function modelKeep() {
+  const g = new THREE.Group();
+  basePlate(g, 32);
+  slab(g, 0, 0, 32, 44);
+
+  wallX(g, -16, 16, -22);
+  wallX(g, -16, 16, 22, [-2.6, 2.6]);
+  wallZ(g, -22, 22, -16);
+  wallZ(g, -22, 22, 16);
+
+  room(g, 0, -14, 17, 12, { s: true, n: true });
+  room(g, -12.5, -14, 7, 8, { e: true });
+  room(g, 12.5, -14, 9, 10, { w: true });
+  room(g, 0, -5.8, 6.5, 4.5, { n: true, s: true });
+
+  wallX(g, -16, -4, -8.6, [-1.1, 1.1]);
+  wallX(g, 4, 16, -8.6, [-1.1, 1.1]);
+
+  for (const s of [-1, 1]) {
+    const x = s * 11;
+    room(g, x, -3, 9.5, 5.2, { s: true });
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 2; c++) {
+        room(g, x + (c ? 2.4 : -2.4), 2.4 + r * 5.4, 4.3, 5.0, {});
+      }
+    }
+    room(g, x, 21.4, 9.5, 2.2, {});
+  }
+
+  slab(g, 0, 8, 3.6, 26);
+  slab(g, 0, 20, 9, 4);
+  torch(g, 0, -3.6);
+  torch(g, -11, -6);
+  torch(g, 11, -6);
+
+  const gate = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.42, 8, 24, Math.PI), wallMat(8, 4));
+  gate.position.set(0, 0, 21.8);
+  gate.castShadow = true;
+  g.add(gate);
+
+  for (let i = 0; i < 16; i++) {
+    const s = Math.random() > 0.5 ? 1 : -1;
+    if (i % 2) rock(g, s * (17 + Math.random() * 3), -20 + Math.random() * 42, 0.8 + Math.random() * 0.7);
+    else rock(g, -15 + Math.random() * 30, s * (23 + Math.random() * 3), 0.8 + Math.random() * 0.7);
+  }
+  weatherFloor(g, 0, 0, 16, 22, 62);
+  return g;
+}
+
+/* ------------------------------------------------------------------ V royal manor */
+function modelManor() {
+  const g = new THREE.Group();
+  basePlate(g, 36);
+  disc(g, 0, 0, 30);
+
+  /* grand hall: long nave, apse beyond the north wall, blue axis carpet */
+  slab(g, -2.7, -8, 13.2, 27);
+  wallX(g, -9.3, 3.9, -21.5, [-3.4, -0.2]);
+  wallX(g, -9.3, 3.9, 5.5, [-1.8, 1.8]);
+  wallZ(g, -21.5, 5.5, -9.3, [-16.6, -14.2]);
+  wallZ(g, -21.5, 5.5, 3.9, [-6.6, -4.2]);
+
+  disc(g, -1.4, -20.3, 3.7);
+  ring(g, -1.4, -20.3, 3.5, 20, [Math.PI / 2], 0.28);
+  steps(g, -1.4, -19.4, 2.7, 0.22, 3);
+
+  box(g, -0.6, 0.03, -7.5, 3.2, 0.05, 25, matCarpet);
+  for (let i = 0; i < 6; i++) {
+    column(g, -7.0, -18 + i * 4.4);
+    column(g, 1.6, -18 + i * 4.4);
+  }
+  const med = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.1, 44), matGold);
+  med.position.set(0, 0.07, -3.2);
+  g.add(med);
+
+  /* round library tower, north-west */
+  const lx = -18.4, lz = -15.4;
+  disc(g, lx, lz, 7.9);
+  ring(g, lx, lz, 7.5, 42, [0], 0.2);
+  for (let i = 0; i < 8; i++) {
+    const ang = (i / 8) * Math.PI * 2 + 0.25;
+    const sh = box(g, lx + Math.cos(ang) * 5.0, 0.9, lz + Math.sin(ang) * 5.0, 3.2, 1.8, 0.55, matDark);
+    sh.rotation.y = -ang;
+  }
+  for (const [ox, oz] of [[-2.4, -2.4], [2.4, -2.4], [-2.4, 2.4], [2.4, 2.4]]) {
+    box(g, lx + ox, 0.45, lz + oz, 2.0, 0.9, 1.4, matDark);
+  }
+  torch(g, lx, lz, 2.9);
+  room(g, -10.6, -15.4, 3.2, 4.4, { w: true, e: true });
+
+  /* royal chambers, north-east */
+  room(g, 15.7, -17.3, 12, 9, { w: true, s: true });
+  box(g, 15.7, 0.55, -19.4, 4.2, 1.1, 3.2, matCarpet);
+  room(g, 15.3, -7, 9.7, 8.7, { w: true, n: true });
+  const table = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.22, 32), matDark);
+  table.position.set(15.3, 0.95, -7);
+  table.castShadow = true;
+  g.add(table);
+  room(g, 23, -8, 5, 7.3, { w: true });
+  room(g, 6.4, -8, 5, 20, { n: true, s: true, w: true });
+  tower(g, 28.2, -18.4, 2.4, 3.6, [Math.PI]);
+
+  /* outer walls that give the compound its single silhouette */
+  wallX(g, -12.6, 25.5, -22.6, [-5.2, 2.4]);
+  wallZ(g, -22.6, 4.2, 25.5);
+  wallZ(g, -22.6, 4.6, -12.6);
+  torch(g, 6.4, -12);
+  torch(g, 15.3, -11.2);
+
+  /* chapel and the hidden passage down to the strongroom */
+  room(g, -20.4, 1.9, 9.7, 10, { e: true });
+  box(g, -20.4, 1.5, -2.7, 1.7, 2.1, 0.3, matGold);
+  const path = [[-15.4, 3.6], [-10.6, 4.2], [-12.6, 8.0], [-15.6, 11.2], [-17.4, 14.4]];
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x1, z1] = path[i], [x2, z2] = path[i + 1];
+    const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
+    const nx = (-dz / len) * 0.85, nz = (dx / len) * 0.85;
+    seg(g, x1 + nx, z1 + nz, x2 + nx, z2 + nz, 1.3, 0.32);
+    seg(g, x1 - nx, z1 - nz, x2 - nx, z2 - nz, 1.3, 0.32);
+    slab(g, (x1 + x2) / 2, (z1 + z2) / 2, 1.9, len + 0.5);
+  }
+  room(g, -17.5, 16.8, 5, 5.2, { n: true });
+
+  /* gate vestibule, twin drum towers and the ceremonial stair */
+  slab(g, 0, 9, 9, 9);
+  room(g, 0, 15.4, 10, 5.6, { n: true, s: true });
+  tower(g, -6.2, 19.4, 3.1, 4.2, [Math.PI / 2]);
+  tower(g, 5.0, 19.4, 3.1, 4.2, [Math.PI / 2]);
+  box(g, 0, 2.3, 17.6, 4.4, 2.3, 0.25, matCarpet);
+  for (let i = 0; i < 7; i++) {
+    box(g, -0.6, -0.35 - i * 0.26, 22.4 + i * 1.05, 7, 0.7 - i * 0.055, 1.25, matFloor);
+  }
+  torch(g, 0, 12.4);
+
+  /* walled garden court, south-east */
+  room(g, 17, 14, 14.7, 19.7, { n: true, w: true, s: true });
+  for (const [ox, oz] of [[-4.1, -5.6], [4.1, -5.6], [-4.1, 5.6], [4.1, 5.6]]) {
+    box(g, 17 + ox, 0.28, 14 + oz, 4.4, 0.55, 4.6, matMoss);
+  }
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.7, 36), matFloor);
+  basin.position.set(17, 0.35, 14);
+  basin.castShadow = basin.receiveShadow = true;
+  g.add(basin);
+  const fw = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.1, 36), matWater);
+  fw.position.set(17, 0.74, 14);
+  g.add(fw);
+  torch(g, 9.9, 14);
+
+  /* broken rock rim around the island */
+  for (let i = 0; i < 62; i++) {
+    const ang = (i / 62) * Math.PI * 2 + Math.random() * 0.06;
+    const rr = 29 + Math.random() * 4;
+    rock(g, Math.cos(ang) * rr, Math.sin(ang) * rr, 1.5 + Math.random() * 1.5);
+  }
+  for (let i = 0; i < 12; i++) {
+    stalagmite(g, -25 + Math.random() * 8, 21 + Math.random() * 6, 0.65, 1.6 + Math.random() * 1.8);
+  }
+  weatherFloor(g, 0, 0, 27, 27, 78);
+  return g;
+}
+
+/* ------------------------------------------------------------------ scene */
+const MODELS = [
+  { id: "I", name: "Crossroads", build: modelCrossroads },
+  { id: "II", name: "Spiral", build: modelSpiral },
+  { id: "III", name: "Twin loops", build: modelTwin },
+  { id: "IV", name: "Mirror keep", build: modelKeep },
+  { id: "V", name: "Royal manor", build: modelManor },
+  { id: "VI", name: "Riverwatch salvage", url: "riverwatch-junkyard.glb?v=5", wide: true },
+  { id: "VII", name: "Riverwatch war party", url: "riverwatch-warparty.glb?v=5", wide: true }
+];
+
+scene.add(new THREE.HemisphereLight(0xaec5da, 0x3b382c, 1.3));
+
+const key = new THREE.DirectionalLight(0xffe8c8, 2.7);
+key.position.set(34, 58, 26);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -55;
+key.shadow.camera.right = 55;
+key.shadow.camera.top = 55;
+key.shadow.camera.bottom = -55;
+key.shadow.camera.far = 180;
+key.shadow.bias = -0.0006;
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0x8ea9c8, 0.85);
+fill.position.set(-40, 24, -30);
+scene.add(fill);
+
+const built = MODELS.map((m) => {
+  const g = m.url ? new THREE.Group() : m.build();
+  g.visible = false;
+  scene.add(g);
+  return g;
+});
+
+/* the salvage yards are exported GLBs rather than procedural dungeons; they
+   ship meshopt-compressed, so the decoder has to ride along */
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const mixers = new Map();
+MODELS.forEach((m, i) => {
+  if (!m.url) return;
+  gltfLoader.load(
+    m.url,
+    (gltf) => {
+      built[i].add(gltf.scene);
+      /* the yards ship one baked loop: jets flicker, cranes slew, bales swing */
+      if (gltf.animations.length) {
+        const mixer = new THREE.AnimationMixer(gltf.scene);
+        for (const clip of gltf.animations) mixer.clipAction(clip).play();
+        mixers.set(i, mixer);
+      }
+      if (current === i) fit(built[i], true);
+    },
+    undefined,
+    (error) => console.error("could not load " + m.url, error)
+  );
+});
+
+let current = MODELS.length - 1;
+
+function fit(group, low = false) {
+  if (!group.children.length) return;
+  /* the yard's ground apron is far wider than the yard: frame the wall pad */
+  const pad = low ? group.getObjectByName("yard pad") : null;
+  const box3 = pad ? new THREE.Box3().setFromObject(pad) : new THREE.Box3().setFromObject(group);
+  const center = box3.getCenter(new THREE.Vector3());
+  const size = box3.getSize(new THREE.Vector3());
+  const dist = size.length() * (low ? 0.92 : 0.78);
+  controls.target.copy(center);
+  const dir = low
+    ? new THREE.Vector3(0.5, 0.62, 1.0).normalize()
+    : new THREE.Vector3(0, 1.05, 0.95).normalize();
+  camera.position.copy(center).add(dir.multiplyScalar(dist));
+  controls.minDistance = size.length() * 0.35;
+  controls.maxDistance = size.length() * 2.6;
+  controls.update();
+}
+
+const bar = document.getElementById("bar");
+const buttons = MODELS.map((m, i) => {
+  const b = document.createElement("button");
+  b.textContent = m.id + " — " + m.name;
+  b.onclick = () => select(i);
+  bar.appendChild(b);
+  return b;
+});
+
+function select(i) {
+  current = i;
+  built.forEach((g, k) => { g.visible = k === i; });
+  buttons.forEach((b, k) => b.classList.toggle("on", k === i));
+
+  /* the yard is 140 m across, so it gets its own haze, light level, backdrop
+     and a lower camera angle instead of the dungeon staging */
+  const wide = MODELS[i].wide === true;
+  scene.fog.density = wide ? 0.0012 : 0.0062;
+  scene.fog.color.set(wide ? 0x8b8574 : 0x070a0d);
+  scene.background.set(wide ? 0x8b8574 : 0x070a0d);
+  renderer.toneMappingExposure = wide ? 1.42 : 1.45;
+  key.intensity = wide ? 3.0 : 2.7;
+  key.castShadow = !wide;
+  const span = wide ? 95 : 55;
+  key.shadow.camera.left = -span;
+  key.shadow.camera.right = span;
+  key.shadow.camera.top = span;
+  key.shadow.camera.bottom = -span;
+  key.shadow.camera.updateProjectionMatrix();
+
+  fit(built[i], wide);
+}
+
+select(current);
+
+/* ------------------------------------------------------------------ loop */
+let raf = 0;
+function tick() {
+  raf = requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const t = performance.now() / 1000;
+  const mixer = mixers.get(current);
+  if (mixer) mixer.update(dt);
+  for (const fl of FLAMES) {
+    const k = 0.82 + 0.16 * Math.sin(t * 9.3 + fl.ph) + 0.09 * Math.sin(t * 21.7 + fl.ph * 2.1);
+    fl.l.intensity = fl.base * k;
+    fl.f.scale.setScalar(0.86 + 0.3 * k);
+    fl.l.position.x = fl.f.position.x + Math.sin(t * 13 + fl.ph) * 0.05;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+tick();
+document.getElementById("loading").style.display = "none";
+
+/* handle for scripted checks: read the clips and the moving parts */
+window.level3d = { scene, camera, mixers, select };
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

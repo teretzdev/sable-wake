@@ -1,0 +1,15 @@
+{
+  "key": "chrome-jackals",
+  "title": "The Chrome Jackals",
+  "docName": "The Chrome Jackals",
+  "contentType": "group",
+  "order": 8,
+  "generator": "group",
+  "folder": "03 Groups & Factions",
+  "folderId": "6b2bd26db14e42e43f1ea894",
+  "worldsmithItemId": "6b2bd5352a5ddb2982b1130a",
+  "lastUpdated": "2026-12-23T14:05:41.725Z",
+  "dateCreated": "2026-12-23T14:05:41.725Z",
+  "contentMd": "worldsmith/items/chrome-jackals/content.md",
+  "boxes": 118
+}
