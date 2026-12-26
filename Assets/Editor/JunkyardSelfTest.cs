@@ -29,6 +29,7 @@ namespace Breachline.EditorTools
         static readonly JunkyardInput Idle = new JunkyardInput();
         static readonly JunkyardInput HoldF = new JunkyardInput { holdSalvage = true };
         static readonly JunkyardInput HoldExit = new JunkyardInput { holdExit = true };
+        static readonly JunkyardInput HoldMount = new JunkyardInput { holdMount = true };
         static readonly JunkyardInput Shoot = new JunkyardInput { shoot = true };
 
         static void Check(string name, bool cond, string extra = "")
@@ -154,6 +155,7 @@ namespace Breachline.EditorTools
                 ScavengerChecks();
                 CrusherChecks();
                 TimerAndExitChecks();
+                MountChecks();
                 PayoutChecks();
                 EconomyChecks();
                 NoCheatKeyChecks();
@@ -799,7 +801,85 @@ namespace Breachline.EditorTools
             Check("player: stays inside the east wall", Near(w.playerX, JunkyardLayout.GroundMaxX - JunkyardLayout.GroundMargin, 0.001));
         }
 
+        // ----- Mount the pilot's mech at the truck bay (T41 follow-up) -----
+
+        static string[] TierIds(PartTier tier)
+        {
+            Mech mech = Mech.AllTier(tier);
+            var ids = new string[PartRules.SlotCount];
+            for (int i = 0; i < ids.Length; i++) ids[i] = PartRules.PartId(mech.Get((PartSlot)i));
+            return ids;
+        }
+
+        static void MountChecks()
+        {
+            var m = new JunkyardModel(SaveRules.NewGame(), 51);
+            float gap = (float)Math.Sqrt((JunkyardModel.MechX - JunkyardLayout.TruckX) * (JunkyardModel.MechX - JunkyardLayout.TruckX)
+                + (JunkyardModel.MechZ - JunkyardLayout.TruckZ) * (JunkyardModel.MechZ - JunkyardLayout.TruckZ));
+            Check("mount: pilot starts on foot with the mech parked at the truck bay, off the pads and out of the truck reach",
+                !m.mounted && !m.NearMech() && Near(m.mechSpeed, 5)
+                && JunkyardLayout.SectionOf(JunkyardModel.MechX, JunkyardModel.MechZ) == 0
+                && gap > JunkyardLayout.TruckReach + JunkyardModel.MechReach
+                && !m.BlockedAt(JunkyardLayout.SpawnX, JunkyardLayout.SpawnZ)
+                && !m.BlockedAt(JunkyardModel.MechX, JunkyardModel.MechZ + JunkyardModel.MechHalfZ + JunkyardLayout.PlayerRadius + 0.05f));
+
+            // The parked mech is solid for the pilot on foot.
+            m.Warp(JunkyardModel.MechX - 3f, JunkyardModel.MechZ);
+            Step(m, Move(1f, 0f), 1.0);
+            Check("mount: the pilot on foot is blocked by the parked mech",
+                m.playerX > -7.05f && m.playerX < -6.6f && !m.mounted, "x=" + m.playerX.ToString("0.00"));
+
+            // Hold E in reach: the mount hold fills for 1 s; a release resets it; a full hold mounts.
+            m.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            bool near = m.NearMech();
+            for (int i = 0; i < 8; i++) m.Tick(0.1, HoldMount); // 0.8 s
+            bool filling = !m.mounted && Near(m.mountProgress, 0.8, 0.001);
+            m.Tick(0.1, new JunkyardInput());
+            bool reset = !m.mounted && m.mountProgress == 0f;
+            for (int i = 0; i < 9; i++) m.Tick(0.1, HoldMount); // 0.9 s
+            bool notYet = !m.mounted && Near(m.mountProgress, 0.9, 0.001);
+            m.Tick(0.1, HoldMount); // 1.0 s: mounted
+            Check("mount: hold E by the mech for 1 s mounts it; earlier the bar fills and a release resets it",
+                near && filling && reset && notYet && m.mounted && m.mountProgress == 0f && m.message == "Mech mounted",
+                "near=" + near + " filling=" + filling + " reset=" + reset + " notYet=" + notYet + " mounted=" + m.mounted);
+
+            // On foot 5 m/s; mounted speed is the mech legs speed (Uncommon legs: 6 m/s).
+            SaveData fast = SaveRules.NewGame();
+            fast.equipped = TierIds(PartTier.Uncommon);
+            var f = new JunkyardModel(fast, 52);
+            f.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            Step(f, Move(0f, -1f), 1.0);
+            double foot = Math.Abs(f.playerZ - JunkyardModel.MechZ);
+            f.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            Step(f, HoldMount, 1.1);
+            f.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            double z0 = f.playerZ;
+            Step(f, Move(0f, -1f), 1.0);
+            double mechRun = Math.Abs(f.playerZ - z0);
+            Check("mount: on foot 5 m/s; mounted speed is the mech legs speed (Uncommon legs 6 m/s)",
+                Near(f.mechSpeed, 6) && f.mounted && Near(foot, 5.0, 0.06) && Near(mechRun, 6.0, 0.06),
+                "foot=" + foot.ToString("0.00") + " mech=" + mechRun.ToString("0.00") + " speed=" + f.mechSpeed);
+
+            // The same E key near the truck is the exit key only; the exit truck still works while mounted.
+            var t = new JunkyardModel(SaveRules.NewGame(), 53);
+            t.Warp(-3f, 0f);
+            Step(t, HoldMount, 1.1);
+            Check("mount: E near the truck does not mount the mech (the truck spots never overlap)",
+                !t.mounted && t.mountProgress == 0f && t.run.exitProgress == 0 && t.NearTruck());
+            f.Warp(-3f, 0f);
+            Step(f, HoldExit, 5.2);
+            Check("mount: the exit truck still works while mounted (ESCAPED, haul saved)",
+                f.Ended && f.run.end == JunkyardEnd.Escaped && f.paidOut && f.HaulSaved);
+        }
+
         // ----- Scene, HUD and controller -----
+
+        static bool PilotHidden(GameObject player, bool hidden)
+        {
+            Transform body = player.transform.Find("Body");
+            MeshRenderer r = body != null ? body.GetComponent<MeshRenderer>() : null;
+            return r != null && r.enabled != hidden;
+        }
 
         static void SceneChecks()
         {
@@ -931,7 +1011,22 @@ namespace Breachline.EditorTools
             Check("hud: starts at CLOCK 10:00, BAG 0/8, HP 100, CRUSHER: SECTION 1, no bars or result",
                 hud.clockText.text == "CLOCK 10:00" && hud.bagText.text == "BAG 0/8" && hud.hpText.text == "HP 100"
                 && hud.crusherText.text == "CRUSHER: SECTION 1" && !hud.warningText.gameObject.activeSelf
-                && !hud.resultPanel.activeSelf && !hud.progressRoot.activeSelf && hud.messageText.text == "");
+                && !hud.resultPanel.activeSelf && !hud.progressRoot.activeSelf && hud.messageText.text == ""
+                && hud.mountText.text == "");
+
+            // Mount prompt and mount hold bar near the parked mech.
+            var mm = new JunkyardModel(SaveRules.NewGame(), 46);
+            mm.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            hud.Refresh(mm);
+            bool promptOn = hud.mountText.text == "Hold E to mount the mech";
+            Step(mm, HoldMount, 0.5);
+            hud.Refresh(mm);
+            bool barOn = hud.progressRoot.activeSelf && hud.progressText.text == "MOUNTING 50%";
+            Step(mm, HoldMount, 0.6);
+            hud.Refresh(mm);
+            Check("hud: near the mech the mount prompt shows, the hold bar reads MOUNTING 50%, then PILOT IN MECH",
+                promptOn && barOn && mm.mounted && hud.mountText.text == "PILOT IN MECH" && !hud.progressRoot.activeSelf,
+                "prompt=" + promptOn + " bar=" + barOn + " mounted=" + mm.mounted);
 
             // Salvage: hold bar at 40%, then bag 2/8 and the reward message.
             JunkNodeState n0 = hm.Nodes[0];
@@ -1009,6 +1104,28 @@ namespace Breachline.EditorTools
             Check("controller: the crusher is placed over the current section at the model height",
                 Near(run.crusher.position.x, JunkyardLayout.SectionCenter(CrusherRules.SectionAt(vm.run.time)))
                 && Near(run.crusher.position.y, JunkyardRunController.CrusherY(vm.run.time)));
+
+            // Pilot mech: built in code from the save, parked at the bay, then carried by the pilot once mounted.
+            run.EnsureMech();
+            Check("controller: pilot mech is built in code (8 boxes, 4 tier materials, no colliders) and parked at the truck bay",
+                run.mechView != null && run.mechView.Boxes.Count == Breachline.Garage.BoxMechView.BoxCount
+                && run.mechView.transform.childCount == Breachline.Garage.BoxMechView.BoxCount
+                && run.mechView.tierMaterials != null && run.mechView.tierMaterials.Length == 4 && run.mechView.tierMaterials[0] != null
+                && Near(run.mechView.transform.position.x, JunkyardModel.MechX) && Near(run.mechView.transform.position.z, JunkyardModel.MechZ)
+                && run.mechView.Boxes[0].go.GetComponent<Collider>() == null && PilotHidden(player, false));
+            vm.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
+            Step(vm, HoldMount, 1.1);
+            run.ApplyModel();
+            Check("controller: mounted, the mech moves to the player and the pilot body is hidden",
+                vm.mounted && Near(run.mechView.transform.position.x, vm.playerX) && Near(run.mechView.transform.position.z, vm.playerZ)
+                && PilotHidden(player, true),
+                "mech at " + run.mechView.transform.position.x.ToString("0.00") + "," + run.mechView.transform.position.z.ToString("0.00"));
+            var fresh = new JunkyardModel(SaveRules.NewGame(), 47);
+            run.model = fresh;
+            run.ApplyModel();
+            Check("controller: a fresh run is on foot again, the pilot is shown and the mech is parked at the bay",
+                !fresh.mounted && PilotHidden(player, false)
+                && Near(run.mechView.transform.position.x, JunkyardModel.MechX) && Near(run.mechView.transform.position.z, JunkyardModel.MechZ));
 
             // Leave no dirty scene behind.
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

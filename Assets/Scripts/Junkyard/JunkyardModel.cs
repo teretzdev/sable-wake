@@ -16,6 +16,7 @@ namespace Breachline.Junkyard
         public float moveZ;
         public bool holdSalvage;
         public bool holdExit;
+        public bool holdMount; // the same E key as holdExit; the model picks the truck or the mech
         public bool shoot;
     }
 
@@ -23,6 +24,18 @@ namespace Breachline.Junkyard
     {
         public const double ShotConeDegrees = 30.0; // guess: pistol hits within 30 degrees of the aim
         public const double MessageSeconds = 4.0;   // how long a message stays on the HUD
+
+        // Mount rule (guess, T41 follow-up): the pilot starts on foot and may mount the pilot's mech
+        // parked north of the exit truck bay. Hold E within reach for 1 s; mounting is one way and the
+        // rest of the run is played in the mech at the mech's legs speed. The mech is parked off the
+        // truck reach, so the same E key never exits and mounts at once.
+        public const double MountHoldSeconds = 1.0;
+        public const float MechReach = 3.5f;
+        public const float MechX = -5f;
+        public const float MechZ = 8f;
+        public const float MechHalfX = 1.5f;
+        public const float MechHalfZ = 1.5f;
+        public const float MountedPadding = 0.8f; // a mounted mech keeps more space from walls, cover and the truck
 
         public readonly JunkyardRun run = new JunkyardRun();
         public readonly Bag bag;
@@ -40,6 +53,9 @@ namespace Breachline.Junkyard
         public float aimZ = 0f;
         public float playerHealth = JunkyardRules.PlayerHealth;
         public float shootCooldown;
+        public bool mounted;       // pilot is in the mech: mech legs speed and mech body size
+        public float mountProgress; // seconds of hold E by the mech, 0..MountHoldSeconds
+        public float mechSpeed;    // legs speed of the save's mech (5 / 6 / 7 / 8 m/s)
         public bool dead;
         public bool paidOut;
         public bool lastShotHit;
@@ -63,6 +79,7 @@ namespace Breachline.Junkyard
             playerX = JunkyardLayout.SpawnX;
             playerZ = JunkyardLayout.SpawnZ;
             playerHealth = JunkyardRules.PlayerHealth;
+            mechSpeed = SaveRules.BuildMech(Save).Speed;
         }
 
         public bool Ended => run.Ended || dead;
@@ -107,6 +124,20 @@ namespace Breachline.Junkyard
             return dx * dx + dz * dz <= JunkyardLayout.TruckReach * JunkyardLayout.TruckReach;
         }
 
+        /// <summary>True when the pilot is within mount reach of the parked mech.</summary>
+        public bool NearMech()
+        {
+            float dx = playerX - MechX;
+            float dz = playerZ - MechZ;
+            return dx * dx + dz * dz <= MechReach * MechReach;
+        }
+
+        /// <summary>Move speed: mech legs speed when mounted, 5 m/s on foot.</summary>
+        public float MoveSpeed
+        {
+            get { return mounted && mechSpeed > 0f ? mechSpeed : (float)JunkyardRules.PlayerSpeed; }
+        }
+
         /// <summary>Advance the run by dt seconds with the given input.</summary>
         public void Tick(double dt, JunkyardInput input)
         {
@@ -121,7 +152,7 @@ namespace Breachline.Junkyard
                 return;
             }
 
-            // 2. Player on foot: 5 m/s.
+            // 2. Player: 5 m/s on foot, mech legs speed once mounted.
             float mx = input.moveX;
             float mz = input.moveZ;
             double len = Math.Sqrt(mx * (double)mx + mz * (double)mz);
@@ -130,7 +161,7 @@ namespace Breachline.Junkyard
             {
                 aimX = (float)(mx / len);
                 aimZ = (float)(mz / len);
-                float step = (float)(JunkyardRules.PlayerSpeed * dt);
+                float step = (float)(MoveSpeed * dt);
                 MovePlayer(mx / (float)len * step, mz / (float)len * step);
             }
 
@@ -165,6 +196,9 @@ namespace Breachline.Junkyard
             // 6. Salvage hold: F for 2.5 s, cancel on release or on a move of more than 0.5 m.
             TickSalvage(dt, input.holdSalvage);
 
+            // 6b. Mount: hold E within reach of the mech for 1 s. One way for the rest of the run.
+            TickMount(dt, input.holdMount);
+
             // 7. Exit truck: hold 5 s near the truck.
             if (input.holdExit && NearTruck())
             {
@@ -191,28 +225,64 @@ namespace Breachline.Junkyard
             playerX = nx;
             playerZ = nz;
             ClampPlayer();
-            // The truck is solid: block a step that would end inside its footprint.
-            if (InsideTruck(playerX, playerZ))
+            // The truck and the parked mech are solid: block a step that would end inside them.
+            if (InsideTruck(playerX, playerZ) || (!mounted && InsideParkedMech(playerX, playerZ)))
             {
                 playerX = oldX;
                 playerZ = oldZ;
             }
         }
 
+        /// <summary>True when the player body (radius 0.4) at (x, z) overlaps a solid truck or the parked mech.</summary>
+        public bool BlockedAt(float x, float z)
+        {
+            return InsideTruck(x, z) || (!mounted && InsideParkedMech(x, z));
+        }
+
         void ClampPlayer()
         {
-            float m = JunkyardLayout.GroundMargin;
+            float m = JunkyardLayout.GroundMargin + (mounted ? MountedPadding : 0f);
             if (playerX < JunkyardLayout.GroundMinX + m) playerX = JunkyardLayout.GroundMinX + m;
             if (playerX > JunkyardLayout.GroundMaxX - m) playerX = JunkyardLayout.GroundMaxX - m;
             if (playerZ < -JunkyardLayout.GroundHalfZ + m) playerZ = -JunkyardLayout.GroundHalfZ + m;
             if (playerZ > JunkyardLayout.GroundHalfZ - m) playerZ = JunkyardLayout.GroundHalfZ - m;
         }
 
-        static bool InsideTruck(float x, float z)
+        bool InsideTruck(float x, float z)
         {
-            float halfX = JunkyardLayout.TruckSizeX * 0.5f + JunkyardLayout.PlayerRadius;
-            float halfZ = JunkyardLayout.TruckSizeZ * 0.5f + JunkyardLayout.PlayerRadius;
+            float pad = JunkyardLayout.PlayerRadius + (mounted ? MountedPadding : 0f);
+            float halfX = JunkyardLayout.TruckSizeX * 0.5f + pad;
+            float halfZ = JunkyardLayout.TruckSizeZ * 0.5f + pad;
             return Math.Abs(x - JunkyardLayout.TruckX) < halfX && Math.Abs(z - JunkyardLayout.TruckZ) < halfZ;
+        }
+
+        /// <summary>The parked mech is solid for the pilot on foot.</summary>
+        static bool InsideParkedMech(float x, float z)
+        {
+            float halfX = MechHalfX + JunkyardLayout.PlayerRadius;
+            float halfZ = MechHalfZ + JunkyardLayout.PlayerRadius;
+            return Math.Abs(x - MechX) < halfX && Math.Abs(z - MechZ) < halfZ;
+        }
+
+        // ----- Mount -----
+
+        void TickMount(double dt, bool holding)
+        {
+            if (mounted)
+            {
+                mountProgress = 0f;
+                return;
+            }
+            if (!holding || !NearMech() || NearTruck())
+            {
+                mountProgress = 0f;
+                return;
+            }
+            mountProgress += (float)dt;
+            if (mountProgress < MountHoldSeconds - 0.0001f) return; // float sums of 0.1 s ticks land at 0.99999994
+            mounted = true;
+            mountProgress = 0f;
+            SetMessage("Mech mounted");
         }
 
         // ----- Scavengers -----

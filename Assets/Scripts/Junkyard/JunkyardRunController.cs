@@ -1,11 +1,15 @@
 // Runs the Junkyard scene at runtime: input, player capsule, junk nodes, scavengers, crusher,
 // camera and the HUD. The rules live in JunkyardModel (plain C#).
 // Keys (guess, see planning/32-decisions-log.md): WASD move, hold F to salvage, hold E at the truck
-// to leave, left mouse or Space to fire, Enter starts a new run after the run ends.
+// to leave, hold E at the parked mech for 1 s to mount it (one way: the rest of the run is played
+// in the mech), left mouse or Space to fire, Enter starts a new run after the run ends.
 // There are no cheat keys (Junkyard.md test 10).
 // The crusher horn is built in code (no audio files): one 0.6 s beep when the 10 s warning starts.
-// Esc opens the pause menu (PauseMenu, T41); input is ignored while it is open.
+// The pilot's mech is built in code from the save (BoxMechView) and waits north of the truck bay.
+// Esc opens the pause menu (PauseMenu, T41); Tab gives the keyboard to the top nav bar (SableNav);
+// a confirm dialog (SableConfirm) also takes the keys. Input waits while one of them owns the keyboard.
 
+using Breachline.Garage;
 using Breachline.Rules;
 using Breachline.UI;
 using Breachline.World;
@@ -18,6 +22,7 @@ namespace Breachline.Junkyard
     {
         public Transform cameraTransform;
         public JunkyardHud hud;
+        public BoxMechView mechView; // built in code: parked at the bay, then carried by the pilot once mounted
 
         // Scene objects (set by JunkyardSceneBuilder).
         public GameObject[] nodeObjects = new GameObject[0];
@@ -36,12 +41,15 @@ namespace Breachline.Junkyard
         CharacterController cc;
         AudioSource hornSource;
         float vertical;
+        Renderer[] pilotRenderers = new Renderer[0];
+        bool mechBuilt;
 
         void Awake()
         {
             WorldPhysics.Setup();
             Physics.IgnoreLayerCollision(Layers.Character, Layers.Debris, true); // the crusher passes through bodies
             cc = GetComponent<CharacterController>();
+            pilotRenderers = GetComponentsInChildren<Renderer>(true);
             StartRun(seed);
         }
 
@@ -51,6 +59,7 @@ namespace Breachline.Junkyard
             if (save == null) save = SaveRules.NewGame();
             int useSeed = newSeed != 0 ? newSeed : System.Environment.TickCount;
             model = new JunkyardModel(save, useSeed);
+            EnsureMech();
             vertical = 0f;
             if (hud != null)
             {
@@ -63,7 +72,7 @@ namespace Breachline.Junkyard
 
         void Update()
         {
-            if (PauseMenu.IsPaused) return; // the pause menu owns the keyboard and mouse while it is open
+            if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused) return; // a menu owns the keyboard and mouse while it is open
             if (model == null) return;
             if (model.Ended)
             {
@@ -78,6 +87,7 @@ namespace Breachline.Junkyard
                 moveZ = Input.GetAxisRaw("Vertical"),
                 holdSalvage = Input.GetKey(KeyCode.F),
                 holdExit = Input.GetKey(KeyCode.E),
+                holdMount = Input.GetKey(KeyCode.E),
                 shoot = Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space),
             };
             double prevTime = model.run.time;
@@ -119,6 +129,7 @@ namespace Breachline.Junkyard
             }
 
             ApplyCrusherPosition();
+            ApplyMechVisual();
         }
 
         void ApplyCrusherPosition()
@@ -146,8 +157,73 @@ namespace Breachline.Junkyard
         {
             if (cameraTransform == null || model == null) return;
             var p = new Vector3(model.playerX, 0f, model.playerZ);
-            cameraTransform.position = p + cameraOffset;
-            cameraTransform.LookAt(p + Vector3.up * 1f);
+            bool inMech = model.mounted;
+            // In the mech the camera pulls up and back so the full mech stays in view.
+            Vector3 offset = inMech ? new Vector3(cameraOffset.x, cameraOffset.y + 4f, cameraOffset.z - 5f) : cameraOffset;
+            cameraTransform.position = p + offset;
+            cameraTransform.LookAt(p + Vector3.up * (inMech ? 2.2f : 1f));
+        }
+
+        // ----- Pilot mech (mount) -----
+
+        /// <summary>
+        /// Builds the pilot's mech from the run save: Garage box mech in the tier colours, with no
+        /// colliders (the run model handles the body). It waits parked until the pilot mounts it.
+        /// </summary>
+        public void EnsureMech()
+        {
+            if (pilotRenderers.Length == 0) pilotRenderers = GetComponentsInChildren<Renderer>(true);
+            if (mechBuilt) return;
+            mechBuilt = true;
+            var go = new GameObject("Pilot Mech");
+            mechView = go.AddComponent<BoxMechView>();
+            mechView.tierMaterials = MakeTierMaterials();
+            mechView.Build(SaveRules.BuildMech(model != null ? model.Save : SaveRules.NewGame()));
+            for (int i = 0; i < mechView.Boxes.Count; i++)
+            {
+                BoxPart box = mechView.Boxes[i];
+                if (box.go == null) continue;
+                Collider col = box.go.GetComponent<Collider>();
+                if (col == null) continue;
+                if (Application.isPlaying) Destroy(col);
+                else DestroyImmediate(col);
+            }
+            ApplyMechVisual();
+        }
+
+        /// <summary>Four code-built materials in the Garage tier colours (grey, green, blue, purple).</summary>
+        public static Material[] MakeTierMaterials()
+        {
+            Shader shader = Shader.Find("Sable/Surface");
+            if (shader == null) shader = Shader.Find("Standard");
+            var mats = new Material[4];
+            if (shader == null) return mats;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                var m = new Material(shader) { hideFlags = HideFlags.HideAndDontSave, name = "PilotMech" + (PartTier)i };
+                m.SetColor("_Color", BoxMechView.ColorForTier((PartTier)i));
+                if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0.45f);
+                if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.5f);
+                if (m.HasProperty("_PanelScale")) m.SetFloat("_PanelScale", 1.2f);
+                mats[i] = m;
+            }
+            return mats;
+        }
+
+        /// <summary>Parks the mech at the truck bay, or hides the pilot and carries the mech with the pilot once mounted.</summary>
+        public void ApplyMechVisual()
+        {
+            if (model == null) return;
+            bool inMech = model.mounted;
+            for (int i = 0; i < pilotRenderers.Length; i++)
+                if (pilotRenderers[i] != null) pilotRenderers[i].enabled = !inMech;
+            if (mechView == null) return;
+            if (!mechView.gameObject.activeSelf) mechView.gameObject.SetActive(true);
+            mechView.transform.position = inMech
+                ? new Vector3(model.playerX, 0f, model.playerZ)
+                : new Vector3(JunkyardModel.MechX, 0f, JunkyardModel.MechZ);
+            float yaw = inMech ? (float)(System.Math.Atan2(model.aimX, model.aimZ) * 180.0 / System.Math.PI) : 90f;
+            mechView.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
 
         /// <summary>Crusher box height: hovers at y = 10, drops to 3.5 during the 3 s slam.</summary>

@@ -1,6 +1,8 @@
 // Junkyard HUD (planning/Junkyard.md 1.6, 1.9): clock, 60 s warning, bag slots, health, crusher
 // status, messages (Bag full), salvage and exit hold bars, and the result panel.
-// The uGUI screen is built from code at runtime (SableUi shared style, T41).
+// The uGUI screen is built from code at runtime (SableUi shared style, T41). It starts below the
+// top nav bar (SableNav.BarHeight). A mount line shows "Hold E to mount the mech" near the parked
+// mech and "PILOT IN MECH" once mounted; the hold bar also shows the mount hold.
 // The scene holds the JunkyardHud component.
 
 using System;
@@ -24,6 +26,7 @@ namespace Breachline.UI
         public Text hpText;
         public Text crusherText;
         public Text messageText;
+        public Text mountText;
         public GameObject progressRoot;
         public Image progressFill;
         public Text progressText;
@@ -47,8 +50,10 @@ namespace Breachline.UI
 
             Transform root = SableUi.MakeCanvas(transform, "Junkyard Canvas").transform;
 
+            // The HUD starts below the top nav bar (SableNav.BarHeight).
+            const float top = SableNav.BarHeight;
             // Top bar: clock, bag, health and crusher status.
-            GameObject topBar = SableUi.Panel(root, "TopBar", Vector2.zero, new Vector2(1280f, 56f), SablePalette.UiBar);
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -top), new Vector2(1280f, 56f), SablePalette.UiBar);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 10:00", 28, TextAnchor.MiddleLeft,
                 new Vector2(24f, -6f), new Vector2(220f, 42f), SablePalette.UiText, true);
@@ -61,9 +66,12 @@ namespace Breachline.UI
 
             // Warning line (gate warning or crusher warning) and message line.
             warningText = SableUi.Label(root, "Warning", "", 22, TextAnchor.MiddleLeft,
-                new Vector2(24f, -66f), new Vector2(760f, 34f), SablePalette.SignalAmber, true);
+                new Vector2(24f, -(top + 66f)), new Vector2(760f, 34f), SablePalette.SignalAmber, true);
             messageText = SableUi.Label(root, "Message", "", 20, TextAnchor.MiddleLeft,
-                new Vector2(24f, -100f), new Vector2(900f, 32f), SablePalette.UiText);
+                new Vector2(24f, -(top + 100f)), new Vector2(900f, 32f), SablePalette.UiText);
+            // Mount line just above the hold bar.
+            mountText = SableUi.Label(root, "MountPrompt", "", 20, TextAnchor.MiddleCenter,
+                new Vector2(340f, -598f), new Vector2(600f, 30f), SablePalette.SignalAmber, true);
 
             // Progress bar (salvage hold or exit hold) near the bottom centre.
             progressRoot = SableUi.Panel(root, "Progress", new Vector2(390f, -640f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
@@ -73,7 +81,7 @@ namespace Breachline.UI
             progressRoot.SetActive(false);
 
             // Result panel (hidden until the run ends).
-            resultPanel = SableUi.Panel(root, "ResultPanel", new Vector2(390f, -190f), new Vector2(500f, 340f),
+            resultPanel = SableUi.Panel(root, "ResultPanel", new Vector2(390f, -(top + 190f)), new Vector2(500f, 340f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             resultTitleText = SableUi.Label(resultPanel.transform, "ResultTitle", "", 34, TextAnchor.MiddleLeft,
                 new Vector2(24f, -20f), new Vector2(452f, 48f), SablePalette.SignalAmber, true);
@@ -118,7 +126,23 @@ namespace Breachline.UI
                 || (!model.Ended && CrusherRules.IsSlam(model.run.time)) ? SablePalette.SignalOrange : SablePalette.SignalAmber;
             messageText.text = model.VisibleMessage();
 
-            // Hold bar: salvage or exit.
+            // Mount line: prompt by the parked mech, then the mounted state.
+            if (model.mounted)
+            {
+                mountText.text = "PILOT IN MECH";
+                mountText.color = SablePalette.UiGood;
+            }
+            else if (model.NearMech())
+            {
+                mountText.text = "Hold E to mount the mech";
+                mountText.color = SablePalette.SignalAmber;
+            }
+            else
+            {
+                mountText.text = "";
+            }
+
+            // Hold bar: salvage, exit or mount.
             double frac = 0;
             string label = "";
             Color fill = SablePalette.UiGood;
@@ -132,6 +156,12 @@ namespace Breachline.UI
             {
                 frac = model.run.exitProgress / JunkyardRules.ExitHoldSeconds;
                 label = "LEAVING " + Percent(frac) + "%";
+                fill = SablePalette.SignalAmber;
+            }
+            else if (!model.Ended && !model.mounted && model.mountProgress > 0f)
+            {
+                frac = model.mountProgress / JunkyardModel.MountHoldSeconds;
+                label = "MOUNTING " + Percent(frac) + "%";
                 fill = SablePalette.SignalAmber;
             }
             if (progressRoot.activeSelf != (label.Length > 0)) progressRoot.SetActive(label.Length > 0);
