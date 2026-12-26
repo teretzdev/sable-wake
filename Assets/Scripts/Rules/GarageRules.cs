@@ -1,7 +1,6 @@
 // Garage rules: bench, repair, arena/raid entry, arena result, gear swaps and save transitions.
 // Source: planning/Garage.md, planning/Blueprints.md, planning/Arena.md, planning/SaveSystem.md. Plain C#.
 
-using System;
 using System.Collections.Generic;
 
 namespace Breachline.Rules
@@ -25,9 +24,6 @@ namespace Breachline.Rules
         public const int BenchUncommonCost = 200;
         public const int BenchRareCost = 250;
         public const int BenchEpicCost = 500;
-        public const int RigSlotsCommon = 2;   // Backpack Rig C +2 slots
-        public const int RigSlotsUncommon = 3; // Backpack Rig U +3 slots
-        public const int RigSlotsRare = 4;     // Backpack Rig R +4 slots
 
         public const string WreckedMessage = "Mech is wrecked";
         public const string NeedBlueprintMessage = "Need blueprint";
@@ -58,16 +54,15 @@ namespace Breachline.Rules
 
         // ----- Part bench (Garage.md 1.8, Blueprints.md 1.4) -----
 
-        public static CraftBlock CanCraftUncommon(SaveData save, PartSlot slot, WeaponFamily family = WeaponFamily.MachineGun)
+        public static CraftBlock CanCraftUncommon(SaveData save)
         {
             if (save == null) return CraftBlock.InvalidPart;
-            if (PartRules.IsWeaponSlot(slot) && !WeaponCatalog.IsPhaseAFamily(family)) return CraftBlock.InvalidPart;
             return save.scrap >= BenchUncommonCost ? CraftBlock.None : CraftBlock.NeedScrap;
         }
 
         public static bool TryCraftUncommon(SaveData save, PartSlot slot, WeaponFamily family = WeaponFamily.MachineGun)
         {
-            if (CanCraftUncommon(save, slot, family) != CraftBlock.None) return false;
+            if (CanCraftUncommon(save) != CraftBlock.None) return false;
             save.scrap -= BenchUncommonCost;
             var part = new PartDef(slot, PartTier.Uncommon, family);
             AddPart(save, part);

@@ -25,7 +25,7 @@ namespace Breachline.Rules
             this.slot = slot;
             this.tier = tier;
             this.weapon = weapon;
-            this.champion = champion;
+            this.champion = champion && slot == PartSlot.Chassis;
         }
 
         public bool IsWeapon => PartRules.IsWeaponSlot(slot);
@@ -187,11 +187,6 @@ namespace Breachline.Rules
             return SlotKey(part.slot) + ":" + TierKey(part.tier);
         }
 
-        public static PartDef ParsePart(PartSlot slot, PartTier tier, WeaponFamily weapon = WeaponFamily.MachineGun)
-        {
-            return new PartDef(slot, tier, weapon);
-        }
-
         public static bool TryParsePart(string id, out PartDef part)
         {
             part = null;
@@ -219,11 +214,6 @@ namespace Breachline.Rules
             if (!TryParseTier(bits[1], out PartTier nonWeaponTier)) return false;
             part = new PartDef(slot, nonWeaponTier);
             return true;
-        }
-
-        public static PartDef ParsePart(string id)
-        {
-            return TryParsePart(id, out PartDef part) ? part : null;
         }
     }
 
@@ -285,11 +275,6 @@ namespace Breachline.Rules
             }
             return false;
         }
-
-        public static bool IsPhaseAFamily(WeaponFamily family)
-        {
-            return family == WeaponFamily.MachineGun || family == WeaponFamily.ScatterCannon;
-        }
     }
 
     public class Mech
@@ -301,7 +286,6 @@ namespace Breachline.Rules
         public bool Equip(PartDef part)
         {
             if (part == null) return false;
-            if (part.champion && part.slot != PartSlot.Chassis) return false;
             slots[(int)part.slot] = part;
             return true;
         }

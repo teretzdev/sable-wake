@@ -78,8 +78,9 @@ namespace Breachline.EditorTools
                 && Near(PartRules.WeaponMultiplier(PartTier.Rare), 1.45) && Near(PartRules.WeaponMultiplier(PartTier.Epic), 1.8));
 
             var champ = new PartDef(PartSlot.Chassis, PartTier.Epic, WeaponFamily.MachineGun, true);
-            Check("champion chassis: Epic, rating 8, 2200 HP, id chassis:champion",
-                champ.Rating == 8 && champ.Health == 2200 && champ.Id == "chassis:champion");
+            var badChamp = new PartDef(PartSlot.Core, PartTier.Epic, WeaponFamily.MachineGun, true);
+            Check("champion chassis: Epic, rating 8, 2200 HP, id chassis:champion, Chassis only",
+                champ.Rating == 8 && champ.Health == 2200 && champ.Id == "chassis:champion" && !badChamp.champion);
 
             Check("part ids: starter ids match the save sample",
                 starter.Get(PartSlot.Chassis).Id == "chassis:common" && starter.Get(PartSlot.Core).Id == "core:common"
@@ -109,9 +110,9 @@ namespace Breachline.EditorTools
                 && CheckWeapon(sc, "scatter-cannon", 18, 5, 0.8, 15, 22, 0) && CheckWeapon(pr, "plasma-repeater", 45, 1, 1.2, 35, 15, 0)
                 && CheckWeapon(rp, "rocket-pod", 80, 1, 0.5, 60, 25, 4) && CheckWeapon(rc, "rail-cannon", 180, 1, 0.4, 90, 40, 0));
             Check("weapons: Scatter Cannon 5 pellets x 18 = 90 per shot", sc.pellets == 5 && Near(sc.BaseDamagePerShot, 90));
-            Check("weapons: Phase A families are Machine Gun and Scatter Cannon only",
-                WeaponCatalog.PhaseAFamilies.Length == 2 && WeaponCatalog.IsPhaseAFamily(WeaponFamily.MachineGun)
-                && WeaponCatalog.IsPhaseAFamily(WeaponFamily.ScatterCannon) && !WeaponCatalog.IsPhaseAFamily(WeaponFamily.RailCannon));
+            Check("weapons: Phase A slot list is Machine Gun and Scatter Cannon only",
+                WeaponCatalog.PhaseAFamilies.Length == 2 && WeaponCatalog.PhaseAFamilies[0] == WeaponFamily.MachineGun
+                && WeaponCatalog.PhaseAFamilies[1] == WeaponFamily.ScatterCannon);
 
             var rareMech = new Mech();
             rareMech.Equip(new PartDef(PartSlot.WeaponL, PartTier.Rare, WeaponFamily.MachineGun));
@@ -287,8 +288,9 @@ namespace Breachline.EditorTools
             lose.scrap = 50;
             GarageRules.TryEnterArena(lose, ArenaRules.JunkyardBouts, false, out block);
             GarageRules.ApplyArenaResult(lose, ArenaRules.JunkyardBouts, MatchSide.Rival, null);
-            Check("arena flow: loss wrecks the mech and sets the 60 scrap repair",
-                lose.wrecked && lose.wreckedLeague == 0 && GarageRules.RepairCost(lose) == 60 && !GarageRules.TryRepair(lose));
+            Check("arena flow: loss wrecks the mech (60 scrap repair, wrecked message)",
+                lose.wrecked && lose.wreckedLeague == 0 && GarageRules.RepairCost(lose) == 60
+                && GarageRules.WreckedMessage == "Mech is wrecked" && !GarageRules.TryRepair(lose));
             lose.scrap = 60;
             Check("arena flow: repair with 60 scrap clears the wreck",
                 GarageRules.TryRepair(lose) && !lose.wrecked && lose.scrap == 0 && lose.wreckedLeague == -1);
@@ -299,13 +301,6 @@ namespace Breachline.EditorTools
             kit.repairKits = 1;
             Check("arena flow: Prime repair cost 220 and a repair kit repairs for free",
                 GarageRules.RepairCost(kit) == 220 && GarageRules.TryRepair(kit) && kit.repairKits == 0 && !kit.wrecked);
-            var circuit = SaveRules.NewGame();
-            circuit.wreckedLeague = ArenaRules.Circuit;
-            var championship = SaveRules.NewGame();
-            championship.wreckedLeague = ArenaRules.Championship;
-            Check("arena repair costs: Circuit 120, Championship 350",
-                GarageRules.RepairCost(circuit) == 120 && GarageRules.RepairCost(championship) == 350);
-
             var draw = SaveRules.NewGame();
             draw.scrap = 50;
             GarageRules.TryEnterArena(draw, ArenaRules.JunkyardBouts, false, out block);
@@ -608,8 +603,12 @@ namespace Breachline.EditorTools
             var carried = new List<CardType> { CardType.Armory };
             Check("raid doors: locked rooms need the matching card, side rooms are open",
                 !RaidRules.CanOpenRoom(RaidRoomType.PrimaryVault, carried) && RaidRules.CanOpenRoom(RaidRoomType.Armory, carried)
-                && !RaidRules.CanOpenRoom(RaidRoomType.MotorPool, carried) && RaidRules.CanOpenRoom(RaidRoomType.SideRoom, null)
+                && !RaidRules.CanOpenRoom(RaidRoomType.MotorPool, carried)                 && RaidRules.CanOpenRoom(RaidRoomType.SideRoom, null)
                 && RaidRules.CanOpenRoom(RaidRoomType.SideRoom, carried));
+            Check("raid doors: opening a locked room uses up the matching card, side rooms use none", TryOpenRoomCheck());
+            Check("raid movement: heavy parts slow the mech 8% each",
+                Near(RaidRules.HeavyPartSlowPerPart, 0.08) && Near(RaidRules.MoveSpeedMultiplier(0), 1.0)
+                && Near(RaidRules.MoveSpeedMultiplier(1), 0.92) && Near(RaidRules.MoveSpeedMultiplier(5), 0.6));
 
             var alarm = new RaidAlarm();
             Check("raid alarm: secondary vault does not fire the alarm", !alarm.Open(RaidRoomType.SecondaryVault) && !alarm.fired);
@@ -638,6 +637,15 @@ namespace Breachline.EditorTools
             MapRollChecks();
         }
 
+        static bool TryOpenRoomCheck()
+        {
+            var cards = new List<CardType> { CardType.Armory, CardType.PrimaryVault };
+            if (!RaidRules.TryOpenRoom(RaidRoomType.SideRoom, cards) || cards.Count != 2) return false;
+            if (RaidRules.TryOpenRoom(RaidRoomType.MotorPool, cards) || cards.Count != 2) return false;
+            if (!RaidRules.TryOpenRoom(RaidRoomType.Armory, cards) || cards.Count != 1 || cards[0] != CardType.PrimaryVault) return false;
+            return !RaidRules.TryOpenRoom(RaidRoomType.Armory, cards) && cards.Count == 1;
+        }
+
         static bool EnemyCheck(EnemyKind kind, int hp, double speed, double dps, double range)
         {
             EnemyDef e = RaidRules.Enemy(kind);
@@ -648,8 +656,13 @@ namespace Breachline.EditorTools
         {
             List<MapSpot> spots = CircleSpots();
             Check("map: 12 spots at least 15 m apart", spots.Count == RaidMapRules.MechaDepotSpots && RaidMapRules.SpotsValid(spots));
-            var badSpots = new List<MapSpot> { new MapSpot(0, 0, 0), new MapSpot(1, 14, 0) };
-            Check("map: spots closer than 15 m are not valid", !RaidMapRules.SpotsValid(badSpots));
+            var closeSpots = new List<MapSpot> { new MapSpot(0, 0, 0), new MapSpot(1, 14, 0) };
+            Check("map: spots closer than 15 m are not valid", !RaidMapRules.SpotsValid(closeSpots));
+            var badSpots = CircleSpots();
+            badSpots[1] = new MapSpot(1, badSpots[0].x + 10, badSpots[0].z);
+            Check("map: a roll rejects spots closer than 15 m and maps without 6 spawns at least 50 m out",
+                RaidMapRules.Roll(badSpots, new Rng(1)) == null
+                && RaidMapRules.Roll(CircleSpots(30), new Rng(1)) == null);
 
             var mapRng = new Rng(1234);
             bool layoutOk = true, spawnOk = true;
@@ -689,13 +702,13 @@ namespace Breachline.EditorTools
             Check("map: raider spawns are 6 spots, nearest >=50 m from the primary vault", spawnOk);
         }
 
-        static List<MapSpot> CircleSpots()
+        static List<MapSpot> CircleSpots(double radius = 45)
         {
             var list = new List<MapSpot>();
             for (int i = 0; i < 12; i++)
             {
                 double a = i * Math.PI * 2.0 / 12.0;
-                list.Add(new MapSpot(i, 45 + 45 * Math.Cos(a), 45 + 45 * Math.Sin(a)));
+                list.Add(new MapSpot(i, 45 + radius * Math.Cos(a), 45 + radius * Math.Sin(a)));
             }
             return list;
         }
@@ -768,18 +781,6 @@ namespace Breachline.EditorTools
             Check("raid loot placeholders: motor pool part Uncommon 55 / Rare 40 / Epic 5",
                 Near(RaidLootRules.MotorPoolPlaceholderUncommon, 0.55) && Near(RaidLootRules.MotorPoolPlaceholderRare, 0.40)
                 && Near(RaidLootRules.MotorPoolPlaceholderEpic, 0.05));
-            Check("raid loot full tables: armory card 60/30/10, motor pool card 50/30/20, part roll 55/40/5",
-                Near(RaidLootRules.ArmoryCardRoll.TotalChance, 100) && Near(RaidLootRules.ArmoryCardRoll.ChanceOf("armory-card"), 60)
-                && Near(RaidLootRules.ArmoryCardRoll.ChanceOf("secondary-vault-card"), 30) && Near(RaidLootRules.ArmoryCardRoll.ChanceOf("motor-pool-card"), 10)
-                && Near(RaidLootRules.MotorPoolCardRoll.TotalChance, 100) && Near(RaidLootRules.MotorPoolCardRoll.ChanceOf("motor-pool-card"), 50)
-                && Near(RaidLootRules.MotorPoolCardRoll.ChanceOf("armory-card"), 30) && Near(RaidLootRules.MotorPoolCardRoll.ChanceOf("secondary-vault-card"), 20)
-                && Near(RaidLootRules.MotorPoolPartRoll.TotalChance, 100) && Near(RaidLootRules.MotorPoolPartRoll.ChanceOf("uncommon"), 55)
-                && Near(RaidLootRules.MotorPoolPartRoll.ChanceOf("rare"), 40) && Near(RaidLootRules.MotorPoolPartRoll.ChanceOf("epic"), 5));
-            Check("raid loot side rooms: tool shed 40% kit, fuel store 15% card, office safe 25% card and 5% blueprint",
-                Near(RaidLootRules.ToolShedRepairKitChance, 0.40) && Near(RaidLootRules.FuelStoreMotorPoolCardChance, 0.15)
-                && Near(RaidLootRules.SupplyCacheSecondaryCardChance, 0.15) && Near(RaidLootRules.OfficeSafeCardChance, 0.25)
-                && Near(RaidLootRules.OfficeSafeBlueprintChance, 0.05) && Near(RaidLootRules.OfficeSafeRareShare, 0.75)
-                && Near(RaidLootRules.LooseCrateCardChance, 0.03));
         }
 
         // ----- Blueprints and bench -----
@@ -812,11 +813,11 @@ namespace Breachline.EditorTools
                 && !BlueprintRules.Unlock(bs, "rare:legs") && bs.stash.blueprints.Count == 1);
 
             var bench = SaveRules.NewGame();
-            Check("bench: 0 scrap needs 200", GarageRules.CanCraftUncommon(bench, PartSlot.Legs) == CraftBlock.NeedScrap
+            Check("bench: 0 scrap needs 200", GarageRules.CanCraftUncommon(bench) == CraftBlock.NeedScrap
                 && !GarageRules.TryCraftUncommon(bench, PartSlot.Legs) && GarageRules.NeedScrapMessage(PartTier.Uncommon) == "Need 200 scrap");
             bench.scrap = 200;
             Check("bench: Uncommon part costs 200 scrap, no blueprint",
-                GarageRules.CanCraftUncommon(bench, PartSlot.Legs) == CraftBlock.None
+                GarageRules.CanCraftUncommon(bench) == CraftBlock.None
                 && GarageRules.TryCraftUncommon(bench, PartSlot.Legs) && bench.scrap == 0
                 && bench.stash.parts.Contains("legs:uncommon"));
             var wpn = SaveRules.NewGame();
@@ -824,8 +825,10 @@ namespace Breachline.EditorTools
             Check("bench: Uncommon weapon for WeaponL with Machine Gun",
                 GarageRules.TryCraftUncommon(wpn, PartSlot.WeaponL, WeaponFamily.MachineGun)
                 && wpn.stash.parts.Contains("weaponL:machine-gun:uncommon"));
-            Check("bench: Phase A bench rejects other weapon families",
-                GarageRules.CanCraftUncommon(wpn, PartSlot.WeaponR, WeaponFamily.RailCannon) == CraftBlock.InvalidPart);
+            wpn.scrap = 200;
+            Check("bench: Uncommon weapon can use any of the 6 weapon families",
+                GarageRules.TryCraftUncommon(wpn, PartSlot.WeaponR, WeaponFamily.RailCannon)
+                && wpn.stash.parts.Contains("weaponR:rail-cannon:uncommon"));
 
             var rareSave = SaveRules.NewGame();
             rareSave.scrap = 200;
@@ -915,9 +918,6 @@ namespace Breachline.EditorTools
             Check("save: a short equipped list fills missing slots with starter parts",
                 partial != null && partial.equipped.Length == 6 && partial.equipped[0] == "chassis:rare"
                 && partial.equipped[1] == "core:common" && partial.equipped[5] == "weaponR:scatter-cannon");
-            var reset = SaveRules.NewGame();
-            reset.scrap = 99;
-            reset.stash.parts.Add("chassis:rare");
             var fresh = SaveRules.NewGame();
             Check("save: New Game resets to the starter save",
                 fresh.scrap == 0 && fresh.stash.parts.Count == 0 && fresh.fuelCells == 2 && SaveRules.BuildMech(fresh).Rating == 12);

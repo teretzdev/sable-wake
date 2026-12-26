@@ -10,7 +10,6 @@ namespace Breachline.Rules
         public PartTier tier; // Rare or Epic
         public string kind;   // "chassis", "core", "legs", "arms" or a weapon family key
 
-        public bool IsWeapon => WeaponCatalog.TryParseKey(kind, out _);
         public string Id => BlueprintRules.Id(tier, kind);
         public string Name => BlueprintRules.DisplayName(this);
     }
@@ -39,11 +38,6 @@ namespace Breachline.Rules
             if (!known && !WeaponCatalog.TryParseKey(kind, out _)) return false;
             bp = new BlueprintDef { tier = tier, kind = kind };
             return true;
-        }
-
-        public static BlueprintDef Parse(string id)
-        {
-            return TryParse(id, out BlueprintDef bp) ? bp : null;
         }
 
         public static string DisplayName(BlueprintDef bp)

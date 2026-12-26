@@ -1,8 +1,5 @@
 // Deterministic random helper for rule tables. Plain C#, no UnityEngine types.
 
-using System;
-using System.Collections.Generic;
-
 namespace Breachline.Rules
 {
     public class Rng
@@ -41,12 +38,6 @@ namespace Breachline.Rules
             if (chance <= 0) return false;
             if (chance >= 1) return true;
             return Next01() < chance;
-        }
-
-        public T Pick<T>(IList<T> items)
-        {
-            if (items == null || items.Count == 0) throw new ArgumentException("Pick needs items");
-            return items[Range(0, items.Count)];
         }
 
         /// <summary>Pick an index from a weight table. Returns -1 for an empty table.</summary>

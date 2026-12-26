@@ -87,6 +87,9 @@ namespace Breachline.Rules
         public const double SightRange = 25;
         public const double ShotNoiseRange = 25;
 
+        // Heavy mech parts slow raid movement by 8% each
+        public const double HeavyPartSlowPerPart = 0.08;
+
         public static bool ExfilOpen(ExfilType type, double time, bool primaryVaultOpened)
         {
             if (time < 0 || time >= RaidSeconds) return false;
@@ -171,6 +174,25 @@ namespace Breachline.Rules
             if (!TryCardForRoom(room, out CardType needed) || carriedCards == null) return false;
             foreach (CardType c in carriedCards) if (c == needed) return true;
             return false;
+        }
+
+        /// <summary>Open a door: a locked room uses one matching card. Side rooms need no card.</summary>
+        public static bool TryOpenRoom(RaidRoomType room, List<CardType> carriedCards)
+        {
+            if (IsOpenRoom(room)) return true;
+            if (!TryCardForRoom(room, out CardType needed) || carriedCards == null) return false;
+            int at = carriedCards.IndexOf(needed);
+            if (at < 0) return false;
+            carriedCards.RemoveAt(at);
+            return true;
+        }
+
+        /// <summary>Raid move speed with heavy parts: -8% per heavy part.</summary>
+        public static double MoveSpeedMultiplier(int heavyParts)
+        {
+            if (heavyParts <= 0) return 1.0;
+            double multiplier = 1.0 - HeavyPartSlowPerPart * heavyParts;
+            return multiplier < 0 ? 0 : multiplier;
         }
 
         public static EnemyDef Enemy(EnemyKind kind)
@@ -312,6 +334,7 @@ namespace Breachline.Rules
         public static MissionRoll Roll(IList<MapSpot> spots, Rng rng, double minVaultDistance = MinVaultDistance)
         {
             if (spots == null || spots.Count < 10 || rng == null) return null;
+            if (!SpotsValid(spots)) return null;
 
             int primary = -1;
             List<int> secondaryCandidates = null;
@@ -319,12 +342,15 @@ namespace Breachline.Rules
             {
                 int p = rng.Range(0, spots.Count);
                 var cands = new List<int>();
+                int farSpots = 0;
                 for (int i = 0; i < spots.Count; i++)
                 {
                     if (i == p) continue;
-                    if (Distance(spots[p], spots[i]) >= minVaultDistance - 1e-9) cands.Add(i);
+                    double d = Distance(spots[p], spots[i]);
+                    if (d >= minVaultDistance - 1e-9) cands.Add(i);
+                    if (d >= RaiderSpawnMinDistance - 1e-9) farSpots++;
                 }
-                if (cands.Count > 0)
+                if (cands.Count > 0 && farSpots >= RaiderCount)
                 {
                     primary = p;
                     secondaryCandidates = cands;
