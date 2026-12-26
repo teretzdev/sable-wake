@@ -126,8 +126,6 @@ namespace Breachline.UI
                 frac = model.run.exitProgress / JunkyardRules.ExitHoldSeconds;
                 label = "LEAVING " + Percent(frac) + "%";
             }
-            if (frac < 0) frac = 0;
-            if (frac > 1) frac = 1;
             if (progressRoot.activeSelf != (label.Length > 0)) progressRoot.SetActive(label.Length > 0);
             if (label.Length > 0)
             {

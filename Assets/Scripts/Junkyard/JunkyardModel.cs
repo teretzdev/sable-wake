@@ -57,7 +57,7 @@ namespace Breachline.Junkyard
         {
             Save = save ?? SaveRules.NewGame();
             Rng = new Rng(seed);
-            bag = new Bag(bagCapacity < 0 ? Bag.BaseSlots : bagCapacity);
+            bag = new Bag(bagCapacity);
             Nodes = JunkyardLayout.BuildNodes();
             Scavengers = JunkyardLayout.BuildScavengers();
             playerX = JunkyardLayout.SpawnX;
@@ -92,7 +92,7 @@ namespace Breachline.Junkyard
             return lines;
         }
 
-        /// <summary>Move the player body (tests and scene sync). Keeps the body inside the walls and out of the truck.</summary>
+        /// <summary>Place the player body (tests). Keeps it inside the walls.</summary>
         public void Warp(float x, float z)
         {
             playerX = x;
@@ -117,7 +117,7 @@ namespace Breachline.Junkyard
             run.Tick(dt);
             if (run.end == JunkyardEnd.Timeout)
             {
-                LoseRun("Gate closed. Haul lost.");
+                GarageRules.AbandonHaul(bag);
                 return;
             }
 
@@ -139,7 +139,7 @@ namespace Breachline.Junkyard
             if (run.OnCrusherSlam(playerSection, playerSection != 0))
             {
                 EndHold();
-                LoseRun("Crusher slam. Haul lost.");
+                GarageRules.AbandonHaul(bag);
                 return;
             }
 
@@ -150,7 +150,7 @@ namespace Breachline.Junkyard
                 playerHealth = 0;
                 dead = true;
                 EndHold();
-                LoseRun("You died. Haul lost.");
+                GarageRules.AbandonHaul(bag);
                 return;
             }
 
@@ -166,22 +166,18 @@ namespace Breachline.Junkyard
             TickSalvage(dt, input.holdSalvage);
 
             // 7. Exit truck: hold 5 s near the truck.
-            if (!Ended)
+            if (input.holdExit && NearTruck())
             {
-                if (input.holdExit && NearTruck())
+                if (run.HoldExit(dt, true))
                 {
-                    if (run.HoldExit(dt, true))
-                    {
-                        EndHold();
-                        GarageRules.PayoutJunkyard(Save, haul, bag);
-                        paidOut = true;
-                        SetMessage("Escaped. Haul saved.");
-                    }
+                    EndHold();
+                    GarageRules.PayoutJunkyard(Save, haul, bag);
+                    paidOut = true;
                 }
-                else if (run.exitProgress > 0 || input.holdExit)
-                {
-                    run.HoldExit(dt, false);
-                }
+            }
+            else
+            {
+                run.HoldExit(dt, false);
             }
         }
 
@@ -230,9 +226,10 @@ namespace Breachline.Junkyard
                 float dx = playerX - s.x;
                 float dz = playerZ - s.z;
                 float d = (float)Math.Sqrt(dx * dx + dz * dz);
-                if (d > 0.0001f && d <= (float)JunkyardRules.ScavengerRange + 1e-4f)
+                if (d <= 0.0001f) continue;
+                if (d <= (float)JunkyardRules.ScavengerRange + 1e-4f)
                     playerHealth -= (float)(JunkyardRules.ScavengerDamagePerSecond * dt);
-                if (d > JunkyardLayout.ScavengerStopRange && d <= JunkyardLayout.ScavengerAggroRange && d > 0.0001f)
+                if (d > JunkyardLayout.ScavengerStopRange && d <= JunkyardLayout.ScavengerAggroRange)
                 {
                     float step = (float)(JunkyardRules.ScavengerSpeed * dt);
                     float room = d - JunkyardLayout.ScavengerStopRange;
@@ -331,7 +328,6 @@ namespace Breachline.Junkyard
         void CompleteSalvage(JunkNodeState node)
         {
             NodeReward reward = JunkyardRules.RollNode(node.type, Rng);
-            if (reward == null) return;
             node.taken = true;
             node.reward = reward;
             haul.scrap += reward.scrap;
@@ -352,7 +348,6 @@ namespace Breachline.Junkyard
         /// <summary>Part reward roll: 5 kinds at 20% each; weapon slot and Phase A family 50/50 (T02 row 16).</summary>
         public static string RollPartId(PartTier tier, Rng rng)
         {
-            if (rng == null) return "";
             int kind = rng.Range(0, ArenaRules.PrizePartKinds);
             PartDef part;
             switch (kind)
@@ -372,7 +367,6 @@ namespace Breachline.Junkyard
 
         public static string RewardLabel(NodeReward reward, string partId)
         {
-            if (reward == null) return "";
             switch (reward.kind)
             {
                 case NodeRewardKind.Scrap: return reward.scrap + " scrap";
@@ -387,9 +381,9 @@ namespace Breachline.Junkyard
 
         // ----- Messages and run end -----
 
-        public void SetMessage(string text)
+        void SetMessage(string text)
         {
-            message = text ?? "";
+            message = text;
             messageAt = run.time;
         }
 
@@ -405,12 +399,6 @@ namespace Breachline.Junkyard
             hold.active = false;
             hold.progress = 0;
             holdNode = null;
-        }
-
-        void LoseRun(string text)
-        {
-            GarageRules.AbandonHaul(bag);
-            SetMessage(text);
         }
 
         public static string ClockText(double secondsLeft)

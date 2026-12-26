@@ -322,6 +322,17 @@ namespace Breachline.EditorTools
                 && full.haul.parts.Count == partsBefore && !full.hold.active && full.hold.progress == 0,
                 "message=" + full.message);
 
+            // 3. Too few free slots: a wreck node needs 4, with only 2 free the bag is full.
+            var few = new JunkyardModel(SaveRules.NewGame(), 109);
+            for (int i = 0; i < 3; i++) SalvageNode(few, few.Nodes[i]);
+            int fewScrap = few.haul.scrap, fewFuel = few.haul.fuelCells, fewParts = few.haul.parts.Count;
+            JunkNodeState big = few.Nodes[40]; // wreck node, 4 slots
+            bool bigTaken = SalvageNode(few, big);
+            Check("checklist 3: wreck node needs 4 slots; with 2 free it gives «Bag full» and takes nothing",
+                few.bag.used == 6 && big.slots == 4 && !bigTaken && !big.taken && big.reward == null
+                && few.message == "Bag full" && !few.hold.active && few.hold.progress == 0
+                && few.haul.scrap == fewScrap && few.haul.fuelCells == fewFuel && few.haul.parts.Count == fewParts);
+
             // Wreck node fills 4 slots; deep node fills 2.
             var wreck = new JunkyardModel(SaveRules.NewGame(), 107);
             JunkNodeState wn = wreck.Nodes[40];
@@ -476,6 +487,14 @@ namespace Breachline.EditorTools
                 && Near(JunkyardRunController.CrusherY(86.9), 10) && Near(JunkyardRunController.CrusherY(88.5), 6.75, 0.02)
                 && JunkyardRunController.CrusherY(89.9) > 3.5 && JunkyardRunController.CrusherY(89.9) < 4.5
                 && Near(JunkyardRunController.CrusherY(90), 10));
+            Check("crusher horn: sounds at the start of each 10 s warning (80 s, 170 s), not during it",
+                JunkyardRunController.HornStarts(0.0, 0.1) == false && JunkyardRunController.HornStarts(79.9, 80.0)
+                && !JunkyardRunController.HornStarts(80.0, 80.1) && !JunkyardRunController.HornStarts(86.9, 87.1)
+                && JunkyardRunController.HornStarts(169.9, 170.1));
+            AudioClip horn = JunkyardRunController.BuildHornClip();
+            Check("crusher horn: code-built 0.6 s mono clip at 44100 Hz",
+                horn != null && horn.samples == 26460 && horn.frequency == 44100 && horn.channels == 1);
+            UnityEngine.Object.DestroyImmediate(horn);
 
             // 5. Stand on section 1 during horn -> run ends at slam, haul lost.
             var m = new JunkyardModel(SaveRules.NewGame(), 301);
@@ -886,11 +905,16 @@ namespace Breachline.EditorTools
             GameObject player = GameObject.Find("Player");
             CharacterController cc = player != null ? player.GetComponent<CharacterController>() : null;
             JunkyardRunController run = player != null ? player.GetComponent<JunkyardRunController>() : null;
-            Renderer pr = player != null ? player.GetComponent<MeshRenderer>() : null;
-            Check("scene: Player is the blue capsule with a CharacterController on the Character layer",
-                player != null && cc != null && player.layer == Layers.Character && pr != null
+            Transform body = player != null ? player.transform.Find("Body") : null;
+            Renderer pr = body != null ? body.GetComponent<MeshRenderer>() : null;
+            Check("scene: Player is a blue capsule body (radius 0.4, height 1.8) on a CharacterController on the Character layer",
+                player != null && cc != null && player.layer == Layers.Character && pr != null && body.gameObject.layer == Layers.Character
                 && NearColor(pr.sharedMaterial.color, new Color(0.25f, 0.50f, 0.88f), 0.02)
-                && Near(player.transform.position.x, JunkyardLayout.SpawnX) && Near(player.transform.position.z, JunkyardLayout.SpawnZ));
+                && Near(cc.radius, JunkyardLayout.PlayerRadius) && Near(cc.height, JunkyardLayout.PlayerHeight)
+                && Near(body.localPosition.y, JunkyardLayout.PlayerHeight * 0.5f)
+                && body.localScale == new Vector3(JunkyardLayout.PlayerRadius * 2f, JunkyardLayout.PlayerHeight * 0.5f, JunkyardLayout.PlayerRadius * 2f)
+                && Near(player.transform.position.x, JunkyardLayout.SpawnX) && Near(player.transform.position.z, JunkyardLayout.SpawnZ)
+                && Near(player.transform.position.y, 0f));
 
             GameObject hudGo = GameObject.Find("Junkyard HUD");
             JunkyardHud hud = hudGo != null ? hudGo.GetComponent<JunkyardHud>() : null;

@@ -95,7 +95,8 @@ namespace Breachline.EditorTools
             var scavengerRoot = new GameObject("Scavengers");
             ScavengerState[] layoutScavengers = JunkyardLayout.BuildScavengers();
             var scavengerObjects = new GameObject[layoutScavengers.Length];
-            float[] scScale = JunkyardLayout.ScavengerScale;
+            // Unit capsule mesh (radius 0.5, height 2) scaled to the scavenger radius and height.
+            var scavengerScale = new Vector3(JunkyardLayout.ScavengerRadius * 2f, JunkyardLayout.ScavengerHeight * 0.5f, JunkyardLayout.ScavengerRadius * 2f);
             for (int i = 0; i < layoutScavengers.Length; i++)
             {
                 ScavengerState sc = layoutScavengers[i];
@@ -103,7 +104,7 @@ namespace Breachline.EditorTools
                 go.name = "Scavenger " + sc.index;
                 go.layer = Layers.Character;
                 go.transform.SetParent(scavengerRoot.transform, false);
-                go.transform.localScale = new Vector3(scScale[0], scScale[1], scScale[2]);
+                go.transform.localScale = scavengerScale;
                 go.transform.position = new Vector3(sc.x, JunkyardLayout.ScavengerHeight * 0.5f, sc.z);
                 go.GetComponent<MeshRenderer>().sharedMaterial = scavengerMat;
                 var rb = go.AddComponent<Rigidbody>();
@@ -148,16 +149,23 @@ namespace Breachline.EditorTools
             camGo.transform.LookAt(spawn + Vector3.up * 1f);
 
             // Player: blue capsule on a CharacterController, with the Junkyard run controller.
-            var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            player.name = "Player";
+            // The root sits at the feet; the capsule mesh is a child scaled to radius 0.4 and height 1.8
+            // so the body matches the CharacterController.
+            var player = new GameObject("Player");
             player.layer = Layers.Character;
-            Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
-            player.GetComponent<MeshRenderer>().sharedMaterial = playerMat;
-            player.transform.position = new Vector3(JunkyardLayout.SpawnX, 0.05f, JunkyardLayout.SpawnZ);
+            player.transform.position = new Vector3(JunkyardLayout.SpawnX, 0f, JunkyardLayout.SpawnZ);
+            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            body.name = "Body";
+            Object.DestroyImmediate(body.GetComponent<CapsuleCollider>());
+            body.layer = Layers.Character;
+            body.transform.SetParent(player.transform, false);
+            body.transform.localPosition = new Vector3(0f, JunkyardLayout.PlayerHeight * 0.5f, 0f);
+            body.transform.localScale = new Vector3(JunkyardLayout.PlayerRadius * 2f, JunkyardLayout.PlayerHeight * 0.5f, JunkyardLayout.PlayerRadius * 2f);
+            body.GetComponent<MeshRenderer>().sharedMaterial = playerMat;
             var cc = player.AddComponent<CharacterController>();
             cc.radius = JunkyardLayout.PlayerRadius;
             cc.height = JunkyardLayout.PlayerHeight;
-            cc.center = new Vector3(0f, 0.9f, 0f);
+            cc.center = new Vector3(0f, JunkyardLayout.PlayerHeight * 0.5f, 0f);
             var run = player.AddComponent<JunkyardRunController>();
             run.cameraTransform = camGo.transform;
             run.hud = hud;

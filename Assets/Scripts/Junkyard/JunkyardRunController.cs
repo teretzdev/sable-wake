@@ -3,6 +3,7 @@
 // Keys (guess, see planning/32-decisions-log.md): WASD move, hold F to salvage, hold E at the truck
 // to leave, left mouse or Space to fire, Enter starts a new run after the run ends.
 // There are no cheat keys (Junkyard.md test 10).
+// The crusher horn is built in code (no audio files): one 0.6 s beep when the 10 s warning starts.
 
 using Breachline.Rules;
 using Breachline.UI;
@@ -32,14 +33,14 @@ namespace Breachline.Junkyard
         public Vector3 cameraOffset = new Vector3(0f, 12f, -14f);
 
         CharacterController cc;
+        AudioSource hornSource;
         float vertical;
 
         void Awake()
         {
             WorldPhysics.Setup();
-            Physics.IgnoreLayerCollision(Layers.Character, Layers.Debris, true);
+            Physics.IgnoreLayerCollision(Layers.Character, Layers.Debris, true); // the crusher passes through bodies
             cc = GetComponent<CharacterController>();
-            if (hud == null) hud = FindFirstObjectByType<JunkyardHud>();
             StartRun(seed);
         }
 
@@ -48,9 +49,7 @@ namespace Breachline.Junkyard
         {
             if (save == null) save = SaveRules.NewGame();
             int useSeed = newSeed != 0 ? newSeed : System.Environment.TickCount;
-            if (useSeed == 0) useSeed = 1;
             model = new JunkyardModel(save, useSeed);
-            if (cc == null) cc = GetComponent<CharacterController>();
             vertical = 0f;
             if (hud != null)
             {
@@ -79,7 +78,11 @@ namespace Breachline.Junkyard
                 holdExit = Input.GetKey(KeyCode.E),
                 shoot = Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space),
             };
+            double prevTime = model.run.time;
             model.Tick(Time.deltaTime, input);
+
+            // Crusher horn: one beep when the 10 s warning starts.
+            if (!model.Ended && HornStarts(prevTime, model.run.time)) PlayHorn();
 
             // Keep the capsule on the ground (X and Z come from the model).
             float dt = Time.deltaTime;
@@ -154,6 +157,44 @@ namespace Breachline.Junkyard
             if (p < 0) p = 0;
             if (p > 1) p = 1;
             return (float)(JunkyardLayout.CrusherHoverY + (JunkyardLayout.CrusherLowY - JunkyardLayout.CrusherHoverY) * p);
+        }
+
+        /// <summary>True on the tick when the 10 s crusher warning starts (horn cue).</summary>
+        public static bool HornStarts(double previousTime, double time)
+        {
+            return CrusherRules.IsWarning(time) && !CrusherRules.IsWarning(previousTime);
+        }
+
+        void PlayHorn()
+        {
+            if (hornSource == null)
+            {
+                hornSource = gameObject.AddComponent<AudioSource>();
+                hornSource.playOnAwake = false;
+                hornSource.spatialBlend = 0f;
+                hornSource.clip = BuildHornClip();
+            }
+            hornSource.Play();
+        }
+
+        /// <summary>Code-built horn: a 0.6 s low two-tone beep (the repo has no audio files).</summary>
+        public static AudioClip BuildHornClip()
+        {
+            const int rate = 44100;
+            const int n = rate * 6 / 10; // 0.6 s
+            var data = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                double t = i / (double)rate;
+                float edge = System.Math.Min(i, n - 1 - i) / (rate * 0.03f);
+                double env = edge < 1f ? edge : 1.0;
+                double tone = System.Math.Sign(System.Math.Sin(2.0 * System.Math.PI * 220.0 * t)) * 0.6
+                    + System.Math.Sin(2.0 * System.Math.PI * 110.0 * t) * 0.4;
+                data[i] = (float)(tone * env * 0.35);
+            }
+            var clip = AudioClip.Create("Crusher Horn", n, 1, rate, false);
+            clip.SetData(data, 0);
+            return clip;
         }
     }
 }

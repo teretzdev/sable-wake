@@ -65,7 +65,6 @@ namespace Breachline.Junkyard
         public const float PlayerHeight = 1.8f;
         public const float ScavengerRadius = 0.35f;
         public const float ScavengerHeight = 1.6f;
-        public static readonly float[] ScavengerScale = { 0.7f, 0.8f, 0.7f }; // unit capsule (r 0.5, h 2) scaled to r 0.35, h 1.6
         public const float ScavengerStopRange = 1.5f;  // guess: a scavenger stops walking at 1.5 m
         public const float ScavengerAggroRange = 20f;   // guess: it walks toward the player within 20 m
         public const float ScavengerSpawnOffset = 4f;   // guess: spawn at x +- 4, z +- 4
@@ -81,10 +80,9 @@ namespace Breachline.Junkyard
         public static readonly float[] ColorDeep = { 0.20f, 0.45f, 0.65f };
         public static readonly float[] ColorWreck = { 0.85f, 0.55f, 0.15f };
 
+        /// <summary>Section number is 1..6.</summary>
         public static float SectionCenter(int section)
         {
-            if (section < 1) section = 1;
-            if (section > JunkyardRules.SectionCount) section = JunkyardRules.SectionCount;
             return (float)JunkyardRules.SectionX[section - 1];
         }
 
@@ -148,9 +146,9 @@ namespace Breachline.Junkyard
         {
             var list = new ScavengerState[JunkyardRules.Scavengers];
             int n = 0;
-            for (int section = 1; section <= JunkyardRules.SectionCount; section++)
+            int firstSection = JunkyardRules.SectionCount - JunkyardRules.ScavengerSections + 1; // 3
+            for (int section = firstSection; section <= JunkyardRules.SectionCount; section++)
             {
-                if (section <= JunkyardRules.SectionCount - JunkyardRules.ScavengerSections) continue; // 1 and 2 have none
                 float cx = SectionCenter(section);
                 for (int k = 0; k < JunkyardRules.ScavengersPerSection; k++)
                 {
