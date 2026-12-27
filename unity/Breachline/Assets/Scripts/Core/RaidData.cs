@@ -63,6 +63,8 @@ namespace Breachline.Core
         public const double AiBigPatrolSpeed = 1.35;
         public const double AiSmallChaseSpeed = 4.7;
         public const double AiBigChaseSpeed = 3.45;
+        public const double AiSmallChaseSpeedMecha = 2.4; // guess: a scout cannot keep up with a 3.2 m/s mecha
+        public const double AiBigChaseSpeedMecha = 2.0; // guess
         public const double AiSightFootMeters = 12;
         public const double AiSightMechaMeters = 15;
         public const double AiCatchRadiusFoot = 1.15;

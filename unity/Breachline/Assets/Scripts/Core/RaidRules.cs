@@ -373,7 +373,10 @@ namespace Breachline.Core
 
             if (u.State == RaidAiState.Chase)
             {
-                double speed = u.Size == RaidAiSize.Big ? RaidProps.AiBigChaseSpeed : RaidProps.AiSmallChaseSpeed;
+                // Balance: guards chase a mecha slower than it drives (3.2 m/s), so a mecha is not caught in a chase.
+                double speed = rs.Mode == MoveMode.Mecha
+                    ? (u.Size == RaidAiSize.Big ? RaidProps.AiBigChaseSpeedMecha : RaidProps.AiSmallChaseSpeedMecha)
+                    : (u.Size == RaidAiSize.Big ? RaidProps.AiBigChaseSpeed : RaidProps.AiSmallChaseSpeed);
                 double tx = u.TargetX ?? player.X;
                 double tz = u.TargetZ ?? player.Z;
                 bool moved = MoveAiToward(u, tx, tz, speed, dt);
@@ -395,7 +398,8 @@ namespace Breachline.Core
                     u.Stuck = 0;
                 }
                 double afterDist = Math.Sqrt((player.X - u.X) * (player.X - u.X) + (player.Z - u.Z) * (player.Z - u.Z));
-                if (sees && afterDist <= dangerRadius)
+                // Balance: guards catch only a player on foot. A mecha is too strong to stop without combat yet.
+                if (sees && afterDist <= dangerRadius && rs.Mode == MoveMode.Foot)
                 {
                     if (rs.CatchWarningId == null)
                     {

@@ -127,6 +127,21 @@ these fixes were made by hand (no OhMyGame turn):
   player who stands at (30, -34) in the guard's sight is caught. Fixture regenerated.
 - Unity raid now also emits the start alarm noise (parity with the web game).
 
+## Fix batch 6 — guard and goal balance (Dec 27, 2026)
+
+- Bug 4 ("being seen means losing") and plan item C are fixed for mechas: guards catch only a player on
+  foot. A mecha is not caught while the player drives it; guards still see it, chase it and gather at
+  its noise. Chase speed against a mecha: small 2.4 m/s, big 2.0 m/s (mecha 3.2 m/s). On foot the
+  chase speeds stay 4.7 / 3.45 m/s against 6.5 m/s.
+- Checked in the C# rules (CoreCheck `ScenarioGoalsReachable`, same data in `src/data/raid.ts` and
+  `src/game/raid.ts`): an autopilot plays all five camp goals with all 24 guards on and escapes each
+  one — extract 1 common part on foot, 2 rare parts from the old bay on foot, 1 fuel cell in a mecha,
+  2 heavy reactor items in a mecha, and the old mecha from a foot start (30 s start, board, drive to
+  the heavy exit, 25 s call).
+- With the old catch rule, fuel, heavy and old were caught in the same runs (at about 12 s and 42 s,
+  with no alarm). Those three camp goals were dead-ends.
+- `planning/32-decisions-log.md` row 56.
+
 Still open: the vent and small rooms have no guards after batch 1 (the old bay has one big guard again);
 the crawler friend mode two-tab test; `23-raid-basis.md` step 5 (modes and server switch, location directory)
 and step 6 (Unity move; needs a Unity machine). Keep sending OhMyGame one small brief per turn

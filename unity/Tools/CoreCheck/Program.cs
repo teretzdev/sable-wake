@@ -39,6 +39,7 @@ namespace Breachline.CoreCheck
             ScenarioOldMechaAndCamp();
             ScenarioSpawnSafety();
             ScenarioOldBayGuard();
+            ScenarioGoalsReachable();
             ScenarioCatchWarning();
             ScenarioCampBuild();
             ScenarioMiscRules();
@@ -494,6 +495,204 @@ namespace Breachline.CoreCheck
                 }
                 Expect(warned && rs.Phase == RaidPhase.Lost && rs.LostReason == RaidLostReason.Caught, "old bay: guard catches an intruder in the bay");
             }
+        }
+
+        // Walks or drives a player along real routes with the same blockers, speeds, hold times and AI as the game.
+        private sealed class RaidPilot
+        {
+            public readonly RaidState Rs;
+            public double X, Z;
+            public const double Dt = 0.05;
+            public RaidPilot(RaidState rs, double x, double z) { Rs = rs; X = x; Z = z; }
+            private double Radius => Rs.Mode == MoveMode.Foot ? RaidProps.FootRadius : RaidProps.MechaRadius;
+            private double Speed => Rs.Mode == MoveMode.Foot ? RaidProps.FootSpeed : RaidProps.MechaSpeed;
+
+            public void Tick(bool moving)
+            {
+                RaidRules.TickRaid(Rs, Dt, new RaidTickContext { X = X, Z = Z, Moving = moving });
+            }
+
+            public bool Go(double tx, double tz, double stop = 0.8, int maxSteps = 3000)
+            {
+                double[] offsets = { 0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.5, -1.5, 1.9, -1.9, 2.4, -2.4, Math.PI };
+                for (int i = 0; i < maxSteps; i++)
+                {
+                    if (Rs.Phase != RaidPhase.Active) return false;
+                    double dx = tx - X, dz = tz - Z;
+                    double dist = Math.Sqrt(dx * dx + dz * dz);
+                    if (dist <= stop) { Tick(false); return true; }
+                    double stepLen = Math.Min(dist, Speed * Dt);
+                    double baseA = Math.Atan2(dx, dz);
+                    bool moved = false;
+                    double bestD = dist, bx = X, bz = Z;
+                    foreach (double off in offsets)
+                    {
+                        double a = baseA + off;
+                        double nx = X + Math.Sin(a) * stepLen, nz = Z + Math.Cos(a) * stepLen;
+                        if (RaidData.RaidBlocked(nx, nz, Radius, Rs.Mode)) continue;
+                        double nd = Math.Sqrt((tx - nx) * (tx - nx) + (tz - nz) * (tz - nz));
+                        if (nd < bestD - 1e-6) { bestD = nd; bx = nx; bz = nz; moved = true; }
+                    }
+                    if (moved) { X = bx; Z = bz; }
+                    Tick(moved);
+                    if (!moved) { Console.WriteLine($"pilot stuck at {X:0.0},{Z:0.0} -> {tx:0.0},{tz:0.0} mode {Rs.Mode} phase {Rs.Phase}"); return false; }
+                }
+                return false;
+            }
+
+            public bool Path(params double[] pts)
+            {
+                for (int i = 0; i + 1 < pts.Length; i += 2)
+                    if (!Go(pts[i], pts[i + 1], 1.0)) return false;
+                return true;
+            }
+
+            public bool WaitUntil(double t)
+            {
+                while (Rs.Phase == RaidPhase.Active && Rs.Time < t - 1e-9) Tick(false);
+                return Rs.Phase == RaidPhase.Active;
+            }
+
+            // Hold E at the current point for the shown action, then do what the game does at the end of the hold.
+            public bool Use(string what, RaidActionKind expect, string target = null)
+            {
+                var act = RaidRules.RaidActionAt(Rs, X, Z);
+                if (act == null) { Console.WriteLine($"pilot {what}: no action at {X:0.0},{Z:0.0}"); return false; }
+                if (act.Blocked != null) { Console.WriteLine($"pilot {what}: blocked {act.Kind} at {X:0.0},{Z:0.0}: {act.Blocked}"); return false; }
+                if (act.Kind != expect || (target != null && act.TargetId != target))
+                {
+                    Console.WriteLine($"pilot {what}: got {act.Kind} {act.TargetId} at {X:0.0},{Z:0.0}, wanted {expect} {target}");
+                    return false;
+                }
+                int n = (int)Math.Ceiling(act.Seconds / Dt - 1e-9);
+                for (int i = 0; i < n && Rs.Phase == RaidPhase.Active; i++) Tick(false);
+                if (Rs.Phase != RaidPhase.Active) { Console.WriteLine($"pilot {what}: raid ended ({Rs.Phase}, {Rs.LostReason}) at {Rs.Time:0.0} s"); return false; }
+                switch (act.Kind)
+                {
+                    case RaidActionKind.Pickup:
+                        if (!RaidRules.RaidTakeLoot(Rs, act.TargetId)) { Console.WriteLine($"pilot {what}: take {act.TargetId} failed"); return false; }
+                        break;
+                    case RaidActionKind.StartOld:
+                        if (!RaidRules.RaidStartOld(Rs)) return false;
+                        RaidRules.RaidEmitNoise(Rs, X, Z, RaidNoiseKind.StartOld);
+                        break;
+                    case RaidActionKind.BoardOld:
+                        if (!RaidRules.RaidBoardOld(Rs)) return false;
+                        RaidData.SetOldMechaBlocker(false);
+                        break;
+                    case RaidActionKind.BoardParked:
+                        if (!RaidRules.RaidBoardParked(Rs)) return false;
+                        RaidData.SetOldMechaBlocker(false);
+                        break;
+                    case RaidActionKind.Leave:
+                        if (!RaidRules.RaidLeaveMecha(Rs, X, Z, 0)) return false;
+                        RaidData.SetOldMechaBlocker(true);
+                        break;
+                    case RaidActionKind.SmallExit:
+                    case RaidActionKind.HeavyExit:
+                        if (!RaidRules.RaidEscape(Rs, act.Key)) { Console.WriteLine($"pilot {what}: escape {act.Key} failed"); return false; }
+                        break;
+                }
+                return true;
+            }
+        }
+
+        private sealed class RaidGoal
+        {
+            public bool Ok;
+            public string Label;
+            public RaidState Rs;
+            public RaidPilot Pilot;
+        }
+
+        private static void ScenarioGoalsReachable()
+        {
+            // Every camp goal must be reachable with all 24 guards on. The pilot walks or drives real routes with
+            // the same blockers, speeds, hold times and alarms as the game.
+            foreach (var g in RunGoals())
+            {
+                var rs = g.Rs;
+                bool escaped = rs.Phase == RaidPhase.Escaped;
+                bool goal = RaidRules.RaidGoalState(rs).Done;
+                bool mechaOk = g.Label != "old" || (rs.Result != null && rs.Result.Mecha == MechaKind.Old);
+                Expect(g.Ok && escaped && goal && mechaOk,
+                    $"goal {g.Label}: reached with guards on (ok {g.Ok}, escaped {escaped}, goal {goal}, t {rs.Time:0.0}, at {g.Pilot.X:0.0},{g.Pilot.Z:0.0})");
+            }
+            // Foot balance: a guard chasing a mecha is slower than the mecha can drive (3.2 m/s).
+            Expect(RaidProps.AiSmallChaseSpeedMecha < RaidProps.MechaSpeed && RaidProps.AiBigChaseSpeedMecha < RaidProps.MechaSpeed,
+                "balance: mecha chase speeds stay below mecha speed");
+            Expect(RaidProps.AiSmallChaseSpeed < RaidProps.FootSpeed && RaidProps.AiBigChaseSpeed < RaidProps.FootSpeed,
+                "balance: foot chase speeds stay below foot speed");
+        }
+
+        private static List<RaidGoal> RunGoals()
+        {
+            var list = new List<RaidGoal>();
+            double fx = RaidData.SpawnsFoot[0].X, fz = RaidData.SpawnsFoot[0].Z;
+            double mx = RaidData.SpawnsMecha[0].X, mz = RaidData.SpawnsMecha[0].Z;
+
+            // 1. Extract with any loot (on foot): east path to a common part, call the east small exit.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot, RaidGoalId.Extract);
+                var p = new RaidPilot(rs, fx, fz);
+                bool ok = p.Path(40, -50, 41, -30, 41, -16, 41, -6, 44, 26, 44, 42)
+                    && p.Go(38.78, 50.8, 0.6) && p.Use("common", RaidActionKind.Pickup, "common-10")
+                    && p.Go(46, 52, 0.8) && p.Use("small exit", RaidActionKind.SmallExit, "small2");
+                list.Add(new RaidGoal { Ok = ok, Label = "extract", Rs = rs, Pilot = p });
+            }
+
+            // 2. Find 2 rare parts (on foot): old bay through the vent, two rare parts, back out and east small exit.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot, RaidGoalId.Rare);
+                var p = new RaidPilot(rs, fx, fz);
+                bool ok = p.Path(26.1, -46, 26.1, -40, 26.1, -30)
+                    && p.Go(24.43, -13.41, 0.6) && p.Use("rare 1", RaidActionKind.Pickup, "rare-08")
+                    && p.Go(30.6, -16.74, 0.6) && p.Use("rare 2", RaidActionKind.Pickup, "rare-07")
+                    && p.Path(26.1, -29, 26.1, -45, 40, -50, 41, -30, 41, -16, 41, -6, 44, 26, 44, 42)
+                    && p.Go(46, 52, 0.8) && p.Use("small exit", RaidActionKind.SmallExit, "small2");
+                list.Add(new RaidGoal { Ok = ok, Label = "rare", Rs = rs, Pilot = p });
+            }
+
+            // 3. Take 1 fuel cell (mecha): south gate, reactor room, fuel cell, heavy exit after 2:00.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Mecha, RaidGoalId.Fuel);
+                var p = new RaidPilot(rs, mx, mz);
+                bool ok = p.Path(22, 40, 10, 39.5, 0, 40, 0, 30, 10, 24, 16, 23, 22, 22)
+                    && p.Go(27, 19, 1.2) && p.Go(32.05, 20.95, 2.2) && p.Use("fuel cell", RaidActionKind.Pickup, "fuel-01")
+                    && p.Path(22, 22, 16, 23, 10, 24, 0, 30, 0, 40, 0, 50)
+                    && p.WaitUntil(RaidProps.HeavyExitOpensAtSeconds + 0.1) && p.Use("heavy exit", RaidActionKind.HeavyExit, "heavy");
+                list.Add(new RaidGoal { Ok = ok, Label = "fuel", Rs = rs, Pilot = p });
+            }
+
+            // 4. Haul 2 heavy items (mecha): two heavy reactor items, then the heavy exit after 2:00.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Mecha, RaidGoalId.Heavy);
+                var p = new RaidPilot(rs, mx, mz);
+                bool ok = p.Path(22, 40, 10, 39.5, 0, 40, 0, 30, 10, 24, 16, 23, 21, 20)
+                    && p.Go(27.12, 16.48, 2.0) && p.Use("heavy part", RaidActionKind.Pickup, "heavy-08")
+                    && p.Go(32.05, 20.95, 2.2) && p.Use("fuel cell", RaidActionKind.Pickup, "fuel-01")
+                    && p.Path(27, 19, 22, 22, 16, 23, 10, 24, 0, 30, 0, 40, 0, 50)
+                    && p.WaitUntil(RaidProps.HeavyExitOpensAtSeconds + 0.1) && p.Use("heavy exit", RaidActionKind.HeavyExit, "heavy");
+                list.Add(new RaidGoal { Ok = ok, Label = "heavy", Rs = rs, Pilot = p });
+            }
+
+            // 5. Take the old mecha (foot start): vent to the old bay, start 30 s, board, drive to the heavy exit.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot, RaidGoalId.Old);
+                var p = new RaidPilot(rs, fx, fz);
+                bool ok;
+                try
+                {
+                    ok = p.Path(26.1, -46, 26.1, -40, 26.1, -30)
+                        && p.Go(30.8, -24.2, 0.5) && p.Use("start old mecha", RaidActionKind.StartOld)
+                        && p.Use("board old mecha", RaidActionKind.BoardOld)
+                        && p.Path(20, -22, 10, -22, 0, -28, 0, -10, 0, 10, 0, 30, 0, 40, 0, 50)
+                        && p.WaitUntil(RaidProps.HeavyExitOpensAtSeconds + 0.1) && p.Use("heavy exit", RaidActionKind.HeavyExit, "heavy");
+                }
+                finally { RaidData.SetOldMechaBlocker(true); }
+                list.Add(new RaidGoal { Ok = ok, Label = "old", Rs = rs, Pilot = p });
+            }
+            return list;
         }
 
         private static void ScenarioCatchWarning()

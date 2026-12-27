@@ -445,7 +445,15 @@ function tickRaidAi(rs: RaidState, u: RaidAiUnit, dt: number, player: RaidTickCo
   }
 
   if (u.state === 'chase') {
-    const speed = u.size === 'big' ? RAID_PROPS.aiBigChaseSpeed : RAID_PROPS.aiSmallChaseSpeed;
+    // Balance: guards chase a mecha slower than it drives (3.2 m/s), so a mecha is not caught in a chase.
+    const speed =
+      rs.mode === 'mecha'
+        ? u.size === 'big'
+          ? RAID_PROPS.aiBigChaseSpeedMecha
+          : RAID_PROPS.aiSmallChaseSpeedMecha
+        : u.size === 'big'
+          ? RAID_PROPS.aiBigChaseSpeed
+          : RAID_PROPS.aiSmallChaseSpeed;
     const tx = u.targetX ?? player.x;
     const tz = u.targetZ ?? player.z;
     const moved = moveAiToward(u, tx, tz, speed, dt);
@@ -463,7 +471,8 @@ function tickRaidAi(rs: RaidState, u: RaidAiUnit, dt: number, player: RaidTickCo
       u.stuck = 0;
     }
     const afterDist = Math.hypot(player.x - u.x, player.z - u.z);
-    if (sees && afterDist <= dangerRadius) {
+    // Balance: guards catch only a player on foot. A mecha is too strong to stop without combat yet.
+    if (sees && afterDist <= dangerRadius && rs.mode === 'foot') {
       if (!rs.catchWarning) rs.catchWarning = { id: u.id, elapsed: 0 };
       if (rs.catchWarning.id === u.id) {
         rs.catchWarning.elapsed += dt;

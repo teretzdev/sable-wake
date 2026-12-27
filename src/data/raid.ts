@@ -60,6 +60,8 @@ export const RAID_PROPS = {
   aiBigPatrolSpeed: 1.35,
   aiSmallChaseSpeed: 4.7,
   aiBigChaseSpeed: 3.45,
+  aiSmallChaseSpeedMecha: 2.4, // guess: a scout cannot keep up with a 3.2 m/s mecha
+  aiBigChaseSpeedMecha: 2.0, // guess
   aiSightFootMeters: 12,
   aiSightMechaMeters: 15,
   aiCatchRadiusFoot: 1.15,
