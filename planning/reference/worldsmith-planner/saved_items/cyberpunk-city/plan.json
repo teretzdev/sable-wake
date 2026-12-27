@@ -1,0 +1,538 @@
+{
+  "id": "plan-cyberpunk-city-full",
+  "goal": "Full 22-generator cyberpunk city plan: every Worldsmith generator refit from fantasy to cyberpunk equivalents, each with its own distinct goal, input_prompt, and powers section (six superpowers with implants/AI/altreum justification, limits, and cost).",
+  "requirements": [
+    {
+      "id": "req-0",
+      "goal": "Design the cyberpunk city layout: districts, arena location, shops row, buildings with large oval rooftop skycar patios.",
+      "generator": "World",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Deliver the city layout: districts, the arena location, several equipment shops along the town, and buildings topped with large oval rooftop patios where skycars park and rest.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Overview",
+        "Themes",
+        "Regions",
+        "Tone"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "techno-omniscience. The city OS sees everything: every district, street market, and oval rooftop patio feeds the mesh through implanted civic nodes and street cameras. Justification: an alteurum-cooled city AI wired into district-wide neural implants. Limits: undercity dead zones and corp-shielded sites block sight; blackouts cut range. Cost: 50 creds per hour plus alteurum coolant."
+    },
+    {
+      "id": "req-1",
+      "goal": "Define the AI techno-pantheon: corporate AI gods, data deities, algorithmic patron spirits.",
+      "generator": "Deity",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit the pantheon as an AI techno-pantheon: corporate AI gods, data deities, and algorithmic patron spirits \u2014 no supernatural gods. Give each a domain (commerce, data, surveillance, biotech), tenets, symbols, clergy.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Domain",
+        "Alignment",
+        "Tenets",
+        "Symbols",
+        "Clergy"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 1,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "data ghosting. The AI pantheon's algorithmic spirits never sit on one server: they ghost through the techno-pantheon mesh and reappear where doctrine demands. Justification: AI minds distributed across altreum nodes with no fixed implant anchor. Limits: severed nodes strand a spirit until it re-materializes; speaking to clergy needs a live host. Cost: altreum drained per node-hop."
+    },
+    {
+      "id": "req-2",
+      "goal": "Create augmented/synthetic species: chrome-jacked humans, tailored street folk, synthetic constructs.",
+      "generator": "Species",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit species as augmented/synthetic peoples of the city: chrome-jacked humans, genetically tailored street folk, synthetic constructs \u2014 with traits, culture, languages.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Appearance",
+        "Traits",
+        "Culture",
+        "Languages"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "biopunk regeneration. Chrome-jacked and tailored street folk knit wounds in seconds: implanted biopunk vats rewrite flesh from the body's stored genomic template. Justification: biopunk gene-implants fed by altreum, keyed to each person's genome. Limits: fire or neural shock halts regeneration; ruined brains do not knit back. Cost: altreum and glucose burned per wound."
+    },
+    {
+      "id": "req-3",
+      "goal": "Create cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer.",
+      "generator": "Class",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit classes as cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer \u2014 with abilities, progression, equipment.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Abilities",
+        "Progression",
+        "Equipment"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "drone command. The drone jockey flies a whole pack: scout, strike, and service drones obey one implanted neural deck. Justification: a drone-control implant slaved to an AI swarm coordinator. Limits: jamming breaks the link; targeting needs line of sight. Cost: deck battery per drone-hour."
+    },
+    {
+      "id": "req-4",
+      "goal": "Create named city inhabitants: fixers, shopkeepers, corp executives, street thugs, AI-pantheon clergy, arena champions.",
+      "generator": "NPC",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's named inhabitants: fixers, shopkeepers, corporate executives, street thugs, AI-pantheon clergy, and arena champions. Reference the AI techno-pantheon and the city layout.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Role",
+        "Appearance",
+        "Personality",
+        "Stats",
+        "Quotes"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "kinetic deflection. A corp enforcer's reflex implant flicks bullets aside before they land: the implant deflects each arc its radar sees. Justification: neural implant wired to millimeter-wave radar. Limits: only radar-tracked arcs deflect; sustained fire overloads the capacitor. Cost: capacitor charge per deflected bullet."
+    },
+    {
+      "id": "req-5",
+      "goal": "Create cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs.",
+      "generator": "Monster",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit monsters as cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs \u2014 with abilities, tactics, loot (tech/data).",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Description",
+        "Abilities",
+        "Tactics",
+        "Loot"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "biopunk regeneration. Synthetic beasts rewrite their own flesh mid-fight: a biopunk graft spits out new tissue as fast as it is torn. Justification: an altreum-fed biopunk implant carrying a backup body template. Limits: sustained fire and neural shocks halt the graft; regrowth takes seconds per wound. Cost: altreum consumed per regeneration."
+    },
+    {
+      "id": "req-6",
+      "goal": "Stage cyberpunk set-pieces: street ambushes, arena bouts, corp security sweeps, drone pack hunts.",
+      "generator": "Encounter",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Stage cyberpunk encounter set-pieces in the city: street ambushes, arena bouts, corporate security sweeps, drone pack hunts. Use the city's NPCs and cyber threats.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Enemies",
+        "Environment",
+        "Tactics",
+        "Reward"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-5"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "phase walking. Arena fighters slip through walls and security doors for seconds at a time: the phasedrive implant shifts them out of sync with solid matter. Justification: a phasedrive implant fired by an altreum pulse. Limits: phases last only seconds; re-entering solid matter injures; a cooldown separates hops. Cost: one altreum charge per phase."
+    },
+    {
+      "id": "req-7",
+      "goal": "Create city quests: fixer jobs, corp heists, arena challenges, AI-pantheon cult plots.",
+      "generator": "Quest",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create city quests: fixer jobs, corporate heists, arena challenges, AI-pantheon cult plots. Tie them to the named NPCs and encounter set-pieces.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Hook",
+        "Objectives",
+        "Stages",
+        "Rewards",
+        "Complications"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-6"
+      ],
+      "choices": [],
+      "priority": 3,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "data ghosting. Fixer heists vanish from the logs: a ghosting rig scrubs the AI-pantheon audit trail as the crew leaves. Justification: ghosting software on implanted decks, keyed to altreum-encrypted sessions. Limits: active traces alert corp ICE; ghosts decay after hours. Cost: ghosting runtime per hour."
+    },
+    {
+      "id": "req-8",
+      "goal": "Craft the campaign arc: rise of the AI techno-pantheon, corp power struggle, the arena's fate.",
+      "generator": "Story",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Craft the city's campaign arc / narrative thread: the rise of the AI techno-pantheon, a corporate power struggle, the arena's fate. Build on the city layout and quests.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Premise",
+        "Beats",
+        "Climax",
+        "Themes",
+        "Epilogue"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-7"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "techno-omniscience. The campaign arc plays out under watchful AI: the pantheon sees every thread of the corp power struggle and the arena's fate. Justification: AI gods on altreum clusters reading every networked action in the city. Limits: off-grid protagonists and dead zones evade sight. Cost: altreum uptime for the watching clusters."
+    },
+    {
+      "id": "req-9",
+      "goal": "Create security hazards: laser grids, electrified floors, turrets, alarm triggers.",
+      "generator": "Trap",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit traps as security hazards: laser-grid corridors, pressure-plate electrified floors, turret ambush points, alarm triggers \u2014 with trigger, effect, DC, disable.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Trigger",
+        "Effect",
+        "DC",
+        "Disable",
+        "Damage"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "kinetic deflection. Turrets and laser grids bounce intruders' fire back at them: kinetic plates angle to deflect each arc the net tracks. Justification: an on-site AI controlling radar-linked kinetic plates. Limits: untracked arcs pass through; sustained fire overloads the plates. Cost: cell charge per deflected volley."
+    },
+    {
+      "id": "req-10",
+      "goal": "Create cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods.",
+      "generator": "Magic Item",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit magic items as cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods \u2014 with powers, lore, attunement.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Powers",
+        "Lore",
+        "Attunement"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "biopunk regeneration. This cyberware implant regrows the wearer's damaged tissue: a biopunk kit spits fresh flesh from a stored genomic template. Justification: an altreum-fed implant keyed to the wearer's genome. Limits: neural shock halts regrowth; destroyed organs never regrow. Cost: altreum per regrowth."
+    },
+    {
+      "id": "req-11",
+      "goal": "Create hacking/drone-control spell-replacements: drone-control commands, hardwiring, signal jamming, data theft.",
+      "generator": "Spell",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit spells as cyberware/hacking replacements: drone-control commands, hardwiring, signal-jamming, data-theft effects \u2014 with level, effect, components.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Level",
+        "School",
+        "Casting Time",
+        "Effect",
+        "Components"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "drone command. Hacking spells that seize drones: the netrunner's implanted deck issues drone-control commands to a whole swarm at once. Justification: a drone-control implant slaved to an AI coordinator. Limits: jamming breaks the lock; control needs line of sight. Cost: deck charge per commanded hour."
+    },
+    {
+      "id": "req-12",
+      "goal": "Create equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts.",
+      "generator": "Shop",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create several equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts, skycar service. Include inventory and prices.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Proprietor",
+        "Inventory",
+        "Prices",
+        "Rumors"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-10"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "kinetic deflection. The shop's stock centers on deflection gear: kinetic plates, radar-linked capacitors, reflex implants that flick bullets aside. Justification: implanted deflection gear tuned by in-house AI to each buyer's nervous system. Limits: only tracked arcs deflect; capacitor overload stops deflection. Cost: 500-5000 creds per plate plus installation."
+    },
+    {
+      "id": "req-13",
+      "goal": "Create security puzzles: hacking locks, AI-pantheon riddles, door alignment, access-code challenges.",
+      "generator": "Puzzle",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create security puzzles for the city: hacking locks, AI-pantheon riddles, door-alignment puzzles, access-code challenges \u2014 with setup, clues, solution, failure.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Setup",
+        "Clues",
+        "Solution",
+        "Failure"
+      ],
+      "depends_on": [
+        "req-9"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "data ghosting. The access-code puzzle ghosts past the door lock: a ghosting key scrubs the audit trail so the entry is never logged. Justification: ghosting software on altreum-encrypted sessions, triggered by an implanted deck. Limits: active traces alert ICE; ghosts decay after hours. Cost: ghosting runtime per attempt."
+    },
+    {
+      "id": "req-14",
+      "goal": "Create chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks.",
+      "generator": "Feat",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit feats as chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks \u2014 with prerequisite, benefit, description.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Prerequisite",
+        "Benefit",
+        "Description"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "kinetic deflection. Chrome feat: the street samurai's implant deflects incoming fire before impact, arc by tracked arc. Justification: radar-fed neural chrome wired to millimeter-wave sensors. Limits: sensor range only; capacitor overload halts deflection. Cost: capacitor charge per deflected shot."
+    },
+    {
+      "id": "req-15",
+      "goal": "Create tech/data heist caches: corp data cores, black-market goods, prototype cyberware.",
+      "generator": "Treasure",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit treasure as tech/data heist caches: corporate data cores, black-market goods, prototype cyberware \u2014 with contents, value, notable items, guardian.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Contents",
+        "Value",
+        "Notable Items",
+        "Guardian"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "data ghosting. The heist cache is ghosted data: stolen corp cores moved through channels that never touch a logged server. Justification: altreum-encrypted ghosting sessions run from implanted decks. Limits: active traces alert ICE; ghosts decay after hours. Cost: ghosting runtime per cache."
+    },
+    {
+      "id": "req-16",
+      "goal": "Create the city calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons.",
+      "generator": "Calendar",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons \u2014 with months, holidays, moon phases.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Months",
+        "Holidays",
+        "Moon Phases",
+        "Year Length"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "techno-omniscience. The city calendar knows everything: the AI grid tracks every neon cycle, corporate holiday, and arena season as it happens. Justification: AI minds on altreum clusters reading every scheduled event across the districts. Limits: off-grid events and dead zones go unrecorded. Cost: altreum uptime for the tracking clusters."
+    },
+    {
+      "id": "req-17",
+      "goal": "Create cyberpunk random tables: street, undercity, arena, rooftops encounters.",
+      "generator": "Roll Table",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk random-encounter tables for the city: street, undercity, arena, rooftops \u2014 with table, entries, range.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Table",
+        "Entries",
+        "Range"
+      ],
+      "depends_on": [
+        "req-6"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "phase walking. The random tables list phase-walker thugs who slip through solid walls for seconds before reappearing somewhere else. Justification: illegal phasedrive chrome running on altreum with no corporate safeguards. Limits: phases run seconds at most; re-materializing inside matter injures the walker; long cooldown between hops. Cost: an altreum charge per hop plus black-market chrome install."
+    },
+    {
+      "id": "req-18",
+      "goal": "Create player-character aids: netrunner/street scout/fixer PCs with species, class, backstory, hook.",
+      "generator": "Player",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk player-character aids: netrunner, street scout, and fixer PCs with species, class, backstory, hook.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Species",
+        "Class",
+        "Backstory",
+        "Hook"
+      ],
+      "depends_on": [
+        "req-2",
+        "req-3"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "drone command. The netrunner PC brings an implanted deck that commands scout and strike drones as extensions of their will. Justification: a drone-control implant plus an AI swarm coordinator built into the deck. Limits: jamming breaks control; drones need line of sight. Cost: deck battery per drone-hour."
+    },
+    {
+      "id": "req-19",
+      "goal": "Create factions: corps, gangs, AI techno-pantheon clergy, arena guilds.",
+      "generator": "Group",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's factions: corporations, gangs, AI techno-pantheon clergy, arena guilds \u2014 with purpose, members, allies, enemies.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Purpose",
+        "Members",
+        "Allies",
+        "Enemies"
+      ],
+      "depends_on": [
+        "req-1",
+        "req-4"
+      ],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "data ghosting. Corps and gangs move ghosted through the city: their dealings never touch a logged server thanks to implanted ghosting rigs. Justification: altreum-encrypted ghosting sessions from implanted rigs. Limits: active traces alert ICE; ghosts decay after hours. Cost: ghosting runtime per operation."
+    },
+    {
+      "id": "req-20",
+      "goal": "Create skycars and drones: vehicles that park and rest on rooftop oval patios.",
+      "generator": "Mount",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit mounts as skycars and drones: vehicles with appearance, abilities, care. They park and rest on the large oval rooftop patios at building tops.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Abilities",
+        "Care"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "drone command. Skyscars and drones resting on the rooftop patios answer to one command implant: the rider directs the whole vehicle pack. Justification: a drone-control implant linked to an AI vehicle coordinator. Limits: jamming seizes the link; maneuvering needs line of sight. Cost: vehicle battery per command-hour."
+    },
+    {
+      "id": "req-21",
+      "goal": "Create drone companions and synthetic familiars: service drones, scout swarms, security helpers.",
+      "generator": "Familiar",
+      "input_prompt": "Cyberpunk refit: no magic or fantasy \u2014 every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit familiars as drone companions and synthetic familiars: service drones, scout swarms, security helpers \u2014 with appearance, bond, abilities.",
+      "input_images": [],
+      "input_library": [],
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Bond",
+        "Abilities"
+      ],
+      "depends_on": [],
+      "choices": [],
+      "priority": 2,
+      "status": "pending",
+      "worldsmith_creation_id": null,
+      "notes": "",
+      "powers": "drone command. Service drones and scout swarms act as synthetic familiars: one implanted deck bonds the operator to the entire drone family. Justification: a drone-control implant slaved to an AI coordinator. Limits: jamming breaks the bond; targeting needs sight. Cost: deck charge per drone-hour."
+    }
+  ],
+  "order": [
+    "req-0",
+    "req-1",
+    "req-2",
+    "req-3",
+    "req-4",
+    "req-5",
+    "req-6",
+    "req-7",
+    "req-8",
+    "req-9",
+    "req-10",
+    "req-11",
+    "req-12",
+    "req-13",
+    "req-14",
+    "req-15",
+    "req-16",
+    "req-17",
+    "req-18",
+    "req-19",
+    "req-20",
+    "req-21"
+  ],
+  "created_at": 1798094119.1637094,
+  "notes": "Full 22-generator cyberpunk city plan. All magic generators refitted to cyberpunk equivalents (AI techno-pantheon, cyberware, hacking spells, drone familiars, skycars). Rooftop oval skycar patios at building tops; several equipment shops; an arena in the layout. Every requirement carries a distinct powers section \u2014 one of techno-omniscience, drone command, biopunk regeneration, kinetic deflection, phase walking, data ghosting \u2014 each with implants/AI/altreum justification, limits, and cost. Image wiring left as a TODO (assets/user/) \u2014 supplied images not on disk this run."
+}

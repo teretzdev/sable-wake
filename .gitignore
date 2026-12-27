@@ -1,18 +1,44 @@
+# Dependencies and build output
 node_modules/
 dist/
-.ohmygame/
-.DS_Store
-*.local
+.vite/
 
-# Unity generated folders and dotnet build output
-unity/Breachline/Library/
-unity/Breachline/Temp/
-unity/Breachline/Logs/
-unity/Breachline/UserSettings/
-unity/Breachline/obj/
-unity/Breachline/Build/
-unity/Breachline/Builds/
-unity/Breachline/*.csproj
-unity/Breachline/*.sln
-unity/Tools/*/bin/
-unity/Tools/*/obj/
+# Local tool files and uploads
+.cloud-attachments/
+.freebuff/
+*.zip
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Test and tool output
+coverage/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Unity
+Library/
+Temp/
+Logs/
+UserSettings/
+Obj/
+Build/
+Builds/
+MemoryCaptures/
+Recordings/
+TestResults/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+sysinfo.txt
+Assets/AssetStoreTools*

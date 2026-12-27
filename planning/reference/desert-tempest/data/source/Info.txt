@@ -1,0 +1,1 @@
+- Each map has a grid size of 128px

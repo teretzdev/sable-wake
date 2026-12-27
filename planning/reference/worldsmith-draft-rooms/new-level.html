@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New level draft — Riverwatch Scrapring: Big-Top Key, Small-Time Terror</title>
+    <link rel="stylesheet" href="/src/newLevel.css" />
+  </head>
+  <body>
+    <header class="nl-head">
+      <p class="nl-eyebrow">New level draft · draft-unapproved · WorldSmith session + map</p>
+      <h1>Riverwatch Scrapring: Big-Top Key, Small-Time Terror</h1>
+      <p class="nl-lede" id="nlLede"></p>
+      <p class="nl-links">
+        <a href="/">← Back to the built park</a>
+        <a href="/worldsmith/sessions/riverwatch-big-top-key.md" target="_blank" rel="noopener">Session text (5 scenes)</a>
+        <a href="/worldsmith/maps/riverwatch-scrapring-klown-keep-run.png" target="_blank" rel="noopener">WorldSmith map PNG</a>
+        <a href="/worldsmith/maps/README.md" target="_blank" rel="noopener">Map notes</a>
+      </p>
+    </header>
+
+    <main class="nl-main">
+      <section class="nl-stage-panel" aria-label="New level 3D draft">
+        <div class="nl-stage-wrap">
+          <div class="nl-stage" id="nl3d"></div>
+          <div class="nl-travel" id="nlTravel" aria-live="polite"></div>
+        </div>
+        <div class="nl-stage-bar">
+          <div class="nl-views">
+            <button type="button" data-view="overview" class="on">Overview</button>
+            <button type="button" data-view="gate">North gate</button>
+            <button type="button" data-view="bowl">Bowl</button>
+            <button type="button" data-view="keep">Keep</button>
+            <button type="button" data-view="top">Top</button>
+          </div>
+          <div class="nl-bar-right">
+            <button type="button" id="nlPlay" class="nl-toggle nl-play">Walk the route (ride crossings)</button>
+            <button type="button" id="nlMapToggle" class="nl-toggle" aria-pressed="false">WorldSmith map</button>
+          </div>
+        </div>
+        <div class="nl-map-panel" id="nlMapPanel" hidden>
+          <div class="nl-map-wrap" id="nlMap"></div>
+          <p class="nl-legend" id="nlLegend"></p>
+        </div>
+        <p class="nl-crossings" id="nlCrossings"></p>
+      </section>
+
+      <aside class="nl-side">
+        <section class="nl-card" id="nlRoom" aria-live="polite"></section>
+        <section class="nl-card">
+          <h2>Walk through the map</h2>
+          <p class="nl-small" id="nlWalkNote"></p>
+          <ol class="nl-walk" id="nlWalk"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <section class="nl-scenes" id="nlScenes" aria-label="Session scenes"></section>
+
+    <footer class="nl-foot" id="nlFoot"></footer>
+
+    <script type="module" src="/src/newLevelPage.js"></script>
+  </body>
+</html>

@@ -1,18 +1,8 @@
 Copyright (c) 2026 Jason James. All rights reserved.
 
-This repository and all of its contents, including source code, text,
-documentation, plans, art, maps, screenshots, and other files (the "Work"),
-are the property of the copyright holder.
+This repository and its contents are proprietary. No license is granted to use, copy, modify,
+distribute, or sell any part of it without written permission from the owner, except as needed
+to work on the project as a helper invited by the owner.
 
-No licence or other right is granted, by implication or otherwise, to use,
-copy, modify, merge, publish, distribute, sublicense, sell, or create
-derivative works from the Work, in whole or in part, except with the prior
-written permission of the copyright holder.
-
-You may view the Work for evaluation only. All rights not expressly granted
-in writing are reserved.
-
-Third-party parts keep their own licences. This includes the packages listed
-in package.json (for example Three.js, which is MIT licensed) and the files
-under docs/reference/, which come from other projects. See
-planning/18-merge-decisions.md for the status of each part.
+Third-party parts (for example Three.js, Vite and TypeScript, and later Emerald AI 2025 and
+Moveen) keep their own licenses.

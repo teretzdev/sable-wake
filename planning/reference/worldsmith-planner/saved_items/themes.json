@@ -1,0 +1,34 @@
+{
+  "themes": [
+    {
+      "theme": "cyberpunk-city",
+      "name": "Cyberpunk City",
+      "folder": "saved_items/cyberpunk-city",
+      "template": "saved_items/cyberpunk_city.json",
+      "plan_id": "plan-cyberpunk-city-full",
+      "plan": "plan_cyberpunk_city.json",
+      "runbook": "runbook_cyberpunk_city.md",
+      "generator_script": "python -m worldsmith_planner.make_cyberpunk_plan"
+    },
+    {
+      "theme": "TittyMountains",
+      "name": "Tiddy Mountain",
+      "folder": "saved_items/TittyMountains",
+      "template": "saved_items/TittyMountains.json",
+      "plan_id": "plan-strip-club-tiddy-mountains",
+      "plan": "tiddy_mountains/plan_strip_club.json",
+      "runbook": "tiddy_mountains/runbook_strip_club.md",
+      "generator_script": "python -m worldsmith_planner.make_strip_club_plan"
+    },
+    {
+      "theme": "NightshadeMile",
+      "name": "Nightshade Mile",
+      "folder": "saved_items/NightshadeMile",
+      "template": "saved_items/NightshadeMile.json",
+      "plan_id": "plan-club-district-nightshade-mile",
+      "plan": "nightshade_mile/plan_club_district.json",
+      "runbook": "nightshade_mile/runbook_club_district.md",
+      "generator_script": "python -m worldsmith_planner.make_club_district_plan"
+    }
+  ]
+}

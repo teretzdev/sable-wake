@@ -1,0 +1,20 @@
+FREE CITY OF LEMENSK — cyberpunk town map (layout follows the B&W template)
+
+Layout (from B&W map):
+  - Hills/NORTH at top with data spires
+  - Walled citadel / core at top center against the hills
+  - Sea on south + east; EAST HARBOR with piers/docks into the water
+  - Organic dense building blocks with winding streets (not a grid)
+  - Circular plaza in the SOUTH-CENTER = Neon Colosseum arena
+  - Compass rose bottom-right (NE arrow) + scale bar above place-name
+
+Cyberpunk overlays:
+  - Maglev skybridge crossing the city (supply crates + drone alcove)
+  - Secure server room (plasma blade, laser grid, crates)
+  - Hab-pod interior + control room annotations
+  - Shops: Cyberware Clinic / Tech Repair / Weapon Modding /
+    Drone Parts / Skycarbare Service
+  - Rooftop skycarbares (ovals) on tall buildings
+  - NPC/quest markers
+
+10 asset refits are listed in the footer of the SVG.

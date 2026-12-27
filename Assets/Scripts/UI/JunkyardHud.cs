@@ -1,0 +1,191 @@
+// Junkyard HUD (planning/Junkyard.md 1.6, 1.9): clock, 60 s warning, bag slots, health, crusher
+// status, messages (Bag full), salvage and exit hold bars, and the result panel.
+// The uGUI screen is built from code at runtime (SableUi shared style, T41). It starts below the
+// top nav bar (SableNav.BarHeight). A mount line shows "Hold E to mount the mech" near the parked
+// mech and "PILOT IN MECH" once mounted; the hold bar also shows the mount hold.
+// The scene holds the JunkyardHud component.
+
+using System;
+using Breachline.Junkyard;
+using Breachline.Rules;
+using Breachline.World;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Breachline.UI
+{
+    public class JunkyardHud : MonoBehaviour
+    {
+        public const float BarWidth = 500f;
+        public const float BarHeight = 30f;
+
+        // UI references (public for the editor self-test).
+        public Text clockText;
+        public Text warningText;
+        public Text bagText;
+        public Text hpText;
+        public Text crusherText;
+        public Text messageText;
+        public Text mountText;
+        public GameObject progressRoot;
+        public Image progressFill;
+        public Text progressText;
+        public GameObject resultPanel;
+        public Text resultTitleText;
+        public Text resultBodyText;
+
+        bool built;
+
+        void Awake()
+        {
+            BuildUi();
+        }
+
+        // ----- Build the screen from code -----
+
+        public void BuildUi()
+        {
+            if (built) return;
+            built = true;
+
+            Transform root = SableUi.MakeCanvas(transform, "Junkyard Canvas").transform;
+
+            // The HUD starts below the top nav bar (SableNav.BarHeight).
+            const float top = SableNav.BarHeight;
+            // Top bar: clock, bag, health and crusher status.
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -top), new Vector2(1280f, 56f), SablePalette.UiBar);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
+            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 10:00", 28, TextAnchor.MiddleLeft,
+                new Vector2(24f, -6f), new Vector2(220f, 42f), SablePalette.UiText, true);
+            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 22, TextAnchor.MiddleLeft,
+                new Vector2(264f, -8f), new Vector2(180f, 38f), SablePalette.UiText);
+            hpText = SableUi.Label(topBar.transform, "Health", "HP 100", 22, TextAnchor.MiddleLeft,
+                new Vector2(464f, -8f), new Vector2(160f, 38f), SablePalette.UiText);
+            crusherText = SableUi.Label(topBar.transform, "Crusher", "CRUSHER: SECTION 1", 22, TextAnchor.MiddleRight,
+                new Vector2(700f, -8f), new Vector2(556f, 38f), SablePalette.SignalAmber, true);
+
+            // Warning line (gate warning or crusher warning) and message line.
+            warningText = SableUi.Label(root, "Warning", "", 22, TextAnchor.MiddleLeft,
+                new Vector2(24f, -(top + 66f)), new Vector2(760f, 34f), SablePalette.SignalAmber, true);
+            messageText = SableUi.Label(root, "Message", "", 20, TextAnchor.MiddleLeft,
+                new Vector2(24f, -(top + 100f)), new Vector2(900f, 32f), SablePalette.UiText);
+            // Mount line just above the hold bar.
+            mountText = SableUi.Label(root, "MountPrompt", "", 20, TextAnchor.MiddleCenter,
+                new Vector2(340f, -598f), new Vector2(600f, 30f), SablePalette.SignalAmber, true);
+
+            // Progress bar (salvage hold or exit hold) near the bottom centre.
+            progressRoot = SableUi.Panel(root, "Progress", new Vector2(390f, -640f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
+            progressFill = SableUi.Block(progressRoot.transform, "Fill", Vector2.zero, new Vector2(0f, BarHeight), SablePalette.UiGood);
+            progressText = SableUi.Label(progressRoot.transform, "ProgressText", "", 18, TextAnchor.MiddleCenter, Vector2.zero,
+                new Vector2(BarWidth, BarHeight), SablePalette.UiText, true);
+            progressRoot.SetActive(false);
+
+            // Result panel (hidden until the run ends).
+            resultPanel = SableUi.Panel(root, "ResultPanel", new Vector2(390f, -(top + 190f)), new Vector2(500f, 340f),
+                SablePalette.UiPanel, SablePalette.SignalAmber);
+            resultTitleText = SableUi.Label(resultPanel.transform, "ResultTitle", "", 34, TextAnchor.MiddleLeft,
+                new Vector2(24f, -20f), new Vector2(452f, 48f), SablePalette.SignalAmber, true);
+            resultBodyText = SableUi.Label(resultPanel.transform, "ResultBody", "", 20, TextAnchor.UpperLeft,
+                new Vector2(24f, -84f), new Vector2(452f, 230f), SablePalette.UiText);
+            resultPanel.SetActive(false);
+        }
+
+        // ----- Refresh from the model -----
+
+        public void Refresh(JunkyardModel model)
+        {
+            if (!built) return;
+            if (model == null) return;
+
+            clockText.text = "CLOCK " + JunkyardModel.ClockText(model.run.SecondsLeft);
+            clockText.color = !model.run.Warning ? SablePalette.UiText
+                : (model.run.SecondsLeft <= 10.0 ? SablePalette.SignalRed : SablePalette.SignalAmber);
+
+            string warn = "";
+            if (model.run.Warning)
+            {
+                warn = "GATE CLOSES IN " + (int)Math.Ceiling(model.run.SecondsLeft - 1e-9) + " s";
+            }
+            else if (!model.Ended && CrusherRules.IsWarning(model.run.time))
+            {
+                int section = CrusherRules.SectionAt(model.run.time);
+                warn = "CRUSHER WARNING - SECTION " + section + (CrusherRules.IsSlam(model.run.time) ? " - SLAM" : "");
+            }
+            warningText.text = warn;
+            warningText.color = model.run.Warning && model.run.SecondsLeft <= 10.0 ? SablePalette.SignalRed : SablePalette.SignalAmber;
+            if (warningText.gameObject.activeSelf != (warn.Length > 0)) warningText.gameObject.SetActive(warn.Length > 0);
+
+            bagText.text = "BAG " + model.bag.used + "/" + model.bag.capacity;
+            hpText.text = "HP " + model.PlayerHealthInt;
+            int hp = model.PlayerHealthInt;
+            hpText.color = hp <= 30 ? SablePalette.SignalRed : (hp <= 60 ? SablePalette.SignalAmber : SablePalette.UiText);
+            crusherText.text = model.Ended && model.run.end == JunkyardEnd.Crusher
+                ? "CRUSHER: SLAM"
+                : "CRUSHER: SECTION " + CrusherRules.SectionAt(model.run.time);
+            crusherText.color = (model.Ended && model.run.end == JunkyardEnd.Crusher)
+                || (!model.Ended && CrusherRules.IsSlam(model.run.time)) ? SablePalette.SignalOrange : SablePalette.SignalAmber;
+            messageText.text = model.VisibleMessage();
+
+            // Mount line: prompt by the parked mech, then the mounted state.
+            if (model.mounted)
+            {
+                mountText.text = "PILOT IN MECH";
+                mountText.color = SablePalette.UiGood;
+            }
+            else if (model.NearMech())
+            {
+                mountText.text = "Hold E to mount the mech";
+                mountText.color = SablePalette.SignalAmber;
+            }
+            else
+            {
+                mountText.text = "";
+            }
+
+            // Hold bar: salvage, exit or mount.
+            double frac = 0;
+            string label = "";
+            Color fill = SablePalette.UiGood;
+            if (!model.Ended && model.hold.active)
+            {
+                frac = model.hold.progress / JunkyardRules.SalvageSeconds;
+                label = "SALVAGING " + Percent(frac) + "%";
+                fill = SablePalette.UiGood;
+            }
+            else if (!model.Ended && model.run.exitProgress > 0)
+            {
+                frac = model.run.exitProgress / JunkyardRules.ExitHoldSeconds;
+                label = "LEAVING " + Percent(frac) + "%";
+                fill = SablePalette.SignalAmber;
+            }
+            else if (!model.Ended && !model.mounted && model.mountProgress > 0f)
+            {
+                frac = model.mountProgress / JunkyardModel.MountHoldSeconds;
+                label = "MOUNTING " + Percent(frac) + "%";
+                fill = SablePalette.SignalAmber;
+            }
+            if (progressRoot.activeSelf != (label.Length > 0)) progressRoot.SetActive(label.Length > 0);
+            if (label.Length > 0)
+            {
+                progressFill.rectTransform.sizeDelta = new Vector2(BarWidth * (float)frac, BarHeight);
+                progressFill.color = fill;
+                progressText.text = label;
+            }
+
+            // Result panel.
+            bool ended = model.Ended;
+            if (resultPanel.activeSelf != ended) resultPanel.SetActive(ended);
+            if (ended)
+            {
+                resultTitleText.text = model.ResultTitle;
+                resultTitleText.color = model.run.end == JunkyardEnd.Escaped ? SablePalette.SignalAmber : SablePalette.SignalOrange;
+                resultBodyText.text = string.Join("\n", model.SummaryLines().ToArray()) + "\n\nPress Enter for a new run";
+            }
+        }
+
+        static int Percent(double frac)
+        {
+            return (int)Math.Round(frac * 100.0);
+        }
+    }
+}

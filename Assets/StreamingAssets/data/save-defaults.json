@@ -1,0 +1,23 @@
+{
+  "saveVersion": 1,
+  "starterRating": 12,
+  "scrap": 0,
+  "fuelCells": 2,
+  "repairKits": 0,
+  "wrecked": false,
+  "equipped": [
+    "chassis:common",
+    "core:common",
+    "legs:common",
+    "arms:common",
+    "weaponL:machine-gun",
+    "weaponR:scatter-cannon"
+  ],
+  "stash": {
+    "parts": [],
+    "cards": [],
+    "blueprints": [],
+    "gear": [],
+    "loadout": ""
+  }
+}

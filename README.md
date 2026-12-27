@@ -1,89 +1,153 @@
-# Breachline
+# Sable-Wake (working title)
 
-Working title. One port town in three layers: **Modern**, **Sci-fi**, and **Fantasy**. A 3D game built with Three.js, Vite, and TypeScript.
+A 3D mech game. Scavenge parts in the **Junkyard**, build a mech in the **Garage**, fight rivals in
+the **Arena**, and run the **Raid** for rare parts, cards and blueprints. The three loops feed each
+other: junk pays for repairs and fuel, the arena pays scrap and prizes, and the raid brings rare
+parts and blueprints.
 
-The main mode is a three-layer heist game. The villain mode, **The Marrow Saint**, adds Doctor Lazarus Marrow and his hidden lab, **the Hinge**, behind three charity fronts at 12 Foundry Row. The game starts in the Hinge Hall.
+The spec is the Sable-Wake planning in `planning/`. The older Breachline planning files are gone.
 
-## What is in the game now
+## Main build target: Unity
 
-- The town with its 8 landmarks, 12 breaches (gates), three breacher shops, jobs, and ranks.
-- Hinge Hall with the Room Dial, the three layer doors, the inner door to the rooms, the hidden back-door doorway, and the Room Dial Lock (sockets and phase keys).
-- The Map Room and the Theatre, with storm jars, Applause, Mother's vat, and the Stitched Colossus.
-- Caper 1, "The Borrowed Thunder", and Caper 2, "The Family Recipe".
-- Marrow Tonic, Suspicion for each layer (0–6), charity days, and 8 back-door tags.
-- Local heat per layer, patrol guards (police, security bots, town watch), chases, and a cross-zone warrant (R8).
-- Day 1 starts at 30:00. The Wait button offers the next storm window or the next dusk.
-- First raid slice: greybox Mecha Depot map (120 × 120 m), on foot or in a mecha, hold-E loot,
-  the old mecha start, two small exits and one heavy exit (crane), storm timer, and result
-  (`src/data/raid.ts`, `src/game/raid.ts`, `src/scene/raid.ts`).
+This repository is a **Unity 6000.3.22f1** project. The Unity project files sit at the repo root.
 
-Not built yet: Capers 3–6, four more monsters, enemy AI and noise in the raid, camp/crawler,
-online play, and 8 of the 12 Hinge rooms.
+- **Render pipeline:** Built-in (Standard shader). No URP package.
+- **Input:** the old Input Manager (`activeInputHandler: 0`).
+- **Unity CLI + Pipeline package:** `com.unity.pipeline` 1.2.0 is in `Packages/manifest.json`.
+  Unity CLI 1.4.0 drives a running Editor from the terminal (compile, commands, tests, builds).
+- **Layers 8–16** are set in `ProjectSettings/TagManager.asset`: `Ground`, `Wall`, `Cover`, `Door`,
+  `Character`, `Mech`, `Interact`, `Breach`, `Debris`.
+- **Scenes are built by code.** Do not edit scenes by hand. `Assets/Scenes/Main.unity` comes from
+  `Assets/Editor/StarterSceneBuilder.cs`; `Assets/Scenes/Garage.unity` comes from
+  `Assets/Editor/GarageSceneBuilder.cs`. Both use `WorldBuild` calls (mesh and collider in one
+  call).
+- The Unity product name in `ProjectSettings/ProjectSettings.asset` is still `Breachline`.
 
-## Run it
+The earlier Vite + Three.js starter is kept only as a reference in `reference/web-starter/`.
+It is not part of the build.
 
-```bash
-npm install
-npm run dev
-```
-
-Open the local URL that Vite prints (default port 3000).
-
-```bash
-npm run build     # type check + static site in dist/
-npm run preview   # serve the built site
-```
-
-Add `?zone=modern`, `?zone=scifi`, or `?zone=fantasy` to the URL to start in that town layer. Two tabs of the same dev server can test the hand-off through a breach (rule R12).
-
-Add `?raid=1` to start the raid on foot, or `?raid=mecha` to start in a mecha. In a raid, hold `E` to take loot, board or leave a mecha, start the old mecha, or call an exit; `R` restarts the raid.
-
-## Controls
-
-- `W` `A` `S` `D` move.
-- `E` use a dial, door, gate, shop, job, or vat. At the Hall back door, `E` cycles the earned back-door tags.
-- `R` at the Room Dial loads the next socket resource; at the Hinge front in a layer, `R` turns that layer's phase key.
-- `F` hand off at a timed gate.
-- Drag to turn the camera. Wheel to zoom.
-- `Esc` close an overlay.
-
-## Layout
+## What is in this repo
 
 | Path | What lives there |
 |---|---|
-| `src/main.ts`, `src/style.css` | Boot, game loop, input, HUD wiring, styles. |
-| `src/data/` | Typed content: the world, town, shops, jobs, palettes, the Hinge lab (`lab.ts`), and the raid config and Mecha Depot map (`raid.ts`). |
-| `src/game/` | Rules: the clock and gates (`clock.ts`), and the raid rules (`raid.ts`). |
-| `src/scene/` | 3D builders: town, landmarks, markers, player, textures, the Hinge Hall, the lab rooms, and the greybox raid map (`raid.ts`). |
-| `src/ui/` | Overlays such as the shop and the hand-off card. |
-| `public/` | Game assets that ship (models, textures, audio, fonts). See `public/README.md`. |
-| `planning/` | The design files (01–19), the merge log (`18-merge-decisions.md`), and the chat index (`chats/README.md`). |
-| `raw/` | Raw WorldSmith prompts and results (`raw/prompts/`, `raw/output/`). |
-| `docs/` | Screenshots (`docs/screenshots/`) and look-only reference projects (`docs/reference/`). |
-| `scripts/`, `research/` | Build tools and outside reference copies. |
+| `Assets/Scripts/Rules/` | Sable-Wake core rules in plain C#: parts and mech, arena, junkyard, raid, loot, blueprints, garage, save (`saveVersion: 1`). |
+| `Assets/Scripts/Garage/` | Garage model and the box mech view (`GarageModel.cs`, `BoxMechView.cs`). |
+| `Assets/Scripts/UI/GarageUI.cs` | Garage screen (uGUI built from code at runtime). |
+| `Assets/Scripts/World/WorldBuild.cs` | Collider-first helpers: `Box`, `Cyl`, `Mesh`, `Part`, `Layers`. |
+| `Assets/Scripts/Starter/StarterPlayer.cs` | Small WASD starter player on a CharacterController. |
+| `Assets/Scripts/Data/`, `Assets/StreamingAssets/data/` | `SableData` loader (`Load` for Editor/desktop, `LoadRoutine` for WebGL) and 9 Sable-Wake JSON tables: parts, weapons, leagues, junkyard node tables, raid loot tables, blueprints, cards, raid maps, save defaults. |
+| `Assets/Editor/` | Scene builders (`StarterSceneBuilder`, `GarageSceneBuilder`) and self-tests (`RulesSelfTest`, `GarageSelfTest`, `DataSelfTest`). |
+| `Assets/Scenes/` | `Main.unity` (starter scene) and `Garage.unity` (Garage screen). |
+| `Packages/` | `manifest.json` (with `com.unity.pipeline` 1.2.0), `packages-lock.json`. |
+| `ProjectSettings/` | Unity settings and layers 8–16. |
+| `planning/` | The Sable-Wake spec and build records. |
+| `reference/web-starter/` | Old Vite + Three.js starter. Reference only. |
+| `AGENTS.md` | Rules for AI agents and helpers. Read it first. |
+| `TASKS.md` | Task board for parallel work. |
+| `planning/32-decisions-log.md` | New decisions made in this repo (one row each). |
 
-## Planning and merge intake
+`planning/reference/` (earlier prototypes) and `planning/screenshots/` are reference only. The
+code of earlier prototypes is not in this tree.
 
-- `planning/README.md` — index of the design files.
-- `planning/13-evil-lab.md` — the Marrow Saint, the Hinge, rooms, cover story, mechanics.
-- `planning/14-capers.md` — the six capers and side seeds.
-- `planning/18-session-summary.md` — what lab steps 1–4 added (Caper 2, Marrow Tonic, Suspicion, back doors, Room Dial Lock).
-- `planning/19-chat-export.md` — the WS chat export.
-- `planning/12-build-plan.md` — what is built, what comes next, how to run.
-- `planning/18-merge-decisions.md` — what each merged chat adds and which value wins in a clash.
-- `planning/chats/README.md` — index of the chats being merged (`WS - …` and `1 - …`).
-- `planning/23-raid-basis.md` — the game basis: the raid loop, rules and build order.
-- `planning/27-raid-slice-handoff.md` — handoff for the first playable raid slice (built Dec 24, 2026; start it with `?raid=1` or `?raid=mecha`).
+## Open and run
 
-## Reference sources (Google Drive)
+Needs Unity 6000.3.22f1 and the Unity CLI (`unity --version`). Clear `NODE_OPTIONS` in bash before
+Unity commands.
 
-- Mecha Depot Looter Shooter handoff (raid rules and map shapes, used as the game basis): [folder](https://drive.google.com/drive/folders/1peRU3wtbNmF0Z5zfSkzQj-l0kaZloO35) — README, full chat export, `PlayerPlatformAdapter.cs`.
-- Sablewake handoff (cyberpunk city reference): [folder](https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D) and [zip](https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view).
-- Local copies of both are in `docs/reference/`. The full list of Drive links is in `planning/24-resource-table.md`.
+```bash
+unity open .                              # open in the Unity Editor (GUI)
+unity open . --batchmode --until-ready    # headless Editor with the Pipeline server
+unity status                              # show connected Editors
+unity command --project-path . --query scene   # list live Editor commands
+unity recompile .                         # compile scripts and report errors
+unity close .                             # stop the headless Editor
+```
 
-## Notes
+Rebuild a scene (headless):
 
-- The current build downloads no art. Textures and signs are drawn on canvas at load.
-- The game's licence is all rights reserved; see `LICENSE`. Third-party parts keep their own licences.
-- The licence check for outside assets (rule W6) is still open. Do not ship an asset whose licence is unknown.
-- The game name is still a working title.
+```bash
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.StarterSceneBuilder.Build \
+  -logFile Temp/starter-build.log
+
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.GarageSceneBuilder.Build \
+  -logFile Temp/garage-build.log
+```
+
+Or use the Unity menu: **Breachline > Build Starter Scene** and **Breachline > Build Garage Scene**.
+
+Run the editor self-tests (headless):
+
+```bash
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.RulesSelfTest.Run \
+  -logFile Temp/rules-selftest.log
+
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.DataSelfTest.Run \
+  -logFile Temp/data-selftest.log
+
+NODE_OPTIONS= unity run . -- -nographics \
+  -executeMethod Breachline.EditorTools.GarageSelfTest.Run \
+  -logFile Temp/garage-selftest.log
+```
+
+Direct Editor command (same as `unity run`, no CLI):
+
+```bash
+"D:/Unity/Hub/Editor/6000.3.22f1/Editor/Unity.exe" -batchmode -nographics -quit \
+  -projectPath <repo> -executeMethod Breachline.EditorTools.StarterSceneBuilder.Build
+```
+
+The starter scene has a ground block, a camera, a sun, and a blue capsule player. Press Play and
+move with **W A S D**. The Garage scene has a floor, a camera, a light, a box mech and the Garage
+screen (rating, scrap, fuel cells, repair kits, league buttons, Part bench, Repair, New Game,
+stash). Press Play to use it.
+
+## Start here
+
+1. `AGENTS.md` — the rules every helper must follow.
+2. `TASKS.md` — the task board. Pick one open task and claim it.
+3. `planning/32-decisions-log.md` — choices made while building.
+
+The planning files in `planning/` are the spec:
+
+- `Game_Overview.md` — the idea, the three loops and the quick numbers.
+- `Game Design Document.md` — core loops, mech system, leagues, phases and technical plan.
+- `Mechanics_and_Parts.md` — part tiers, stats, personal weapons, attachments and gear.
+- `Garage.md` — part slots, stat rules, box mech, bench, league gates, repair and stash.
+- `Junkyard.md` — sections, junk nodes, salvage, scavengers, crusher, exit and payout.
+- `Arena.md` — match rules, controls, weapons, heat, punch, match flow.
+- `Raid.md` — raid flow, rooms, cards, exfil, alarm, map roll, enemies and loot.
+- `Maps.md` — the seven raid maps and their traits.
+- `LootTables.md` — junkyard, vault, armory, motor pool, side room and crate tables.
+- `Blueprints.md` — blueprint items, sources, carry rules and crafting bench.
+- `SaveSystem.md` — save file, core state, phase state and transitions.
+- `32-decisions-log.md` — new decisions made in this repo.
+
+## Checks
+
+- `unity recompile .` reports no compile errors.
+- Headless runs print `Exiting batchmode successfully` and no `error CS`.
+- Rule tasks add an editor self-test under `Assets/Editor/` and it must pass. Test logs print
+  `RULES ALL PASS`, `DATA ALL PASS` or `GARAGE ALL PASS` on success, and the process exits 0.
+- Scene builders rebuild their scene from the script and log `SCENE BUILT`.
+- Only one Unity process can use the project at a time. Close any open Editor on this project
+  before a one-shot `unity run`.
+
+## Licence and content rules
+
+- **All rights reserved**, Jason James, 2026. See `LICENSE`.
+- **No downloaded art.** No downloaded 3D models, animations, textures or audio. All art is made
+  in code. Check the licence of any outside asset first.
+- Emerald AI 2025 is an owned Unity asset. Add it only when the repo owner confirms.
+- **No secrets** in the repo (tokens, keys, `.env*` files).
+- **Simple English** in planning files and docs: short sentences, common words.
+
+## How to help
+
+Read `AGENTS.md`. Then pick an open task in `TASKS.md`, make a branch
+`agent/<task-id>-<short-name>`, and keep your change inside that task. Commit `.meta` files with
+their assets. Keep the commit author `Jason James <teretz@gmail.com>`. Do not push, deploy or
+rewrite shared history unless the repo owner asks.

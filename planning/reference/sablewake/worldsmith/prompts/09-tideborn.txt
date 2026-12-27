@@ -1,0 +1,7 @@
+Folder: Sablewake/03 Groups & Factions
+Generator: Group
+Title: The Tideborn
+Use: Rival gang two.
+
+Prompt:
+Create the Tideborn, one of two rival gangs in Sablewake. Leader: Nyx Marlow. HQ: The Anchor, 4 Dockside Walk, Foundry Flats. Colors: teal, coral and deep navy. Symbol: wave curling around an anchor. About 35 members, 9 divers, 4 cargo skiffs, 1 stolen police launch, 10 ex-navy enforcers. Rackets: dock smuggling, cargo theft, synthetic-drug trade, bribing dock and gate officials. Goal: keep the neural cores, sell one to VertiCorp and buy the docks. Quiet, patient and everywhere the water is.

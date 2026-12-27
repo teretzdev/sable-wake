@@ -1,0 +1,83 @@
+{
+  "venue": "Cyberpunk City",
+  "content": "Neon Hollow cyberpunk city - 3D city model built in 4 generation passes",
+  "generator": "python -m worldsmith_planner.make_cyberpunk_glb",
+  "format": "glTF 2.0 binary (.glb)",
+  "units": "meters, Y up, right-handed",
+  "scale": "1 map tile = 10 m (190 map grid pixels); 1 map grid pixel = 0.05 m",
+  "passes": [
+    {
+      "pass": 1,
+      "slug": "shell",
+      "name": "Shell",
+      "file": "pass1_shell.glb",
+      "adds": "Ground slab, energy-barrier perimeter, 16 district tile floors and curbs, Neon Colosseum seating tiers (3 rings x 16 blocks), skybridge deck and columns, and the arena vault shell.",
+      "bytes": 138740,
+      "sha256": "f1f6e08011555cc9e4c047c6a243d5e8219fdb42ed849ce3fd18ffcfa0feb070",
+      "nodes_added": 44,
+      "nodes_cumulative": 44,
+      "triangles_added": 1728,
+      "triangles_cumulative": 1728,
+      "vertices_cumulative": 3456,
+      "materials_cumulative": 21
+    },
+    {
+      "pass": 2,
+      "slug": "fixtures",
+      "name": "Fixtures",
+      "file": "pass2_fixtures.glb",
+      "adds": "City buildings on the 12 block tiles, arena stage, energy ring, holo stage and dais, skybridge railings, secure server room (4 racks, 5 laser bars, plasma blade), hab-pod garden and coolant pool, control-room server stacks and console, AI shrine altar, 5 shop kiosks and the 4 rooftop skycarbare pads.",
+      "bytes": 256972,
+      "sha256": "d04baabf822f1a13eeedae42552761e88eb36c272383db578f4699b6dcd136b0",
+      "nodes_added": 34,
+      "nodes_cumulative": 78,
+      "triangles_added": 1692,
+      "triangles_cumulative": 3420,
+      "vertices_cumulative": 5992,
+      "materials_cumulative": 34
+    },
+    {
+      "pass": 3,
+      "slug": "props",
+      "name": "Props",
+      "file": "pass3_props.glb",
+      "adds": "Skybridge supply crates (4) and drone alcove, 4 skycars on the rooftop pads, market stalls and crates, 4 cover crates, 2 hardware crates, the 3 mesh nodes (Gate Code parts) and the data core on the arena stage.",
+      "bytes": 294080,
+      "sha256": "2b2d00cc06f020e54e447771007b2768ea4b926edfb61cf8d24ad8920106d7c7",
+      "nodes_added": 13,
+      "nodes_cumulative": 91,
+      "triangles_added": 444,
+      "triangles_cumulative": 3864,
+      "vertices_cumulative": 6742,
+      "materials_cumulative": 37
+    },
+    {
+      "pass": 4,
+      "slug": "cast_exfils_vault",
+      "name": "Cast, exfils and vault",
+      "file": "pass4_cast_exfils_vault.glb",
+      "adds": "The 4 named NPCs as coloured tokens (Fixer Vel, Corp Exec Syn, AI-pantheon priest, Arena champion Kane), the 5 exfil pads (E1-E5), the vault door with 3 locks, the 4 vault loot crates (Neon Crown, Hollow Runner, Corp Mantle, Med-gel and ammo) and 2 quest beacons.",
+      "bytes": 364264,
+      "sha256": "6581fb59d8a3aa23fb9b94a95f6761f4fc8aa665d8f4a800b2a5ff9b4e1a8a27",
+      "nodes_added": 19,
+      "nodes_cumulative": 110,
+      "triangles_added": 1472,
+      "triangles_cumulative": 5336,
+      "vertices_cumulative": 8170,
+      "materials_cumulative": 44
+    }
+  ],
+  "final": {
+    "file": "cyberpunk_city.glb",
+    "equals_pass": 4,
+    "pass_file": "pass4_cast_exfils_vault.glb",
+    "bytes": 364264,
+    "sha256": "6581fb59d8a3aa23fb9b94a95f6761f4fc8aa665d8f4a800b2a5ff9b4e1a8a27"
+  },
+  "totals": {
+    "nodes": 110,
+    "triangles": 5336,
+    "vertices": 8170,
+    "materials": 44
+  }
+}

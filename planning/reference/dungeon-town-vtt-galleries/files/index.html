@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dungeon variants</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #12171d 0%, #05070a 70%);
+    color: #cfd8e3;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    padding: 34px 20px 60px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 15px;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #7d8a99;
+    margin: 0;
+  }
+  figure { margin: 0; width: 100%; max-width: 1600px; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 26px 70px rgba(0,0,0,.75), 0 0 0 1px rgba(140,170,200,.09);
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 12.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #6d7a88;
+    text-align: center;
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 760px) { .two, .three { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <nav style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+    <a href="arena.html" style="display:inline-block;padding:13px 26px;border-radius:999px;border:1px solid rgba(160,200,240,.45);color:#dfeaf6;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(120,160,200,.12)">The Ring Court &rarr;</a>
+    <a href="quarry.html" style="display:inline-block;padding:13px 26px;border-radius:999px;border:1px solid rgba(160,200,240,.45);color:#dfeaf6;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(120,160,200,.12)">The Quarry Court &rarr;</a>
+  </nav>
+
+  <h1>Made in Blender</h1>
+
+  <figure>
+    <img src="dungeon-manor-blender.jpg?v=5" alt="Cycles render of the Royal Manor dungeon, with hand-carved stone walls at the gate and apse">
+    <figcaption>The Royal Manor — carved stone at the gate and apse, procedural erosion elsewhere</figcaption>
+  </figure>
+  <p style="margin:-18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">
+    <a href="dungeon-manor.blend" style="color:#9fb6c9">Download the .blend</a>
+    &nbsp;·&nbsp;
+    <a href="dungeon-manor.glb" style="color:#9fb6c9">Download the .glb</a>
+  </p>
+
+  <div class="two" style="margin-top:34px">
+    <figure>
+      <img src="dungeon-manor-nave.jpg?v=1" alt="Eye-level view down the nave of the Royal Manor, past stone columns and coursed walls to the apse steps">
+      <figcaption>Low in the nave — down the aisle to the apse</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-manor-garden.jpg?v=1" alt="Eye-level view into the garden court, with the stone fountain, kerbed moss beds and torchlit walls">
+      <figcaption>Into the garden court — fountain and kerbed beds</figcaption>
+    </figure>
+  </div>
+
+  <h1 style="margin-top:10px">The town square</h1>
+
+  <figure>
+    <img src="dungeon-town-blender.jpg?v=7" alt="Cycles render of a walled town: a circular paved square with a wide stone fountain at its centre, a colossal bearded founder statue with a carved face and a raised fist standing on its pedestal, six houses with slate hipped roofs and chimneys and three roofless ruins ringing it, and an outer wall with four gates">
+    <figcaption>The town square — the ring plan reopened as a market square, the fountain at its centre, roofed houses and roofless ruins arranged around it</figcaption>
+  </figure>
+  <p style="margin:-18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">
+    <a href="dungeon-town.blend" style="color:#9fb6c9">Download the .blend</a>
+    &nbsp;·&nbsp;
+    <a href="dungeon-town.glb" style="color:#9fb6c9">Download the .glb</a>
+  </p>
+
+  <figure style="margin-top:26px">
+    <img src="dungeon-town-square.jpg?v=7" alt="Eye-level view across the paved square towards the fountain, the colossal bearded founder statue on its pedestal, the bronze plaque standing in the water, and the slate roofs, chimneys and house doorways with the gate towers beyond">
+    <figcaption>On the paving — the fountain and its founder, the plaque in the water, slate roofs closing the square, the gate beyond</figcaption>
+  </figure>
+
+  <figure style="margin-top:26px">
+    <img src="dungeon-town-statue.png?v=1" alt="Close view of the colossal founder statue: the scanned bearded head above a carved torso, draped cape, closed fists, and legs with knee and calf carved in wet limestone">
+    <figcaption>The founder, close up — the scanned head on the rebuilt body: torso, cape, fists and legs</figcaption>
+  </figure>
+
+  <figure style="margin-top:26px">
+    <img src="dungeon-town-plan.jpg?v=7" alt="Straight-down orthographic plan of the town square: a circular paved plaza with a great round fountain basin and its statue at the centre, six roofed houses and three roofless ruins arranged round it in a ring, and an outer wall with four gate towers">
+    <figcaption>Straight down — the same ring, now houses and ruins around the square</figcaption>
+  </figure>
+  <p style="margin:0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#55616e;text-align:center">
+    The founder's head is built on a head scan by Lee Perry-Smith (Infinite-Realities), CC BY 3.0
+  </p>
+
+  <h1 style="margin-top:10px">Riverwatch salvage</h1>
+
+  <figure>
+    <img src="riverwatch-junkyard-3d.webp" alt="Aerial view of a walled salvage stronghold: crushed-car ramparts of shifting height standing on a raised dirt pad inside a moat, five steel bridges at the gates, box trucks parked as gatehouses, two lattice cranes, watchtowers and mounds of scrap across the yard">
+    <figcaption>Riverwatch — the town wall from the map rebuilt as a stronghold: moat, bridges, truck gates, cranes and towers on the same circuit</figcaption>
+  </figure>
+  <p style="margin:-18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">
+    <a href="riverwatch-junkyard.glb" style="color:#9fb6c9">Download the .glb</a>
+    &nbsp;·&nbsp;
+    <a href="level-3d.html" style="color:#9fb6c9">Open it in the 3D viewer</a>
+  </p>
+
+  <div class="two" style="margin-top:34px">
+    <figure>
+      <img src="riverwatch-junkyard-wall.webp" alt="Eye-level view across the moat: stepped courses of flattened car bodies stacked as a rampart, some lengths higher than others, with wheels, glass and crumpled roofs still legible">
+      <figcaption>The wall face — stepped courses of baled car bodies above the moat</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-junkyard-plan.webp" alt="Straight-down plan of the stronghold showing the wall circuit traced from the map: the pointed north prow, the notch bitten out of the west face, the eastern step-backs, the south-east cape, and the moat ringed round it with five bridges">
+      <figcaption>Straight down — the prow, the west pinch and the south-east cape in the map's own places</figcaption>
+    </figure>
+  </div>
+
+  <div class="two" style="margin-top:26px">
+    <figure>
+      <img src="riverwatch-dusk-3d.webp" alt="Dusk view of the Scrapring: the Grand Top, the dark carnival tents and the big wheel glow with neon against a deep violet night">
+      <figcaption>Dusk — the Grand Top and the dark carnival under the blacklight lamps</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-dusk-spook.webp" alt="Night view of the blacklight end at dusk: the Crooked House, a klown face, neon signs and pink-lit tents glowing violet in the dark">
+      <figcaption>Blacklight end — the Crooked House and the midway after dark</figcaption>
+    </figure>
+  </div>
+  <p style="margin:-14px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">
+    <a href="../index.html?dusk=1" style="color:#9fb6c9">Open the live park at dusk</a>
+  </p>
+
+  <h1 style="margin-top:10px">Riverwatch — war party variant</h1>
+
+  <figure>
+    <img src="riverwatch-warparty-3d.webp" alt="Aerial view of the same crushed-car stronghold on the same wall circuit, now garrisoned: a .50 cal machine gun on every round bastion, armoured box trucks with roof guns parked nose-to-tail inside the west wall and facing out across three gates, two flamethrowers sending orange jets out over the moat at the north gate and the old bridge, three heavy cranes with a wrecking ball and a suspended load, and wrecked trucks lying outside the wall">
+    <figcaption>War party — the same circuit, garrisoned: bastion .50 cals, armoured truck laager, flamethrowers on the approaches and heavy cranes</figcaption>
+  </figure>
+  <p style="margin:-18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">
+    <a href="riverwatch-warparty.glb" style="color:#9fb6c9">Download the .glb</a>
+    &nbsp;·&nbsp;
+    <a href="level-3d.html" style="color:#9fb6c9">Open it in the 3D viewer</a>
+  </p>
+
+  <div class="two" style="margin-top:34px">
+    <figure>
+      <img src="riverwatch-warparty-wall.webp" alt="Low view of the crushed-car wall at the north gate with a flamethrower trailer firing a long orange jet from its lance across the moat, an armoured box truck with a .50 cal on its roof behind, and the baled rampart rising past it">
+      <figcaption>The north gate — flamethrower firing, gun truck behind the wall</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-warparty-plan.webp" alt="Straight-down plan of the war-party variant showing the same map circuit with the gun trucks parked as a laager along the inner west wall, the flamethrower tanks at the north gate and old bridge, and the crane jibs reaching across the yard">
+      <figcaption>Straight down — the laager, the flamer tanks and the cranes on the map's own circuit</figcaption>
+    </figure>
+  </div>
+
+  <div class="two" style="margin-top:26px">
+    <figure>
+      <img src="riverwatch-warparty-gate.webp" alt="Close view of the north gate approach: a flamethrower trailer beside the bridge with two fuel tanks on its deck, a long lance and a wide orange flame jet, the plank bridge and the baled wall behind, and a box truck standing in the gateway">
+      <figcaption>The approach — the flamethrower rig beside the north gate, jet across the road</figcaption>
+    </figure>
+    <figure>
+      <img src="riverwatch-warparty-guns.webp" alt="Close view of a heavy machine gun on a round bastion: a .50 cal with a slotted cooling jacket, gun shield, spade grips and an ammunition can on a steel pedestal, standing on the crown of the crushed-car tower, with two more bastions each carrying a gun across the yard behind">
+      <figcaption>A bastion gun — .50 cal on the crown, two more across the yard</figcaption>
+    </figure>
+  </div>
+
+  <h1 style="margin-top:10px">The connected level</h1>
+
+  <figure style="max-width:1600px">
+    <a href="level-3d.html" style="display:inline-block;margin:0 auto 26px;padding:12px 22px;border:1px solid rgba(160,200,240,.5);border-radius:3px;color:#dfeaf6;text-decoration:none;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;background:rgba(120,160,200,.14)">Open the 3D models &rarr;</a>
+  </figure>
+
+  <figure>
+    <img src="knot-v3-layout.jpg?v=1" alt="Three different dungeons in three circular arenas joined by stone causeways, with carved doorway portals">
+    <figcaption>Three dungeons, two causeways each, joined in a triangle</figcaption>
+  </figure>
+
+  <h1 style="margin-top:10px">The five dungeons</h1>
+
+  <div class="three">
+    <figure>
+      <img src="dungeon-crossroads.jpg?v=1" alt="Dungeon laid out as a branching crossroads with four galleries">
+      <figcaption>I — The Crossroads</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-spiral.jpg?v=1" alt="Dungeon laid out as a spiral coiling around a central sinkhole">
+      <figcaption>II — The Spiral</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-twinloops.jpg?v=1" alt="Dungeon laid out as two loops crossing in a figure of eight">
+      <figcaption>III — The Twin Loops</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-symmetric.jpg?v=1" alt="Dungeon laid out as a symmetrical walled keep with a great hall at the top and two mirrored wings of cells around a courtyard">
+      <figcaption>IV — The Mirror Keep</figcaption>
+    </figure>
+    <figure>
+      <img src="dungeon-manor.jpg?v=1" alt="Dungeon laid out as a walled manor with a round library tower, long columned hall, royal chambers, gated stair and garden court">
+      <figcaption>V — The Royal Manor</figcaption>
+    </figure>
+  </div>
+
+  <h1 style="margin-top:10px">The mechs</h1>
+
+  <div class="three">
+    <figure>
+      <a href="crawler.html"><img src="crawler-thumb.jpg?v=1" alt="Union Crawler walking settlement mech on a desert shore"></a>
+      <figcaption><a href="crawler.html" style="color:#9fb6c9">Union Crawler &rarr;</a></figcaption>
+    </figure>
+    <figure>
+      <a href="walker.html"><img src="walker-thumb.jpg?v=1" alt="Land Walker hexapod mech on a coastal meadow"></a>
+      <figcaption><a href="walker.html" style="color:#9fb6c9">Land Walker &rarr;</a></figcaption>
+    </figure>
+    <figure>
+      <a href="apc.html"><img src="apc-thumb.jpg?v=1" alt="Modern 8x8 amphibious APC on a meadow by the sea"></a>
+      <figcaption><a href="apc.html" style="color:#9fb6c9">Modern APC &rarr;</a></figcaption>
+    </figure>
+  </div>
+
+  <h1 style="margin-top:10px">Where it started</h1>
+
+  <figure>
+    <img src="cavern-3d-traced.jpg?v=8" alt="3D cavern built from the drawn map">
+    <figcaption>Cavern — layout traced from the parchment</figcaption>
+  </figure>
+
+  <div class="two">
+    <figure>
+      <img src="maze-3d-v3.jpg" alt="Maze diorama">
+      <figcaption>Maze</figcaption>
+    </figure>
+    <figure>
+      <img src="cavern-3d-kraken.jpg?v=3" alt="Cavern with kraken in the sunken grotto">
+      <figcaption>Cavern — kraken's second lair</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

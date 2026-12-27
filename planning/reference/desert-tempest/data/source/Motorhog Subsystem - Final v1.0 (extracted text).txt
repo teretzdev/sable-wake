@@ -1,0 +1,719 @@
+Motorhog
+Subsystem Swords, shields, arrows, and magical bolts are the heart and soul of your most epic adventures, but you’ve yet to
+experience the adrenaline of the wind whipping against your face, the smell of burning oil, the thunderous roar of cannons
+firing endless barrages of projectiles, tires spinning through muddy trails, and the sheer thrill of unleashing a flamethrower
+on your pitifully slow rivals… not to mention the satisfaction of claiming the rally cup. The Motorhog subsystem is a game mode that lets you
+and your group feel the rush of teamwork aboard a powerful
+motorized   vehicle.   Whether   you’re   facing   off   against   a
+terrifying, fast-moving colossal beast or competing in a no-
+holds-barred   demolition   derby,   this   system   takes   these
+encounters to a whole new level. In the following chapters,
+you’ll learn how to dive into these races without losing the
+essence of your character, all while working together on a
+vehicle equipped with weapons, bombs, and turbo boosts! As the GM, you can choose from three game modes
+tailored to the situations you might encounter during your
+adventures: Race, Death Race, and Demoliton Arena. Race:   All participants are aboard a single driver vehicle,
+competing to be the first one to make it to the goal,
+driving through obstacles and dangerous trails. Death Race:   This mode puts vehicles with one or more
+pilots in a race with no rules, whether you make it first by
+the end of the trail or you are the last one standing,
+victory is the only thing that matters. Demolition Arena:   In this new type of encounter, groups of
+crewmates aboard an armored vehicle face against each
+other with the only objective of defeating every other
+machine. Racing Mode The Motorhogs racing mode is the simplest subsystem to
+implement in your adventures. It serves as a small-scale
+confrontation between players and NPCs of your choice. Motorhogs races are thrilling events that can take place
+one or more times during your campaign. It’s always exciting
+to step away from the classic battles against dragons and
+mystical creatures and add an interesting twist. Aboard a
+vehicle   traveling   at   incredible   speeds,   the   group   faces
+incredible challenges as they try to outdrive their opponents. This   subsystem   incorporates   elements   of   the   Chase
+subsystem   found   in   the   GM   Core,   where   participants
+navigate obstacles while trying to outpace their opponents
+and win the race. A race can be a great way to develop relationships
+between your PCs and other important NPCs, or even to earn
+their   respect,   and   to   earn   the   admiration   of   the   fans.
+Whatever the reason, a race will always be a memorable
+event in your campaign, as it offers something different from
+the more conventional adventures, whether it is a key part of
+your adventure, or just a one-time event. Planning a Motorhog Race To start a race, each participant must choose a vehicle to
+compete   in,   each   with   its   own   movement   speed   and
+maneuverability. You can use any other single-pilot vehicle
+for these races, keeping in mind that each vehicle should
+have no more than one crew member and that the average
+speed for a race should be around 30 feet. Think about all the obstacles that will make up your race,
+the general layout of the track, and any events that could
+change the course of the race, if that’s part of your plan. Keep in mind that having your player characters compete
+against each other isn’t always the best idea, and not all
+tables will agree with it. Therefore, it’s recommended to
+include a number of NPC participants controlled by you
+equal to the number of players. For example, if you have four
+players, you should have four NPC participants. The vehicles should have similar speeds and be within two
+levels of each participant’s level. However, it’s a good idea to
+include at least one or more NPC participants who are a level
+or two below the players. To keep the competition interesting
+and balanced, all participating vehicles should be of a
+similar level, with no more than a one-level difference. This
+ensures no participant is left without a chance to keep up.
+
+Average Speed When planning a Motorhogs race, consider the relative
+speed of each vehicle. Take the speeds of all vehicles and
+calculate the average: add up the speeds of each vehicle and
+divide the total by the number of participants, rounding up. A
+vehicle with a speed +5 above the average takes a +1
+increment to the DC of its piloting checks. Hero Points Allowing the use of Hero Points might feel unproductive,
+especially since player characters will be competing against
+each other. Using Hero Points could feel unfair to some
+players. As the GM, we recommend not allowing their use,
+but ultimately, the decision is yours. Race Points During the
+race, all participants accumulate Race Points (RP), which are
+added at the end of each of their turns. The points equal the
+vehicle’s speed during that turn. For example: If during the first round, the pilot succeeded on their
+piloting check and gained a +5 speed bonus, and their
+vehicle’s base speed is 25, they earn 30 Race Points at the
+end of the round. If in the next round they fail their piloting check and gain
+no speed bonus, they earn only 25 Race Points that round,
+bringing their total to 55 Race Points so far. At the end of each round, participants are reordered based
+on their total Race Points, from highest to lowest. The
+participant with the most Race Points is in first place. If two
+participants have the same number of Race Points, the one
+who acted first in the previous turn (or had higher initiative)
+takes the higher position. Note:   This adjustment is intended to balance the
+race, as faster vehicles are harder to maneuver at
+high speeds. It’s a trade-off: choosing a faster
+vehicle   increases   difficulty   but   also   offers   the
+potential for greater point gains. If you as the GM
+decide that this adjustment is not fair for your table,
+you can choose to omit it for your race.
+
+Assembling your Track When designing your race, think about the shape and
+general layout of your track as a chain of events, mixing
+between racing rounds and obstacle rounds, your track can
+have up to 5 or 6 different events. For example, a track with
+an oval shape will have two racing events, one curve, two
+racing events and one curve before they make it to the end. Obstacles   will   spice   things   up   by   adding   additional
+narrative moments where your players can describe what
+they do and it also gives other participants a chance to keep
+up with those ahead. Racing Rounds During the race rounds,
+the key moments of the competition unfold as participants
+try to outmaneuver and overtake one another. They can
+perform actions, which we’ll detail later in the Racing Actions
+section. At the end of each round, participants are ranked
+based on their accumulated Race Points, determining their
+current position in the race as well as their initiative order for
+the next round. Ob st acles Races   are   filled   with   all   kinds   of   unpredictable   and
+cinematic events, from simple curves to majestic structures
+collapsing, deadly traps, and even terrifying creatures getting
+in the way of the competition. When designing your race, think about all the obstacles
+the players might face during the event. Consider both the
+layout of the track and the hazards that could appear along
+the way. Plan ahead for moments when the competitors are
+in danger, as well as opportunities for them to advance their
+progress, such as a straight stretch of track. When planning
+obstacles, remember that their purpose isn’t to stop the race
+but to add flavor and create unique, memorable moments for
+the participants. Even if the characters fail their checks to
+overcome an obstacle, they’ll remain active participants in
+the race, though they may suffer a speed penalty and
+potentially fall behind. Complex Ob st acles Some   obstacles   can   last   more   than   one   round,
+dramatically altering the course of the race. These could
+include the intervention of a celestial creature, a natural
+disaster that completely changes the track, an erupting
+volcano, a massive avalanche, or even a significant event like
+bandits deciding to ambush the competitors mid-race. Further   in   this   document,   you   will   find   examples   of
+obstacles that you can include in your race, or come up with
+your own. Starting a Race Once all the obstacles and track
+details are planned, it’s time to incorporate the race into your
+campaign. Every participant should have their own vehicle,
+whether borrowed or owned. Keep in mind that slower
+vehicles often come with other advantages, such as easier
+piloting or greater durability. Initiative When a race begins, in the first round, all pilots make a
+piloting check, similar to rolling for initiative in a standard
+encounter. Turns are ordered from the highest to the lowest
+result, with this initial roll determining their starting positions
+in the race. The participant with the highest initiative takes
+1st place, the next takes 2nd place, and so on. Break ties by
+having the tied participants roll flat checks against each
+other. The first round is always a race round. Characters can
+attempt   piloting   checks   to   accelerate   their   vehicles,
+potentially increasing their speed for that round or hindering
+the speed of other participants. At the end of the first round,
+all participants should have established their positions in the
+race. In case of a tie, the participant who acted earlier in the
+initiative order takes the higher position. Turns during a Race Unlike a normal encounter, during a Motorhogs race, all
+participants can take one activity from the list provided later
+(most of which require a roll). At the end of their turn, if there
+are any modifications to their speed, the accumulated value
+is added to their Race Points. Racing Round The race rounds are where the key moments of the
+competition unfold. Participants try to outmaneuver and
+overtake one another by performing actions, which we’ll
+detail later in the Racing Actions section. At the end of each
+round, participants are ranked based on their accumulated
+Race Points, determining their current position in the race as
+well as their initiative order for the next round. Note: Obstacles are an excellent way to level the
+playing field or bring participants closer together.
+Don’t hesitate to include obstacles that challenge
+skills your characters may not excel in. Sometimes
+they’ll fail, but there will always be opportunities to
+catch up during the race rounds.
+
+Racing Actions ACCELERATE RACING You push your vehicle to its limits, aiming to overtake
+other competitors, make a piloting check with your vehicle’s
+piloting DC. Critical Success   Your vehicle’s speed increases by +10 at the
+end of this round. Success   Your vehicle’s speed increases by +5 at the end of
+this round. Failure   Your vehicle’s speed does not increase. Critical Failure   Your vehicle’s speed decreases by -5 at the
+end of this round. BLOCK RACING Target a vehicle one position behind you. You attempt to
+cut off the vehicle directly behind you. Make a piloting check
+against the Piloting DC of the vehicle behind you. Critical Success   The target vehicle reduces its speed by -10. Success   The target vehicle reduces its speed by -5. Failure   Your vehicle’s speed is reduced by -5. Critical Failure   Your vehicle’s speed is reduced by -10 as you
+lose control while trying to block. OVERTAKE   RIVAL RACING Target   A vehicle one position ahead of you. Requirement   Your vehicle’s speed is no more than 10 feet
+lower than your target, and your target’s Race Points were
+not 10 or more higher than yours before incrementing on
+their turn. You attempt to overtake the target vehicle, focusing on
+their movements and speed. Make a piloting check against
+the target vehicle Piloting DC. Critical Success   At the end of the round, you move 10 feet
+ahead of the target. Success   At the end of the round, you move 5 feet ahead of
+the target. Failure   You fail to overtake the target, on this turn, your Race
+Points can not become higher than your target’s. Critical Failure   You lose control of your vehicle and cannot
+stop it. Your speed is reduced by -5 this turn. RAM RACING Target   A vehicle no more than one position ahead or behind
+you. You attempt to ram the target vehicle. Make a piloting
+check against the target vehicle Fortitude DC. Critical Success   The target becomes clumsy 2 and takes a -2
+status penalty to piloting checks until the end of its next
+turn. Success   The target becomes clumsy 1 and takes a -1 status
+penalty to piloting checks until the end of its next turn. Failure   You fail to ram the target vehicle your speed is
+reduced by -5 this round. Critical Failure   You fail to ram the target and momentarily
+lose control of your vehicle, reducing its speed by -5 for
+this turn. BRACE   FOR   IMPACT RACING You slow down momentarily to assess what’s ahead. If
+there’s an obstacle, your speed is reduced by -5 this turn, but
+you gain a +2 circumstance bonus to overcome the obstacle
+next round. USE   BONUS   ITEM   FREE   4 RACING Requirement   Your vehicle has a bonus item, and you’re
+about to take an action that can be affected by the bonus. Effect   You activate your bonus item, applying all its effects
+for this turn. NAVIGATE   OBSTACLE RACING Make an appropriate skill check to overcome an obstacle,
+as you would in the Chase or Victory Points subsystems. The
+result affects your performance at the end of the round.
+Describe how is your character overcoming such obstacle
+and suggest an appropriate skill to perform, you GM will tell
+you if the skill you are using is good to surpass the obstacle,
+or if it will be at a higher difficulty. Critical Success   You navigate the obstacle with ease and
+gain a random bonus. Success   You successfully navigate the obstacle. Failure   The obstacle slows you down, but you manage to get
+through. You take a -5 penalty to your speed at the end of
+this round. Critical Failure   The obstacle takes you off the track for some
+time before you recover. You take a -10 penalty to your
+speed.
+
+Bonus Items To add more excitement to your races, you can grant
+bonuses that help characters who are falling behind to
+advance more easily or catch up with the rest of the
+participants. These bonuses can be obtained by achieving a critical
+success while overcoming an obstacle, and each participant
+can only have one bonus at a time. If you gain a new bonus,
+you can choose to keep the one you already have or replace
+it with the new one before rolling. Consider granting a bonus
+to the participant at the tail of the race to give them a better
+chance of keeping up with the race. Feel free to remove or add elements to the following table. d20   Bonus Item 1 - 6   Speed Booster 7 - 9   Caltrops 10 - 12   Emergency Parachute 13 - 15   Lateral Boxing Glove 16-18   Wheel Spikes 19   Guided Missile 20   Arcane Orb A R C A N E   O R B Activity   Beginning of your turn. You throw a magical sphere that follows the participant at
+1st place, during their next turn, they take a -2 item penalty to
+their piloting checks. C A L T R O P S Activity   Block You throw a handful of caltrops in front of the rival behind
+you, you gain a +2 item bonus to your check to block a rival. E M E R G E N C Y   P A R A C H U T E Activity   Navigate Obstacle You release a parachute that rapidly stops your vehicle
+and grants you easier maneuverability, you take a -5 penalty
+to speed, but you obtain a +2 item bonus to your check to
+navigate an obstacle. G U I D E D   M I S S I L E Activity   Any You select any rival vehicle to impose a penalty to their
+check during the next turn. Choose a target and make a
+Crafting or Thievery check contested by the Fortitude DC of
+your target vehicle. Critical Success   the target takes a -2 item penalty to checks
+made during their next turn. Success   the target takes a -1 item penalty to their checks
+during their next turn. Critical Failure   the projectile explodes in your hands,
+imposing a -5 item penalty to your speed. L A T E R A L   B O X I N G   G L O V E Activity   Overtake Rival After successfully overtaking a rival, you can use this
+object to impose a -5 item penalty to its speed during their
+next turn. The Item is consumed whether you succeed or fail. S P E E D   B O O S T E R Activity   Accelerate. You use this object to boost you vehicle’s propulsion,
+automatically granting a +5 item bonus to your speed,
+making your vehicle harder to maneuver, you take a -2 item
+penalty to your piloting checks. W H E E L   S P I K E S Activity   Ram You instal spikes in the wheels of your vehicle to make it
+easier to strike target, you obtain a +1 item bonus to your
+checks to ram a target.
+
+Ob st acle Examples Here are some examples you can use for your races. You
+can also draw inspiration from the Chase subsystem in the
+GM Core. Let your imagination run wild to create the race
+you have in mind, complete with obstacles, tracks, and even
+the layout of the course. It’s a great idea to take inspiration
+from other racing media, such as video games or movies.
+Use these high-stakes, cinematic moments to fill your race
+with thrilling and challenging events. Whether the race is a
+central part of the plot or just a side event, these moments
+will make it unforgettable for you and your players. Base DC   refers to the level-based DC. If it mentions
+“Standard DC,” it means a level-based difficulty equal to the
+average level of the participants, if it displays “easy”, “hard”,
+“extreme”, etc. it refers to the difficulty adjustment described
+in the Player Core . Skill:   The   skills   that   can   be   used   to   overcome   this
+obstacle. What appears in parentheses refers to a difficulty
+adjustment. Description:   A description of the obstacle or the scene
+presented to the competitors. MILD   CURVE   OBSTACLE Base DC   Standard Skill   Driving Lore (DC -2), Acrobatics, Survival, Reflex (DC
++1). Description   The path winds into an open curve, the road
+ahead bends aside. STEEP   CURVE   OBSTACLE Base DC   Hard (+2) Skill   Driving Lore (DC -2), Acrobatics, Survival, Reflex (DC
++1). Description   A dangerously sharp curve. FALLING   ROCKS   OBSTACLE Base DC   Standard Skills   Mountain   Lore   (DC   -2),   Perception,   Acrobatics,
+Fortitude (DC +2). Description   A rain of bulky rocks falls from the sky. You
+attempt to dodge the deadly barrage, avoiding tremors,
+falling debris, and giant rocks blocking your path. GROWING   STAKES   OBSTACLE Base DC   Hard (+2) Skills   Engineering Lore (DC -2), Perception, Survival, Reflex
+(DC +2). Description   Stakes protrude from the ground, impaling any
+vehicle above them. STAMPEDE   OBSTACLE Base DC   Standard Skills   Hunting Lore (DC -2), Nature, Survival, Fortitude (DC
++2). Description   A large pack of wild animals crosses the road,
+crashing into vehicles and causing chaos. CHASING   GHOSTS   OBSTACLE Base DC   Hard (+2) Skills   Esoteric   Lore   (DC   -2),   Occultism,   Deception,
+Diplomacy (DC +1). Description   Ghosts and spirits haunt the roads, feasting on
+the souls of drivers. HEAVY   FOG   OBSTACLE Base DC   Standard Skills   Scouting Lore (DC -2), Survival, Perception, Acrobatics
+(DC +1). Description   A heavy fog obscures your vision. You can
+barely   see   beyond   your   headlights,   and   the   roaring
+engines of other vehicles make the race terrifying. COLOSSAL   VIGILANT   (APPEARANCE)   OBSTACLE Base DC:   Extreme (+4) Skills:   Lore about a Deity (DC -2), Acrobatics, Survival, Reflex
+(DC +1). Description:   A colossal creature erupts onto the road, its
+size so immense that the track fits in one of its hands. It
+lifts the entire terrain and racers into one of its arms. COLOSSAL   VIGILANT   (OBSERVATION)   OBSTACLE Base DC   Hard Skills   Driving   Lore   (DC   -2),   Performance,   Diplomacy,
+Deception (DC +2). Description   Apparently, the majestic colossus wants to be
+entertained. Its gaze oversees the race, now lifted several
+hundred feet above the ground. COLOSSAL   VIGILANT   (CLIMBING   DOWN)   OBSTACLE Base DC   Standard Skills   Hunting Lore (DC -2), Medicine, Survival. Description   There’s   no   time   to   stop.   The   giant   has
+interrupted the race, but you can’t afford to lose. The
+creature’s size is so vast that the race can continue. Find a
+path to climb down its limbs and body.
+
+Death Rally Races are incredible and thrilling events for spectators,
+where the smell of burning oil, the roar of engines, and the
+cheers   of   onlookers   turn   these   competitions   into
+unforgettable moments. However, nothing compares to the
+danger of death races, where not only do vehicles compete
+for victory, but every driver’s life hangs by a thread. While   mounted   turrets   fire   at   opponents,   sticks   of
+dynamite fly toward those behind, engines thunder over
+sandstone   dunes,   and   powerful   magical   fireballs   are
+launched from the window of a Motorhog. Death races are perilous competitions where pilots aboard
+motorized vehicles face off to see who is the fastest… or
+who will be the last one standing. Designing a Death Rally The Death Rally subsystem primarily uses the vehicle rules
+found in the GM Core and siege weapons from Guns & Gears,
+which will be mounted on the vehicles you decide to include
+in the race. This subsystem focuses on a different type of combat
+encounter, one that takes place aboard various vehicles, with
+the objective of reaching the finish line first. But it won’t be
+easy,   as   each   vehicle   is   allowed   to   be   equipped   with
+weapons   like   rocket   launchers,   flamethrowers,   grenade
+launchers, machine guns, cannons, traps… any armament
+they can think of to take down their rivals. Due to the high danger of these races, all types of vehicles
+are permitted, from armored carriages to clockwork-powered
+machines. Everything is allowed, but don’t forget that it’s still
+a race, where speed matters. Each team will then decide
+their strategy. You don’t need to introduce a race to integrate this
+subsystem into your adventures. You can also implement it
+in vehicle-based battles, whether your group is being chased
+by a gang of motorized thugs or pursuing the cart where the
+princess has been kidnapped, a mobilized combat along the
+dunes of a deserted wasteland, or even a chase along the
+streets on horses. This subsystem allows you to incorporate
+vehicles and siege weapons in fun and exciting ways. Race by Teams Death Rallies are team-based events, as each vehicle
+requires two or more operators: a pilot to control the vehicle
+and gunners to operate the mounted weapons. Sometimes,
+these races may involve allies—two or more vehicles that
+defend each other and aim to ensure at least one of them
+finishes the race. For   player   characters,   it’s   recommended   that   even   if
+they’re not in the same vehicle, they all be part of the same
+team. The goal is for them to work together to win the race,
+especially if that’s the objective of your campaign. Not to
+mention, if your vehicle is destroyed, you risk death from the
+crash. Competitors It’s clear that for a Death Rally to begin, there must be two
+or more non-player participants who act as rivals for the
+group. These rivals must be defeated either by speed or by
+destroying   their   vehicles.   It’s   recommended   to   have   a
+number of competitors equal to the encounters per day you
+would typically include in an adventure. For example, four
+competing vehicles would be suitable for a medium-length
+race. When designing a race, consider both the encounter level
+of your characters and the encounter level of the vehicles
+separately. For the creatures piloting or crewing the vehicles,
+design   them   as   if   they   were   part   of   a   Low-difficulty
+encounter.   Keep   in   mind   that   these   are   groups   of
+participants, so if a vehicle is crewed by three creatures,
+treat their combined level as a Low-difficulty encounter. If a
+vehicle is crewed by a single creature, design that creature
+as a Low-difficulty encounter as well. Competitors and PCs’ vehicles should have levels close to
+average, the gap between vehicle levels shouldn’t be higher
+or lower than 2. Note:   When   running   this   subsystem,   you   can
+decide   that   two   or   more   vehicles   are   allies.
+However, a team of allies should not outnumber the
+player characters’ vehicles, as this could lead to a
+quick   defeat   for   the   group.   Remember   that
+competitors are racing against each other too when
+controlling them, have them attack one another and
+occasionally   retaliate   against   the   players   if
+attacked. Think of their behavior as that of a racer: they’re
+more focused on taking out those ahead or beside
+them than those behind.
+
+Track Scenario Unlike a normal combat encounter, a Death Rally takes
+place on an elongated track, either horizontal or vertical,
+divided   into   zones   that   represent   the   relative   distance
+between vehicles. Take an elongated terrain and divide it into
+seven sections, each called a Zone (explained below). At the
+start of the encounter, all vehicles begin in the same zone
+and will decide where to move on their next turn. To manage the relative distances between vehicles, use
+the entire map you’ve designed, trying to keep most vehicles
+near the center to maintain an engaging visual for the
+players and a sense of participation. For example, if most
+vehicles advance to the next zone while a couple fall behind,
+adjust the map so the majority remain near the center. If
+more vehicles start to pull ahead, reposition all vehicles to
+stay relatively close to the center. Remember, the map is
+relative to all vehicles. The map and zone separation help maintain a relative
+order of the vehicles and determine which ones are in the
+lead. They also help manage the relative distances between
+vehicles. Zones Zones are sections of the race map that represent the
+relative   distance   between   vehicles.   For   distance
+measurement purposes, the distance between vehicles in
+different zones increases exponentially, making it harder to
+cast spells or make attacks targeting vehicles that are too
+far away. Vehicles two zones apart are considered much farther
+from each other, representing how close or far vehicles can
+be depending on the number of zones between them, as a
+moving vehicle is constantly advancing or falling back while
+navigating terrain obstacles. The relative distances are detailed in the following table: Relative Zone   Distance   DC Alteration Same   15 - 25 feet.   0 1   25 - 55 feet.   0 2   60 - 115 feet.   +1 3   120 - 235 feet.   +2 4   240 feet - 485 feet.   +5 5   490 feet - 1000 feet.   +10 DC Alteration When a vehicle tries to pull far ahead of the others, it
+becomes more difficult as the relative distance increases
+significantly. If a vehicle attempts to outpace all others, the
+piloting DC for that vehicle will be altered. Consider the
+relative distance of the first vehicle in the same zone or
+behind the one trying to pull ahead to apply the difficulty
+alteration. Note:   Vehicles that are far behind do not suffer this
+difficulty alteration, even if they are two or more zones
+behind, to keep all vehicles involved in the race. Running a Death Rally Once you’ve decided on the opponents the players will
+face during a Death Rally, it’s time to start the encounter.
+Using the same rules as combat encounters in the Player
+Core, race participants take their turns as a group, with the
+pilot always acting first and the crew acting in any order after
+the pilot’s turn. Duration When planning your race, consider the length of the track,
+i.e., the number of rounds you want the race to last. For a
+long race, you might set a duration of 10 rounds, while a
+shorter race could last 5 rounds. Starting the Race At the start of the race, the pilots of each vehicle roll for
+initiative as normal. Once the race begins, take the top half
+of participants (rounded up) with the highest initiative and
+place them one zone ahead of the rest of the competitors.
+Once the competition starts, each vehicle takes its turn. Turns Turns   proceed   as   they   would   in   a   normal   combat
+encounter, with the exception that in this subsystem, the
+crew of each vehicle acts as a group. Have each group
+decide their preferred order, which becomes their default
+order for each turn. The pilot always acts first, regardless of
+the order of the other crew members. Rampart Motored Lifter
+
+The pilot takes their turn first, choosing from the normal
+actions   they   can   take   or   the   actions   presented   in   the
+following section. Uncontrolled During a Death Rally, a character can take any piloting
+activity described in the GM Core vehicle subsystem, with
+the difference that when the vehicle becomes uncontrolled,
+instead of stopping, it is moved one zone back. If during their turn the pilot doesn’t take any actions to
+control the vehicle, it becomes uncontrolled at the end of the
+pilot’s turn, moving back one zone and the vehicle and every
+creature aboard it are clumsy 2   until the start of the pilot’s
+next turn. Reckless Actions When taking a reckless action, instead of making a check
+before performing the activity, you take a -2 circumstance
+penalty on your check to perform the activity. This increases
+the risk of failure in exchange for a bold maneuver. Motorhog Trait This trait marks actions that can only be used during a
+Motorhogs encounter. All actions with this trait have the
+manipulate and move traits, as they involve controlling a
+vehicle. Some actions with this trait may also have the steer
+trait. Steer Trait Losing focus on your vehicle to perform an attack is a
+difficult task unless you ensure the vehicle is in the correct
+position. If you take an action with the attack trait, apply the
+multiple attack penalty to your roll for a steer action, similar
+to how maneuvers like Grapple work. However, taking a steer
+action does not increase your multiple attack penalty. Dead Rally Actions ENGAGE   2 MOTORHOG   STEER Requirement   You are in the same zone as your target. You keep your vehicle close to your target. Attempt a
+piloting check against the target vehicle’s Fortitude DC.
+While your vehicle is engaged with another, you can affect
+any crew member with melee attacks, though cover still
+applies. Success   Your vehicle maintains the same speed as the
+target. The target cannot advance zones this turn unless
+they attempt to Escape with a piloting check against your
+vehicle’s Fortitude DC. Critical   Failure   You   blunder   and   stuck   your   vehicle’s
+mechanism, losing control momentarily, you and all your
+passengers become frightened 1. EVADE   2 MOTORHOG You attempt to evade all incoming attacks. While you
+make it harder for enemies to strike your vehicle, it also
+makes it harder for your copilots to fire. Critical   Success   Your   vehicle   and   all   its   passengers
+(including the pilot) gain a +3 circumstance bonus to AC,
+and   all   attacks   made   from   your   vehicle   take   a   -1
+circumstance penalty until the start of your next turn. Success   Your vehicle and all its passengers gain a +2
+circumstance bonus to AC, and all attacks made from your
+vehicle take a -2 circumstance penalty until the start of
+your next turn. Critical Failure   You momentarily lose control of your vehicle,
+and it becomes off-guard until the start of your next turn. MAINTAIN   SPEED   1 MOTORHOG   STEER You maintain control of your vehicle without advancing or
+falling back. Attempt a piloting check against your vehicle’s
+DC. Success   You maintain your vehicle’s speed. Failure   Same as success, but you are clumsy 1 until the end
+of your next turn. Critical Failure   You momentarily lose control of your vehicle
+and move back one zone. SLAM   1 MOTORHOG   STEER Target   Another vehicle in the same zone. You maneuver your vehicle to slam into an opponent’s
+vehicle.   Attempt   a   piloting   check   against   the   target’s
+Fortitude   DC.   On   impact,   both   vehicles   take   collision
+damage. Critical Success   Your vehicle takes no damage, and the
+target takes full collision damage. Success   Both your vehicle and the target take half collision
+damage. Failure   You fail to hit the target vehicle. Critical   Failure   You   fail   to   hit   the   target   vehicle   and
+momentarily lose control of your vehicle, moving back one
+zone.
+
+SLOW   DOWN   1 MOTORHOG   STEER You move your vehicle back one zone. No roll is required. SPEED   UP   1 MOTORHOG You   push   your   vehicle   to   its   maximum   potential,
+attempting to advance one zone. Make a piloting check
+against your vehicle’s DC. Critical Success   You advance one zone. Success   You advance one zone. Failure   You fail to advance and remain in your current zone. Critical Failure   You momentarily lose control of your vehicle
+and move back one zone. Mounted Siege Weapons Vehicles can have one or more siege weapons mounted on
+them. You can find the number of siege weapons that can be
+mounted on your vehicle in its stat block. If you’re using a
+vehicle that doesn’t include this section, you can work with
+your GM to determine how many weapons can be mounted,
+depending on the vehicle’s size and design. Remember, not
+all vehicles are built to support mounted weapons. Mounted Weapons Vehicles designed for Death Rallies are specially modified
+to   mount   powerful   weapons.   Each   vehicle   has   defined
+spaces where weapons can be mounted—whether on the
+front, sides, or rear. The location of the mounted weapon
+determines the direction it can fire. Vehicle Direction The direction your vehicle is facing determines where your
+mounted weapons can fire. Weapons can fire in a 90-degree
+arc in the direction they’re mounted, using the same rules for
+cone areas, centered on the vehicle’s center and aligned with
+the cardinal directions. Firing in a Death Rally In a Death Rally, it’s assumed that vehicles are facing
+forward, so mounted weapons play a unique role. They can
+fire depending on their direction: Side-mounted weapons can
+fire at other vehicles in the same zone. Front-mounted
+weapons can fire at vehicles one or more zones ahead. Rear-
+mounted weapons can fire at vehicles one or more zones
+behind. For the most parts, Siege weapons function the same way
+they would in a regular combat, the target area of effect
+moves along with te vehicle the same way aiming does,
+when aiming, you need to use the appropriate action listed
+under the weapon statblock to move the aiming point a
+desired distance. Area of Effect In motorized combat, vehicles are moving constantly, that
+is why zones divide a relatve distance, while in a vehicle
+combat, the penalty for attacking from a vehicle in combat
+are supressed, since all vehicles are moving, they seem
+static relatively form one another. When targeting another vehicle with an area effect, you
+don’t need to track the specific distance between your
+vehicle   and   your   target,   according   to   the   Relative Zone
+Distance   table, you can target another vehicle as long as they
+are within your weapon’s range, if it has a range of 15 to 25
+feet, you can target a vehicle within your same zone, if your
+target is two zones away, you need to set your target area in
+your minimum distance and use any actions needed to reach
+the next zone, for instance, if you can move your target zone
+30 feet, you need to use 3 actions to move it 90 feet and
+pottentially reachin the next zone, once your target is within
+the desired zone, you just need to select the target vehicle. Once you have selected your target vehicle, you must
+make an attack roll with the vehicle AC as a target to
+determine if you are aiming at the right direction before
+launching it, remember firing at a vehicle in movement is not
+an easy task. F I R I N G   A   S I E G E   W E A P O N During a deadly race, siege weapons work in a slightly
+different way, once you have succesfully aimed your weapon,
+you can use the required actions to launch or fire your
+weapon, when hit by a siege weapon, the vehicle pilot must
+make the saving throw, the vehicle takes the full damage and
+everyone on board of the vehicle take half as much damage
+taken by the vehicle (before counting hardness). Fire spitter
+
+Demolition Derby Combat   aboard   high-speed   vehicles   is   thrilling,   but
+sometimes a battle can take place in an open field, with
+everyone mounted on their vehicles. The poor soul who falls
+to the ground will be exposed to shrapnel and the rubber of
+spinning tires. In a   Demolition Derby , all competitors are mounted on their
+vehicles. Unlike a vehicle race, this type of combat occurs in
+an open space of at least 250 square feet (50x50). If you’re
+using a grid map, we recommend an area of at least 500
+square feet (100x100). As you may have noticed, each subsystem presented in
+this document contributes to the next, sharing rules and
+mechanics that you can use to execute combat in different
+ways. Demolition Combat In a   Demolition Derby , vehicles clash against each other.
+Whether you decide to have a free-for-all battle or a team-
+based fight, it’s important that your player group is on the
+same team—and even better, in the same vehicle. During combat, players might be tempted to dismount and
+fight on foot using their martial skills. However, this could
+lead to negative consequences. Remind your players that
+leaving their vehicle exposes them to direct attacks from
+siege weapons or even being run over by a high-speed war
+machine. Planning a Demolition Derby When planning a motorized combat encounter that isn’t
+restricted to a long road, vehicles don’t have to be in
+constant motion. Always consider the participants involved
+and use a method similar to the Death Rally rules to create
+this type of combat. In a Demolition Derby, use the same vehicle rules found in
+the GM Core. The only change we recommend is using group
+initiative, where the group decides to stay together if they
+work as a team. This is especially useful when there are
+more than ten participants in the derby. Victory Modes Here are some victory conditions you can choose from: Total Demolition   The last vehicle standing wins,
+regardless of whether its crew has been defeated or
+killed. Battle to the Death   The team with the most surviving crew
+members after a set number of rounds wins. Skull Hunt   A skull appears in the center of the arena. The
+team or player who holds the skull for the longest time
+wins. Controlling NPCs Each vehicle will have between two to four crew members.
+As the GM, tracking each crew member’s actions separately
+can be overwhelming. Instead, assign a routine for each
+group. Some crews might specialize in using ranged or
+melee weapons, while others focus on operating the vehicle’s
+mounted weapons. Don’t forget that in a Demolition Derby,
+vehicles will also try to ram each other, prioritizing smaller
+vehicles that cause less damage to their own. For example, a crew’s routine might look like this: The pilot uses all 3 actions to move the vehicle and ram
+an enemy. One operator fires the side-mounted flamethrower while
+another reloads it. The fourth crew member fires a crossbow bolt and
+reloads. Total Demolition Divide the player group into one or two vehicles. Choose 3
+other vehicles to participate. If the group has 2 vehicles, it’s
+better to include 4 enemy vehicles with a similar number of
+crew members, for a total of 4 to 6 participants. The pilots aboard the vehicles should be of Moderate
+difficulty.   Also,   consider   the   level   difference   between
+vehicles—enemy vehicles should not be more than 2 levels
+above   or   below   the   players’   vehicle.   The   pilot’s   level
+shouldn’t be too high to prevent them from safely making
+piloting checks. In this type of encounter, tracking the vehicle’s hit points is
+crucial. It’s a good idea for the pilot, who will mostly use
+their actions to drive the vehicle, to keep track of its hit
+points.
+
+Once all vehicles are destroyed, the last one standing
+wins. If the combat drags on, announce the final round and
+declare the vehicle with the most hit points as the winner. Battle to the Death Battles to the death are more similar to normal combat
+encounters, with the difference that everyone is aboard a
+vehicle. In most cases, vehicles provide standard cover to
+their crew, though larger vehicles may provide greater cover. In this type of encounter, siege weapons play a significant
+role, as they can deal massive damage to rival pilots and
+their vehicles. When planning this type of combat, consider the number
+of opponents and the power of their siege weapons. Keep
+the NPCs busy attacking each other so the combat doesn’t
+end too quickly for the players. After all, the goal is to have
+fun! Skull Hunt This is the most complex game mode. Set a time limit of
+10 to 20 rounds. The vehicle that holds the skull for the
+longest time wins. Place the skull in the center of the map or in a location
+equally difficult for all participants to reach, such as the
+opposite side of the arena or behind some obstacles. Capturing the Skull   Each time a vehicle touches the skull, it
+becomes theirs. Stealing the Skull   When a vehicle collides with the skull
+carrier, they take the skull. Scoring with the Skull   To earn a point, the vehicle must
+start its next turn with the skull aboard. V E H I C L E   D E S T R U C T I O N In this game mode, vehicles can’t be totally destroyed,
+instead, a vehicle can be repaired using the Repair Vehicle activity detailed below. The most important feature of this
+type of encounters is the constant clash of vehicles, if
+vehicles are destroyed, then the game would end too early
+and the game could turn into a wait for the enemies to just
+win.   So   vehicles   can   be   repaired   constantly   by   one
+participant. REPAIR   VEHICLE   2 MANIPULATE   MOTORHOG Requirement   You are in a game mode where your vehicle
+cannot be permanently destroyed and this activity hasn’t
+been used on your vehicle. Attempt a   Crafting   check against your vehicle’s level-based
+DC. You gain the same benefits as using the Repair   action. E N D I N G   T H E   G A M E At the end of the final round, count how many points each
+team has accumulated. If there’s no clear winner, play one
+last round. The last vehicle holding the skull at the end of the
+round wins. Mounted Siege Weapons In   the   rusty   planet   of   DUMSTER-001,   the   scavengers
+enclave has created many of the most powerful weapons
+they could build with scrap metal found in space, big guns
+mounted on their vehicles to take down the gigantic toxic
+monsters found on the proto-planet, but also… for deadly
+rallies, yeah, there is nothing more fun than shooting these
+weapons at each other. “Sometimes they dead… but most of the times, funny how
+they burn”. SPINNING   POP-SHOOTER   ITEM   3 RARE   COBBLED Price   260 gp Usage   mounted;   Space   4 feet long, 3 feet wide, 1 feet tall. Crew   1 to 2;   Proficiency   martial AC   14;   Saving Throws   +7 Hardness   5;   HP   36 (18);   Immunities   Object Immunities This mounted firearm has eight barrels that can be fired
+manipulating a lateral crank that controls its mechanism
+which rotates and fires small lead balls, firing a round on
+every spin, it is realoaded by inserting a new ammo rail in its
+cartige and lock the mechanism. Aim   1   turn it up to 180°, it can not turn further back. Load   2   (manipulate) once, requires a succesful DC 18
+Crafting or Thievery check. Launch   2   You spin the crank as the weapon starts firing,
+affecting all creatures in a 60-foot line, affected creatures
+take 3d6   piercing damage with a basic Reflex Save against
+the operator’s class DC or DC 16 (whichever is higher).
+After firing, attempt a DC 5 flat check for misfire. FIRESPITTER   ITEM   5 RARE   COBBLED Price   350 gp Usage   mounted;   Space   4 feet long, 3 feet wide, 1 feet tall. Crew   1 to 2;   Proficiency   martial AC   17;   Saving Throws   +11 Hardness   7;   HP   36 (18);   Immunities   Object Immunities This   weapon   is   mounted   over   two   containers   with
+flamable gas, when fired it releases a strong burst of fire in a
+cone, when reloaded, the cans must be removed and a new
+one has to be placed and secured.
+
+Aim   1   90°turn, it can not rotate more than that 180°. Load   2   (manipulate) once, requires a succesful DC 22
+Crafting or Thievery check. Launch   2   You pull both triggers to spray fire in a 30-foot
+cone, dealing 4d6   fire damage with a basic Reflex Save
+against the operator’s class DC or DC 19 (whichever is
+higher). After firing, attempt a DC 5 flat check for misfire. WHACK-A-MAN   ITEM   7 RARE   COBBLED Price   650 gp Usage   mounted;   Space   15 feet long, 3 feet wide, 3 feet tall. Crew   1 to 2;   Proficiency   martial AC   16;   Saving Throws   +13 Hardness   8;   HP   36 (18);   Immunities   Object Immunities A   large   metallic   hammer   armed   with   a   pressurized
+hydraulic mechanism, when released, it delivers a powerful
+blow that damages everything in its way. It reloads by raising
+the portcullis that presurises the hammer, which is a long
+and heavy process. Aim   2   turn up to 90° it can not turn beyond 180° Load   3   (manipulate) twice, requires a succesful DC 21
+Athletics or Crafting check. Launch   1   You activate the hammer that delivers a 5-foot
+burst   in   a   15   foot   reach,   dealing   3d12   bludgeoning
+damage with a basic Reflex save with the user’s Class DC
+or 21 (whichever is higher), after striking, the attacker
+vehicle and all its operators are off-guard until the start of
+its next turn as the impulse breaks its balance. ZOOM-BOOM   ITEM   11 RARE Price   1,500 gp Usage   mounted;   Space   10 feet long, 5 feet wide, 5 feet tall. Crew   1 to 2;   Proficiency   martial AC   16;   Saving Throws   +13 Hardness   8;   HP   36 (18);   Immunities   Object Immunities This large cannon is loaded with a special magically-
+directed missile that delivers magic damage, after fired, the
+missile becomes a vehicle in itself and can be remotely
+controlled. Control   2   or   3   Requirement   the Zoom-Boom has been
+launched and the missile is stil in transit. You can take
+one vehicle action with the same amount of actions. When
+ramming, engaging or crashing against a target 20-foot
+burst, it deals 5d12 piercing and 5d12 fire damage (basic
+Reflex DC 23). Load   3   (manipulate) twice, requires a succesful DC 21
+Athletics or Crafting check. Launch   2   You launch the Zoom-Boom 15 feet in any
+direction, it is a guided missile with a   Speed   30 feet; 18
+AC;   HRD   8;   HP   50 (25 BT);   Fortitude   +13;   Piloting   Driving
+Lore DC 21, Crafting or Survival DC 23. It functions as a
+vehicle and can perform the same actions as a vehicle
+remotely. Spinning Pop-shooter Wack-a-Man
+
+Motorhog Vehicles Here,   you’ll   find   vehicle   stat   blocks   that   you   can
+incorporate into your games. These vehicles feature a new
+technology for propulsion called   Combustion , along with
+additional actions they can perform while in motion. For the
+full rules on vehicle combat, refer to the Pathfinder GM Core . C O M B U S T I O N   V E H I C L E S In some sectors of the star sea, magical resources like
+stardust, cosmic flow, or even gold are scarce. Instead, these
+regions are rich in resources like oils and natural gases,
+which form under high pressure when islands are created.
+Many cultures in these areas have developed technology
+based on these resources, using combustion to transform
+them into energy that powers their machines. Combustion   vehicles   typically   use   oil,   gas,   or   even
+chemical acids as fuel to operate. They are equipped with a
+fuel tank that stores and administers the fuel to keep the
+vehicle running. START   COMBUSTION   VEHICLE   2 MANIPULATE You attempt to start a cobustion vehicle, make a DC 5 flat
+check, the DC increases to 15 if the vehicle is broken. Success   the vehicle starts Failure   the engine fails to start and you need to try again. JUNKEL   DIESELRAT   VEHICLE   3 RARE   LARGE Price   150 gp The Dieselrat is a machine with two wheels, propulsed by
+an engine that burns fuel and transforms it into energy to
+propel it forward. It is steered with a handlebar controlled by
+the pilot on the front. Space   10 feet long, 5 feet wide, 3 feet high. Crew   1 pilot;   Passengers   1 Piloting Check   Driving   Lore   (DC   18),   Survival   (DC   20),
+Acrobatics (DC 20) AC   15; Fort +9 Hardness   5;   HP   60 (BT 30);   Immunities   object immunities Speed   40 feet (combustion) Fuel   Diesel (2 gp), runs for 300 miles Collision   3d8 (DC 20) The Dieselrat is an acrobatic vehicle made to perform
+swift and fast movements. Wheelie   4   Requirement   You are about to take the Drive
+action and the vehicle is not out of control. Effect You can
+lift the vehicle to stand in its back wheel, risking for a fall,
+make your piloting check as normal with a DC increment of
++2. Critical Success   Your vehicle gain a +10 circumstance bonus
+to speed, additionally, you and your passenger gain a +1
+circumstance bonus on Reflex Saves made on the vehicle
+the effect lasts until the end of this turn. Success   Your vehicle gain a +5 circumstance bonus to its
+speed for this turn. Critical Failure   You lose control of your vehicle it becomes
+uncontrolled, moves twice its speed in a straight line and
+you fall prone, taking the damage of a collission (basic
+Fortitude save). Mounts   1 small (back) JUNK   ROCKETBEETTLE   VEHICLE   5 RARE   HUGE Price   450 gp The Rocketbeettle is a four-wheeled vehicle powered by a
+combustion engine, it has an external shell that protects the
+driver granting improved cover, it has a pilot and copilot seat
+in the front and two passenger seats in the back, both with
+independent   doors   that   can   be   replaced   with   weapon
+mounts. Space   13 feet long, 10 feet wide, 5 feet high Crew   1 pilot;   Passengers   3 Piloting Check   Driving   Lore   (DC   20),   Survival   (DC   22),
+Perception (DC 22) AC   18;   Fort   +12 Hardness   8;   HP   70 (BT 35);   Immunities   object immunities Speed   30 feet (combustion) Slow Start   If the vehicle is stopped, it moves at half is speed
+during the first Drive action. Fuel   Diesel (5 gp), runs for 500 miles. Collision   4d8 (DC 21) Weapon Mounts   Forward 1 medium; left 1 small; right 1
+small. Junk Rocketbeetle
+
+RAMPART   MOTORED   LIFTER RARE   HUGE Price   450 gp The Rocketbeettle is a four-wheeled vehicle powered by a
+combustion engine, it has an external shell that protects the
+driver, granting improved cover, it has a pilot and copilot seat
+in the front and two passenger seats in the back, both with
+independent   doors   that   can   be   replaced   with   weapon
+mounts. Space   15 feet long, 10 feet wide, 7 feet high Crew   1 pilot;   Passengers   2 Piloting Check   Driving   Lore   (DC   20),   Survival   (DC   22),
+Perception (DC 22) AC   19;   Fort   +13 Hardness   8;   HP   70 (BT 35);   Immunities   object immunities Speed   35 feet (combustion) Slow Start   If the vehicle is stopped, it moves at half is speed
+during the first Drive action. All-terrain   The motored lifter ignores difficult terrain, greater
+difficult terrain is difficult terrain to it. Fuel   Diesel (5 gp), runs for 500 miles. Collision   4d8 (DC 21) Weapon Mounts   Forward 1 medium; Back 1 large Licence Notice ORC   Notice   This   product   is   licensed   under   the   ORC
+License held in the Library of Congress at TX 9-307-067 and
+available   online   at   various   locations   including www.azoralaw.com/orclicense ,   www.gencon.com/orclicense and   others.   All   warranties   are   disclaimed   as   set   forth
+therein. Attribution Notice This product is based on the following
+licenced   Material:   This   product   was   created   using   the
+Pathfinder 2e ruleset. Pathfinder Player Core © 2023 Paizo Inc., Designed by
+Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland,
+and Mark Seifter. Authors: Alexander Augunas, Kate Baker,
+Logan   Bonner,   Jason   Bulmahn,   Carlos   Cabrera,   Calder
+CaDavid, James Case, Eleanor Ferron, Steven Hammond,
+Joan   Hong,   Vanessa   Hoskins,   James   Jacobs,   Jenny
+Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza,
+Patchen   Mortimer,   Dennis   Muldoon,   Stephen   Radney-
+MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre,
+Mark Seifter, Kendra Leigh Speedling, Mark Thompson, Clark
+Valentine, Andrew White, Landon Winkler, and Linda Zayas-
+Palmer If   you   use   our   Licenced   Material   presented   in   this
+document in your own published work, please creadit us in
+your product as follows: Plogoroid Ancestry, Stellar Ballad,
+CHAOSANDMAGIC ©, written by Mario Erick Barrera, art by
+Veronica “@voryloop” Argüello. Reserved Material:   Reserved   Material   elements   in   this
+product   include   all   elements   designated   as   Reserved
+Material under the ORC License. To avoid confusion, such
+items include: All trademarks, registered trademarks, proper
+nouns (characters, deities, locations, etc., as well as all
+adjectives, names, titles, and descriptive terms derived from
+proper   nouns),   artworks,   characters,   dialogue,   locations,
+organizations, plots, storylines, and trade dress. Expressly Designated Licensed Material: The following
+elements are owned by the licensor and would otherwise
+constitude Reserved Material and are hereby designated as
+Licenced Material: Names and historical references and
+background for the Overseer Gnomes.

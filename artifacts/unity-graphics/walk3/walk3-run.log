@@ -1,0 +1,40 @@
+21:59:10 navigate
+21:59:21 shot 01-main-menu-initial-focus
+21:59:23 active: unity-canvas
+21:59:27 shot 02-main-menu-tab-garage-focus
+21:59:32 shot 03-main-menu-junkyard-focus
+21:59:34 waiting for Junkyard scene
+21:59:52 shot 04-junkyard-on-foot
+22:00:00 shot 05-junkyard-walk-north
+22:00:06 shot 06-junkyard-near-mech
+22:00:10 shot 07-mounting-hold
+22:00:17 shot 08-mounted
+22:00:23 shot 09-mounted-moved
+22:00:29 shot 10-pause-junkyard
+22:00:35 shot 11-pause-restart-focus
+22:00:41 shot 12-confirm-restart
+22:00:47 shot 13-back-to-pause
+22:00:54 shot 14-resumed
+22:01:01 shot 15-nav-focus-main-menu
+22:01:07 shot 16-nav-focus-garage
+22:01:14 shot 17-confirm-leave-run
+22:01:20 shot 18-nav-back-to-garage-focus
+22:01:28 shot 19-confirm-leave-run-garage-button
+22:01:29 waiting for Garage scene
+22:01:47 shot 20-garage
+22:01:53 shot 21-garage-tab-bouts-focus
+22:01:59 shot 22-garage-new-game-focus
+22:02:06 shot 23-confirm-new-game
+22:02:11 shot 24-confirm-new-game-confirm-focus
+22:02:16 shot 25-garage-after-new-game
+22:02:21 shot 26-pause-garage
+22:02:26 shot 27-pause-garage-main-menu-focus
+22:02:30 shot 28-pause-garage-quit-focus
+22:02:33 shot 29-confirm-quit
+22:02:35 shot 30-garage-after-cancel
+22:02:39 shot 31-garage-nav-main-menu-focus
+22:02:41 shot 32-confirm-leave-garage
+22:02:42 shot 33-confirm-leave-garage-main-menu-focus
+22:02:43 waiting for MainMenu scene
+22:02:57 shot 34-main-menu-again
+22:02:57 DONE console lines: 64

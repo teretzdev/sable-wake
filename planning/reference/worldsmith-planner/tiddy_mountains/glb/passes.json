@@ -1,0 +1,83 @@
+{
+  "venue": "Tiddy Mountain",
+  "content": "strip club venue - 3D floor model built in 4 generation passes",
+  "generator": "python -m worldsmith_planner.make_strip_club_glb",
+  "format": "glTF 2.0 binary (.glb)",
+  "units": "meters, Y up, right-handed",
+  "scale": "1 floor-plan pixel = 0.1 ft = 0.03048 m",
+  "passes": [
+    {
+      "pass": 1,
+      "slug": "shell",
+      "name": "Shell",
+      "file": "pass1_shell.glb",
+      "adds": "Floors, walls, slabs, stairs and the 22 back rooms: 2 very large rooms, entrance foyer, central hall, back-of-house hall, restroom hall, 15 small rooms, 4 restrooms and the lower Dead-End Hall Wing with Hall 1 and Hall 2.",
+      "bytes": 264936,
+      "sha256": "d22ebe13d80224d555147795239f72333a10399a40430af273ef823be32416d4",
+      "nodes_added": 104,
+      "nodes_cumulative": 104,
+      "triangles_added": 3132,
+      "triangles_cumulative": 3132,
+      "vertices_cumulative": 6264,
+      "materials_cumulative": 16
+    },
+    {
+      "pass": 2,
+      "slug": "fixtures",
+      "name": "Fixtures",
+      "file": "pass2_fixtures.glb",
+      "adds": "Main stage, runway, poles and rail posts, DJ booth, Main Bar and back bar, Stage 2, oval Velvet Bar, security desk, coat check, host podium, entrance doors, restroom stalls and sinks, and the fixtures of the small rooms (vanities, desk, safe, shelves, kitchen, cot, CCTV console, benches, banquettes).",
+      "bytes": 405524,
+      "sha256": "ca8e73e7c0d36b9a8b7fe549657efdcc531e6943c1be156ca9d1a002f6e935db",
+      "nodes_added": 47,
+      "nodes_cumulative": 151,
+      "triangles_added": 2164,
+      "triangles_cumulative": 5296,
+      "vertices_cumulative": 9322,
+      "materials_cumulative": 32
+    },
+    {
+      "pass": 3,
+      "slug": "furniture",
+      "name": "Furniture",
+      "file": "pass3_furniture.glb",
+      "adds": "Tables and chairs (T1-T11, L1-L5, VIP 1-4, Champagne, 3 dance booths, break room), banquette booths (B1-B4, LB1-LB3), 9 Main Bar stools, 12 Velvet Bar stools and the 16 foyer waiting seats.",
+      "bytes": 927304,
+      "sha256": "b415956463203b4964387b76ee7fb2ec211ae73d27c2baafc61b22b8196a1354",
+      "nodes_added": 36,
+      "nodes_cumulative": 187,
+      "triangles_added": 12104,
+      "triangles_cumulative": 17400,
+      "vertices_cumulative": 22080,
+      "materials_cumulative": 37
+    },
+    {
+      "pass": 4,
+      "slug": "cast_doors",
+      "name": "Cast and locked doors",
+      "file": "pass4_cast_doors.glb",
+      "adds": "The 21 named staff posts as coloured tokens (owner, bar, server, dancer, security, host, DJ) and the 22 locked doors of the Dead-End Hall Wing (A1-A7, B1-B9, C1-C3, D1-D3).",
+      "bytes": 1118104,
+      "sha256": "b1ec830b5edd7bdef861077eec37a30686d6d49adef8645c245b0c546bbc8202",
+      "nodes_added": 65,
+      "nodes_cumulative": 252,
+      "triangles_added": 4056,
+      "triangles_cumulative": 21456,
+      "vertices_cumulative": 25803,
+      "materials_cumulative": 46
+    }
+  ],
+  "final": {
+    "file": "tiddy_mountains.glb",
+    "equals_pass": 4,
+    "pass_file": "pass4_cast_doors.glb",
+    "bytes": 1118104,
+    "sha256": "b1ec830b5edd7bdef861077eec37a30686d6d49adef8645c245b0c546bbc8202"
+  },
+  "totals": {
+    "nodes": 252,
+    "triangles": 21456,
+    "vertices": 25803,
+    "materials": 46
+  }
+}

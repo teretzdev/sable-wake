@@ -1,0 +1,15 @@
+{
+  "key": "neural-core-loot",
+  "title": "Neural Core Crate and Gang Loot",
+  "docName": "Neural Core Crate and Gang Loot",
+  "contentType": "treasure",
+  "order": 22,
+  "generator": "treasure",
+  "folder": "10 Loot & Tables",
+  "folderId": "6b2bd26eb14e42e43f1ea8ef",
+  "worldsmithItemId": "6b2bd8552a5ddb2982b1136b",
+  "lastUpdated": "2026-12-23T14:19:01.213Z",
+  "dateCreated": "2026-12-23T14:19:01.213Z",
+  "contentMd": "worldsmith/items/neural-core-loot/content.md",
+  "boxes": 186
+}

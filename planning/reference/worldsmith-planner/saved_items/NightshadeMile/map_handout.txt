@@ -1,0 +1,28 @@
+NIGHTSHADE MILE — CLUB DISTRICT RAID MAP (PLAYER HANDOUT)
+
+BLOCKS
+----------------------------------------------------
+  B1 · SKYRAIL STATION — north gate · exfil E1
+  B2 · CLUB HALCYON (C1) — rave warehouse · roof pad E5
+  B3 · THE PIT (C2) — cage fight club
+  B4 · GARAGE LIFT — car stack · exfil E3
+  B5 · CANAL DOCK — west edge · exfil E2
+  B6 · NEON ARCADE MARKET (C5) — stalls · vendors · lockers
+  B7 · HOTEL VELVET (C3) — Jackal territory · penthouse
+  B8 · BONE ALLEY TENEMENTS — a warren of tiny rooms
+  B9 · SUBWAY STAIR — south edge · exfil E4
+  B10 · CANNERY / LOCKER ROW (C6) — locker rows · loading bay
+  B11 · BASSMENT RAVE CAVE (C4) & STATIC LANE YARD — Mama Ocho's cave · containers
+
+EXFILS (all open from 23:00; exfils are by choice)
+----------------------------------------------------
+  E1  Skyrail Station (B1)
+  E5  Rooftop Pad (B2)
+  E3  Garage Lift (B4)
+  E2  Canal Dock (B5)
+  E4  Subway Stair (B9)
+  Rule: stand in an exfil zone for 10 s to leave with what you carry.
+
+EXFILS ARE BY CHOICE — all five are open from 23:00.
+Stand in an exfil zone for 10 seconds to leave with everything you carry.
+Any squad, any exfil, any time. The rave runs until 04:00.

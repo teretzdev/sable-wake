@@ -1,0 +1,15 @@
+{
+  "key": "tideborn",
+  "title": "The Tideborn",
+  "docName": "The Tideborn",
+  "contentType": "group",
+  "order": 9,
+  "generator": "group",
+  "folder": "03 Groups & Factions",
+  "folderId": "6b2bd26db14e42e43f1ea894",
+  "worldsmithItemId": "6b2bd54b2a5ddb2982b11310",
+  "lastUpdated": "2026-12-23T14:06:03.202Z",
+  "dateCreated": "2026-12-23T14:06:03.203Z",
+  "contentMd": "worldsmith/items/tideborn/content.md",
+  "boxes": 120
+}

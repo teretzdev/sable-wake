@@ -1,0 +1,128 @@
+{
+  "gridPx": 128,
+  "gridNote": "Info.txt: each map has a grid size of 128px.",
+  "maps": [
+    {
+      "file": "Akkoro Oasis - Labeled.webp",
+      "title": "Akkoro's Oasis",
+      "location": "akkoro-oasis",
+      "titleInMap": "AKKORO'S OASIS",
+      "px": [1600, 1600],
+      "cells": [12.5, 12.5],
+      "keys": [
+        { "key": "A1", "reads": "Large blue oasis lake; palms and reeds on the north, west and south shores; palm-covered spit curls in from the south." },
+        { "key": "A2", "reads": "Dark sunken pool inside a black-rimmed rock basin at the lower right (south-east); MT marker above it." },
+        { "key": "A3", "reads": "Rounded rock outcrop in the mid-left, with an MH marker on top." },
+        { "key": "A4", "reads": "Deep crater/pit with layered rock walls at the left (west) edge; MT marker inside." },
+        { "key": "A5", "reads": "Dashed white square in the open sand (north-west) holding the labels MT, H and A5; an older faint ground outline lies just west of it." },
+        { "key": "A6", "reads": "Open dunes at the top right, with MT and MH markers and a palm at the corner." },
+        { "key": "MT", "reads": "Small recurring marker icon (near A2, A4, A5, A6). No legend on the map; meaning open." },
+        { "key": "MH", "reads": "Small recurring marker icon (near A3, A5, A6, the lake's south-east shore and A2). No legend on the map; meaning open." }
+      ],
+      "terrain": "Sand basin, cliffs upper-left, left and lower-left, scattered boulders, bushes and palms."
+    },
+    {
+      "file": "BATTLEDREAM - Outside (Labeled).webp",
+      "title": "Battledream - Outside",
+      "location": "battledream",
+      "titleInMap": "BATTLEDREAM - Outside",
+      "attachedAs": "BATTLEDREAM - Labeled.webp",
+      "px": [1600, 1600],
+      "cells": [12.5, 12.5],
+      "keys": [
+        { "key": "A (x3)", "reads": "Three dashed zones marked A: top center, mid-left and lower right of the crater bowl." },
+        { "key": "hatch", "reads": "Small black rectangular hatch or vent in the east wall/passage (no label on the map; the doorway to the Inside map)." }
+      ],
+      "terrain": "Sandy crater bowl ringed by dunes; ruined low stone walls and grey paving patches; dead trees; green glow-fungi pads; dark overhang at the north rim."
+    },
+    {
+      "file": "BATTLEDREAM - Inside - Labeled.webp",
+      "title": "Battledream - Inside",
+      "location": "battledream",
+      "titleInMap": "BATTLEDREAM - Inside",
+      "px": [1524, 1600],
+      "cells": [11.91, 12.5],
+      "keys": [
+        { "key": "D1", "reads": "Main hall and store room: grey stone tiles, crates, carts, barrels, round floor grate, steps to the raised walkway." },
+        { "key": "D2", "reads": "Workshop/study on the left: benches, tools, desk with a green crystal, shelves, small stove." },
+        { "key": "D3", "reads": "Bunk room at the upper left: four beds." },
+        { "key": "D4", "reads": "Lounge at the lower right: red couch, green sofa, patterned rug." },
+        { "key": "Votam-Z", "reads": "Central machine hanging in an excavated pit, linked by two gantry arms (top-left and lower-right); dashed box around the label." }
+      ],
+      "terrain": "Dug-out stone bunker; teal glass/water channel walkway loops around the Votam-Z pit and runs down to D1; metal railings."
+    },
+    {
+      "file": "Festival - Labeled.webp",
+      "title": "Festival",
+      "location": "festival",
+      "titleInMap": "Festival",
+      "px": [1600, 1600],
+      "cells": [12.5, 12.5],
+      "keys": [
+        { "key": "stalls NW", "reads": "Market stalls and tables at the upper left of the crater." },
+        { "key": "stalls NE", "reads": "Tents, tables, crates and hanging goods at the upper right." },
+        { "key": "banners", "reads": "Poles with green-teal ribbon banners along the crater rim and pennant strings across the north rim." },
+        { "key": "stage", "reads": "Lit booth in the east passage with a bright spotlight beam; the dark hatch sits in it. No text label on the map." }
+      ],
+      "terrain": "The same crater as Battledream - Outside, dressed for a festival; the crater bowl is open ground."
+    },
+    {
+      "file": "Grave of the Cavern Worm - Entrance - Labeled.webp",
+      "title": "Grave of the Cavern Worm - Entrance",
+      "location": "cavern-worm",
+      "titleInMap": "Grave of the Cavern Worm - Entrance",
+      "px": [1344, 1600],
+      "cells": [10.5, 12.5],
+      "keys": [
+        { "key": "B1", "reads": "Large square blue-grey pavilion on round dark footings, center-right; a cart and crate to its upper left." },
+        { "key": "sinkhole", "reads": "Dark collapsed pit at the lower left with bones, broken gear and a spiral ornament on its rim. No text label on the map." }
+      ],
+      "terrain": "Open sand; faint spiral traced in the sand around the pavilion; scattered sand-worn rocks and bones."
+    },
+    {
+      "file": "Grave of the Cavern Worm - Labeled.webp",
+      "title": "Grave of the Cavern Worm (caves)",
+      "location": "cavern-worm",
+      "titleInMap": "Grave of the Cavern Worm",
+      "px": [1481, 1600],
+      "cells": [11.57, 12.5],
+      "keys": [
+        { "key": "B2", "reads": "Large east chamber: rock pillars, swept sand, a glowing pale channel/sandfall pouring in from the lower right; dashed box W on the east side." },
+        { "key": "B3", "reads": "Passage and junction chamber between B2 and the central cavern." },
+        { "key": "B4", "reads": "South-central chamber choked with thick white spider web, cocoons and a dark gap." },
+        { "key": "B5", "reads": "South-west chamber with a green-glowing pool and small purple crystals." },
+        { "key": "B6", "reads": "Small oval chamber at the far north with a tiny pool/stone." },
+        { "key": "W", "reads": "Dashed box in the east side of B2. Meaning open." }
+      ],
+      "terrain": "Red-brown cave system with a large spiral-ridged central cavern and winding tunnels."
+    },
+    {
+      "file": "Grave of the Cavern Worm - Subsurface - Labeled.webp",
+      "title": "Grave of the Cavern Worm - Subsurface",
+      "location": "cavern-worm",
+      "titleInMap": "Grave of the Cavern Worm - Subsurface",
+      "px": [1600, 1067],
+      "cells": [12.5, 8.34],
+      "keys": [
+        { "key": "B7", "reads": "Upper-right cavern filled with a purple-pink glow: hundreds of blue-purple crystals/spores and several big blue bulbous growths." },
+        { "key": "B8", "reads": "Large lower cavern with scattered boulders and a round dark metal hatch (radial spokes) set in the floor." }
+      ],
+      "terrain": "Deep brown-rock caverns; B7 glows purple, B8 is plain dark rock."
+    },
+    {
+      "file": "Sandwalkers of Perfect Breath - Labeled - With FG.webp",
+      "title": "Sandwalkers of Perfect Breath",
+      "location": "sandwalkers",
+      "titleInMap": "Sandwalkers of Perfect Breath",
+      "px": [1600, 1600],
+      "cells": [12.5, 12.5],
+      "keys": [
+        { "key": "C1", "reads": "Large dark hexagonal pavilion/tent at the center of the salt flat." },
+        { "key": "C2", "reads": "Ring of blue-grey cobbles around C1, with 8 radial tethers/guy lines running to posts around the ring." },
+        { "key": "C3", "reads": "Five small square canvas tents scattered around the outer ground (one marked C3 at the lower left)." },
+        { "key": "C4", "reads": "Small dark cave/shaft opening in the north canyon wall." }
+      ],
+      "terrain": "White cracked salt flat inside a winding canyon; orange-brown cliff walls on the north-west, east and south; two small round fire pits/stones at the upper left."
+    }
+  ]
+}

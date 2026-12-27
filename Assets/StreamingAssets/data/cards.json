@@ -1,0 +1,10 @@
+{
+  "bringInCap": 2,
+  "cardSlots": 1,
+  "cards": [
+    { "key": "primary-vault-card", "name": "Primary Vault Card", "room": "primary-vault", "drops": "Primary vault, office safe", "risk": "high" },
+    { "key": "secondary-vault-card", "name": "Secondary Vault Card", "room": "secondary-vault", "drops": "Supply cache, armory, loose loot", "risk": "low" },
+    { "key": "armory-card", "name": "Armory Card", "room": "armory", "drops": "Tool shed, armory, office safe", "risk": "low" },
+    { "key": "motor-pool-card", "name": "Motor Pool Card", "room": "motor-pool", "drops": "Fuel store, motor pool, office safe", "risk": "medium" }
+  ]
+}

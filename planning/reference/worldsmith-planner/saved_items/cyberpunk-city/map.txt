@@ -1,0 +1,28 @@
+NEON HOLLOW — cyberpunk city (text map)
+
+    col0  col1  col2  col3
+row0 [17]  [18]  [19]  [20]  
+row1 [21]  [22]  [23]  [24]  
+row2 [25]  [26]  [27]  [28]  
+row3 [29]  [30]  [31]  [32]  
+
+Arena (Neon Colosseum, refit 1): cells (1,1)-(2,2) — tiered neon seating,
+  holographic stage, energy rings, dais.
+Maglev skybridge (refit 3): crosses the map with supply crates + drone alcove.
+Secure server room (refit 4): tile 29 — plasma blade, laser grid, hardware crates.
+Hab-pod interiors (refits 8/9): tiles 28 (garden/coolant pool) and 32 (control room).
+Shops: Cyberware Clinic / Tech Repair / Weapon Modding (tile 20), Drone Parts (18),
+  Skycarbare Service (28).
+Rooftop skycarbares (ovals) on tiles: 18, 23, 28, 32
+
+10 asset refits (see SVG right panel):
+  1. Neon Colosseum — used at center
+  2. Neon city shell — used at perimeter
+  3. Maglev skybridge — used at cross
+  4. Secure server room — used at tile 29
+  5. Cyberpunk floor tileset — used at floors
+  6. Brushed-metal walls — used at shell
+  7. Glow floor plates — used at floors
+  8. Hab-pod interiors — used at tile 28
+  9. Neon interiors — used at tile 32
+  10. Building kit — used at shell

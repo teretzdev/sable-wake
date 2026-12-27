@@ -1,0 +1,83 @@
+{
+  "venue": "Nightshade Mile",
+  "content": "club district raid map - 3D district model built in 4 generation passes",
+  "generator": "python -m worldsmith_planner.make_club_district_glb",
+  "format": "glTF 2.0 binary (.glb)",
+  "units": "meters, Y up, right-handed",
+  "scale": "1 map pixel = 0.05 m (district about 86 m x 48 m)",
+  "passes": [
+    {
+      "pass": 1,
+      "slug": "shell",
+      "name": "Shell",
+      "file": "pass1_shell.glb",
+      "adds": "District ground slab, 3 alleys (Rat Run, Bone Alley, Static Lane), 2 streets (Hush Street, Velvet Row), 11 block shells (floors and walls) and the hidden Vault Room under Club Halcyon with its tunnel from the Cannery.",
+      "bytes": 75036,
+      "sha256": "0abe35cb4696c9aa9834927004720dec1e57b7ce076aacab05917dc5e3becb2f",
+      "nodes_added": 32,
+      "nodes_cumulative": 32,
+      "triangles_added": 828,
+      "triangles_cumulative": 828,
+      "vertices_cumulative": 1656,
+      "materials_cumulative": 17
+    },
+    {
+      "pass": 2,
+      "slug": "fixtures",
+      "name": "Fixtures",
+      "file": "pass2_fixtures.glb",
+      "adds": "Club Halcyon (dance floor, stage, DJ booth, main bar, east bar, chill room, breaker room), Hotel Velvet (lobby, lobby office, lift, hotel bar, penthouse floor), The Pit (cage, betting, bar, back office), Skyrail Station (3 platforms, ticket hall, newsstand), Garage Lift (5-car stack, lift), Canal Dock (water, skiff, boat lockers, sluice gate), Neon Arcade Market (4 stalls, ripperdoc chair, fence stall, lockers, noodle counters), Bone Alley Tenements (3 rows of 5 rooms), Subway Stair (stair landing, 3 vending machines), Cannery (10 lockers, loading bay, cold room), Bassment (cave floor, cave bar, cloakroom) and Static Lane Yard (3 containers).",
+      "bytes": 180376,
+      "sha256": "dc3659c8e547679cfe81aaeca7bc6e560feb13a32763264ece0bfa9d7ec27923",
+      "nodes_added": 43,
+      "nodes_cumulative": 75,
+      "triangles_added": 1336,
+      "triangles_cumulative": 2164,
+      "vertices_cumulative": 3900,
+      "materials_cumulative": 28
+    },
+    {
+      "pass": 3,
+      "slug": "props",
+      "name": "Props",
+      "file": "pass3_props.glb",
+      "adds": "The 15 loot nodes (HAL-BAR, HAL-VIP, DJ, HUSH, OFFICE, PENT, PIT-SAFE, BASS-CLOAK, MKT-LOCKERS, CAN-LOCKERS and vault crates V1-V5), the 5 exfil pads (E1-E5), the 9 cut-through markers (P1-P9, P8 hidden), the 3 breaker boxes, street cover, Velvet Row steam vents, Static Lane Yard cover and the Cannery hatch.",
+      "bytes": 267788,
+      "sha256": "c0ef6f1b2c5392010d824ba108b13449563b2d7167c72fb1608f1b0464940146",
+      "nodes_added": 36,
+      "nodes_cumulative": 111,
+      "triangles_added": 1372,
+      "triangles_cumulative": 3536,
+      "vertices_cumulative": 5610,
+      "materials_cumulative": 33
+    },
+    {
+      "pass": 4,
+      "slug": "cast_locks",
+      "name": "Cast and vault locks",
+      "file": "pass4_cast_locks.glb",
+      "adds": "The 17 named cast tokens (12 Velvet Jackals: Vanta Six, Rook Halloran, Moxie Cyan, Deacon Pale, Sister Static, Tally Vane, Gutter Saint, Nyx Caliber, Kilowatt Brask, Lace Marrow, Pup Mendoza, Old Cass; 5 neutrals: Mama Ocho, Splice, Toll, Wick, Inspector Vale) and the vault door with its 3 locks (Vault Key, Gate Code, Rave Override).",
+      "bytes": 376152,
+      "sha256": "f95e9fc09f77661409f9c8fe08b0e80c7f930efc2f02786a1671b5f3521e8411",
+      "nodes_added": 21,
+      "nodes_cumulative": 132,
+      "triangles_added": 2904,
+      "triangles_cumulative": 6440,
+      "vertices_cumulative": 7865,
+      "materials_cumulative": 52
+    }
+  ],
+  "final": {
+    "file": "nightshade_mile.glb",
+    "equals_pass": 4,
+    "pass_file": "pass4_cast_locks.glb",
+    "bytes": 376152,
+    "sha256": "f95e9fc09f77661409f9c8fe08b0e80c7f930efc2f02786a1671b5f3521e8411"
+  },
+  "totals": {
+    "nodes": 132,
+    "triangles": 6440,
+    "vertices": 7865,
+    "materials": 52
+  }
+}

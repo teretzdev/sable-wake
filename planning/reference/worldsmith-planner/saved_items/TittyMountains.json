@@ -1,0 +1,13 @@
+{
+  "id": "TittyMountains",
+  "name": "Tiddy Mountain",
+  "kind": "saved-item",
+  "theme": "TittyMountains",
+  "description": "Saved template for the Tiddy Mountain strip club theme. Generators start empty by default: supply your prompt and the generators fill in.",
+  "prompt": "",
+  "generators": [],
+  "full_plan": "tiddy_mountains/plan_strip_club.json",
+  "save_folder": "saved_items/TittyMountains",
+  "created": "2026-12-24",
+  "notes": "This is an empty template. The finished plan (22 distinct generators) is kept intact in tiddy_mountains/plan_strip_club.json and in saved_items/TittyMountains/plan.json. Save the 22 generator results in saved_items/TittyMountains/."
+}

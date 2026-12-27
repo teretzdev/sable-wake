@@ -1,0 +1,15 @@
+{
+  "key": "gang-flashpoints",
+  "title": "Sablewake Gang Flashpoints",
+  "docName": "Sablewake Gang Flashpoints",
+  "contentType": "encounter",
+  "order": 12,
+  "generator": "encounter",
+  "folder": "05 Encounters",
+  "folderId": "6b2bd26db14e42e43f1ea8a9",
+  "worldsmithItemId": "6b2bd6162a5ddb2982b11324",
+  "lastUpdated": "2026-12-23T14:09:26.390Z",
+  "dateCreated": "2026-12-23T14:09:26.403Z",
+  "contentMd": "worldsmith/items/gang-flashpoints/content.md",
+  "boxes": 566
+}

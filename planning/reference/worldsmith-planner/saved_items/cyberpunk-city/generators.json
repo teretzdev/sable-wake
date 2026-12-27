@@ -1,0 +1,361 @@
+{
+  "id": "plan-cyberpunk-city-full",
+  "theme": "cyberpunk-city",
+  "save_folder": "saved_items/cyberpunk-city",
+  "goal": "Full 22-generator cyberpunk city plan: every Worldsmith generator refit from fantasy to cyberpunk equivalents, each with its own distinct goal, input_prompt, and powers section (six superpowers with implants/AI/altreum justification, limits, and cost).",
+  "generator_count": 22,
+  "generators": [
+    {
+      "id": "req-0",
+      "generator": "World",
+      "goal": "Design the cyberpunk city layout: districts, arena location, shops row, buildings with large oval rooftop skycar patios.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Deliver the city layout: districts, the arena location, several equipment shops along the town, and buildings topped with large oval rooftop patios where skycars park and rest.",
+      "output_sections": [
+        "Overview",
+        "Themes",
+        "Regions",
+        "Tone"
+      ],
+      "depends_on": [],
+      "priority": 1
+    },
+    {
+      "id": "req-1",
+      "generator": "Deity",
+      "goal": "Define the AI techno-pantheon: corporate AI gods, data deities, algorithmic patron spirits.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit the pantheon as an AI techno-pantheon: corporate AI gods, data deities, and algorithmic patron spirits — no supernatural gods. Give each a domain (commerce, data, surveillance, biotech), tenets, symbols, clergy.",
+      "output_sections": [
+        "Name",
+        "Domain",
+        "Alignment",
+        "Tenets",
+        "Symbols",
+        "Clergy"
+      ],
+      "depends_on": [],
+      "priority": 1
+    },
+    {
+      "id": "req-2",
+      "generator": "Species",
+      "goal": "Create augmented/synthetic species: chrome-jacked humans, tailored street folk, synthetic constructs.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit species as augmented/synthetic peoples of the city: chrome-jacked humans, genetically tailored street folk, synthetic constructs — with traits, culture, languages.",
+      "output_sections": [
+        "Name",
+        "Appearance",
+        "Traits",
+        "Culture",
+        "Languages"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-3",
+      "generator": "Class",
+      "goal": "Create cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit classes as cyberpunk archetypes: netrunner, chrome scout, drone jockey, fixer, street medic, corp enforcer — with abilities, progression, equipment.",
+      "output_sections": [
+        "Name",
+        "Role",
+        "Abilities",
+        "Progression",
+        "Equipment"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-4",
+      "generator": "NPC",
+      "goal": "Create named city inhabitants: fixers, shopkeepers, corp executives, street thugs, AI-pantheon clergy, arena champions.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's named inhabitants: fixers, shopkeepers, corporate executives, street thugs, AI-pantheon clergy, and arena champions. Reference the AI techno-pantheon and the city layout.",
+      "output_sections": [
+        "Name",
+        "Role",
+        "Appearance",
+        "Personality",
+        "Stats",
+        "Quotes"
+      ],
+      "depends_on": [
+        "req-0"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-5",
+      "generator": "Monster",
+      "goal": "Create cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit monsters as cyber threats: drones, security turrets, synthetic beasts, rogue AI constructs — with abilities, tactics, loot (tech/data).",
+      "output_sections": [
+        "Name",
+        "Type",
+        "Description",
+        "Abilities",
+        "Tactics",
+        "Loot"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-6",
+      "generator": "Encounter",
+      "goal": "Stage cyberpunk set-pieces: street ambushes, arena bouts, corp security sweeps, drone pack hunts.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Stage cyberpunk encounter set-pieces in the city: street ambushes, arena bouts, corporate security sweeps, drone pack hunts. Use the city's NPCs and cyber threats.",
+      "output_sections": [
+        "Setup",
+        "Enemies",
+        "Environment",
+        "Tactics",
+        "Reward"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-5"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-7",
+      "generator": "Quest",
+      "goal": "Create city quests: fixer jobs, corp heists, arena challenges, AI-pantheon cult plots.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create city quests: fixer jobs, corporate heists, arena challenges, AI-pantheon cult plots. Tie them to the named NPCs and encounter set-pieces.",
+      "output_sections": [
+        "Hook",
+        "Objectives",
+        "Stages",
+        "Rewards",
+        "Complications"
+      ],
+      "depends_on": [
+        "req-4",
+        "req-6"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "req-8",
+      "generator": "Story",
+      "goal": "Craft the campaign arc: rise of the AI techno-pantheon, corp power struggle, the arena's fate.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Craft the city's campaign arc / narrative thread: the rise of the AI techno-pantheon, a corporate power struggle, the arena's fate. Build on the city layout and quests.",
+      "output_sections": [
+        "Premise",
+        "Beats",
+        "Climax",
+        "Themes",
+        "Epilogue"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-7"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-9",
+      "generator": "Trap",
+      "goal": "Create security hazards: laser grids, electrified floors, turrets, alarm triggers.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit traps as security hazards: laser-grid corridors, pressure-plate electrified floors, turret ambush points, alarm triggers — with trigger, effect, DC, disable.",
+      "output_sections": [
+        "Trigger",
+        "Effect",
+        "DC",
+        "Disable",
+        "Damage"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-10",
+      "generator": "Magic Item",
+      "goal": "Create cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit magic items as cyberware implants and tech items: neural mods, hacking decks, exo-frames, skycar docking pods — with powers, lore, attunement.",
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Powers",
+        "Lore",
+        "Attunement"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-11",
+      "generator": "Spell",
+      "goal": "Create hacking/drone-control spell-replacements: drone-control commands, hardwiring, signal jamming, data theft.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit spells as cyberware/hacking replacements: drone-control commands, hardwiring, signal-jamming, data-theft effects — with level, effect, components.",
+      "output_sections": [
+        "Name",
+        "Level",
+        "School",
+        "Casting Time",
+        "Effect",
+        "Components"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-12",
+      "generator": "Shop",
+      "goal": "Create equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create several equipment shops along the town: cyberware clinics, tech repair, weapon modding, drone parts, skycar service. Include inventory and prices.",
+      "output_sections": [
+        "Name",
+        "Proprietor",
+        "Inventory",
+        "Prices",
+        "Rumors"
+      ],
+      "depends_on": [
+        "req-0",
+        "req-10"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-13",
+      "generator": "Puzzle",
+      "goal": "Create security puzzles: hacking locks, AI-pantheon riddles, door alignment, access-code challenges.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create security puzzles for the city: hacking locks, AI-pantheon riddles, door-alignment puzzles, access-code challenges — with setup, clues, solution, failure.",
+      "output_sections": [
+        "Setup",
+        "Clues",
+        "Solution",
+        "Failure"
+      ],
+      "depends_on": [
+        "req-9"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-14",
+      "generator": "Feat",
+      "goal": "Create chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit feats as chrome/cyberpunk feats: neural boosts, drone-linked abilities, hardwiring perks — with prerequisite, benefit, description.",
+      "output_sections": [
+        "Name",
+        "Prerequisite",
+        "Benefit",
+        "Description"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-15",
+      "generator": "Treasure",
+      "goal": "Create tech/data heist caches: corp data cores, black-market goods, prototype cyberware.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit treasure as tech/data heist caches: corporate data cores, black-market goods, prototype cyberware — with contents, value, notable items, guardian.",
+      "output_sections": [
+        "Contents",
+        "Value",
+        "Notable Items",
+        "Guardian"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-16",
+      "generator": "Calendar",
+      "goal": "Create the city calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's calendar: neon cycles, corporate holidays, AI-pantheon observances, arena seasons — with months, holidays, moon phases.",
+      "output_sections": [
+        "Months",
+        "Holidays",
+        "Moon Phases",
+        "Year Length"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-17",
+      "generator": "Roll Table",
+      "goal": "Create cyberpunk random tables: street, undercity, arena, rooftops encounters.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk random-encounter tables for the city: street, undercity, arena, rooftops — with table, entries, range.",
+      "output_sections": [
+        "Table",
+        "Entries",
+        "Range"
+      ],
+      "depends_on": [
+        "req-6"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-18",
+      "generator": "Player",
+      "goal": "Create player-character aids: netrunner/street scout/fixer PCs with species, class, backstory, hook.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create cyberpunk player-character aids: netrunner, street scout, and fixer PCs with species, class, backstory, hook.",
+      "output_sections": [
+        "Name",
+        "Species",
+        "Class",
+        "Backstory",
+        "Hook"
+      ],
+      "depends_on": [
+        "req-2",
+        "req-3"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-19",
+      "generator": "Group",
+      "goal": "Create factions: corps, gangs, AI techno-pantheon clergy, arena guilds.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Create the city's factions: corporations, gangs, AI techno-pantheon clergy, arena guilds — with purpose, members, allies, enemies.",
+      "output_sections": [
+        "Name",
+        "Purpose",
+        "Members",
+        "Allies",
+        "Enemies"
+      ],
+      "depends_on": [
+        "req-1",
+        "req-4"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "req-20",
+      "generator": "Mount",
+      "goal": "Create skycars and drones: vehicles that park and rest on rooftop oval patios.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit mounts as skycars and drones: vehicles with appearance, abilities, care. They park and rest on the large oval rooftop patios at building tops.",
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Abilities",
+        "Care"
+      ],
+      "depends_on": [],
+      "priority": 2
+    },
+    {
+      "id": "req-21",
+      "generator": "Familiar",
+      "goal": "Create drone companions and synthetic familiars: service drones, scout swarms, security helpers.",
+      "prompt": "Cyberpunk refit: no magic or fantasy — every fantasy element becomes a cyberpunk equivalent (AI techno-pantheon instead of gods, cyberware implants, hacking/drone-control instead of spells, drone familiars, skycars instead of mounts). Refit familiars as drone companions and synthetic familiars: service drones, scout swarms, security helpers — with appearance, bond, abilities.",
+      "output_sections": [
+        "Name",
+        "Type",
+        "Appearance",
+        "Bond",
+        "Abilities"
+      ],
+      "depends_on": [],
+      "priority": 2
+    }
+  ]
+}

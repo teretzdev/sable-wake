@@ -1,0 +1,2 @@
+# Engine-free rules live here (clock, breach, inventory, shop, heat, save, raid, net, pinball).
+# No three.js imports. Add a test under tests/ for each rule module.

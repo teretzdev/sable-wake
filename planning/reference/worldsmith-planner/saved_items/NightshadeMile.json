@@ -1,0 +1,13 @@
+{
+  "id": "NightshadeMile",
+  "name": "Nightshade Mile",
+  "kind": "saved-item",
+  "theme": "NightshadeMile",
+  "description": "Saved template for the Nightshade Mile club-district raid theme (PvPvE looter shooter). Generators start empty by default: supply your prompt and the generators fill in.",
+  "prompt": "",
+  "generators": [],
+  "full_plan": "nightshade_mile/plan_club_district.json",
+  "save_folder": "saved_items/NightshadeMile",
+  "created": "2026-12-23",
+  "notes": "This is an empty template. The finished plan (22 distinct generators) is kept intact in nightshade_mile/plan_club_district.json and in saved_items/NightshadeMile/plan.json. Save the 22 generator results in saved_items/NightshadeMile/."
+}

@@ -1,0 +1,73 @@
+TIDDY MOUNTAIN — strip club floor plan (top-down)
+
+VERY LARGE ROOMS (2):
+  A  Grand Stage Hall — main stage + runway + poles, DJ booth, long Main Bar
+     with 9 bar stools, 11 tables with chairs, 4 banquette booths, stage rail.
+  B  Velvet Lounge — Stage 2 (round), oval Velvet Bar with 12 stools,
+     5 tables with seats, 3 banquette booths.
+
+MAIN-FLOOR HALLS (4):
+  - Entrance Foyer: main double doors, security desk, coat check, host podium, waiting seats
+  - Central Hall: joins Foyer, Grand Stage Hall, Velvet Lounge, small rooms, Restroom Hall;
+    stairs at the east end lead down to the Dead-End Hall Wing
+  - Back-of-House Staff Hall: staff access, back exit at west end, link to Restroom Hall
+  - Restroom Hall: cross-shaped corridor serving the 4 restrooms
+
+DEAD-END HALL WING (2 long halls, reached by stairs from Central Hall):
+  - Hall 1: long hall running east, dead-ends at the east wall. 16 locked doors
+    (7 on the top wall, 9 on the bottom wall) at irregular intervals.
+  - Hall 2: long branch running south off Hall 1, dead-ends at the bottom.
+    6 locked doors (3 on each wall) at irregular intervals.
+  - Every hall door is locked from the hall side, so nobody exits the hall
+    through them. Staff can open a door from the inside (the other side) and
+    step into the hall; that is the only way through the doors.
+  - Behind the doors: 22 back rooms, keyed A1-A7, B1-B9, C1-C3, D1-D3
+    (see back_rooms_strip_club.md for contents, inside handles and keys).
+
+SMALL ROOMS (15):
+  Row 1: VIP Room 1, VIP Room 2, VIP Room 3, VIP Room 4, Champagne Room,
+         Dressing Room (vanities, lockers, racks), Manager's Office (desk, safe)
+  Row 2: Private Dance Booth 1, 2, 3, Stockroom (bar storage shelves),
+         Kitchen / Bar-back (back bar, sink), Staff Break Room, First Aid Room,
+         Security / CCTV room (monitors, console)
+
+RESTROOMS (4):
+  Men's, Women's, All-Gender, Staff — each with stalls and sinks.
+
+STAFF CAST:
+  - Almost all staff are robotic females (bars, servers, coat check, inside security)
+    or human female dancers, usually with minor cybernetic implants.
+  - The men on staff are owner Donnie Draco (strip club owner and high-powered
+    rifle dealer; manager's office), DJ Vex (human male; DJ booth), and male door
+    bouncers Bruno and Otis, who mostly work outside the club at the front door,
+    curb, parking and back exit and seldom go on the floor.
+  - Named cast: head bartender Vesper; bartenders Cassis and Marnie; servers Cherry
+    and Pippa; stage manager Neon; head of security Hilde; inside bouncers Greta
+    and Onyx; coat check Penny; VIP host Sable; dancers Sapphire (lead), Cherry Noir,
+    Lola Lumen, Ivy Volt, Dahlia Dusk and Ruby Static.
+
+STAFF POSTS (name tags on the map — where each named person works):
+  - Donnie Draco: owner (human male, rifle dealer) — Manager's Office
+  - Vesper: head bartender (robot) — Main Bar, Grand Stage Hall
+  - Cassis: bartender (robot) — Main Bar, Grand Stage Hall
+  - Marnie: bartender (robot) — oval Velvet Bar, Velvet Lounge
+  - Cherry: cocktail server (robot) — Grand Stage Hall floor
+  - Pippa: cocktail server (robot) — Velvet Lounge floor
+  - Vex: DJ (human male) — DJ booth, lights and sound for both big halls
+  - Neon: stage manager (robot) — Main Stage, runway, Stage 2 and Dressing Room
+  - Hilde: head of security (robot) — Security/CCTV room
+  - Greta: inside bouncer (robot) — Grand Stage Hall floor
+  - Onyx: inside bouncer (robot) — VIP rooms and back-of-house staff hall
+  - Bruno: door bouncer (human male, outside) — front entrance door with the entrance foyer
+  - Otis: door bouncer (human male, outside) — back exit of the back-of-house staff hall
+  - Penny: coat check (robot) — Entrance Foyer coat check
+  - Sable: VIP host (dancer) — host podium, VIP Rooms 1 and 2, Champagne Room
+  - Sapphire: lead dancer — Main Stage, Grand Stage Hall
+  - Cherry Noir: dancer — Grand Stage Hall
+  - Lola Lumen: dancer — Velvet Lounge floor
+  - Ivy Volt: dancer — runway, Grand Stage Hall
+  - Dahlia Dusk: dancer — Stage 2, Velvet Lounge
+  - Ruby Static: dancer — Private Dance Booths 1, 2, 3 and VIP Rooms 3 and 4
+
+The SVG footer repeats the saved-elements checklist. Plan: tiddy_mountains/plan_strip_club.json;
+runbook: tiddy_mountains/runbook_strip_club.md.

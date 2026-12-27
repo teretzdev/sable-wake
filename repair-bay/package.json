@@ -1,0 +1,12 @@
+{
+  "name": "repair-bay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repair Bay - Shift Rush: a three.js service dock built on the IRONHOLD mech kit (read-only copy in mech-kit/).",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/shift-core.test.mjs && node tests/buttons-headless.mjs",
+    "check": "node --check src/app.mjs && node --check src/shift.mjs && node --check src/shift-core.mjs && node --check src/sfx.mjs && node --check src/ring.bot.mjs && node --check src/kit3d.mjs && node --check serve.mjs && node --check tests/shift-core.test.mjs && node --check tests/buttons-selftest.mjs && node --check tests/buttons-headless.mjs"
+  }
+}

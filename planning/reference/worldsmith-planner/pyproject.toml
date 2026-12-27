@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldsmith-planner"
+version = "0.1.0"
+description = "Decompose goals into Worldsmith-interpretable generator requirements and plan asset generation."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "shadow" }]
+dependencies = []
+
+[project.scripts]
+wsplan = "worldsmith_planner.cli:main"
+
+[tool.setuptools.packages.find]
+namespaces = false
+include = ["worldsmith_planner*"]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.package-data]
+worldsmith_planner = ["web/*"]

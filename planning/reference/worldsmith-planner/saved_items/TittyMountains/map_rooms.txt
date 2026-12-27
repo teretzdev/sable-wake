@@ -1,0 +1,45 @@
+TIDDY MOUNTAIN — FURNITURE-LEVEL SHEET (the two very large rooms)
+Sheet 2 of the map set. Numbers match map_strip_club_rooms.svg.
+
+PANEL A — GRAND STAGE HALL (Room A), about 67 x 50 ft:
+  STAGE: main stage 31 x 9 ft, 3 poles; runway 7.4 x 16.4 ft with 2 poles and
+    4 rail posts each side; DJ booth 12.8 x 5.8 ft on the north wall, faces runway.
+  MAIN BAR: along the west wall, 28 ft, 9 stools numbered S1-S9 (N to S).
+  TABLES (4 chairs each):
+    T1: west side, beside the Main Bar, 4 chairs
+    T2: west side, beside the Main Bar, 4 chairs
+    T3: west side, beside the Main Bar, 4 chairs
+    T4: south-west, near the service door, 4 chairs
+    T5: south-centre, foot of the runway, 4 chairs
+    T6: south-centre, foot of the runway, 4 chairs
+    T7: south-east corner, 4 chairs
+    T8: centre-east, faces the stage, 4 chairs
+    T9: centre-east, faces the stage, 4 chairs
+    T10: north-east, beside the DJ booth, 4 chairs
+    T11: north-east, beside the DJ booth, 4 chairs
+  BANQUETTE BOOTHS (2 seats each):
+    B1: east wall, top, 2 seats
+    B2: east wall, 2 seats
+    B3: east wall, 2 seats
+    B4: east wall, bottom, 2 seats
+  SEATS: 44 + 8 + 9 = 61 seated; capacity about 120 standing.
+  DOORS: one service door, south wall, to Central Hall.
+
+PANEL B — VELVET LOUNGE (Room B), about 43 x 50 ft:
+  STAGE 2: round, 10.8 ft across, 1 pole, steps on the south side.
+  VELVET BAR: oval, 32 x 5.4 ft, 12 stools: S1-S6 top row, S7-S12 bottom row.
+  TABLES (4 seats each):
+    L1: north-west, near Stage 2, 4 seats
+    L2: south-west, near the door, 4 seats
+    L3: centre, 4 seats
+    L4: north-east, 4 seats
+    L5: south-east, 4 seats
+  BANQUETTE BOOTHS (2 seats each):
+    LB1: bottom wall, left, 2 seats
+    LB2: bottom wall, centre, 2 seats
+    LB3: bottom wall, right, 2 seats
+  SEATS: 20 + 6 + 12 = 38 seated; capacity about 66 standing.
+  DOORS: one opening, south wall, to Central Hall.
+
+OTHER FILES: map_strip_club.svg (GM map, staff names, hall wing),
+  map_strip_club_handout.svg (player map, main floor only).

@@ -1,0 +1,13 @@
+{
+  "id": "cyberpunk-city",
+  "name": "Cyberpunk City",
+  "kind": "saved-item",
+  "theme": "cyberpunk-city",
+  "description": "Saved template for the Cyberpunk City theme. Generators start empty by default: supply your prompt and the generators fill in.",
+  "prompt": "",
+  "generators": [],
+  "full_plan": "plan_cyberpunk_city.json",
+  "save_folder": "saved_items/cyberpunk-city",
+  "created": "2026-12-23",
+  "notes": "This is an empty template. The finished plan (22 distinct generators) is kept intact in plan_cyberpunk_city.json and in saved_items/cyberpunk-city/plan.json. Save the 22 generator results in saved_items/cyberpunk-city/."
+}

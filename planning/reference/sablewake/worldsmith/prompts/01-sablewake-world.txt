@@ -1,0 +1,7 @@
+Folder: Sablewake/01 World Overview
+Generator: World
+Title: Sablewake — Island City Overview
+Use: Master world overview, factions, tone, districts, mecha law.
+
+Prompt:
+Build a system-agnostic cyberpunk island city called Sablewake, year 2089, tagline 'The city that never sleeps, because the tide won't let it.' Seven districts: Meridian Core (civic), Neon Row (nightlife), The Stack (apartment towers), Foundry Flats (docks and industry), Glasswater (corporate marina), Undertow (night market and canals), and Rustline Yard (mecha bay outside the city limit). Two rival gangs, the Chrome Jackals and the Tideborn, are ready for war over a sunken neural-core haul. The player crew, The Tally, owns Warehouse 13. Mechs are banned in town without a Class-M license (Municipal Code 44-B), so civilians park at the Rustline Mecha Bay and ride the Metrolink.

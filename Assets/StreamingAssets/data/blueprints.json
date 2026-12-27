@@ -1,0 +1,18 @@
+{
+  "tierKeys": [ "rare", "epic" ],
+  "kinds": [ "chassis", "core", "legs", "arms", "weapon" ],
+  "carrySlots": 1,
+  "bench": [
+    { "tier": "uncommon", "scrap": 200, "needsBlueprint": false },
+    { "tier": "rare", "scrap": 250, "needsBlueprint": true },
+    { "tier": "epic", "scrap": 500, "needsBlueprint": true }
+  ],
+  "sources": [
+    { "source": "primary-vault-top", "name": "Primary vault top item", "chance": 0.30, "rareShare": 0.50, "epicShare": 0.50 },
+    { "source": "office-safe", "name": "Office safe", "chance": 0.05, "rareShare": 0.75, "epicShare": 0.25 },
+    { "source": "arena-junkyard-bouts", "name": "Junkyard Bouts prize", "chance": 0.05, "rareShare": 1.0, "epicShare": 0.0 },
+    { "source": "arena-circuit", "name": "Circuit prize", "chance": 0.15, "rareShare": 1.0, "epicShare": 0.0 },
+    { "source": "arena-prime-circuit", "name": "Prime Circuit prize", "chance": 0.35, "rareShare": 0.0, "epicShare": 1.0 },
+    { "source": "arena-championship", "name": "Championship prize", "chance": 0.60, "rareShare": 0.0, "epicShare": 1.0 }
+  ]
+}

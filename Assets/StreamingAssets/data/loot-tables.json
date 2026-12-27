@@ -1,0 +1,71 @@
+{
+  "vaults": [
+    {
+      "id": "primary",
+      "name": "Primary Vault",
+      "topRolls": 1,
+      "bonusRolls": 2,
+      "fillRolls": 0,
+      "scrapMin": 300,
+      "scrapMax": 600,
+      "top": [
+        { "id": "blueprint", "chance": 30, "rareShare": 0.50 },
+        { "id": "epic-core-chassis", "chance": 35, "rareShare": 0 },
+        { "id": "epic-personal-weapon", "chance": 20, "rareShare": 0 },
+        { "id": "primary-card", "chance": 15, "rareShare": 0 }
+      ],
+      "bonus": [
+        { "id": "rare-mech-part", "chance": 30, "rareShare": 0 },
+        { "id": "rare-personal-weapon", "chance": 25, "rareShare": 0 },
+        { "id": "rare-gear", "chance": 15, "rareShare": 0 },
+        { "id": "primary-card", "chance": 5, "rareShare": 0 },
+        { "id": "secondary-card", "chance": 10, "rareShare": 0 },
+        { "id": "scrap", "chance": 15, "rareShare": 0 }
+      ],
+      "main": [],
+      "fill": []
+    },
+    {
+      "id": "secondary",
+      "name": "Secondary Vault",
+      "topRolls": 0,
+      "bonusRolls": 0,
+      "fillRolls": 2,
+      "scrapMin": 150,
+      "scrapMax": 300,
+      "top": [],
+      "bonus": [],
+      "main": [
+        { "id": "rare-mech-part", "chance": 35, "rareShare": 0 },
+        { "id": "rare-weapon", "chance": 30, "rareShare": 0 },
+        { "id": "rare-gear", "chance": 20, "rareShare": 0 },
+        { "id": "secondary-card", "chance": 15, "rareShare": 0 }
+      ],
+      "fill": [
+        { "id": "uncommon-gear", "chance": 30, "rareShare": 0 },
+        { "id": "uncommon-weapon", "chance": 25, "rareShare": 0 },
+        { "id": "fuel-cell", "chance": 15, "rareShare": 0 },
+        { "id": "secondary-card", "chance": 10, "rareShare": 0 },
+        { "id": "scrap", "chance": 20, "rareShare": 0 }
+      ]
+    }
+  ],
+  "armoryPlaceholder": {
+    "scrapMin": 50,
+    "scrapMax": 100,
+    "items": [ "armor-plate-uncommon", "armory-card", "armory-card" ]
+  },
+  "motorPoolPlaceholder": {
+    "scrapMin": 50,
+    "scrapMax": 150,
+    "partUncommon": 0.55,
+    "partRare": 0.40,
+    "partEpic": 0.05,
+    "fuelCells": 1
+  },
+  "sideRoomPlaceholder": {
+    "scrapMin": 50,
+    "scrapMax": 150,
+    "cardChance": 0.20
+  }
+}
