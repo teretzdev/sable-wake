@@ -19,6 +19,7 @@ import { buildLandmarks } from './landmarks';
 import { buildHingeFront } from './hinge';
 import {
   flatPolygon,
+  makeAwningTexture,
   makeConcreteSet,
   makeEnvTexture,
   makeFacadeTextures,
@@ -27,6 +28,8 @@ import {
   makeGroundTexture,
   makePuddleTexture,
   makeRoadTexture,
+  makeRoofTexture,
+  makeShopSignTexture,
   makeSignTexture,
   makeSkyDome,
   makeWaterMaterial,
@@ -970,11 +973,14 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     const tex = makeFacadeTextures(11 + variant * 37 + (rows > 7 ? 200 : 0), cols, rows, zone, variant);
     tex.map.anisotropy = 8;
     tex.emissiveMap.anisotropy = 8;
+    tex.bump.anisotropy = 8;
     return new THREE.MeshStandardMaterial({
       map: tex.map,
       emissiveMap: tex.emissiveMap,
       emissive: new THREE.Color('#ffffff'),
       emissiveIntensity: cfg.windowLit,
+      bumpMap: tex.bump,
+      bumpScale: zone === 'scifi' ? 0.012 : 0.03,
       roughness: cfg.roughness,
       metalness: cfg.metalness,
     });
@@ -1007,8 +1013,324 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   addBodies(lowBuildings, lowMats);
   addBodies(tallBuildings, tallMats);
 
+  // ----- Pass 2: facade relief, belt courses, corner piers, shop fronts, balconies and roof detail -----
+  {
+    const trimColor =
+      zone === 'modern' ? new THREE.Color('#d9d1c2') : zone === 'scifi' ? new THREE.Color('#27486a') : new THREE.Color('#63492f');
+    const trimMat = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      roughness: zone === 'scifi' ? 0.42 : 0.78,
+      metalness: zone === 'scifi' ? 0.55 : zone === 'modern' ? 0.12 : 0.04,
+    });
+    const addTrimInst = (geo: THREE.BufferGeometry, mat: THREE.Material, n: number): THREE.InstancedMesh => {
+      const mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, n));
+      mesh.count = n;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      return mesh;
+    };
+    const tq = new THREE.Quaternion();
+    const tv = new THREE.Vector3();
+    const ts = new THREE.Vector3();
+    const tm = new THREE.Matrix4();
+    const tyUp = new THREE.Vector3(0, 1, 0);
+    const trimRng = makeRng(3100 + zone.length * 71);
+
+    // Belt courses at the top (and mid height of taller blocks) plus four corner piers.
+    const beltData: Array<{ x: number; y: number; z: number; w: number; h: number; d: number; c: THREE.Color }> = [];
+    const pierData: Array<{ x: number; y: number; z: number; h: number; c: THREE.Color }> = [];
+    for (const b of BUILDINGS) {
+      const shade = 0.9 + trimRng() * 0.16;
+      const bc = trimColor.clone().multiplyScalar(shade);
+      beltData.push({ x: b.x, y: 0.05 + b.h - 0.26, z: b.z, w: b.w + 0.16, h: 0.2, d: b.d + 0.16, c: bc });
+      if (b.h >= 6.2) beltData.push({ x: b.x, y: 0.05 + b.h * 0.5, z: b.z, w: b.w + 0.1, h: 0.11, d: b.d + 0.1, c: bc.clone().multiplyScalar(0.96) });
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          pierData.push({ x: b.x + sx * (b.w / 2), y: 0.05 + b.h / 2, z: b.z + sz * (b.d / 2), h: b.h, c: bc });
+        }
+      }
+    }
+    const belts = addTrimInst(unitBox, trimMat, beltData.length);
+    beltData.forEach((e, i) => {
+      tm.compose(tv.set(e.x, e.y, e.z), tq.identity(), ts.set(e.w, e.h, e.d));
+      belts.setMatrixAt(i, tm);
+      belts.setColorAt(i, e.c);
+    });
+    belts.instanceColor!.needsUpdate = true;
+    const piers = addTrimInst(unitBox, trimMat, pierData.length);
+    pierData.forEach((e, i) => {
+      tm.compose(tv.set(e.x, e.y, e.z), tq.identity(), ts.set(0.24, e.h, 0.24));
+      piers.setMatrixAt(i, tm);
+      piers.setColorAt(i, e.c);
+    });
+    piers.instanceColor!.needsUpdate = true;
+
+    // Sci-fi: glowing rim band around every roof line.
+    if (zone === 'scifi') {
+      const bandData: Array<{ x: number; y: number; z: number; w: number; h: number; d: number; c: THREE.Color }> = [];
+      for (const b of BUILDINGS) {
+        const y = 0.05 + b.h - 0.44;
+        const c = new THREE.Color(NEON[Math.floor(trimRng() * NEON.length)]).multiplyScalar(1.5);
+        bandData.push({ x: b.x, y, z: b.z + b.d / 2 + 0.02, w: b.w + 0.12, h: 0.07, d: 0.07, c });
+        bandData.push({ x: b.x, y, z: b.z - b.d / 2 - 0.02, w: b.w + 0.12, h: 0.07, d: 0.07, c });
+        bandData.push({ x: b.x + b.w / 2 + 0.02, y, z: b.z, w: 0.07, h: 0.07, d: b.d + 0.12, c });
+        bandData.push({ x: b.x - b.w / 2 - 0.02, y, z: b.z, w: 0.07, h: 0.07, d: b.d + 0.12, c });
+      }
+      const bands = addTrimInst(unitBox, new THREE.MeshBasicMaterial({ color: '#ffffff' }), bandData.length);
+      bands.castShadow = false;
+      bandData.forEach((e, i) => {
+        tm.compose(tv.set(e.x, e.y, e.z), tq.identity(), ts.set(e.w, e.h, e.d));
+        bands.setMatrixAt(i, tm);
+        bands.setColorAt(i, e.c);
+      });
+      bands.instanceColor!.needsUpdate = true;
+    }
+
+    // Which building faces look onto a road (strip or ring).
+    interface RoadFace {
+      yaw: number;
+      nx: number;
+      nz: number;
+      width: number;
+    }
+    const ringFaceCache = new Map<number, RoadFace[]>();
+    const facesOf = (b: (typeof BUILDINGS)[number], bi: number): RoadFace[] => {
+      // Ring faces are computed once per building from the same inputs.
+      const cached = ringFaceCache.get(bi);
+      if (cached) return cached;
+      const out: RoadFace[] = [];
+      const faces: Array<{ nx: number; nz: number; yaw: number }> = [
+        { nx: 0, nz: 1, yaw: 0 },
+        { nx: 0, nz: -1, yaw: Math.PI },
+        { nx: 1, nz: 0, yaw: Math.PI / 2 },
+        { nx: -1, nz: 0, yaw: -Math.PI / 2 },
+      ];
+      for (const f of faces) {
+        const halfOut = f.nx !== 0 ? b.w / 2 : b.d / 2;
+        const fx = b.x + f.nx * halfOut;
+        const fz = b.z + f.nz * halfOut;
+        let near = false;
+        for (const s of ROAD_STRIPS) {
+          const alongX = Math.abs(s.x2 - s.x1) > Math.abs(s.z2 - s.z1);
+          if (alongX) {
+            if (Math.abs(f.nz) < 0.5) continue;
+            const minX = Math.min(s.x1, s.x2) - s.w / 2 - 2.4;
+            const maxX = Math.max(s.x1, s.x2) + s.w / 2 + 2.4;
+            if (fx >= minX && fx <= maxX && Math.abs(fz - s.z1) <= s.w / 2 + 2.6) {
+              near = true;
+              break;
+            }
+          } else {
+            if (Math.abs(f.nx) < 0.5) continue;
+            const minZ = Math.min(s.z1, s.z2) - s.w / 2 - 2.4;
+            const maxZ = Math.max(s.z1, s.z2) + s.w / 2 + 2.4;
+            if (fz >= minZ && fz <= maxZ && Math.abs(fx - s.x1) <= s.w / 2 + 2.6) {
+              near = true;
+              break;
+            }
+          }
+        }
+        if (!near) {
+          for (const r of ROAD_RINGS) {
+            const rr = Math.hypot((b.x - r.cx) / r.rx, (b.z - r.cz) / r.rz);
+            const dist = Math.abs(rr - 1) * ((r.rx + r.rz) / 2);
+            if (dist > 4.6) continue;
+            const gx = (b.x - r.cx) / (r.rx * r.rx);
+            const gz = (b.z - r.cz) / (r.rz * r.rz);
+            const toRoadX = rr > 1 ? -gx : gx;
+            const toRoadZ = rr > 1 ? -gz : gz;
+            if (Math.abs(toRoadX) >= Math.abs(toRoadZ) && f.nx * Math.sign(toRoadX) > 0.5) {
+              near = true;
+              break;
+            }
+            if (Math.abs(toRoadZ) > Math.abs(toRoadX) && f.nz * Math.sign(toRoadZ) > 0.5) {
+              near = true;
+              break;
+            }
+          }
+        }
+        if (near) out.push({ yaw: f.yaw, nx: f.nx, nz: f.nz, width: f.nx !== 0 ? b.d : b.w });
+      }
+      ringFaceCache.set(bi, out);
+      return out;
+    };
+
+    // Shop fronts: striped awnings and lit sign boards on road-facing walls.
+    const awningSlots: Array<{ x: number; y: number; z: number; yaw: number; width: number; mat: number }> = [];
+    const signSlots: Array<{ x: number; y: number; z: number; yaw: number; mat: number }> = [];
+    const balconySlots: Array<{ x: number; y: number; z: number; yaw: number; width: number }> = [];
+    BUILDINGS.forEach((b, bi) => {
+      if (b.h < 3.0) return;
+      const halfOut = b.w / 2;
+      void halfOut;
+      for (const f of facesOf(b, bi)) {
+        if (f.width < 2.0) continue;
+        const off = f.nx !== 0 ? b.w / 2 : b.d / 2;
+        const bx = b.x + f.nx * off;
+        const bz = b.z + f.nz * off;
+        if (trimRng() < 0.74) {
+          const width = Math.min(2.3, Math.max(1.15, f.width - 0.95));
+          const y = Math.min(2.66, 0.05 + b.h - 0.82);
+          awningSlots.push({ x: bx + f.nx * 0.4, y, z: bz + f.nz * 0.4, yaw: f.yaw, width, mat: trimRng() < 0.5 ? 0 : 1 });
+        }
+        if (trimRng() < 0.8) {
+          const y = Math.min(3.04, 0.05 + b.h - 0.38);
+          signSlots.push({ x: bx + f.nx * 0.09, y, z: bz + f.nz * 0.09, yaw: f.yaw, mat: Math.floor(trimRng() * 3) });
+        }
+        if (b.h >= 6.0 && trimRng() < 0.65) {
+          const width = Math.min(1.95, Math.max(1.2, f.width * 0.52));
+          const levels = b.h >= 9.5 ? [b.h * 0.52, b.h * 0.76] : [b.h * 0.58];
+          for (const ly of levels) {
+            if (trimRng() < 0.7) {
+              balconySlots.push({ x: bx + f.nx * 0.38, y: 0.05 + ly, z: bz + f.nz * 0.38, yaw: f.yaw, width });
+            }
+          }
+        }
+      }
+    });
+    if (awningSlots.length > 0) {
+      const awningColors: Array<[string, string]> =
+        zone === 'modern'
+          ? [['#8a3f32', '#e6dcc8'], ['#2f5b76', '#e8e2d2']]
+          : zone === 'scifi'
+            ? [['#1f5f86', '#3fe6ff'], ['#5a2b88', '#ff4fd8']]
+            : [['#8a3d2c', '#d8b06a'], ['#3f6a4a', '#d8c890']];
+      for (let m = 0; m < 2; m++) {
+        const list = awningSlots.filter((a) => a.mat === m);
+        if (list.length === 0) continue;
+        const mat = new THREE.MeshStandardMaterial({
+          map: makeAwningTexture(awningColors[m][0], awningColors[m][1]),
+          roughness: 0.85,
+          metalness: 0.04,
+          emissive: zone === 'scifi' ? awningColors[m][1] : '#000000',
+          emissiveIntensity: zone === 'scifi' ? 0.35 : 0,
+        });
+        const mesh = addTrimInst(new THREE.BoxGeometry(1, 0.09, 0.78), mat, list.length);
+        list.forEach((a, i) => {
+          tq.setFromAxisAngle(tyUp, a.yaw);
+          tm.compose(tv.set(a.x, a.y, a.z), tq, ts.set(a.width, 1, 1));
+          mesh.setMatrixAt(i, tm);
+        });
+      }
+    }
+    if (signSlots.length > 0) {
+      const signColors: Array<[string, string]> =
+        zone === 'modern'
+          ? [['#2b6b95', '#f0c756'], ['#8a4a2b', '#f0e4c8'], ['#3f6b4a', '#ffd27a']]
+          : zone === 'scifi'
+            ? [['#3fe6ff', '#ff4fd8'], ['#ffb347', '#3fe6ff'], ['#a56bff', '#36e6c8']]
+            : [['#f0c96a', '#9fdf80'], ['#e08a4a', '#f0d27a'], ['#c9d68f', '#d8a04a']];
+      for (let m = 0; m < 3; m++) {
+        const list = signSlots.filter((s) => s.mat === m);
+        if (list.length === 0) continue;
+        const tex = makeShopSignTexture(5200 + m * 97 + zone.length * 13, zone, signColors[m][0], signColors[m][1]);
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissiveMap: tex,
+          emissive: new THREE.Color('#ffffff'),
+          emissiveIntensity: zone === 'scifi' ? 1.5 : 0.55,
+          roughness: 0.55,
+          metalness: 0.1,
+        });
+        const mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.72, 0.44), mat, list.length);
+        mesh.count = list.length;
+        list.forEach((s, i) => {
+          tq.setFromAxisAngle(tyUp, s.yaw);
+          tm.compose(tv.set(s.x, s.y, s.z), tq, ts.set(1, 1, 1));
+          mesh.setMatrixAt(i, tm);
+        });
+        group.add(mesh);
+      }
+    }
+    if (balconySlots.length > 0) {
+      const slabMat = new THREE.MeshStandardMaterial({
+        color: zone === 'modern' ? '#b9b2a4' : zone === 'scifi' ? '#2b4661' : '#755a3b',
+        roughness: zone === 'scifi' ? 0.45 : 0.85,
+        metalness: zone === 'scifi' ? 0.45 : 0.06,
+      });
+      const railMat = new THREE.MeshStandardMaterial({
+        color: zone === 'modern' ? '#30363c' : zone === 'scifi' ? '#46d8f2' : '#3c2e20',
+        emissive: zone === 'scifi' ? '#3fe6ff' : '#000000',
+        emissiveIntensity: zone === 'scifi' ? 0.9 : 0,
+        roughness: 0.5,
+        metalness: zone === 'scifi' ? 0.3 : 0.35,
+      });
+      const slabs = addTrimInst(new THREE.BoxGeometry(1, 0.1, 0.78), slabMat, balconySlots.length);
+      const rails = addTrimInst(new THREE.BoxGeometry(1, 0.42, 0.06), railMat, balconySlots.length);
+      balconySlots.forEach((s, i) => {
+        tq.setFromAxisAngle(tyUp, s.yaw);
+        tm.compose(tv.set(s.x, s.y, s.z), tq, ts.set(s.width, 1, 1));
+        slabs.setMatrixAt(i, tm);
+        tm.compose(
+          tv.set(s.x + Math.sin(s.yaw) * 0.36, s.y + 0.25, s.z + Math.cos(s.yaw) * 0.36),
+          tq,
+          ts.set(s.width, 1, 1),
+        );
+        rails.setMatrixAt(i, tm);
+      });
+    }
+
+    // Modern: solar panels and roof access huts. Fantasy: ridge finials.
+    if (zone === 'modern') {
+      const panels: Array<{ b: (typeof BUILDINGS)[number]; sx: number }> = [];
+      const huts: Array<{ b: (typeof BUILDINGS)[number]; c: THREE.Color }> = [];
+      BUILDINGS.forEach((b, i) => {
+        if (b.w >= 3.1 && b.d >= 3.1 && i % 2 === 0) panels.push({ b, sx: Math.min(1.45, b.w * 0.42) });
+        if (i % 5 === 2 && b.h >= 5.5) huts.push({ b, c: new THREE.Color(cfg.body[Math.floor(trimRng() * cfg.body.length)]).multiplyScalar(0.92) });
+      });
+      if (panels.length > 0) {
+        const pMat = new THREE.MeshStandardMaterial({ color: '#1c3a5c', roughness: 0.22, metalness: 0.65 });
+        const pMesh = addTrimInst(new THREE.BoxGeometry(1, 0.06, 0.86), pMat, panels.length);
+        const pq = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.34, 0, 0));
+        panels.forEach((p, i) => {
+          tm.compose(
+            tv.set(p.b.x - p.b.w * 0.16, 0.05 + p.b.h + 0.5, p.b.z + p.b.d * 0.12),
+            pq,
+            ts.set(p.sx, 1, 1),
+          );
+          pMesh.setMatrixAt(i, tm);
+        });
+      }
+      if (huts.length > 0) {
+        const hMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82, metalness: 0.08 });
+        const hMesh = addTrimInst(unitBox, hMat, huts.length);
+        huts.forEach((h, i) => {
+          tm.compose(tv.set(h.b.x + h.b.w * 0.2, 0.05 + h.b.h + 0.75, h.b.z + h.b.d * 0.18), tq.identity(), ts.set(1.05, 1.15, 1.05));
+          hMesh.setMatrixAt(i, tm);
+          hMesh.setColorAt(i, h.c);
+        });
+        hMesh.instanceColor!.needsUpdate = true;
+      }
+    }
+    if (zone === 'fantasy') {
+      const finB = BUILDINGS.filter((b) => b.kind !== 'shed');
+      if (finB.length > 0) {
+        const poleMat = new THREE.MeshStandardMaterial({ color: '#3a2c1d', roughness: 0.75, metalness: 0.25 });
+        const ballMat = new THREE.MeshStandardMaterial({ color: '#e6b84a', emissive: '#ffb347', emissiveIntensity: 0.35, roughness: 0.35, metalness: 0.7 });
+        const poles = addTrimInst(new THREE.CylinderGeometry(0.04, 0.055, 0.6, 6), poleMat, finB.length);
+        const balls = addTrimInst(new THREE.SphereGeometry(0.13, 10, 8), ballMat, finB.length);
+        finB.forEach((b, i) => {
+          const rh = Math.min(b.w, b.d) * 0.62 + 0.7;
+          const topY = 0.05 + b.h + 0.14 + rh;
+          tm.compose(tv.set(b.x, topY + 0.18, b.z), tq.identity(), ts.set(1, 1, 1));
+          poles.setMatrixAt(i, tm);
+          tm.compose(tv.set(b.x, topY + 0.52, b.z), tq.identity(), ts.set(1, 1, 1));
+          balls.setMatrixAt(i, tm);
+        });
+      }
+    }
+  }
+
   // ----- Plinths, roofs, parapets, and rooftop clutter -----
-  const roofMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82, metalness: cfg.roofStyle === 'cone' ? 0.06 : 0.18 });
+  const roofTex = makeRoofTexture(zone);
+  roofTex.repeat.set(1, 1);
+  const roofMat = new THREE.MeshStandardMaterial({
+    map: roofTex,
+    color: '#ffffff',
+    roughness: 0.82,
+    metalness: cfg.roofStyle === 'cone' ? 0.06 : 0.18,
+  });
   {
     const plinths = new THREE.InstancedMesh(
       unitBox,

@@ -17,6 +17,7 @@ function toTexture(canvas: HTMLCanvasElement): THREE.CanvasTexture {
 export interface FacadeTex {
   map: THREE.CanvasTexture;
   emissiveMap: THREE.CanvasTexture;
+  bump: THREE.CanvasTexture;
 }
 
 const WINDOW_DARK_A = '#3a4f63';
@@ -399,7 +400,197 @@ export function makeFacadeTextures(seed: number, cols: number, rows: number, zon
       }
     }
   }
-  return { map: toTexture(cMap), emissiveMap: toTexture(cEm) };
+  // Bump sheet from the wall sheet: dark glass and gaps sink in, trim and frames stand out.
+  const cBump = document.createElement('canvas');
+  cBump.width = W;
+  cBump.height = H;
+  const bg2 = cBump.getContext('2d')!;
+  const srcImg = g.getImageData(0, 0, W, H);
+  const emImg = e.getImageData(0, 0, W, H);
+  const bumpImg = bg2.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 4;
+      const lum = (srcImg.data[o] * 0.3 + srcImg.data[o + 1] * 0.59 + srcImg.data[o + 2] * 0.11) / 255;
+      let h = 46 + Math.pow(lum, 0.85) * 180 + (hash2(x * 0.93, y * 1.31) - 0.5) * 16;
+      // Glass panes read recessed: the lit sheet marks the windows and shop panes.
+      if (emImg.data[o] + emImg.data[o + 1] + emImg.data[o + 2] > 60) h -= 26;
+      const hc = Math.max(0, Math.min(255, Math.round(h)));
+      bumpImg.data[o] = bumpImg.data[o + 1] = bumpImg.data[o + 2] = hc;
+      bumpImg.data[o + 3] = 255;
+    }
+  }
+  bg2.putImageData(bumpImg, 0, 0);
+  const bumpTex = new THREE.CanvasTexture(cBump);
+  bumpTex.wrapS = THREE.RepeatWrapping;
+  bumpTex.wrapT = THREE.RepeatWrapping;
+  bumpTex.anisotropy = 8;
+  return { map: toTexture(cMap), emissiveMap: toTexture(cEm), bump: bumpTex };
+}
+
+// Tileable roof sheet per zone, pale so the per-building roof colour tints it.
+export function makeRoofTexture(zone: Zone): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  const rng = makeRng(6401 + zone.length * 31);
+  if (zone === 'modern') {
+    g.fillStyle = '#c9c9c6';
+    g.fillRect(0, 0, size, size);
+    for (let i = 0; i < 1600; i++) {
+      const v = 140 + Math.floor(rng() * 90);
+      g.fillStyle = `rgba(${v},${v},${v},0.22)`;
+      g.fillRect(rng() * size, rng() * size, 1 + rng() * 2, 1 + rng() * 2);
+    }
+    g.fillStyle = 'rgba(0,0,0,0.28)';
+    for (let p = 0; p < size; p += 64) {
+      g.fillRect(p, 0, 2, size);
+      g.fillRect(0, p, size, 2);
+    }
+    g.fillStyle = 'rgba(255,255,255,0.22)';
+    for (let p = 0; p < size; p += 64) {
+      g.fillRect(p + 2, 0, 1, size);
+      g.fillRect(0, p + 2, size, 1);
+    }
+  } else if (zone === 'scifi') {
+    g.fillStyle = '#c4ccd6';
+    g.fillRect(0, 0, size, size);
+    for (let p = 0; p < size; p += 64) {
+      g.fillStyle = 'rgba(0,0,0,0.4)';
+      g.fillRect(p, 0, 2, size);
+      g.fillRect(0, p, size, 2);
+      g.fillStyle = 'rgba(255,255,255,0.3)';
+      g.fillRect(p + 2, 0, 1, size);
+      g.fillRect(0, p + 2, size, 1);
+    }
+    for (let x = 12; x < size; x += 32) {
+      for (let y = 12; y < size; y += 32) {
+        g.fillStyle = 'rgba(30,42,60,0.4)';
+        g.beginPath();
+        g.arc(x, y, 1.6, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    g.fillStyle = 'rgba(150,230,255,0.5)';
+    for (let p = 0; p < size; p += 128) g.fillRect(p + 10, 30, 44, 3);
+    g.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let i = 0; i < 26; i++) g.fillRect(rng() * size, rng() * size, 18 + rng() * 30, 2);
+  } else {
+    g.fillStyle = '#c8b89c';
+    g.fillRect(0, 0, size, size);
+    const rows = 8;
+    const rh = size / rows;
+    const tw = 32;
+    for (let r = 0; r < rows; r++) {
+      const y = r * rh;
+      g.fillStyle = 'rgba(40,25,12,0.34)';
+      g.fillRect(0, y, size, 2.5);
+      g.fillStyle = 'rgba(255,245,220,0.2)';
+      g.fillRect(0, y + 2.5, size, 1.5);
+      const off = (r % 2) * (tw / 2);
+      for (let x = off; x < size + tw; x += tw) {
+        g.fillStyle = 'rgba(50,32,16,0.26)';
+        g.fillRect(x, y, 1.6, rh);
+        // Overlapping tile shade.
+        const gr = g.createLinearGradient(0, y, 0, y + rh);
+        gr.addColorStop(0, 'rgba(0,0,0,0.02)');
+        gr.addColorStop(1, 'rgba(0,0,0,0.16)');
+        g.fillStyle = gr;
+        g.fillRect(x + 1.6, y + 2.5, tw - 1.6, rh - 2.5);
+      }
+    }
+    for (let i = 0; i < 120; i++) {
+      g.fillStyle = rng() > 0.5 ? 'rgba(30,60,24,0.15)' : 'rgba(255,230,190,0.12)';
+      g.beginPath();
+      g.arc(rng() * size, rng() * size, 2 + rng() * 5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  const tex = toTexture(canvas);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+// Abstract shop sign board, drawn in code. No real words.
+export function makeShopSignTexture(seed: number, zone: Zone, colorA: string, colorB: string): THREE.CanvasTexture {
+  const w = 256;
+  const h = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const g = canvas.getContext('2d')!;
+  const rng = makeRng(seed);
+  if (zone === 'modern') {
+    g.fillStyle = '#1f2a33';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d9c8a4';
+    g.lineWidth = 4;
+    g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = colorA;
+    g.fillRect(18, 20, 10 + rng() * 12, 24);
+    for (let i = 0; i < 5; i++) {
+      g.fillStyle = i % 2 === 0 ? '#f0e4c8' : colorB;
+      g.fillRect(46 + i * 34, 22 + (i % 2) * 4, 24, 8);
+      g.fillRect(48 + i * 34, 36, 16, 5);
+    }
+  } else if (zone === 'scifi') {
+    g.fillStyle = '#050a16';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = colorA;
+    g.lineWidth = 3;
+    g.strokeRect(3, 3, w - 6, h - 6);
+    for (let i = 0; i < 7; i++) {
+      g.fillStyle = i % 3 === 0 ? colorB : colorA;
+      const bw = 14 + rng() * 20;
+      g.fillRect(16 + i * 32, 14 + (i % 2) * 8, bw, 8 + (i % 3) * 6);
+    }
+    g.fillStyle = colorB;
+    g.fillRect(18, 46, w - 36, 4);
+  } else {
+    g.fillStyle = '#3a2716';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#c9a35a';
+    g.lineWidth = 4;
+    g.strokeRect(4, 4, w - 8, h - 8);
+    for (let i = 0; i < 4; i++) {
+      const x = 22 + i * 56;
+      g.fillStyle = i % 2 === 0 ? colorA : colorB;
+      g.fillRect(x, 18, 12, 12);
+      g.fillRect(x, 36, 34, 6);
+      g.fillRect(x + 2, 46, 22, 4);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+// Striped canvas awning sheet.
+export function makeAwningTexture(colorA: string, colorB: string): THREE.CanvasTexture {
+  const w = 128;
+  const h = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const g = canvas.getContext('2d')!;
+  for (let i = 0; i < 8; i++) {
+    g.fillStyle = i % 2 === 0 ? colorA : colorB;
+    g.fillRect(i * 16, 0, 16, h);
+  }
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, 'rgba(255,255,255,0.2)');
+  gr.addColorStop(0.6, 'rgba(0,0,0,0)');
+  gr.addColorStop(1, 'rgba(0,0,0,0.34)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  g.fillRect(0, h - 5, w, 5);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
 }
 
 // Abstract neon sign sheet: bright bars and blocks on black. No real text.
