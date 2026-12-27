@@ -125,3 +125,20 @@ omg provider add 9router http://127.0.0.1:20128/v1 <the 10 model ids> \
 ```
 
 The key and the chat database live only in the VM home, not in the repo.
+
+## Checked on Dec 27, 2026 (restore + retry)
+
+- After the restore, 9Router and pi were symlinks only. Reinstalled:
+  `npm install -g --prefix "$HOME/.local" 9router` and
+  `npm install -g --prefix "$HOME/.local" @earendil-works/pi-coding-agent` (OhMyGame's pi fork, version 1.12.0;
+  `@mariozechner/pi-coding-agent` is not the one `omg` looks for).
+- `omg` resolves the pi package from the engine folder, so link it there:
+  `mkdir -p ~/.local/share/omg/lib/node_modules/@earendil-works && ln -sfn ~/.local/lib/node_modules/@earendil-works/pi-coding-agent ~/.local/share/omg/lib/node_modules/@earendil-works/pi-coding-agent`.
+  Then `omg chat agents` shows `pi  OhMyGame  1.12.0  (new chats)`.
+- Start 9Router from the home folder: `(cd ~ && nohup setsid 9router --no-browser --skip-update --host 127.0.0.1 --log >> ~/.9router/server.log 2>&1 < /dev/null &)`.
+  Do not kill it with `pkill -f 9router`: the pattern matches your own shell command line. Use `~/.9router/launcher.pid`.
+- Free lane check: `oc/deepseek-v4.1-flash-free`, `oc/big-pickle` and `oc/mimo-v2.6-flash-free` all answered
+  `OK` (0.7-1.9 s, finish `stop`), no 429. Use `max_tokens` 400 for the one-line test; 8 tokens is all reasoning
+  and returns empty content.
+- OhMyGame chat `4cca9540` ran fix batch 8 (room guards) in one turn: edits, `tsc`, `build` and its own esbuild
+  check all passed.

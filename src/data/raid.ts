@@ -614,10 +614,10 @@ const ai = (
 
 export const RAID_AI_SPAWNS: RaidAiSpawnDef[] = [
   // Outer yard (7) — kept at least 25 m from every spawn point
-  ai('ai-01', 'small', 'outer', -52, -18, [[-52, -18], [-52, -8], [-48, -14]]),
+  ai('ai-25', 'small', 'rooms', -32.5, 27.5, [[-32.5, 27.5], [-30.5, 26], [-33.5, 29.5]]),  // small room A
   ai('ai-02', 'big', 'outer', 50, -20, [[50, -20], [50, -10], [54, -16]]),
   ai('ai-03', 'small', 'outer', -4, 53, [[-4, 53], [6, 53], [0, 56]]),
-  ai('ai-04', 'big', 'outer', -52, -2, [[-52, -2], [-54, -8], [-50, -4]]),
+  ai('ai-26', 'small', 'rooms', -22.5, 28.5, [[-22.5, 28.5], [-20.5, 27], [-23.5, 30.5]]),  // small room B
   ai('ai-05', 'small', 'outer', 8, 48, [[8, 48], [-6, 48]]),
   ai('ai-06', 'big', 'outer', 46, -6, [[46, -6], [42, -2], [44, -10]]),
   ai('ai-24', 'small', 'outer', 0, 44, [[0, 44], [4, 54], [-4, 50]]),

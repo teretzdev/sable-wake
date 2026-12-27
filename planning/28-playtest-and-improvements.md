@@ -127,6 +127,23 @@ these fixes were made by hand (no OhMyGame turn):
   player who stands at (30, -34) in the guard's sight is caught. Fixture regenerated.
 - Unity raid now also emits the start alarm noise (parity with the web game).
 
+## Fix batch 8 (OhMyGame chat `4cca9540`) — guards in the small rooms (Dec 27, 2026)
+
+- OhMyGame free lane was restored and retried (see `26-ai-setup.md`).
+- `src/data/raid.ts`: in `RAID_AI_SPAWNS`, the outer-yard guards `ai-01` and `ai-04` are replaced by two small
+  guards inside the small rooms: `ai-25` in room A (-32.5, 27.5) and `ai-26` in room B (-22.5, 28.5), each with a
+  3-point route inside its room. Total stays 24, 12 active at once; room doorways stay clear.
+- Mirrored in `unity/Breachline/Assets/Scripts/Core/RaidData.cs`; fixture regenerated.
+- Checks: `npx tsc --noEmit` pass; `npm run build` pass; esbuild node check: all 6 new spawn/route points
+  `raidBlocked(x, z, 0.45, 'foot')` false; `CoreCheck` 305 / 0 (spawn safety, old bay guard and all five
+  goals still pass); `UnityCompileCheck` 0 errors.
+- Framework note: an idle player at every spawn is still not caught, and all five camp goals are still
+  reachable with the room guards on.
+- Vent: no guard is added. The vent is a 1.8 m wide foot-only tunnel next to the foot spawn (16, -50); a
+  guard inside blocks the tunnel (catch radius 1.15 m, no way past), a guard at the south mouth is 11-14 m
+  from that spawn (inside the 12 m sight), and a guard at the mouth chases a foot player into the old bay
+  and breaks the 30 s old mecha start. Decision note: keep the vent unguarded.
+
 ## Fix batch 7 — town law in Unity (Dec 27, 2026)
 
 - The Unity town had no guards, no chases, no hazard damage and no downed state. These rules now run in

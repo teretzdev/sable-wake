@@ -524,14 +524,15 @@ namespace Breachline.Core
 
         private static RaidAiSpawnDef[] BuildAiSpawns()
         {
-            // 24 agents, 12 active at once. Routes stay out of spawns, vent and small rooms; one guard is in the old bay.
+            // 24 agents, 12 active at once. Routes stay out of spawns and the vent; one small guard is in each small
+            // room and one big guard is in the old bay.
             return new[]
             {
-                // Outer yard (7)
-                Ai("ai-01", RaidAiSize.Small, RaidZoneId.Outer, -52, -18, new[] { -52.0, -18.0 }, new[] { -52.0, -8.0 }, new[] { -48.0, -14.0 }),
+                // Outer yard (5) and small rooms (2) — same order as src/data/raid.ts
+                Ai("ai-25", RaidAiSize.Small, RaidZoneId.Rooms, -32.5, 27.5, new[] { -32.5, 27.5 }, new[] { -30.5, 26.0 }, new[] { -33.5, 29.5 }),
                 Ai("ai-02", RaidAiSize.Big, RaidZoneId.Outer, 50, -20, new[] { 50.0, -20.0 }, new[] { 50.0, -10.0 }, new[] { 54.0, -16.0 }),
                 Ai("ai-03", RaidAiSize.Small, RaidZoneId.Outer, -4, 53, new[] { -4.0, 53.0 }, new[] { 6.0, 53.0 }, new[] { 0.0, 56.0 }),
-                Ai("ai-04", RaidAiSize.Big, RaidZoneId.Outer, -52, -2, new[] { -52.0, -2.0 }, new[] { -54.0, -8.0 }, new[] { -50.0, -4.0 }),
+                Ai("ai-26", RaidAiSize.Small, RaidZoneId.Rooms, -22.5, 28.5, new[] { -22.5, 28.5 }, new[] { -20.5, 27.0 }, new[] { -23.5, 30.5 }),
                 Ai("ai-05", RaidAiSize.Small, RaidZoneId.Outer, 8, 48, new[] { 8.0, 48.0 }, new[] { -6.0, 48.0 }),
                 Ai("ai-06", RaidAiSize.Big, RaidZoneId.Outer, 46, -6, new[] { 46.0, -6.0 }, new[] { 42.0, -2.0 }, new[] { 44.0, -10.0 }),
                 Ai("ai-24", RaidAiSize.Small, RaidZoneId.Outer, 0, 44, new[] { 0.0, 44.0 }, new[] { 4.0, 54.0 }, new[] { -4.0, 50.0 }),
