@@ -9,51 +9,39 @@ namespace LLMController.Junkyard
 {
     public static class JunkyardMaterialSetup
     {
-        const string URP_LIT_SHADER_GUID = "933532a4fcc9baf4fa0491de14d08ed7";
-        const string TEXTURE_DIR = "Assets/Textures";
+        const string SABLE_SHADER_PATH = "Assets/Shaders/SableSurface.shader";
         const string MATERIAL_DIR = "Assets/Materials/Junkyard";
         const string CLUTTER_ROOT_NAME = "Junk_Clutter";
 
         [MenuItem("Junkyard/Create Materials")]
         public static void CreateMaterials()
         {
-            var shader = AssetDatabase.LoadAssetAtPath<Shader>(
-                AssetDatabase.GUIDToAssetPath(URP_LIT_SHADER_GUID));
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(SABLE_SHADER_PATH);
             if (shader == null)
             {
-                Debug.LogError("[JunkyardMaterialSetup] URP Lit shader not found at GUID " + URP_LIT_SHADER_GUID);
+                Debug.LogError("[JunkyardMaterialSetup] Shader not found: " + SABLE_SHADER_PATH);
                 return;
             }
 
             Directory.CreateDirectory(MATERIAL_DIR);
 
-            var textureMap = new Dictionary<string, string>
+            var materialNames = new[]
             {
-                { "JunkMetal",    Path.Combine(TEXTURE_DIR, "JunkMetal.png") },
-                { "WreckRust",    Path.Combine(TEXTURE_DIR, "WreckRust.png") },
-                { "GroundConcrete", Path.Combine(TEXTURE_DIR, "GroundConcrete.png") },
-                { "TruckTeal",    Path.Combine(TEXTURE_DIR, "TruckTeal.png") },
+                "JunkMetal", "WreckRust", "GroundConcrete", "TruckTeal", "JunkyardBase"
             };
 
-            foreach (var kv in textureMap)
+            foreach (var name in materialNames)
             {
-                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(kv.Value);
-                if (tex == null)
-                {
-                    Debug.LogWarning("[JunkyardMaterialSetup] Texture not found: " + kv.Value);
-                    continue;
-                }
-
-                var matPath = Path.Combine(MATERIAL_DIR, kv.Key + ".mat");
+                var matPath = Path.Combine(MATERIAL_DIR, name + ".mat");
                 var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
                 bool created = mat == null;
                 if (created) mat = new Material(shader);
+                else mat.shader = shader;
 
-                mat.name = kv.Key;
-                mat.mainTexture = tex;
-                mat.SetColor("_BaseColor", Color.white);
-                mat.SetFloat("_Smoothness", 0.25f);
-                mat.SetFloat("_Metallic", kv.Key == "JunkMetal" ? 0.8f : 0.3f);
+                mat.name = name;
+                mat.SetColor("_Color", Color.white);
+                mat.SetFloat("_Glossiness", 0.25f);
+                mat.SetFloat("_Metallic", name == "JunkMetal" ? 0.8f : 0.3f);
 
                 if (created)
                     AssetDatabase.CreateAsset(mat, matPath);

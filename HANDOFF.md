@@ -27,6 +27,28 @@ Start here. This file tells the next person or agent where the work is and how t
 4. Switched back to `main`, rewrote this handoff, saved the handoff fields as a default for
    every project (account skill `session-handoff`, rule row 55).
 
+## Junkyard fix (27 Dec 2026)
+
+Follow-up to `2e7fcf3` on `main`, on branch `agent/t12-junkyard-fix`:
+
+- Removed the placeholder `AddBoxVerts(...)` stub in `Assets/Editor/JunkyardProceduralMeshes.cs`.
+  It duplicated the real helper and stopped compilation (error CS8635).
+- Changed `Assets/Editor/JunkyardMaterialSetup.cs` to load `Assets/Shaders/SableSurface.shader`
+  (Built-in) and rebuilt the 5 `Assets/Materials/Junkyard/*.mat` files with it.
+- Pointed `Assets/Junkyard/Editor/JunkyardSceneBuilder.cs` to
+  `Assets/Scenes/JunkyardPrototype.unity` and menu `LLM Controller/Build Junkyard Prototype Scene`,
+  so the prototype builder cannot overwrite the official scene.
+- Restored the official T12 scene `Assets/Scenes/Junkyard.unity`; `2e7fcf3` had replaced it
+  with the prototype scene. Generated `Assets/Scenes/JunkyardPrototype.unity` for the
+  `LLMController.Junkyard` runtime.
+- Added missing folder metas `Assets/Junkyard.meta` and `Assets/Materials/Junkyard.meta`.
+- Checks: headless run compiles with no `error CS` and ends `Exiting batchmode successfully`;
+  `Breachline.EditorTools.JunkyardSelfTest.Run` prints 105 PASS and `JUNKYARD ALL PASS`.
+- Open: the two Junkyard systems still coexist (`Breachline.Junkyard` official in
+  `Assets/Scripts/Junkyard`, `LLMController.Junkyard` prototype in `Assets/Junkyard`);
+  `Assets/Scenes/arena_a.unity` and `warehouse_garages.unity` are unused copies added by
+  `2e7fcf3`; `JunkyardSceneChain` is in no scene; the prototype scene was not played.
+
 ## Earlier in this chat (same session)
 
 - Graphics pass 1 and 2: `Sable/Sky`, `Sable/Grade`, `Sable/Surface`, `Sable/Hazard` shaders,
@@ -60,7 +82,7 @@ Next open tasks, in the order of the phases:
 
 - Rules and spec: `AGENTS.md`, `TASKS.md`, `planning/` (`Game_Overview.md`,
   `Game Design Document.md`, `Raid.md`, `Maps.md`, `LootTables.md`, `SaveSystem.md`, ...).
-- Decisions: `planning/32-decisions-log.md` rows 1-55.
+- Decisions: `planning/32-decisions-log.md` rows 1-56.
 - Raid scene: `Assets/Editor/RaidSceneBuilder.cs`, `Assets/Scripts/Raid/RaidBootstrap.cs`,
   `Assets/Scenes/Raid.unity`, `Assets/StreamingAssets/data/raid-maps.json`.
   Rebuild: `NODE_OPTIONS= unity run . -- -nographics -executeMethod

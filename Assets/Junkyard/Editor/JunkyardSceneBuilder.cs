@@ -1,7 +1,9 @@
 // METADATA file_path: `Assets/Junkyard/Editor/JunkyardSceneBuilder.cs`
-// Junkyard scene builder — one-click setup for Step 1 (placeholder pilot & movement).
+// Prototype Junkyard scene builder for the LLMController.Junkyard runtime.
+// Writes a separate scene (JunkyardPrototype.unity). The official scene is built by
+// Breachline.EditorTools.JunkyardSceneBuilder (Menu: Breachline/Build Junkyard Scene).
 // Idempotent: skips when Junkyard_Manager already exists. CLI:
-//   Unity.exe -batchmode -projectPath <root> -executeMethod LLMController.Junkyard.Editor.JunkyardSceneBuilder.BuildFromCommandLine
+//   Unity.exe -batchmode -projectPath <root> -executeMethod LLMController.Junkyard.EditorTools.JunkyardSceneBuilder.BuildFromCommandLine
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -11,11 +13,11 @@ namespace LLMController.Junkyard.EditorTools
 {
     public static class JunkyardSceneBuilder
     {
-        const string ScenePath = "Assets/Scenes/Junkyard.unity";
+        const string ScenePath = "Assets/Scenes/JunkyardPrototype.unity";
         const string PilotPrefabPath = "Assets/Junkyard/Pilot.prefab";
         const string HUDPrefabPath = "Assets/Junkyard/HUD.prefab";
 
-        [MenuItem("LLM Controller/Build Junkyard Scene")]
+        [MenuItem("LLM Controller/Build Junkyard Prototype Scene")]
         public static void BuildMenu() { Run(); }
 
         public static void BuildFromCommandLine()
