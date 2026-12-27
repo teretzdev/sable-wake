@@ -318,7 +318,7 @@ export function renderShop(card: HTMLElement, vm: ShopViewModel): void {
     <section class="shop-sec">
       <h3>Wait at this safe spot (R30)</h3>
       <div class="wait-row">
-        <span class="shop-note">Skip time to the next storm window or dusk.</span>
+        <span class="shop-note">Skip time to the next storm window (Fantasy 34:00, Sci-fi 40:00, Modern 46:00) or dusk.</span>
         <button class="btn" data-action="wait-storm">Wait to next storm window</button>
         <button class="btn" data-action="wait-dusk">Wait to next dusk</button>
       </div>

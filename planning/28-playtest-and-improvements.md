@@ -219,3 +219,29 @@ P2 — build what is not built yet:
   location directory.
 - L. Step 6: Unity move (needs a Unity machine; note only for now).
 - M. Crawler friend mode: make two-tab crew real, or label it "coming soon".
+
+## Fix pass — camera and storms (Dec 27, 2026)
+
+Checked in the cloud browser (1024 × 659, dev hook `window.__breachline`); `npx tsc --noEmit`,
+`npm run build`, `CoreCheck` (324 passed, 0 failed) and `UnityCompileCheck` (0 warnings, 0 errors)
+pass. Unity screens were not viewed (no Editor in the cloud workspace).
+
+- **Town camera wall fill (fixed).** Player at (-13.31, -35.58), `camYaw 0`: the camera sat
+  inside the building at (-13.31, -29.54) and the screen filled with a wall
+  (`exports/now-town-cam.png`). `cameraBlocked` (`src/data/world.ts`) now stops the town camera
+  below the roof of buildings, the Hinge front and the Tower; the camera pulls in to 0.6 m and the
+  figure hides (`exports/fix-town-camera.png`).
+- **Raid camera over low cover (fixed).** `raidCameraBlocked` (`src/data/raid.ts`) tests the ray
+  height against each blocker's top. At (16, -34) facing the wall the camera still pulls in
+  (0.92 m); behind a pipe (h 1.1) at (40, 32.5) it stays at full distance (10.97 m).
+- **Town storm windows had no weather (fixed).** Modern at 46:35 (`elapsed` 46.5): rain, darker
+  sky, thicker fog, HUD chip STORM (`exports/fix-town-storm.png`); at 52:30 the chip returns to
+  DARK. Sci-fi keeps its steady rain. Unity uses the same `Clock.StormWindowAt` and a `RainFx`
+  mesh (scifi always, other layers in the window).
+- **Unity raid storm was weak (fixed, not viewed).** Sky #2a1712, fog #7a3b2c at 0.022, warm red
+  sun 0.95, lightning flash, rain mesh that follows the player, HUD pulse. Web storm keeps the
+  batch 4 dark-red look; the rain box now follows the player (`exports/fix-raid-storm-spawn.png`).
+- **Camera pitch and avatar hide.** Raid: mouse Y or Up/Down tilts 13-66 deg, avatar hidden when
+  the horizontal camera distance is under 2.2 m. Town: mouse drag or Up/Down tilts 10-66 deg,
+  avatar hidden under 1.4 m or in first person (web already hides the figure in first person).
+- **Docs.** Planning doc 32 row 58; `unity/README.md` controls and weather lines.

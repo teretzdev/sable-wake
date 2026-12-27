@@ -170,6 +170,7 @@ namespace UnityEngine
     public static class Input
     {
         public static float GetAxisRaw(string axis) => 0f;
+        public static bool GetMouseButton(int button) => false;
         public static bool GetKey(KeyCode key) => false;
         public static bool GetKeyDown(KeyCode key) => false;
     }

@@ -14,6 +14,13 @@ namespace Breachline.UnityRuntime
         private static Color Shade(Color c, float f)
             => new Color(Mathf.Clamp01(c.r * f), Mathf.Clamp01(c.g * f), Mathf.Clamp01(c.b * f), 1f);
 
+        private Color _baseAmbient, _baseFog, _baseSky;
+        private float _baseFogDensity, _baseSunIntensity;
+        private Light _sun;
+        private RainFx _rain;
+        private int _lastStorm = -1;
+        private bool _showAvatar = true;
+
         private void BuildWorld()
         {
             if (_root != null) Object.Destroy(_root.gameObject);
@@ -117,6 +124,7 @@ namespace Breachline.UnityRuntime
             var sunGo = new GameObject("TownSun");
             sunGo.transform.SetParent(_root, false);
             var sun = sunGo.AddComponent<Light>();
+            _sun = sun;
             sun.type = LightType.Directional;
             sun.shadows = LightShadows.Soft;
             if (zone == Zone.Modern)
@@ -137,6 +145,8 @@ namespace Breachline.UnityRuntime
                 sun.intensity = 1.1f;
                 sunGo.transform.localRotation = Quaternion.Euler(42f, 35f, 0f);
             }
+            _rain = new RainFx(_root, "TownRain", Pal.Hex("#d7e2f2"), 0.5f, 24f, 14f);
+            _lastStorm = -1;
             ApplyLook(zone, pal);
 
             BuildPlayerVisual();
@@ -160,6 +170,46 @@ namespace Breachline.UnityRuntime
             _game.Cam.farClipPlane = 260f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            _baseAmbient = RenderSettings.ambientLight;
+            _baseFog = RenderSettings.fogColor;
+            _baseFogDensity = RenderSettings.fogDensity;
+            _baseSky = _game.Cam.backgroundColor;
+            _baseSunIntensity = _sun != null ? _sun.intensity : 1f;
+            _lastStorm = -1;
+        }
+
+        // Storm window of the layer (Clock.StormWindowAt): rain, darker sky and thicker fog.
+        // Sci-fi keeps its steady rain all day.
+        private void UpdateWeather(TownState s, float dt)
+        {
+            Zone zone = s.Zone;
+            bool storm = Clock.StormWindowAt(zone, s.Elapsed);
+            bool rain = storm || zone == Zone.Scifi;
+            if (storm != (_lastStorm == 1))
+            {
+                _lastStorm = storm ? 1 : 0;
+                if (storm)
+                {
+                    RenderSettings.ambientLight = Shade(_baseAmbient, 0.55f);
+                    RenderSettings.fogColor = Shade(_baseFog, 0.55f);
+                    RenderSettings.fogDensity = _baseFogDensity * 1.55f;
+                    _game.Cam.backgroundColor = Shade(_baseSky, 0.42f);
+                    if (_sun != null) _sun.intensity = _baseSunIntensity * 0.72f;
+                }
+                else
+                {
+                    RenderSettings.ambientLight = _baseAmbient;
+                    RenderSettings.fogColor = _baseFog;
+                    RenderSettings.fogDensity = _baseFogDensity;
+                    _game.Cam.backgroundColor = _baseSky;
+                    if (_sun != null) _sun.intensity = _baseSunIntensity;
+                }
+            }
+            if (_rain != null)
+            {
+                _rain.SetVisible(rain);
+                if (rain) _rain.Update(dt, _x, _z);
+            }
         }
 
         private void BuildBridgeBase(ZonePalette pal, Zone zone)

@@ -21,6 +21,8 @@ namespace Breachline.UnityRuntime
         private readonly List<KeyPickupDef> _pickupDefs = new List<KeyPickupDef>();
         private float _x, _z, _facingRad;
         private float _camYawDeg;
+        private float _camPitchDeg = 29f;
+        private float _camDist = 12.5f;
         private float _anim;
         private float _channelLeft;
         private GateDef _channelGate;
@@ -77,6 +79,14 @@ namespace Breachline.UnityRuntime
             {
                 if (Input.GetKey(KeyCode.LeftArrow)) _camYawDeg -= 120f * dt;
                 if (Input.GetKey(KeyCode.RightArrow)) _camYawDeg += 120f * dt;
+                if (Input.GetKey(KeyCode.UpArrow)) _camPitchDeg = Mathf.Min(66f, _camPitchDeg + 55f * dt);
+                if (Input.GetKey(KeyCode.DownArrow)) _camPitchDeg = Mathf.Max(10f, _camPitchDeg - 55f * dt);
+                // Drag with the left mouse button to turn and tilt the camera.
+                if (Input.GetMouseButton(0))
+                {
+                    _camYawDeg += Input.GetAxisRaw("Mouse X") * 2.2f;
+                    _camPitchDeg = Mathf.Clamp(_camPitchDeg - Input.GetAxisRaw("Mouse Y") * 1.6f, 10f, 66f);
+                }
 
                 float camRad = _camYawDeg * Mathf.Deg2Rad;
                 Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
@@ -145,10 +155,11 @@ namespace Breachline.UnityRuntime
             }
             if (ev.Caught || ev.Woke) _game.SaveTown();
 
+            UpdateWeather(s, dt);
             UpdateAnimated();
             UpdateGuardsView(s);
+            PlaceCamera(dt);
             UpdatePlayerVisual(moving && s.DownedLeft <= 0);
-            PlaceCamera();
             UpdateGateBeacons(s);
         }
 
@@ -240,6 +251,8 @@ namespace Breachline.UnityRuntime
         private void UpdatePlayerVisual(bool moving)
         {
             if (_player == null) return;
+            // Hide the figure when the camera pulls in close next to a wall or in first person range.
+            _player.gameObject.SetActive(_showAvatar);
             float ground = (float)WorldData.GroundHeight(_x, _z);
             if (_game.Town.DownedLeft > 0)
             {
@@ -253,12 +266,32 @@ namespace Breachline.UnityRuntime
             _player.localRotation = Quaternion.Euler(0f, _facingRad * Mathf.Rad2Deg, 0f);
         }
 
-        private void PlaceCamera()
+        private void PlaceCamera(float dt)
         {
             float camRad = _camYawDeg * Mathf.Deg2Rad;
+            float pitchRad = _camPitchDeg * Mathf.Deg2Rad;
+            float cp = Mathf.Cos(pitchRad);
+            float sp = Mathf.Sin(pitchRad);
             Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
-            Vector3 pivot = new Vector3(_x, 1.7f, _z);
-            Vector3 pos = pivot - fwd * 15f + Vector3.up * 13f;
+            Vector3 pivot = new Vector3(_x, 1.5f, _z);
+            float want = 12.5f;
+            float maxDist = want;
+            // Wall clip: pull in when a building, the Hinge front or the Tower is between the camera
+            // and the player. The ray height lets the camera look over roofs below the ray.
+            for (float d = 0.3f; d <= want; d += 0.25f)
+            {
+                float cx = pivot.x - fwd.x * cp * d;
+                float cz = pivot.z - fwd.z * cp * d;
+                float cy = pivot.y + sp * d;
+                if (WorldData.CameraBlocked(cx, cz, cy, 0.35))
+                {
+                    maxDist = Mathf.Max(0.6f, d - 0.3f);
+                    break;
+                }
+            }
+            _camDist = maxDist < _camDist ? maxDist : Mathf.Lerp(_camDist, maxDist, Mathf.Clamp01(dt * 6f));
+            _showAvatar = _camDist >= 1.4f;
+            Vector3 pos = pivot + new Vector3(-fwd.x * cp, sp, -fwd.z * cp) * _camDist;
             _game.Cam.transform.position = pos;
             _game.Cam.transform.rotation = Quaternion.LookRotation(pivot - pos, Vector3.up);
         }

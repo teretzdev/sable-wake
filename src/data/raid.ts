@@ -419,6 +419,7 @@ export interface RaidBlocker {
   hw: number; // half width along local x
   hd: number; // half depth along local z
   rot: number;
+  h?: number; // top height in meters (for the camera test)
   mechaOnly?: boolean;
   id?: string;
 }
@@ -437,9 +438,9 @@ const COVER_BLOCKS: Record<CoverKind, boolean> = {
 function wallBlocker(w: RaidWallDef): RaidBlocker {
   const t = w.tone === 'room' ? 0.4 : 0.8;
   if (w.z1 === w.z2) {
-    return { x: (w.x1 + w.x2) / 2, z: w.z1, hw: Math.abs(w.x2 - w.x1) / 2, hd: t / 2, rot: 0 };
+    return { x: (w.x1 + w.x2) / 2, z: w.z1, hw: Math.abs(w.x2 - w.x1) / 2, hd: t / 2, rot: 0, h: w.h };
   }
-  return { x: w.x1, z: (w.z1 + w.z2) / 2, hw: t / 2, hd: Math.abs(w.z2 - w.z1) / 2, rot: 0 };
+  return { x: w.x1, z: (w.z1 + w.z2) / 2, hw: t / 2, hd: Math.abs(w.z2 - w.z1) / 2, rot: 0, h: w.h };
 }
 
 function rectBlocker(x1: number, z1: number, x2: number, z2: number, extra: Partial<RaidBlocker> = {}): RaidBlocker {
@@ -449,20 +450,20 @@ function rectBlocker(x1: number, z1: number, x2: number, z2: number, extra: Part
 export const RAID_BLOCKERS: RaidBlocker[] = [
   ...RAID_WALLS.map(wallBlocker),
   // Vent side walls (x 24.9..25.2 and 27.0..27.3)
-  rectBlocker(24.9, -45, 25.2, -29),
-  rectBlocker(27.0, -45, 27.3, -29),
+  rectBlocker(24.9, -45, 25.2, -29, { h: 2.2 }),
+  rectBlocker(27.0, -45, 27.3, -29, { h: 2.2 }),
   // Reactor core
-  { x: RAID_REACTOR.x, z: RAID_REACTOR.z, hw: 1.3, hd: 1.3, rot: 0 },
+  { x: RAID_REACTOR.x, z: RAID_REACTOR.z, hw: 1.3, hd: 1.3, rot: 0, h: 5 },
   // Old mecha dummy (toggled off while the old mecha is driven)
-  { x: RAID_OLD_MECHA.x, z: RAID_OLD_MECHA.z, hw: 1.2, hd: 1.2, rot: 0, id: 'oldmecha' },
+  { x: RAID_OLD_MECHA.x, z: RAID_OLD_MECHA.z, hw: 1.2, hd: 1.2, rot: 0, h: 3.6, id: 'oldmecha' },
   // Blocking cover
   ...RAID_COVER.filter((c) => COVER_BLOCKS[c.kind]).map(
-    (c): RaidBlocker => ({ x: c.x, z: c.z, hw: c.w / 2, hd: c.d / 2, rot: c.rot }),
+    (c): RaidBlocker => ({ x: c.x, z: c.z, hw: c.w / 2, hd: c.d / 2, rot: c.rot, h: c.h }),
   ),
   // Foot-only blockers: the vent tunnel and the two small doorways
-  rectBlocker(24.9, -45, 27.3, -29, { mechaOnly: true }),
-  rectBlocker(-29.6, 26.5, -28.4, 28.5, { mechaOnly: true }),
-  rectBlocker(-19.6, 27.5, -18.4, 29.5, { mechaOnly: true }),
+  rectBlocker(24.9, -45, 27.3, -29, { mechaOnly: true, h: 2.2 }),
+  rectBlocker(-29.6, 26.5, -28.4, 28.5, { mechaOnly: true, h: 3.2 }),
+  rectBlocker(-19.6, 27.5, -18.4, 29.5, { mechaOnly: true, h: 3.2 }),
 ];
 
 let oldMechaBlockerOn = true;
@@ -478,6 +479,26 @@ export function raidBlocked(x: number, z: number, r: number, mode: MoveMode): bo
   for (const b of RAID_BLOCKERS) {
     if (b.mechaOnly && mode !== 'mecha') continue;
     if (b.id === 'oldmecha' && !oldMechaBlockerOn) continue;
+    const dx = x - b.x;
+    const dz = z - b.z;
+    const c = Math.cos(b.rot);
+    const s = Math.sin(b.rot);
+    const lx = dx * c - dz * s;
+    const lz = dx * s + dz * c;
+    const qx = Math.max(Math.abs(lx) - b.hw, 0);
+    const qz = Math.max(Math.abs(lz) - b.hd, 0);
+    if (qx * qx + qz * qz < r * r) return true;
+  }
+  return false;
+}
+
+// Camera test: keep the camera in front of a wall or a tall prop, but let it look over a
+// low crate, tank or pipe when the camera ray is above its top. The camera uses the foot line.
+export function raidCameraBlocked(x: number, z: number, y: number, r = 0.45): boolean {
+  for (const b of RAID_BLOCKERS) {
+    if (b.mechaOnly) continue;
+    if (b.id === 'oldmecha' && !oldMechaBlockerOn) continue;
+    if (y > (b.h ?? 99)) continue;
     const dx = x - b.x;
     const dz = z - b.z;
     const c = Math.cos(b.rot);

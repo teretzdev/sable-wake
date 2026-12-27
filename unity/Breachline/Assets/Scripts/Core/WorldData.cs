@@ -352,6 +352,25 @@ namespace Breachline.Core
 
         public static bool CanStand(double x, double z, double r = 0.5) => OnLand(x, z) && !HitsBuilding(x, z, r);
 
+        // Camera wall test for the town: buildings, the Hinge front and the Tower block the camera
+        // only below their roof, so a high camera can look over low roofs.
+        public static bool CameraBlocked(double x, double z, double y, double r = 0.35)
+        {
+            if (y < HingeH && x > HingeFront.X - HingeW / 2 - r && x < HingeFront.X + HingeW / 2 + r &&
+                z > HingeFront.Z - HingeD / 2 - r && z < HingeFront.Z + HingeD / 2 + r) return true;
+            if (LandmarkPos.TryGetValue("tower", out var tw))
+            {
+                if (y < 8.8 && Math.Abs(x - tw.X) < 1.95 + r && Math.Abs(z - tw.Z) < 1.95 + r) return true;
+                if (y < 14.2 && Math.Abs(x - tw.X) < 1.35 + r && Math.Abs(z - tw.Z) < 1.35 + r) return true;
+            }
+            foreach (var b in Buildings)
+            {
+                if (y >= b.H) continue;
+                if (x > b.X - b.W / 2 - r && x < b.X + b.W / 2 + r && z > b.Z - b.D / 2 - r && z < b.Z + b.D / 2 + r) return true;
+            }
+            return false;
+        }
+
         public static double GroundHeight(double x, double z)
         {
             if (x > BridgeWorld.X1 && x < BridgeWorld.X2 && z > BridgeWorld.Z1 && z < BridgeWorld.Z2) return BridgeY;

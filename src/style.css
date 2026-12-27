@@ -296,6 +296,11 @@ body[data-zone='raid'] #warrantLine {
   color: var(--text);
 }
 
+.phase.storm {
+  background: rgba(226, 84, 75, 0.22);
+  color: #ff9a8f;
+}
+
 .speed-row {
   display: flex;
   gap: 6px;

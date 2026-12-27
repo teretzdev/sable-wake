@@ -1010,16 +1010,17 @@ export function buildRaid(): RaidScene {
   dust.frustumCulled = false;
   group.add(dust);
 
-  // Storm rain: slanted streaks over the whole map.
+  // Storm rain: slanted streaks in a box that follows the player, so it covers the whole map.
   const rainCount = 620;
+  const rainHalf = 24;
   const rainDrops = new Float32Array(rainCount * 3);
   const rainSpeeds = new Float32Array(rainCount);
   const rainPos = new Float32Array(rainCount * 6);
   const rainRnd = raidRng(9923);
   for (let i = 0; i < rainCount; i++) {
-    rainDrops[i * 3] = (rainRnd() * 2 - 1) * 50;
+    rainDrops[i * 3] = (rainRnd() * 2 - 1) * rainHalf;
     rainDrops[i * 3 + 1] = rainRnd() * 14;
-    rainDrops[i * 3 + 2] = (rainRnd() * 2 - 1) * 50;
+    rainDrops[i * 3 + 2] = (rainRnd() * 2 - 1) * rainHalf;
     rainSpeeds[i] = 22 + rainRnd() * 12;
   }
   const rainGeo = new THREE.BufferGeometry();
@@ -1152,7 +1153,8 @@ export function buildRaid(): RaidScene {
     }
     dp.needsUpdate = true;
 
-    // Storm rain
+    // Storm rain follows the player so no corner of the map is dry.
+    rain.position.set(view.x, 0, view.z);
     if (stormNow) {
       const rp = rainGeo.getAttribute('position') as THREE.BufferAttribute;
       for (let i = 0; i < rainCount; i++) {

@@ -46,6 +46,7 @@ namespace Breachline.CoreCheck
             ScenarioMiscRules();
             ScenarioTownAndShop();
             ScenarioTownLaw();
+            ScenarioCameraAndWeather();
 
             Console.WriteLine();
             Console.WriteLine($"Passed: {_pass}  Failed: {Fails.Count}");
@@ -90,6 +91,15 @@ namespace Breachline.CoreCheck
             foreach (var l in RaidData.Loot) counts[KindKey(l.Kind)] = (double)counts[KindKey(l.Kind)] + 1;
             var ai = new List<object>();
             foreach (var a in RaidData.AiSpawns) ai.Add(new List<object> { a.Id, SizeKey(a.Size), a.X, a.Z, (double)a.Route.Length });
+            double[][] camSamples =
+            {
+                new double[] { 40, 30, 0.8 }, new double[] { 40, 30, 2 }, new double[] { 7, 28, 1.5 }, new double[] { 7, 28, 4 },
+                new double[] { 10, 36, 2 }, new double[] { 10, 36, 6 }, new double[] { 52, 52, 2 }, new double[] { 52, 52, 9 },
+                new double[] { 29, -22, 2 }, new double[] { 29, -22, 4 }, new double[] { 26.1, -40, 1 }, new double[] { 0, 0, 1.5 },
+            };
+            var camBlocked = new List<object>();
+            foreach (var s in camSamples)
+                camBlocked.Add(new List<object> { s[0], s[1], s[2], RaidData.RaidCameraBlocked(s[0], s[1], s[2]) });
 
             return new Dictionary<string, object>
             {
@@ -101,6 +111,7 @@ namespace Breachline.CoreCheck
                 { "coverCount", (double)RaidData.Cover.Length },
                 { "aiCount", (double)RaidData.AiSpawns.Length },
                 { "blocked", blocked },
+                { "camBlocked", camBlocked },
                 { "zones", zones },
                 { "aiSpawns", ai },
             };
@@ -143,12 +154,17 @@ namespace Breachline.CoreCheck
             double[] dayInputs = { 0, 12.5, 35.99, 36, 71.5 };
             double[] darkInputs = { 0, 35.99, 36, 50 };
             double[] stormInputs = { 0, 30, 39, 70 };
+            var stormAt = new List<object>();
+            foreach (var zn in new[] { Zone.Modern, Zone.Scifi, Zone.Fantasy })
+                foreach (double e in new[] { 0, 33.99, 34, 35, 39.99, 40, 45.99, 46, 51.99, 52, 70 })
+                    stormAt.Add(new List<object> { zn == Zone.Modern ? "modern" : zn == Zone.Scifi ? "scifi" : "fantasy", e, Clock.StormWindowAt(zn, e) });
             return new Dictionary<string, object>
             {
                 { "mmss", mmssInputs.Select(m => (object)Clock.FormatMMSS(m)).ToList() },
                 { "dayClock", dayInputs.Select(m => (object)Clock.FormatDayClock(m)).ToList() },
                 { "dark", darkInputs.Select(m => (object)Clock.IsDark(m)).ToList() },
                 { "nextStorm", stormInputs.Select(m => (object)Clock.NextStormWindow(m)).ToList() },
+                { "stormAt", stormAt },
             };
         }
 
@@ -1092,6 +1108,46 @@ namespace Breachline.CoreCheck
             double chx = hp.X, chz = hp.Z;
             var cres = TownLaw.Tick(chan, ref chx, ref chz, 1.0, false, true);
             Expect(cres.Hazard == null && chan.Health == Clock.MaxHealth && chan.DownedLeft == 0, "hazard: no damage during a gate channel (R13)");
+        }
+
+        private static void ScenarioCameraAndWeather()
+        {
+            // Raid camera: a wall stops the camera below its roof; a low pipe or crate does not
+            // when the camera ray is above its top.
+            Expect(RaidData.RaidCameraBlocked(10, 36, 2.0), "camera: a depot wall blocks a low camera ray");
+            Expect(!RaidData.RaidCameraBlocked(10, 36, 6.0), "camera: a depot wall does not block a ray above its roof");
+            Expect(RaidData.RaidCameraBlocked(7, 28, 1.5), "camera: a crate stack blocks a low camera ray");
+            Expect(!RaidData.RaidCameraBlocked(7, 28, 4.0), "camera: a crate stack does not block a ray above it");
+            Expect(RaidData.RaidCameraBlocked(40, 30, 0.8), "camera: a pipe blocks a ray below its top");
+            Expect(!RaidData.RaidCameraBlocked(40, 30, 2.0), "camera: a pipe does not block a ray above it");
+            RaidData.SetOldMechaBlocker(false);
+            Expect(!RaidData.RaidCameraBlocked(29, -22, 2.0), "camera: the old mecha spot is clear once it is driven");
+            RaidData.SetOldMechaBlocker(true);
+
+            // Town camera: buildings, the Hinge front and the Tower block below their roofs.
+            var b = WorldData.Buildings[0];
+            for (int i = 0; i < WorldData.Buildings.Length; i++)
+                if (WorldData.Buildings[i].H > 3.5) { b = WorldData.Buildings[i]; break; }
+            Expect(WorldData.CameraBlocked(b.X, b.Z, 1.0), "camera: a town building blocks a low camera ray");
+            Expect(!WorldData.CameraBlocked(b.X, b.Z, b.H + 0.5), "camera: a town building does not block a ray above its roof");
+            Expect(WorldData.CameraBlocked(WorldData.HingeFront.X, WorldData.HingeFront.Z, 1.0), "camera: the Hinge front blocks a low ray");
+            Expect(!WorldData.CameraBlocked(WorldData.HingeFront.X, WorldData.HingeFront.Z, WorldData.HingeH + 0.5), "camera: the Hinge front does not block above its roof");
+            var tw = WorldData.LandmarkPos["tower"];
+            Expect(WorldData.CameraBlocked(tw.X, tw.Z, 5.0) && !WorldData.CameraBlocked(tw.X, tw.Z, 15.0), "camera: the Tower blocks below its spire and not above it");
+
+            // Storm windows: one 6-minute window per layer, never overlapping (13-evil-lab).
+            Expect(Clock.StormWindowAt(Zone.Fantasy, 34) && !Clock.StormWindowAt(Zone.Fantasy, 33.99) && !Clock.StormWindowAt(Zone.Fantasy, 40), "weather: Fantasy storm window 34:00-40:00");
+            Expect(Clock.StormWindowAt(Zone.Scifi, 40) && !Clock.StormWindowAt(Zone.Scifi, 39.99) && !Clock.StormWindowAt(Zone.Scifi, 46), "weather: Sci-fi storm window 40:00-46:00");
+            Expect(Clock.StormWindowAt(Zone.Modern, 46) && !Clock.StormWindowAt(Zone.Modern, 45.99) && !Clock.StormWindowAt(Zone.Modern, 52), "weather: Modern storm window 46:00-52:00");
+            bool overlap = false;
+            for (double t = 0; t < Clock.DayMinutes; t += 0.25)
+            {
+                int open = 0;
+                foreach (var zn in new[] { Zone.Modern, Zone.Scifi, Zone.Fantasy }) if (Clock.StormWindowAt(zn, t)) open++;
+                if (open > 1) overlap = true;
+            }
+            Expect(!overlap, "weather: storm windows never overlap");
+            Expect(Clock.StormWindowAt(Zone.Modern, 46 + Clock.DayMinutes) && Clock.StormWindowAt(Zone.Modern, 46 - Clock.DayMinutes), "weather: storm windows repeat each day");
         }
     }
 }

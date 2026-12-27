@@ -73,6 +73,10 @@ const fixture = {
     coverCount: raidData.RAID_COVER.length,
     aiCount: raidData.RAID_AI_SPAWNS.length,
     blocked,
+    camBlocked: [
+      [40, 30, 0.8], [40, 30, 2], [7, 28, 1.5], [7, 28, 4], [10, 36, 2], [10, 36, 6],
+      [52, 52, 2], [52, 52, 9], [29, -22, 2], [29, -22, 4], [26.1, -40, 1], [0, 0, 1.5],
+    ].map(([x, z, y]) => [x, z, y, raidData.raidCameraBlocked(x, z, y)]),
     zones,
     aiSpawns: raidData.RAID_AI_SPAWNS.map((a) => [a.id, a.size, a.x, a.z, a.route.length]),
   },
@@ -89,6 +93,9 @@ const fixture = {
     dayClock: [0, 12.5, 35.99, 36, 71.5].map((e) => clock.formatDayClock(e)),
     dark: [0, 35.99, 36, 50].map((e) => clock.isDark(e)),
     nextStorm: [0, 30, 39, 70].map((e) => clock.nextStormWindow(e)),
+    stormAt: ['modern', 'scifi', 'fantasy'].flatMap((z) =>
+      [0, 33.99, 34, 35, 39.99, 40, 45.99, 46, 51.99, 52, 70].map((e) => [z, e, clock.stormWindowAt(z, e)]),
+    ),
   },
   camp: {
     canBuildFresh: campMod.campCanBuild(campMod.createCampState()),

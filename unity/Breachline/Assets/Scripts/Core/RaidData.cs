@@ -317,33 +317,33 @@ namespace Breachline.Core
             {
                 double t = w.Tone == WallTone.Room ? 0.4 : 0.8;
                 if (w.Z1 == w.Z2)
-                    list.Add(new RaidBlocker { X = (w.X1 + w.X2) / 2, Z = w.Z1, Hw = Math.Abs(w.X2 - w.X1) / 2, Hd = t / 2, Rot = 0 });
+                    list.Add(new RaidBlocker { X = (w.X1 + w.X2) / 2, Z = w.Z1, Hw = Math.Abs(w.X2 - w.X1) / 2, Hd = t / 2, Rot = 0, H = w.H });
                 else
-                    list.Add(new RaidBlocker { X = w.X1, Z = (w.Z1 + w.Z2) / 2, Hw = t / 2, Hd = Math.Abs(w.Z2 - w.Z1) / 2, Rot = 0 });
+                    list.Add(new RaidBlocker { X = w.X1, Z = (w.Z1 + w.Z2) / 2, Hw = t / 2, Hd = Math.Abs(w.Z2 - w.Z1) / 2, Rot = 0, H = w.H });
             }
             // Vent side walls
-            list.Add(RectBlocker(24.9, -45, 25.2, -29));
-            list.Add(RectBlocker(27.0, -45, 27.3, -29));
+            list.Add(RectBlocker(24.9, -45, 25.2, -29, false, 2.2));
+            list.Add(RectBlocker(27.0, -45, 27.3, -29, false, 2.2));
             // Reactor core
-            list.Add(new RaidBlocker { X = ReactorX, Z = ReactorZ, Hw = 1.3, Hd = 1.3, Rot = 0 });
+            list.Add(new RaidBlocker { X = ReactorX, Z = ReactorZ, Hw = 1.3, Hd = 1.3, Rot = 0, H = 5 });
             // Old mecha dummy (toggled off while the old mecha is driven)
-            list.Add(new RaidBlocker { X = OldMechaX, Z = OldMechaZ, Hw = 1.2, Hd = 1.2, Rot = 0, Id = "oldmecha" });
+            list.Add(new RaidBlocker { X = OldMechaX, Z = OldMechaZ, Hw = 1.2, Hd = 1.2, Rot = 0, H = 3.6, Id = "oldmecha" });
             // Blocking cover
             foreach (var c in Cover)
             {
                 bool blocks = c.Kind != CoverKind.Catwalk && c.Kind != CoverKind.Ramp;
                 if (!blocks) continue;
-                list.Add(new RaidBlocker { X = c.X, Z = c.Z, Hw = c.W / 2, Hd = c.D / 2, Rot = c.Rot });
+                list.Add(new RaidBlocker { X = c.X, Z = c.Z, Hw = c.W / 2, Hd = c.D / 2, Rot = c.Rot, H = c.H });
             }
             // Foot-only blockers: the vent tunnel and the two small doorways
-            list.Add(RectBlocker(24.9, -45, 27.3, -29, true));
-            list.Add(RectBlocker(-29.6, 26.5, -28.4, 28.5, true));
-            list.Add(RectBlocker(-19.6, 27.5, -18.4, 29.5, true));
+            list.Add(RectBlocker(24.9, -45, 27.3, -29, true, 2.2));
+            list.Add(RectBlocker(-29.6, 26.5, -28.4, 28.5, true, 3.2));
+            list.Add(RectBlocker(-19.6, 27.5, -18.4, 29.5, true, 3.2));
             Blockers = list.ToArray();
         }
 
-        private static RaidBlocker RectBlocker(double x1, double z1, double x2, double z2, bool mechaOnly = false)
-            => new RaidBlocker { X = (x1 + x2) / 2, Z = (z1 + z2) / 2, Hw = Math.Abs(x2 - x1) / 2, Hd = Math.Abs(z2 - z1) / 2, Rot = 0, MechaOnly = mechaOnly };
+        private static RaidBlocker RectBlocker(double x1, double z1, double x2, double z2, bool mechaOnly = false, double h = 99)
+            => new RaidBlocker { X = (x1 + x2) / 2, Z = (z1 + z2) / 2, Hw = Math.Abs(x2 - x1) / 2, Hd = Math.Abs(z2 - z1) / 2, Rot = 0, H = h, MechaOnly = mechaOnly };
 
         public static void SetOldMechaBlocker(bool on)
         {
@@ -358,6 +358,28 @@ namespace Breachline.Core
             {
                 if (b.MechaOnly && mode != MoveMode.Mecha) continue;
                 if (b.Id == "oldmecha" && !_oldMechaBlockerOn) continue;
+                double dx = x - b.X;
+                double dz = z - b.Z;
+                double c = Math.Cos(b.Rot);
+                double s = Math.Sin(b.Rot);
+                double lx = dx * c - dz * s;
+                double lz = dx * s + dz * c;
+                double qx = Math.Max(Math.Abs(lx) - b.Hw, 0);
+                double qz = Math.Max(Math.Abs(lz) - b.Hd, 0);
+                if (qx * qx + qz * qz < r * r) return true;
+            }
+            return false;
+        }
+
+        // Camera test: keep the camera in front of a wall or a tall prop, but let it look over a
+        // low crate, tank or pipe when the camera ray is above its top. The camera uses the foot line.
+        public static bool RaidCameraBlocked(double x, double z, double y, double r = 0.45)
+        {
+            foreach (var b in Blockers)
+            {
+                if (b.MechaOnly) continue;
+                if (b.Id == "oldmecha" && !_oldMechaBlockerOn) continue;
+                if (y > b.H) continue;
                 double dx = x - b.X;
                 double dz = z - b.Z;
                 double c = Math.Cos(b.Rot);

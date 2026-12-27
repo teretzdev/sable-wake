@@ -74,6 +74,20 @@ namespace Breachline.Core
 
         private static readonly double[] StormWindowStarts = { 34, 40, 46 };
 
+        // Each layer has one storm window of 6 game minutes per day (13-evil-lab, 15-solo-tune-capers-1-3):
+        // Fantasy 34:00-40:00, Sci-fi 40:00-46:00, Modern 46:00-52:00. Windows do not overlap.
+        public const double StormWindowLength = 6;
+
+        public static double StormWindowStart(Zone zone)
+            => zone == Zone.Fantasy ? 34 : zone == Zone.Scifi ? 40 : 46;
+
+        public static bool StormWindowAt(Zone zone, double elapsed)
+        {
+            double t = TimeOfDay(elapsed);
+            double start = StormWindowStart(zone);
+            return t >= start && t < start + StormWindowLength;
+        }
+
         public static double NextStormWindow(double elapsed)
         {
             double t = TimeOfDay(elapsed);

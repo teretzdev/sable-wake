@@ -36,8 +36,9 @@ namespace Breachline.UnityRuntime
             GuiKit.Text(new Rect(x, y, tw, 18f), pal.Subtitle, 12, Pal.TextDim);
             y += 22f;
             bool dark = pal.FixedNight || Clock.IsDark(s.Elapsed);
+            bool storm = Clock.StormWindowAt(s.Zone, s.Elapsed);
             GuiKit.Text(new Rect(x, y, 200f, 26f), "Day " + s.Day + "  ·  " + Clock.FormatDayClock(s.Elapsed), 20, Pal.TextMain, TextAnchor.UpperLeft, true);
-            GuiKit.Text(new Rect(rr.x + rr.width - 96f, y + 2f, 80f, 22f), dark ? "DARK" : "LIGHT", 15, dark ? Pal.Cyan : Pal.Accent, TextAnchor.UpperRight, true);
+            GuiKit.Text(new Rect(rr.x + rr.width - 96f, y + 2f, 80f, 22f), storm ? "STORM" : dark ? "DARK" : "LIGHT", 15, storm ? Pal.Bad : dark ? Pal.Cyan : Pal.Accent, TextAnchor.UpperRight, true);
             y += 30f;
             int rank = TownRules.RankOf(s, s.Zone);
             GuiKit.Text(new Rect(x, y, 210f, 20f), "Wallet  " + ShopsData.MoneyLabel(s.Zone, s.Currencies[s.Zone]), 15, Pal.TextMain, TextAnchor.UpperLeft, true);

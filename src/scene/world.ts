@@ -68,7 +68,7 @@ export interface ZoneWorld {
   zone: Zone;
   group: THREE.Group;
   atmosphere: ZoneAtmosphere;
-  update(timeSec: number, dt: number, dark: boolean): void;
+  update(timeSec: number, dt: number, dark: boolean, storm?: boolean): void;
 }
 
 interface ZoneConfig {
@@ -1784,6 +1784,8 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
 
   // ----- Zone extras -----
   let rainUpdate: ((dt: number) => void) | null = null;
+  let rainObject: THREE.LineSegments | null = null;
+  let rainMaterial: THREE.LineBasicMaterial | null = null;
   let moteUpdate: ((t: number) => void) | null = null;
   const animUpdaters: Array<(t: number, dt: number, dark: boolean) => void> = [];
   const torches: THREE.PointLight[] = [];
@@ -1854,12 +1856,12 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     }
     const rainGeo = new THREE.BufferGeometry();
     rainGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const rain = new THREE.LineSegments(
-      rainGeo,
-      new THREE.LineBasicMaterial({ color: 0xaadfff, transparent: true, opacity: 0.3, depthWrite: false }),
-    );
+    const rainMat = new THREE.LineBasicMaterial({ color: 0xaadfff, transparent: true, opacity: 0.3, depthWrite: false });
+    const rain = new THREE.LineSegments(rainGeo, rainMat);
     rain.frustumCulled = false;
     group.add(rain);
+    rainObject = rain;
+    rainMaterial = rainMat;
     rainUpdate = (dt: number) => {
       for (let i = 0; i < drops; i++) {
         const d = meta[i];
@@ -1904,6 +1906,52 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       group.add(l);
       torches.push(l);
     }
+  }
+
+  // Storm rain for the layers that are dry most of the day (Modern, Fantasy). It stays hidden
+  // until the layer's storm window opens (13-evil-lab, 15-solo-tune-capers-1-3).
+  if (zone !== 'scifi') {
+    const drops = 1700;
+    const positions = new Float32Array(drops * 6);
+    const meta: Array<{ x: number; y: number; z: number; len: number; speed: number }> = [];
+    for (let i = 0; i < drops; i++) {
+      meta.push({
+        x: -88 + rng() * 176,
+        y: rng() * 34,
+        z: -56 + rng() * 112,
+        len: 0.6 + rng() * 0.7,
+        speed: 26 + rng() * 16,
+      });
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const rainMat = new THREE.LineBasicMaterial({ color: 0xd7e2f2, transparent: true, opacity: 0.42, depthWrite: false });
+    const rain = new THREE.LineSegments(rainGeo, rainMat);
+    rain.frustumCulled = false;
+    rain.visible = false;
+    group.add(rain);
+    rainObject = rain;
+    rainMaterial = rainMat;
+    rainUpdate = (dt: number) => {
+      for (let i = 0; i < drops; i++) {
+        const d = meta[i];
+        d.y -= d.speed * dt;
+        d.x -= d.speed * 0.2 * dt;
+        if (d.y < 0) {
+          d.y += 34;
+          d.x = -88 + Math.random() * 176;
+          d.z = -56 + Math.random() * 112;
+        }
+        const o = i * 6;
+        positions[o] = d.x;
+        positions[o + 1] = d.y;
+        positions[o + 2] = d.z;
+        positions[o + 3] = d.x - 0.18;
+        positions[o + 4] = d.y - d.len;
+        positions[o + 5] = d.z;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+    };
   }
 
   // ----- Floating motes: fireflies in Fantasy, pollen in Modern -----
@@ -2244,7 +2292,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     zone,
     group,
     atmosphere,
-    update(timeSec: number, dt: number, dark: boolean): void {
+    update(timeSec: number, dt: number, dark: boolean, storm = false): void {
       landmarks.update(timeSec);
       const lit = zone === 'scifi' ? cfg.windowLit : dark ? cfg.windowNight : cfg.windowLit;
       for (const m of bodyMats) m.emissiveIntensity = lit;
@@ -2290,7 +2338,20 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
           torches[i].intensity = (dark ? 95 : 50) * flick;
         }
       }
-      if (rainUpdate) rainUpdate(dt);
+      // Sci-fi has steady rain; a storm window makes any layer's rain heavier.
+      if (rainObject) {
+        const showRain = zone === 'scifi' || storm;
+        rainObject.visible = showRain;
+        if (rainMaterial) {
+          if (zone === 'scifi') {
+            rainMaterial.color.setHex(storm ? 0xcfe6ff : 0xaadfff);
+            rainMaterial.opacity = storm ? 0.52 : 0.3;
+          } else {
+            rainMaterial.opacity = 0.42;
+          }
+        }
+        if (showRain && rainUpdate) rainUpdate(dt);
+      }
       if (moteUpdate) moteUpdate(timeSec);
       for (const fn of animUpdaters) fn(timeSec, dt, dark);
     },

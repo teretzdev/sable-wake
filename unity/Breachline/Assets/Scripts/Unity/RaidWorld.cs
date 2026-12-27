@@ -20,6 +20,7 @@ namespace Breachline.UnityRuntime
         private readonly Renderer[] _exitPads = new Renderer[3];
         private int _lastExitState = -1;
         private int _lastStorm = -1;
+        private RainFx _rain;
         private Material _glassMat;
 
         private static readonly Color[] CoverColours =
@@ -75,6 +76,7 @@ namespace Breachline.UnityRuntime
             RenderSettings.ambientLight = Pal.NightAmbient;
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
+            _rain = new RainFx(Root, "StormRain", Pal.Hex("#d7e2f2"), 0.52f, 26f, 14f);
             ApplyLook(null);
         }
 
@@ -256,7 +258,7 @@ namespace Breachline.UnityRuntime
         }
 
         // Update visuals for the current raid state. Call once per frame.
-        public void ApplyLook(RaidState rs)
+        public void ApplyLook(RaidState rs, float dt = 0.016f, float px = 0f, float pz = 0f)
         {
             if (rs != null)
             {
@@ -302,8 +304,8 @@ namespace Breachline.UnityRuntime
                 {
                     RenderSettings.ambientLight = Pal.StormAmbient;
                     RenderSettings.fogColor = Pal.StormFog;
-                    RenderSettings.fogDensity = 0.026f;
-                    if (_sun != null) { _sun.color = Pal.Hex("#c95a44"); _sun.intensity = 0.6f; }
+                    RenderSettings.fogDensity = 0.022f;
+                    if (_sun != null) { _sun.color = Pal.Hex("#ff9b73"); _sun.intensity = 0.95f; }
                 }
                 else
                 {
@@ -314,8 +316,21 @@ namespace Breachline.UnityRuntime
                 }
             }
             float pulse = 0.75f + 0.45f * Mathf.Sin(Time.time * (storm == 1 ? 9f : 3f));
+            if (storm == 1)
+            {
+                // Lightning: a short bright pulse every few seconds.
+                float beat = Mathf.Sin(Time.time * 0.7f);
+                float flash = beat > 0.965f ? (beat - 0.965f) / 0.035f : 0f;
+                if (_sun != null) _sun.intensity = 0.95f + flash * 1.6f;
+                RenderSettings.ambientLight = flash > 0.55f ? Pal.StormFlash : Pal.StormAmbient;
+            }
             if (_reactorCore != null) _reactorCore.sharedMaterial = Prim.Mat(Pal.ReactorGlow, (pulse + 0.5f) * (storm == 1 ? 1.7f : 1f));
             if (_reactorLight != null) _reactorLight.intensity = (storm == 1 ? 3.4f : 2.2f) + pulse * 1.2f;
+            if (_rain != null)
+            {
+                _rain.SetVisible(storm == 1);
+                if (storm == 1) _rain.Update(dt, px, pz);
+            }
         }
     }
 }

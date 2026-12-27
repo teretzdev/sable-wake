@@ -43,7 +43,10 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
 - **Town** — the 3D town overworld for the current layer, built from the world data: districts, roads,
   water, buildings, trees, the bridge, all landmarks (Vault, Tower, Glasshouse, Market, shop, Docks,
   Harbor Light, the Hinge), the layer's gates and key crystals. From Camp press **ENTER TOWN**.
-  - Move: **W A S D** relative to the camera. Turn the camera: **Left/Right arrows**.
+  - Move: **W A S D** relative to the camera. Turn the camera: **Left/Right arrows**, or hold the
+    left mouse button and drag. Tilt the camera: **Up/Down arrows** or mouse drag (10-66 deg).
+  - The camera pulls in when a building, the Hinge front or the Tower is between it and the player
+    below the roof (`WorldData.CameraBlocked`); the figure hides when the camera pulls in close.
   - **E** takes the layer's key crystal at its landmark, opens the shop at the shop door, or starts a
     gate channel. Stand still for 4 s to cross a gate to its other layer.
   - Town law: two guards per layer walk the patrol routes (one at night, R29). At heat 3 or more they
@@ -56,7 +59,9 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
     full health, keep your bag and lose 10% of that zone's money (R8, R16, R19, R20, R22).
   - HUD: layer name, day and clock, light or dark, wallet, bag, shop rank, active job, health, heat,
     warrant or chase line, a minimap (shop, gates, key, guards in orange, red on a chase), hazard and
-    downed banners, and the message log. Town progress saves to `PlayerPrefs`.
+    downed banners, and the message log. The clock chip shows **STORM** in the layer's storm window
+    (Fantasy 34:00-40:00, Sci-fi 40:00-46:00, Modern 46:00-52:00), with rain, a darker sky and
+    thicker fog; Sci-fi has steady rain all day. Town progress saves to `PlayerPrefs`.
 - **Shop** — opens from the shop in Town. A 3D shop interior (hardware store, neon kiosk or alchemist
   shop) behind a tabbed panel: **Jobs** (take and drop jobs, one at a time), **Stock** (rank-locked
   items, buy), **Hints** (key steps and gate hint at Rank 2), **Services** (key recharge at Rank 3,
@@ -72,10 +77,15 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
   tank in its south-east corner, 24 guards in all (12 active at once), the reactor and vent tunnel.
   Guards catch only a player on foot; a mecha outruns a chase (chase 2.4 / 2.0 m/s against 3.2 m/s).
   All five camp goals can be reached with guards on (checked by `CoreCheck`).
-  - Move: **W A S D**. Turn camera: mouse (cursor locked) or **Left/Right arrows**.
+  - Move: **W A S D**. Turn camera: mouse (cursor locked) or **Left/Right arrows**. Tilt: mouse Y or
+    **Up/Down arrows** (13-66 deg).
   - Interact: hold **E** for the shown time (pick up, start/board/leave mecha, call exit).
   - **Esc** frees the mouse cursor; click the game and use Esc again to re-lock.
-  - Camera pulls in when a wall is between it and the player.
+  - Camera pulls in when a wall is between it and the player. The test uses the ray height, so the
+    camera looks over low cover (pipes, crates, tanks) and stops at walls and tall props
+    (`RaidData.RaidCameraBlocked`). The figure hides when the camera is under 2.2 m from the player.
+  - Storm look: red sky (#2a1712), red fog (#7a3b2c), rain mesh that follows the player, lightning
+    flash and a pulsing red HUD edge.
   - HUD: timer, phase, mode, zone, bags, goal and progress, prompt bar, catch warning, minimap, result.
 
 ## Rules and data checks (no Unity needed)

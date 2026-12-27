@@ -28,7 +28,7 @@ import {
   moneyLabel,
 } from './data/shops';
 import { KEY_HINTS, RANK_TITLES, getJobs, type JobDef } from './data/jobs';
-import { GATE_POS, HINGE_STAND, KEY_PICKUPS, LANDMARK_POS, SPAWN, canStand, groundHeight } from './data/world';
+import { GATE_POS, HINGE_STAND, KEY_PICKUPS, LANDMARK_POS, SPAWN, cameraBlocked, canStand, groundHeight } from './data/world';
 import {
   CHANNEL_SECONDS,
   DOWNED_SECONDS,
@@ -44,6 +44,8 @@ import {
   isDark,
   nextDusk,
   nextStormWindow,
+  openStormWindowAt,
+  stormWindowAt,
 } from './game/clock';
 import { buildGateMarkers, buildKeyPickup, type GateMarkerSet, type KeyPickupVisual } from './scene/markers';
 import { buildZone, type ZoneWorld } from './scene/world';
@@ -146,6 +148,7 @@ import {
   RAID_SPAWNS_FOOT,
   RAID_SPAWNS_MECHA,
   raidBlocked,
+  raidCameraBlocked,
   raidZoneAt,
   raidZoneName,
   setOldMechaBlocker,
@@ -1075,7 +1078,8 @@ function refreshHud(): void {
 let lastSkyKey = '';
 
 // Background, fog, and sky follow the day half. The Sci-fi layer is always dark blue.
-function applySky(zone: Zone, dark: boolean): void {
+// A layer's 6-minute storm window (13-evil-lab) darkens the picture and shifts the grade.
+function applySky(zone: Zone, dark: boolean, storm = false): void {
   const a = zoneWorlds[zone].atmosphere;
   const night = dark && zone !== 'scifi';
   if (!(scene.background instanceof THREE.Color)) scene.background = new THREE.Color();
@@ -1090,7 +1094,17 @@ function applySky(zone: Zone, dark: boolean): void {
   gradePass.uniforms.uSaturation.value = night ? a.nightSaturation : a.saturation;
   gradePass.uniforms.uContrast.value = night ? a.nightContrast : a.contrast;
   gradePass.uniforms.uVignette.value = a.vignette;
-  lastSkyKey = `${zone}:${night ? 'dark' : 'light'}`;
+  if (storm) {
+    (scene.background as THREE.Color).multiplyScalar(0.42);
+    fog.color.multiplyScalar(0.55);
+    fog.density *= 1.55;
+    scene.environmentIntensity *= 0.55;
+    renderer.toneMappingExposure *= 0.86;
+    (gradePass.uniforms.uTint.value as THREE.Color).multiply(new THREE.Color(0.82, 0.88, 1));
+    gradePass.uniforms.uSaturation.value *= 0.8;
+    gradePass.uniforms.uVignette.value = Math.min(0.68, a.vignette + 0.16);
+  }
+  lastSkyKey = `${zone}:${night ? 'dark' : 'light'}:${storm ? 'storm' : 'calm'}`;
 }
 
 // The Hinge Hall has its own warm interior light, separate from the town sky.
@@ -1130,13 +1144,13 @@ function applyZone(zone: Zone): void {
   theatre.group.visible = false;
   for (const z of ZONE_ORDER) zoneWorlds[z].group.visible = z === zone;
   const a = zoneWorlds[zone].atmosphere;
-  applySky(zone, isDark(state.elapsed));
+  applySky(zone, isDark(state.elapsed), stormWindowAt(zone, state.elapsed));
   bloomPass.strength = a.bloomStrength;
   bloomPass.radius = a.bloomRadius;
   bloomPass.threshold = a.bloomThreshold;
   player.setCollision(canStand, groundHeight);
   player.setCameraClamp(null);
-  player.setCameraBlocked(null);
+  player.setCameraBlocked(townCamBlocked);
   player.setZone(zone);
   document.body.dataset.zone = zone;
   uiDirty = true;
@@ -1966,8 +1980,10 @@ function tickHud(prompt: Prompt | null): void {
   clockTime.textContent = `Day ${dayNumber(state.elapsed)} · ${formatDayClock(state.elapsed)}`;
   renderLabHud();
   const dark = isDark(state.elapsed);
-  clockPhase.textContent = dark ? 'DARK' : 'LIGHT';
-  clockPhase.classList.toggle('dark', dark);
+  const storm = !state.inHinge && stormWindowAt(state.zone, state.elapsed);
+  clockPhase.textContent = storm ? 'STORM' : dark ? 'DARK' : 'LIGHT';
+  clockPhase.classList.toggle('dark', dark && !storm);
+  clockPhase.classList.toggle('storm', storm);
   const hp = Math.ceil(state.health);
   healthNum.textContent = `${hp} / ${MAX_HEALTH}`;
   healthFill.style.width = `${Math.max(0, Math.min(100, (state.health / MAX_HEALTH) * 100))}%`;
@@ -2597,10 +2613,11 @@ function waitAtShop(kind: 'storm' | 'dusk'): void {
   const before = state.elapsed;
   state.elapsed = kind === 'storm' ? nextStormWindow(state.elapsed) : nextDusk(state.elapsed);
   const waited = state.elapsed - before;
+  const openStorm = openStormWindowAt(state.elapsed);
   addLog(
     `You wait ${Math.round(waited)} game minutes. Time is now ${formatDayClock(state.elapsed)} (${
       isDark(state.elapsed) ? 'dark' : 'light'
-    }).`,
+    })${openStorm ? ` — storm window open in ${PALETTES[openStorm].title}` : ''}.`,
   );
   syncDay();
   refreshHud();
@@ -2872,8 +2889,14 @@ function applyRaidSky(rs: RaidState): void {
 }
 
 // Raid camera wall test: keep the third-person camera in front of walls behind the player.
-function raidCamBlocked(x: number, z: number): boolean {
-  return raidBlocked(x, z, 0.45, 'foot');
+// It passes the ray height so the camera can look over low crates, tanks and pipes.
+function raidCamBlocked(x: number, z: number, y: number): boolean {
+  return raidCameraBlocked(x, z, y, 0.45);
+}
+
+// Town camera wall test: buildings, the Hinge front and the Tower block the camera below their roofs.
+function townCamBlocked(x: number, z: number, y: number): boolean {
+  return cameraBlocked(x, z, y, 0.35);
 }
 
 function enterRaid(mode: MoveMode, spawnIndex = 0): void {
@@ -3172,6 +3195,7 @@ function tickRaidHud(prompt: Prompt | null): void {
   clockTime.textContent = formatMMSS(left / 60);
   clockPhase.textContent = phase;
   clockPhase.classList.toggle('dark', phase !== 'RAID');
+  clockPhase.classList.toggle('storm', phase === 'STORM');
   downedBanner.classList.add('hidden');
   campBtn.classList.toggle('hidden', rs.phase === 'active');
   zoneBanner.classList.toggle('catch-flash', rs.phase === 'active' && !!rs.catchWarning);
@@ -3604,7 +3628,8 @@ if (import.meta.env.DEV) {
 function renderFrame(dtRaw: number, timeSec: number): void {
   player.updateCamera(camera, dtRaw);
   const dtGame = state.paused ? 0 : dtRaw;
-  player.group.visible = !state.raid;
+  // Hide the town figure in first person or when the camera pulls in close to the player.
+  player.group.visible = !state.raid && player.view !== 'first' && (state.inHinge || player.camDistNow >= 1.4);
   if (state.raid) {
     const rs = state.raid;
     const raidSkyKey = heavyExitState(rs) === 'storm' ? 'raid-storm' : 'raid';
@@ -3644,8 +3669,10 @@ function renderFrame(dtRaw: number, timeSec: number): void {
       theatre.update(timeSec, dtGame, { busy: st === 'busy' || st === 'ready', ready: st === 'ready', born: state.colossus });
     }
   } else {
-    if (`${state.zone}:${dark ? 'dark' : 'light'}` !== lastSkyKey) applySky(state.zone, dark);
-    zoneWorlds[state.zone].update(timeSec, dtGame, dark);
+    const storm = stormWindowAt(state.zone, state.elapsed);
+    const skyKey = `${state.zone}:${dark ? 'dark' : 'light'}:${storm ? 'storm' : 'calm'}`;
+    if (skyKey !== lastSkyKey) applySky(state.zone, dark, storm);
+    zoneWorlds[state.zone].update(timeSec, dtGame, dark, storm);
     const gateActive: Record<string, boolean> = {};
     for (const g of GATES) gateActive[g.id] = gateReadiness(g).ready;
     for (const z of ZONE_ORDER) gateMarkers[z].update(timeSec, gateActive);

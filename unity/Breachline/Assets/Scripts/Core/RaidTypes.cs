@@ -118,6 +118,7 @@ namespace Breachline.Core
     public sealed class RaidBlocker
     {
         public double X, Z, Hw, Hd, Rot;
+        public double H; // top height in meters (for the camera test)
         public bool MechaOnly;
         public string Id;
     }

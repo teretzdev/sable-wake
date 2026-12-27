@@ -43,8 +43,8 @@ export class PlayerRig {
   private downed = false;
   private canWalk: (x: number, z: number) => boolean = canStand;
   private ground: (x: number, z: number) => number = groundHeight;
-  private camClamp: ((p: THREE.Vector3) => void) | null = null;
-  private camBlocked: ((x: number, z: number) => boolean) | null = null;
+  private   camClamp: ((p: THREE.Vector3) => void) | null = null;
+  private camBlocked: ((x: number, z: number, y: number) => boolean) | null = null;
   private readonly camPos = new THREE.Vector3();
   private readonly camLook = new THREE.Vector3();
   private readonly desired = new THREE.Vector3();
@@ -175,17 +175,18 @@ export class PlayerRig {
     this.camClamp = clamp;
   }
 
-  // Raids pass a wall test: the third-person camera pulls in front of a wall behind the player.
-  setCameraBlocked(blocked: ((x: number, z: number) => boolean) | null): void {
+  // Town and raids pass a wall test: the third-person camera pulls in front of a wall behind
+  // the player. The test also takes the ray height, so the camera can look over low roofs and crates.
+  setCameraBlocked(blocked: ((x: number, z: number, y: number) => boolean) | null): void {
     this.camBlocked = blocked;
   }
 
   // Shortest camera distance that stays clear of walls along the heading.
-  private camFreeDistance(dirX: number, dirZ: number): number {
+  private camFreeDistance(dirX: number, dirZ: number, ty: number, rise: number): number {
     const block = this.camBlocked;
     if (!block) return this.camDist;
     for (let d = 0.4; d <= this.camDist; d += 0.25) {
-      if (block(this.x + dirX * d, this.z + dirZ * d)) return Math.max(0.6, d - 0.35);
+      if (block(this.x + dirX * d, this.z + dirZ * d, ty + rise * d)) return Math.max(0.6, d - 0.35);
     }
     return this.camDist;
   }
@@ -200,12 +201,13 @@ export class PlayerRig {
     if (od < 0.05) return;
     const ux = ox / od;
     const uz = oz / od;
+    const dy = this.camPos.y - ty;
     for (let d = 0.4; d <= od; d += 0.25) {
-      if (block(this.x + ux * d, this.z + uz * d)) {
+      if (block(this.x + ux * d, this.z + uz * d, ty + dy * (d / od))) {
         const k = Math.max(0.6, d - 0.35) / od;
         this.camPos.x = this.x + ox * k;
         this.camPos.z = this.z + oz * k;
-        this.camPos.y = ty + (this.camPos.y - ty) * k;
+        this.camPos.y = ty + dy * k;
         return;
       }
     }
@@ -311,7 +313,7 @@ export class PlayerRig {
     const cp = Math.cos(this.camPitch);
     const dirX = Math.sin(this.camYaw) * cp;
     const dirZ = Math.cos(this.camYaw) * cp;
-    const dist = this.camBlocked ? this.camFreeDistance(dirX, dirZ) : this.camDist;
+    const dist = this.camBlocked ? this.camFreeDistance(dirX, dirZ, ty, Math.sin(this.camPitch)) : this.camDist;
     this.desired.set(this.x + dirX * dist, ty + Math.sin(this.camPitch) * dist, this.z + dirZ * dist);
     this.lookTarget.set(this.x, ty, this.z);
     if (!this.camInit) {

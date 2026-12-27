@@ -25,7 +25,9 @@ namespace Breachline.UnityRuntime
         private Transform _playerFoot, _playerMech;
         private float _x, _z, _facingRad;
         private float _camYawDeg = 180f;
-        private float _camDist = 9f;
+        private float _camPitchDeg = 29f;
+        private float _camDist = 12.5f;
+        private bool _showAvatar = true;
         private float _holdProgress;
         private bool _resultCommitted;
         private string _toast = "";
@@ -63,7 +65,9 @@ namespace Breachline.UnityRuntime
             _z = (float)sp.Z;
             _facingRad = Mathf.PI; // face the depot (-z)
             _camYawDeg = 180f;
-            _camDist = 9f;
+            _camPitchDeg = startMode == MoveMode.Mecha ? 25f : 29f;
+            _camDist = startMode == MoveMode.Mecha ? 14f : 12.5f;
+            _showAvatar = true;
 
             BuildPlayerVisuals();
             BuildAiVisuals();
@@ -73,9 +77,10 @@ namespace Breachline.UnityRuntime
             _game.Cam.transform.localPosition = new Vector3(_x, 6f, _z + 10f);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            _world.ApplyLook(_rs);
-            UpdatePlayerVisual();
+            _world.ApplyLook(_rs, 0.016f, _x, _z);
+            _game.Cam.backgroundColor = InStorm ? Pal.StormSky : Pal.Bg;
             PlaceCamera(0.016f);
+            UpdatePlayerVisual();
         }
 
         public void Exit()
@@ -138,7 +143,8 @@ namespace Breachline.UnityRuntime
         {
             if (_rs == null) return;
             float dt = Mathf.Min(rawDt, 0.1f);
-            _world.ApplyLook(_rs);
+            _world.ApplyLook(_rs, dt, _x, _z);
+            _game.Cam.backgroundColor = InStorm ? Pal.StormSky : Pal.Bg;
 
             if (_rs.Phase == RaidPhase.Active)
             {
@@ -147,9 +153,12 @@ namespace Breachline.UnityRuntime
                 {
                     float mx = Input.GetAxisRaw("Mouse X");
                     _camYawDeg += mx * 2.2f;
+                    _camPitchDeg = Mathf.Clamp(_camPitchDeg - Input.GetAxisRaw("Mouse Y") * 1.6f, 13f, 66f);
                 }
                 if (Input.GetKey(KeyCode.LeftArrow)) _camYawDeg -= 130f * dt;
                 if (Input.GetKey(KeyCode.RightArrow)) _camYawDeg += 130f * dt;
+                if (Input.GetKey(KeyCode.UpArrow)) _camPitchDeg = Mathf.Min(66f, _camPitchDeg + 55f * dt);
+                if (Input.GetKey(KeyCode.DownArrow)) _camPitchDeg = Mathf.Max(13f, _camPitchDeg - 55f * dt);
 
                 float camRad = _camYawDeg * Mathf.Deg2Rad;
                 Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
@@ -207,10 +216,12 @@ namespace Breachline.UnityRuntime
                 Cursor.visible = true;
             }
 
+            PlaceCamera(dt);
             UpdatePlayerVisual();
             UpdateAiVisuals();
-            PlaceCamera(dt);
         }
+
+        private bool InStorm => _rs != null && RaidRules.HeavyExitStateOf(_rs) == HeavyExitState.Storm;
 
         private void CompleteAction(RaidAction action)
         {
@@ -257,14 +268,15 @@ namespace Breachline.UnityRuntime
         private void UpdatePlayerVisual()
         {
             bool inMech = _rs.Mode == MoveMode.Mecha;
-            _playerFoot.gameObject.SetActive(!inMech);
+            // Hide the figure when the camera pulls in close (same rule as the web game).
+            _playerFoot.gameObject.SetActive(!inMech && _showAvatar);
             _playerFoot.localPosition = new Vector3(_x, 0f, _z);
             _playerFoot.localRotation = Quaternion.Euler(0f, _facingRad * Mathf.Rad2Deg, 0f);
             if (_playerMech != null)
             {
                 if (inMech)
                 {
-                    _playerMech.gameObject.SetActive(true);
+                    _playerMech.gameObject.SetActive(_showAvatar);
                     _playerMech.localPosition = new Vector3(_x, 0f, _z);
                     _playerMech.localRotation = Quaternion.Euler(0f, _facingRad * Mathf.Rad2Deg, 0f);
                 }
@@ -310,23 +322,29 @@ namespace Breachline.UnityRuntime
         {
             float height = _rs.Mode == MoveMode.Mecha ? CamHeightMech : CamHeightFoot;
             float camRad = _camYawDeg * Mathf.Deg2Rad;
+            float pitchRad = _camPitchDeg * Mathf.Deg2Rad;
+            float cp = Mathf.Cos(pitchRad);
+            float sp = Mathf.Sin(pitchRad);
             Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
             Vector3 pivot = new Vector3(_x, height, _z);
-            float want = _rs.Mode == MoveMode.Mecha ? 14f : 9.5f;
+            float want = _rs.Mode == MoveMode.Mecha ? 14f : 12.5f;
             float maxDist = want;
-            // Wall clip: pull the camera in when a wall is between it and the player.
-            for (float d = 1.4f; d <= want; d += 0.35f)
+            // Wall clip along the full camera ray. The ray height lets the camera look over low cover
+            // (pipes, crates, tanks) and stops at walls and tall props (same rule as the web game).
+            for (float d = 0.3f; d <= want; d += 0.25f)
             {
-                float cx = _x - fwd.x * d;
-                float cz = _z - fwd.z * d;
-                if (RaidData.RaidBlocked(cx, cz, 0.3, MoveMode.Foot))
+                float cx = pivot.x - fwd.x * cp * d;
+                float cz = pivot.z - fwd.z * cp * d;
+                float cy = pivot.y + sp * d;
+                if (RaidData.RaidCameraBlocked(cx, cz, cy, 0.3))
                 {
-                    maxDist = Mathf.Max(1.2f, d - 0.5f);
+                    maxDist = Mathf.Max(0.6f, d - 0.35f);
                     break;
                 }
             }
             _camDist = maxDist < _camDist ? maxDist : Mathf.Lerp(_camDist, maxDist, Mathf.Clamp01(dt * 6f));
-            Vector3 pos = pivot - fwd * _camDist + Vector3.up * (_camDist * 0.42f);
+            _showAvatar = _camDist * cp >= 2.2f;
+            Vector3 pos = pivot + new Vector3(-fwd.x * cp, sp, -fwd.z * cp) * _camDist;
             _game.Cam.transform.position = pos;
             _game.Cam.transform.rotation = Quaternion.LookRotation((pivot + Vector3.up * 0.35f) - pos, Vector3.up);
         }
@@ -406,7 +424,7 @@ namespace Breachline.UnityRuntime
             }
             else
             {
-                GuiKit.Text(new Rect(rr.x, rr.y + 8f, rr.width, 24f), "WASD move  ·  Mouse / arrows turn  ·  E interact  ·  Esc free cursor", 13, Pal.TextDim, TextAnchor.MiddleCenter);
+                GuiKit.Text(new Rect(rr.x, rr.y + 8f, rr.width, 24f), "WASD move  ·  Mouse / arrows turn & tilt  ·  E interact  ·  Esc free cursor", 13, Pal.TextDim, TextAnchor.MiddleCenter);
             }
         }
 

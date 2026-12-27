@@ -62,8 +62,10 @@ namespace Breachline.UnityRuntime
         public static readonly Color ExitLocked = Hex("#4a3a2a");
         public static readonly Color ReactorBody = Hex("#2b353d");
         public static readonly Color ReactorGlow = Hex("#4fe3c1");
-        public static readonly Color StormFog = Hex("#3a1010");
-        public static readonly Color StormAmbient = Hex("#2a0a0a");
+        public static readonly Color StormFog = Hex("#7a3b2c");
+        public static readonly Color StormAmbient = Hex("#3a1a16");
+        public static readonly Color StormSky = Hex("#2a1712");
+        public static readonly Color StormFlash = Hex("#c9b6b2");
         public static readonly Color NightAmbient = Hex("#3c4756");
     }
 

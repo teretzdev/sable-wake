@@ -290,6 +290,25 @@ export function canStand(x: number, z: number, r = 0.5): boolean {
   return onLand(x, z) && !hitsBuilding(x, z, r);
 }
 
+// Camera wall test for the town: buildings, the Hinge front and the Tower block the camera
+// only below their roof, so a high camera can look over low roofs.
+export function cameraBlocked(x: number, z: number, y: number, r = 0.35): boolean {
+  if (
+    y < HINGE_SIZE.h &&
+    x > HINGE_FRONT.x - HINGE_SIZE.w / 2 - r && x < HINGE_FRONT.x + HINGE_SIZE.w / 2 + r &&
+    z > HINGE_FRONT.z - HINGE_SIZE.d / 2 - r && z < HINGE_FRONT.z + HINGE_SIZE.d / 2 + r
+  )
+    return true;
+  const tw = LANDMARK_POS.tower;
+  if (y < 8.8 && Math.abs(x - tw.x) < 1.95 + r && Math.abs(z - tw.z) < 1.95 + r) return true;
+  if (y < 14.2 && Math.abs(x - tw.x) < 1.35 + r && Math.abs(z - tw.z) < 1.35 + r) return true;
+  for (const b of BUILDINGS) {
+    if (y >= b.h) continue;
+    if (x > b.x - b.w / 2 - r && x < b.x + b.w / 2 + r && z > b.z - b.d / 2 - r && z < b.z + b.d / 2 + r) return true;
+  }
+  return false;
+}
+
 export function groundHeight(x: number, z: number): number {
   if (x > BRIDGE_WORLD.x1 && x < BRIDGE_WORLD.x2 && z > BRIDGE_WORLD.z1 && z < BRIDGE_WORLD.z2) return BRIDGE_WORLD.y;
   return 0;
