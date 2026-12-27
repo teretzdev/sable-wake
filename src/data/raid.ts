@@ -627,7 +627,6 @@ export const RAID_AI_SPAWNS: RaidAiSpawnDef[] = [
   ai('ai-10', 'big', 'yard', 22, 0, [[22, 0], [26, 4], [20, 6]]),
   ai('ai-11', 'big', 'yard', -4, 24, [[-4, 24], [2, 22], [2, 28]]),
   ai('ai-12', 'big', 'yard', -2, -18, [[-2, -18], [4, -14], [-4, -12]]),
-  ai('ai-20', 'big', 'yard', 26, -2, [[26, -2], [29, -5], [27, 2]]),
   ai('ai-21', 'small', 'yard', 14, 28, [[14, 28], [10, 30], [16, 26]]),
   ai('ai-22', 'small', 'yard', 8, 4, [[8, 4], [14, 2], [4, 6]]),
   ai('ai-23', 'small', 'yard', -12, -4, [[-12, -4], [-8, -2], [-14, 2]]),
@@ -642,4 +641,7 @@ export const RAID_AI_SPAWNS: RaidAiSpawnDef[] = [
   ai('ai-17', 'big', 'reactor', 22, 18, [[22, 18], [26, 18], [22, 23]]),
   ai('ai-18', 'big', 'reactor', 20, 22, [[20, 22], [22, 18], [20, 26]]),
   ai('ai-19', 'small', 'reactor', 25, 15, [[25, 15], [26, 15], [25, 19]]),
+
+  // Old mech bay (1) — behind the tank in the south-east corner, so the old mecha start stays safe
+  ai('ai-20', 'big', 'oldbay', 34, -34, [[34, -34], [35.5, -33.5], [36, -34]]),
 ];

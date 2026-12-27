@@ -117,8 +117,18 @@ these fixes were made by hand (no OhMyGame turn):
 - `npx tsc --noEmit` and `npm run build` pass.
 - Seen in screenshots: new camera, storm and reactor look.
 
-Still open: the old bay, vent and small rooms have no guards after batch 1; the crawler friend
-mode two-tab test; `23-raid-basis.md` step 5 (modes and server switch, location directory)
+## Fix batch 5 — guard in the old bay (Dec 27, 2026)
+
+- `ai-20` (big) is back in the old bay: zone `oldbay`, start (34, -34), route (35.5, -33.5) → (36, -34),
+  behind the tank in the south-east corner. The tank hides the old mecha start spot from the guard.
+- Checked in the C# rules (CoreCheck, same data in `src/data/raid.ts`): idle 32 s at all 68 stand spots
+  around the old mecha → not caught; old mecha start, board and drive out through the wide gate → the
+  guard hears the start alarm and chases, but does not catch the old mecha before it leaves the bay; a
+  player who stands at (30, -34) in the guard's sight is caught. Fixture regenerated.
+- Unity raid now also emits the start alarm noise (parity with the web game).
+
+Still open: the vent and small rooms have no guards after batch 1 (the old bay has one big guard again);
+the crawler friend mode two-tab test; `23-raid-basis.md` step 5 (modes and server switch, location directory)
 and step 6 (Unity move; needs a Unity machine). Keep sending OhMyGame one small brief per turn
 when the free lane is back, check with `tsc`, `build` and the browser, then commit and push.
 

@@ -58,7 +58,8 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
     crossings), the unstable-gate hazard damage and downed state, the Hinge lab rooms and Capers.
 - **Raid** — the depot map from the web slice: 60 common, 12 rare, 8 heavy and 3 fuel loot spots, two
   small exits and one Heavy Exit that opens at 2:00 and is closed by the storm at 4:00, the old mecha in
-  the old bay (30 s loud start), 24 guards (12 active at once), the reactor and vent tunnel.
+  the old bay (30 s loud start; the start raises an alarm noise), one big guard in the old bay behind the
+  tank in its south-east corner, 24 guards in all (12 active at once), the reactor and vent tunnel.
   - Move: **W A S D**. Turn camera: mouse (cursor locked) or **Left/Right arrows**.
   - Interact: hold **E** for the shown time (pick up, start/board/leave mecha, call exit).
   - **Esc** frees the mouse cursor; click the game and use Esc again to re-lock.

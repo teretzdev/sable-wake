@@ -522,7 +522,7 @@ namespace Breachline.Core
 
         private static RaidAiSpawnDef[] BuildAiSpawns()
         {
-            // 24 agents, 12 active at once. Routes moved out of spawns, old bay, vent and small rooms (fix batch 1).
+            // 24 agents, 12 active at once. Routes stay out of spawns, vent and small rooms; one guard is in the old bay.
             return new[]
             {
                 // Outer yard (7)
@@ -533,14 +533,13 @@ namespace Breachline.Core
                 Ai("ai-05", RaidAiSize.Small, RaidZoneId.Outer, 8, 48, new[] { 8.0, 48.0 }, new[] { -6.0, 48.0 }),
                 Ai("ai-06", RaidAiSize.Big, RaidZoneId.Outer, 46, -6, new[] { 46.0, -6.0 }, new[] { 42.0, -2.0 }, new[] { 44.0, -10.0 }),
                 Ai("ai-24", RaidAiSize.Small, RaidZoneId.Outer, 0, 44, new[] { 0.0, 44.0 }, new[] { 4.0, 54.0 }, new[] { -4.0, 50.0 }),
-                // Central yard and east pocket (10)
+                // Central yard and east pocket (9)
                 Ai("ai-07", RaidAiSize.Small, RaidZoneId.Yard, 0, -30, new[] { 0.0, -30.0 }, new[] { 0.0, -24.0 }, new[] { -10.0, -24.0 }),
                 Ai("ai-08", RaidAiSize.Big, RaidZoneId.Yard, -10, 12, new[] { -10.0, 12.0 }, new[] { -4.0, 10.0 }, new[] { -10.0, 6.0 }),
                 Ai("ai-09", RaidAiSize.Small, RaidZoneId.Yard, 13, -10, new[] { 13.0, -10.0 }, new[] { 4.0, -8.0 }, new[] { 14.0, -16.0 }),
                 Ai("ai-10", RaidAiSize.Big, RaidZoneId.Yard, 22, 0, new[] { 22.0, 0.0 }, new[] { 26.0, 4.0 }, new[] { 20.0, 6.0 }),
                 Ai("ai-11", RaidAiSize.Big, RaidZoneId.Yard, -4, 24, new[] { -4.0, 24.0 }, new[] { 2.0, 22.0 }, new[] { 2.0, 28.0 }),
                 Ai("ai-12", RaidAiSize.Big, RaidZoneId.Yard, -2, -18, new[] { -2.0, -18.0 }, new[] { 4.0, -14.0 }, new[] { -4.0, -12.0 }),
-                Ai("ai-20", RaidAiSize.Big, RaidZoneId.Yard, 26, -2, new[] { 26.0, -2.0 }, new[] { 29.0, -5.0 }, new[] { 27.0, 2.0 }),
                 Ai("ai-21", RaidAiSize.Small, RaidZoneId.Yard, 14, 28, new[] { 14.0, 28.0 }, new[] { 10.0, 30.0 }, new[] { 16.0, 26.0 }),
                 Ai("ai-22", RaidAiSize.Small, RaidZoneId.Yard, 8, 4, new[] { 8.0, 4.0 }, new[] { 14.0, 2.0 }, new[] { 4.0, 6.0 }),
                 Ai("ai-23", RaidAiSize.Small, RaidZoneId.Yard, -12, -4, new[] { -12.0, -4.0 }, new[] { -8.0, -2.0 }, new[] { -14.0, 2.0 }),
@@ -553,6 +552,8 @@ namespace Breachline.Core
                 Ai("ai-17", RaidAiSize.Big, RaidZoneId.Reactor, 22, 18, new[] { 22.0, 18.0 }, new[] { 26.0, 18.0 }, new[] { 22.0, 23.0 }),
                 Ai("ai-18", RaidAiSize.Big, RaidZoneId.Reactor, 20, 22, new[] { 20.0, 22.0 }, new[] { 22.0, 18.0 }, new[] { 20.0, 26.0 }),
                 Ai("ai-19", RaidAiSize.Small, RaidZoneId.Reactor, 25, 15, new[] { 25.0, 15.0 }, new[] { 26.0, 15.0 }, new[] { 25.0, 19.0 }),
+                // Old mech bay (1) — behind the tank in the south-east corner, so the old mecha start stays safe
+                Ai("ai-20", RaidAiSize.Big, RaidZoneId.OldBay, 34, -34, new[] { 34.0, -34.0 }, new[] { 35.5, -33.5 }, new[] { 36.0, -34.0 }),
             };
         }
     }

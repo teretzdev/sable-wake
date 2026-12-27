@@ -226,7 +226,11 @@ namespace Breachline.UnityRuntime
                     break;
                 }
                 case RaidActionKind.StartOld:
-                    if (RaidRules.RaidStartOld(_rs)) Toast("Old mecha started — every guard heard that");
+                    if (RaidRules.RaidStartOld(_rs))
+                    {
+                        RaidRules.RaidEmitNoise(_rs, _x, _z, RaidNoiseKind.StartOld);
+                        Toast("Old mecha started — every guard heard that");
+                    }
                     break;
                 case RaidActionKind.BoardOld:
                     if (RaidRules.RaidBoardOld(_rs)) Toast("Boarded the old mecha");

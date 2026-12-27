@@ -38,6 +38,7 @@ namespace Breachline.CoreCheck
             ScenarioBags();
             ScenarioOldMechaAndCamp();
             ScenarioSpawnSafety();
+            ScenarioOldBayGuard();
             ScenarioCatchWarning();
             ScenarioCampBuild();
             ScenarioMiscRules();
@@ -413,6 +414,85 @@ namespace Breachline.CoreCheck
                 var ctx = new RaidTickContext { X = 29, Z = -22, Moving = false };
                 for (int i = 0; i < 700 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
                 Expect(rs.Phase == RaidPhase.Active, "old bay: standing at old mecha 35 s with guards on not caught");
+            }
+        }
+
+        private static void ScenarioOldBayGuard()
+        {
+            // The old mech bay has a guard again (ai-20, big) while the old mecha start stays possible.
+            var guardDef = RaidData.AiSpawns.FirstOrDefault(a => a.Id == "ai-20");
+            Expect(guardDef != null && guardDef.Zone == RaidZoneId.OldBay, "old bay: ai-20 is in the old mech bay");
+            Expect(RaidData.AiSpawns.Any(a => a.Zone == RaidZoneId.OldBay), "old bay: has a guard");
+            if (guardDef != null)
+            {
+                bool walkable = !RaidData.RaidBlocked(guardDef.X, guardDef.Z, RaidProps.AiBigRadius, MoveMode.Mecha);
+                foreach (var p in guardDef.Route)
+                    if (RaidData.RaidBlocked(p.X, p.Z, RaidProps.AiBigRadius, MoveMode.Mecha)) walkable = false;
+                Expect(walkable, "old bay: guard route is clear for a big guard");
+            }
+
+            // Hold E at any stand spot around the old mecha for 32 s (30 s start + 2 s board): not caught.
+            int spots = 0, fails = 0;
+            for (int a = 0; a < 360; a += 15)
+            {
+                foreach (double rad in new[] { 2.0, 2.4, 2.8 })
+                {
+                    double ang = a * Math.PI / 180;
+                    double px = RaidData.OldMechaX + Math.Cos(ang) * rad;
+                    double pz = RaidData.OldMechaZ + Math.Sin(ang) * rad;
+                    if (RaidData.RaidBlocked(px, pz, RaidProps.FootRadius, MoveMode.Foot)) continue;
+                    spots++;
+                    var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                    var ctx = new RaidTickContext { X = px, Z = pz, Moving = false };
+                    for (int i = 0; i < 640 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                    if (rs.Phase != RaidPhase.Active) fails++;
+                }
+            }
+            Expect(spots > 20 && fails == 0, $"old bay: old mecha start hold safe at all {spots} stand spots (caught at {fails})");
+
+            // Start from the west side, board and drive out through the wide gate. The alarm noise reaches
+            // the old bay guard, but the tank hides the old mecha until it leaves the bay.
+            {
+                double px = 26.6, pz = -22.0;
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                var ctx = new RaidTickContext { X = px, Z = pz, Moving = false };
+                for (int i = 0; i < 600 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                bool started = RaidRules.RaidStartOld(rs);
+                RaidRules.RaidEmitNoise(rs, px, pz, RaidNoiseKind.StartOld);
+                var bayGuard = rs.Ai.FirstOrDefault(a => a.Id == "ai-20");
+                bool heard = bayGuard != null && bayGuard.State == RaidAiState.Investigate;
+                for (int i = 0; i < 40 && rs.Phase == RaidPhase.Active; i++) RaidRules.TickRaid(rs, 0.05, ctx);
+                bool boarded = RaidRules.RaidBoardOld(rs);
+                RaidData.SetOldMechaBlocker(false);
+                bool guardWarned = false;
+                for (int i = 0; i < 300 && rs.Phase == RaidPhase.Active && px > 17; i++)
+                {
+                    double nx = Math.Max(17, px - RaidProps.MechaSpeed * 0.05);
+                    bool moved = false;
+                    if (!RaidData.RaidBlocked(nx, pz, RaidProps.MechaRadius, MoveMode.Mecha)) { px = nx; moved = true; }
+                    ctx = new RaidTickContext { X = px, Z = pz, Moving = moved };
+                    RaidRules.TickRaid(rs, 0.05, ctx);
+                    if (rs.CatchWarningId == "ai-20") guardWarned = true;
+                }
+                RaidData.SetOldMechaBlocker(true);
+                Expect(started && boarded, "old bay: old mecha starts and boards with the old bay guard on");
+                Expect(heard, "old bay: guard hears the old mecha alarm");
+                Expect(rs.Phase == RaidPhase.Active && px <= 17.01 && !guardWarned,
+                    $"old bay: old mecha leaves the bay before the guard catches it (px {px:0.0}, warned {guardWarned})");
+            }
+
+            // The old bay guard catches a player who walks into its sight.
+            {
+                var rs = RaidRules.CreateRaidState(MoveMode.Foot);
+                rs.SpawnProtection = 0;
+                var ctx = new RaidTickContext { X = 30, Z = -34, Moving = false };
+                bool warned = false;
+                for (int i = 0; i < 200 && rs.Phase == RaidPhase.Active; i++)
+                {
+                    RaidRules.TickRaid(rs, 0.05, ctx);
+                    if (rs.CatchWarningId != null) warned = true;
+                }
+                Expect(warned && rs.Phase == RaidPhase.Lost && rs.LostReason == RaidLostReason.Caught, "old bay: guard catches an intruder in the bay");
             }
         }
 
