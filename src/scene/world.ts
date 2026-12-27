@@ -3,12 +3,15 @@ import { DISTRICTS, type Zone } from '../data/town';
 import { PALETTES } from '../data/palettes';
 import {
   BUILDINGS,
+  GATE_POS,
   LANDMARK_POS,
   ROAD_RINGS,
   ROAD_STRIPS,
+  SPAWN,
   TREES,
   WATER_BAY,
   WATER_RIVER,
+  canStand,
   districtRect,
   makeRng,
 } from '../data/world';
@@ -16,10 +19,13 @@ import { buildLandmarks } from './landmarks';
 import { buildHingeFront } from './hinge';
 import {
   flatPolygon,
+  makeConcreteSet,
   makeEnvTexture,
   makeFacadeTextures,
   makeGlowTexture,
+  makeGroundBumpTexture,
   makeGroundTexture,
+  makePuddleTexture,
   makeRoadTexture,
   makeSignTexture,
   makeSkyDome,
@@ -345,9 +351,17 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   const groundTex = makeGroundTexture(zone);
   groundTex.repeat.set(30, 24);
   groundTex.anisotropy = 8;
+  const groundBump = makeGroundBumpTexture(zone);
+  groundBump.repeat.copy(groundTex.repeat);
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(420, 340),
-    new THREE.MeshStandardMaterial({ map: groundTex, roughness: cfg.groundRough, metalness: cfg.groundMetal }),
+    new THREE.MeshStandardMaterial({
+      map: groundTex,
+      bumpMap: groundBump,
+      bumpScale: zone === 'scifi' ? 0.05 : 0.035,
+      roughness: cfg.groundRough,
+      metalness: cfg.groundMetal,
+    }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.02;
@@ -558,6 +572,395 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       line.position.set(r.cx, 0.085, r.cz);
       line.scale.set(r.rx, 1, r.rz);
       group.add(line);
+    }
+  }
+
+  // ----- Pass 1: paved sidewalks, wet puddles, covers and street furniture -----
+  {
+    const sc = makeConcreteSet(
+      9100 + zone.length * 37,
+      zone === 'modern' ? [198, 193, 184] : zone === 'scifi' ? [98, 118, 146] : [162, 140, 106],
+      4,
+    );
+    sc.map.anisotropy = 8;
+    sc.bump.anisotropy = 8;
+    const sidewalkMat = new THREE.MeshStandardMaterial({
+      map: sc.map,
+      bumpMap: sc.bump,
+      bumpScale: 0.035,
+      roughness: zone === 'scifi' ? 0.42 : 0.88,
+      metalness: zone === 'scifi' ? 0.32 : 0.04,
+    });
+    const scaleBoxUV = (geo: THREE.BoxGeometry, su: number, sv: number): void => {
+      const uv = geo.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv);
+      uv.needsUpdate = true;
+    };
+    const swW = 1.35;
+    ROAD_STRIPS.forEach((s) => {
+      const dx = s.x2 - s.x1;
+      const dz = s.z2 - s.z1;
+      const len = Math.hypot(dx, dz) + s.w;
+      const yaw = Math.atan2(dx, dz);
+      const cx = (s.x1 + s.x2) / 2;
+      const cz = (s.z1 + s.z2) / 2;
+      const nx = Math.cos(yaw);
+      const nz = -Math.sin(yaw);
+      for (const side of [-1, 1]) {
+        const geo = new THREE.BoxGeometry(swW, 0.07, len);
+        scaleBoxUV(geo, swW / 2.4, len / 2.4);
+        const sw = new THREE.Mesh(geo, sidewalkMat);
+        sw.position.set(cx + nx * side * (s.w / 2 + 0.33 + swW / 2), 0.04, cz + nz * side * (s.w / 2 + 0.33 + swW / 2));
+        sw.rotation.y = yaw;
+        sw.receiveShadow = true;
+        group.add(sw);
+      }
+    });
+    for (const r of ROAD_RINGS) {
+      const bands: Array<[number, number]> = [
+        [1 + 0.14 / r.rx, 1 + (0.14 + swW) / r.rx],
+        [1 - r.w / r.rx - (0.14 + swW) / r.rx, 1 - r.w / r.rx - 0.14 / r.rx],
+      ];
+      for (const [a, b] of bands) {
+        const g = new THREE.RingGeometry(a, b, 96);
+        g.rotateX(-Math.PI / 2);
+        const pos = g.attributes.position as THREE.BufferAttribute;
+        const uv = g.attributes.uv as THREE.BufferAttribute;
+        for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) * r.rx) / 2.4, (pos.getZ(i) * r.rz) / 2.4);
+        uv.needsUpdate = true;
+        const mesh = new THREE.Mesh(g, sidewalkMat);
+        mesh.position.set(r.cx, 0.079, r.cz);
+        mesh.scale.set(r.rx, 1, r.rz);
+        mesh.receiveShadow = true;
+        group.add(mesh);
+      }
+    }
+
+    // Puddles: dark reflective patches on roads and plazas.
+    const puddleMat = new THREE.MeshStandardMaterial({
+      color: zone === 'modern' ? '#404e59' : zone === 'scifi' ? '#173a52' : '#2a4038',
+      roughness: 0.07,
+      metalness: 0.42,
+      envMapIntensity: 1.4,
+      transparent: true,
+      opacity: 0.55,
+      alphaMap: makePuddleTexture(310 + zone.length * 7),
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    });
+    const puddleGeo = new THREE.PlaneGeometry(1, 1);
+    puddleGeo.rotateX(-Math.PI / 2);
+    const puddleRng = makeRng(8801 + zone.length * 53);
+    const addPuddle = (x: number, z: number, yaw: number, sx: number, sz: number, y = 0.082): void => {
+      const p = new THREE.Mesh(puddleGeo, puddleMat);
+      p.position.set(x, y, z);
+      p.rotation.y = yaw;
+      p.scale.set(sx, 1, sz);
+      p.renderOrder = 1;
+      group.add(p);
+    };
+    ROAD_STRIPS.forEach((s) => {
+      const dx = s.x2 - s.x1;
+      const dz = s.z2 - s.z1;
+      const len = Math.hypot(dx, dz);
+      const yaw = Math.atan2(dx, dz);
+      const cx = (s.x1 + s.x2) / 2;
+      const cz = (s.z1 + s.z2) / 2;
+      const count = 1 + Math.floor(len / 14);
+      for (let k = 0; k < count; k++) {
+        const along = (puddleRng() - 0.5) * Math.max(1, len - 3);
+        const off = (puddleRng() - 0.5) * (s.w - 0.35);
+        addPuddle(
+          cx + Math.sin(yaw) * along + Math.cos(yaw) * off,
+          cz + Math.cos(yaw) * along - Math.sin(yaw) * off,
+          puddleRng() * Math.PI,
+          1.8 + puddleRng() * 1.8,
+          1.4 + puddleRng() * 1.6,
+        );
+      }
+    });
+    addPuddle(LANDMARK_POS.tower.x + 5.2, LANDMARK_POS.tower.z + 2.4, 0.5, 3.4, 2.6, 0.16);
+    addPuddle(LANDMARK_POS.glasshouse.x - 4.6, LANDMARK_POS.glasshouse.z - 2.2, 1.1, 3.0, 2.2, 0.07);
+    addPuddle(LANDMARK_POS.market.x + 5.8, LANDMARK_POS.market.z + 1.0, 0.2, 2.6, 2.0, 0.07);
+    addPuddle(LANDMARK_POS.docks.x - 6.4, LANDMARK_POS.docks.z + 4.2, 0.9, 3.2, 2.4, 0.07);
+
+    // Manhole covers and drain grates.
+    const coverSpots: Array<{ x: number; z: number }> = [];
+    const drainSpots: Array<{ x: number; z: number; yaw: number }> = [];
+    const coverRng = makeRng(5521 + zone.length * 19);
+    ROAD_STRIPS.forEach((s) => {
+      const dx = s.x2 - s.x1;
+      const dz = s.z2 - s.z1;
+      const len = Math.hypot(dx, dz);
+      const yaw = Math.atan2(dx, dz);
+      const cx = (s.x1 + s.x2) / 2;
+      const cz = (s.z1 + s.z2) / 2;
+      if (len < 8) return;
+      const covers = Math.max(1, Math.floor(len / 16));
+      for (let k = 0; k < covers; k++) {
+        const along = (coverRng() - 0.5) * (len - 3);
+        const off = (coverRng() - 0.5) * (s.w - 0.8);
+        coverSpots.push({
+          x: cx + Math.sin(yaw) * along + Math.cos(yaw) * off,
+          z: cz + Math.cos(yaw) * along - Math.sin(yaw) * off,
+        });
+        const dAlong = (coverRng() - 0.5) * (len - 3);
+        const dSide = coverRng() > 0.5 ? 1 : -1;
+        const dOff = dSide * (s.w / 2 - 0.16);
+        drainSpots.push({
+          x: cx + Math.sin(yaw) * dAlong + Math.cos(yaw) * dOff,
+          z: cz + Math.cos(yaw) * dAlong - Math.sin(yaw) * dOff,
+          yaw,
+        });
+      }
+    });
+    const coverMat = new THREE.MeshStandardMaterial({
+      color: zone === 'scifi' ? '#24374c' : '#30353a',
+      roughness: 0.42,
+      metalness: 0.68,
+    });
+    const coverRimMat = new THREE.MeshStandardMaterial({
+      color: zone === 'scifi' ? '#3a6684' : '#4b5157',
+      roughness: 0.5,
+      metalness: 0.55,
+    });
+    const covers = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.36, 0.024, 18), coverMat, coverSpots.length);
+    const coverRims = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.43, 0.43, 0.014, 18), coverRimMat, coverSpots.length);
+    coverSpots.forEach((c, i) => {
+      m4.compose(v3.set(c.x, 0.083, c.z), q.identity(), s3.set(1, 1, 1));
+      covers.setMatrixAt(i, m4);
+      m4.compose(v3.set(c.x, 0.08, c.z), q.identity(), s3.set(1, 1, 1));
+      coverRims.setMatrixAt(i, m4);
+    });
+    covers.receiveShadow = true;
+    coverRims.receiveShadow = true;
+    group.add(covers, coverRims);
+    const drains = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 0.02, 0.3), coverMat, drainSpots.length);
+    drainSpots.forEach((d, i) => {
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), d.yaw);
+      m4.compose(v3.set(d.x, 0.08, d.z), q, s3.set(1, 1, 1));
+      drains.setMatrixAt(i, m4);
+    });
+    drains.receiveShadow = true;
+    group.add(drains);
+
+    // Street furniture on the sidewalks.
+    type Slot = { x: number; z: number; yaw: number; nx: number; nz: number; side: number };
+    const keepClear = (x: number, z: number, r: number): boolean => {
+      if (!canStand(x, z, r)) return false;
+      if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 3.4) return false;
+      for (const k of Object.values(LANDMARK_POS)) if (Math.hypot(x - k.x, z - k.z) < 4.0) return false;
+      for (const k of Object.values(GATE_POS)) if (Math.hypot(x - k.x, z - k.z) < 3.6) return false;
+      return true;
+    };
+    const slots: Slot[] = [];
+    const propRng = makeRng(4409 + zone.length * 23);
+    ROAD_STRIPS.forEach((s, si) => {
+      const dx = s.x2 - s.x1;
+      const dz = s.z2 - s.z1;
+      const len = Math.hypot(dx, dz);
+      const yaw = Math.atan2(dx, dz);
+      const cx = (s.x1 + s.x2) / 2;
+      const cz = (s.z1 + s.z2) / 2;
+      const nx = Math.cos(yaw);
+      const nz = -Math.sin(yaw);
+      let side = si % 2 === 0 ? 1 : -1;
+      for (let along = -len / 2 + 2.4; along <= len / 2 - 2.4; along += 5.2) {
+        side = -side;
+        if (propRng() < 0.32) continue;
+        const off = side * (s.w / 2 + 0.33 + swW * 0.56);
+        const x = cx + Math.sin(yaw) * along + nx * off;
+        const z = cz + Math.cos(yaw) * along + nz * off;
+        if (keepClear(x, z, 0.55)) slots.push({ x, z, yaw, nx, nz, side });
+      }
+    });
+    for (const r of ROAD_RINGS) {
+      const n = Math.round((2 * Math.PI * ((r.rx + r.rz) / 2)) / 8);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const off = r.w / 2 + 0.33 + swW * 0.56;
+        const x = r.cx + Math.cos(a) * (r.rx + off);
+        const z = r.cz + Math.sin(a) * (r.rz + off);
+        if (!keepClear(x, z, 0.55)) continue;
+        const yaw = Math.atan2(-Math.sin(a), -Math.cos(a));
+        slots.push({ x, z, yaw, nx: Math.cos(a), nz: Math.sin(a), side: 1 });
+      }
+    }
+    // Four bollards at each crosswalk edge.
+    const bollardExtra: Slot[] = [];
+    for (const cz of [-13.2, 14.6]) {
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1.15, 1.15]) {
+          const x = -1.4 + sx * 1.38;
+          const z = cz + sz;
+          if (keepClear(x, z, 0.35)) bollardExtra.push({ x, z, yaw: 0, nx: 1, nz: 0, side: 1 });
+        }
+      }
+    }
+    const order =
+      zone === 'modern'
+        ? ['bench', 'planter', 'bin', 'bollard', 'hydrant', 'planter', 'bench', 'bin']
+        : zone === 'scifi'
+          ? ['kiosk', 'planter', 'bollard', 'crate', 'planter', 'bench', 'bollard', 'crate']
+          : ['bench', 'barrel', 'planter', 'crate', 'barrel', 'bollard', 'planter', 'bench'];
+    const byType = new Map<string, Slot[]>();
+    const propTypeRng = makeRng(7319 + zone.length * 41);
+    for (const slot of slots) {
+      const t = order[Math.floor(propTypeRng() * order.length)];
+      const list = byType.get(t);
+      if (list) list.push(slot);
+      else byType.set(t, [slot]);
+    }
+    byType.set('bollard', [...(byType.get('bollard') ?? []), ...bollardExtra]);
+
+    const lq = new THREE.Quaternion();
+    const lv = new THREE.Vector3();
+    const ls = new THREE.Vector3();
+    const lm = new THREE.Matrix4();
+    const yUp = new THREE.Vector3(0, 1, 0);
+    const placeAt = (
+      mesh: THREE.InstancedMesh,
+      idx: number,
+      x: number,
+      y: number,
+      z: number,
+      yaw: number,
+      sx = 1,
+      sy = 1,
+      sz = 1,
+    ): void => {
+      lq.setFromAxisAngle(yUp, yaw);
+      lm.compose(lv.set(x, y, z), lq, ls.set(sx, sy, sz));
+      mesh.setMatrixAt(idx, lm);
+    };
+    const addInst = (geo: THREE.BufferGeometry, mat: THREE.Material, n: number, shadow = true): THREE.InstancedMesh => {
+      const m = new THREE.InstancedMesh(geo, mat, Math.max(1, n));
+      m.count = n;
+      m.castShadow = shadow;
+      m.receiveShadow = true;
+      group.add(m);
+      return m;
+    };
+    const matWood = new THREE.MeshStandardMaterial({ color: zone === 'modern' ? '#7a5a3a' : zone === 'scifi' ? '#39536b' : '#6d4a2c', roughness: 0.78, metalness: zone === 'scifi' ? 0.35 : 0.05 });
+    const matDarkMetal = new THREE.MeshStandardMaterial({ color: zone === 'modern' ? '#2f353c' : zone === 'scifi' ? '#14263a' : '#3a3228', roughness: 0.55, metalness: 0.45 });
+    const matStone = new THREE.MeshStandardMaterial({ color: zone === 'modern' ? '#8f8c84' : zone === 'scifi' ? '#25405a' : '#7d6f56', roughness: 0.9, metalness: zone === 'scifi' ? 0.25 : 0.03 });
+    const matLeaf = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 });
+    const matFlower = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.65 });
+    const matGlowTrim = new THREE.MeshStandardMaterial({
+      color: zone === 'modern' ? '#e9e2d2' : zone === 'scifi' ? '#43e3ff' : '#ffc46a',
+      emissive: zone === 'modern' ? '#000000' : zone === 'scifi' ? '#43e3ff' : '#ffb347',
+      emissiveIntensity: zone === 'scifi' ? 1.7 : zone === 'fantasy' ? 1.2 : 0,
+      roughness: 0.35,
+    });
+
+    const benches = byType.get('bench') ?? [];
+    if (benches.length > 0) {
+      const seat = addInst(new THREE.BoxGeometry(0.5, 0.09, 1.75), matWood, benches.length);
+      const back = addInst(new THREE.BoxGeometry(0.08, 0.46, 1.75), matWood, benches.length);
+      const legs = addInst(new THREE.BoxGeometry(0.42, 0.4, 0.09), matDarkMetal, benches.length * 2);
+      benches.forEach((s, i) => {
+        placeAt(seat, i, s.x, 0.44, s.z, s.yaw);
+        placeAt(back, i, s.x + s.nx * s.side * 0.23, 0.68, s.z + s.nz * s.side * 0.23, s.yaw);
+        for (const k of [-0.65, 0.65]) {
+          placeAt(legs, i * 2 + (k < 0 ? 0 : 1), s.x + Math.sin(s.yaw) * k, 0.22, s.z + Math.cos(s.yaw) * k, s.yaw);
+        }
+      });
+    }
+    const planters = byType.get('planter') ?? [];
+    if (planters.length > 0) {
+      const boxM = addInst(new THREE.BoxGeometry(0.92, 0.6, 1.55), matStone, planters.length);
+      const soil = addInst(new THREE.BoxGeometry(0.76, 0.05, 1.38), new THREE.MeshStandardMaterial({ color: '#3a2b1d', roughness: 1 }), planters.length, false);
+      const bush = addInst(new THREE.IcosahedronGeometry(0.34, 1), matLeaf, planters.length * 3);
+      const flowers = addInst(new THREE.SphereGeometry(0.075, 6, 5), matFlower, planters.length * 6, false);
+      const greens = zone === 'scifi' ? ['#1f9e86', '#27b596', '#178a7a'] : zone === 'fantasy' ? ['#3f7f3a', '#4f9440', '#2f6d3a'] : ['#4d8f48', '#5a9b4f', '#3f7f42'];
+      const petals = zone === 'scifi' ? ['#ff4fd8', '#7fe8ff'] : zone === 'fantasy' ? ['#f0c96a', '#e07a5f', '#d8d8a0'] : ['#e56b8a', '#f0c756', '#d9e0e8'];
+      planters.forEach((s, i) => {
+        placeAt(boxM, i, s.x, 0.35, s.z, s.yaw);
+        placeAt(soil, i, s.x, 0.66, s.z, s.yaw);
+        for (let b = 0; b < 3; b++) {
+          const along = (b - 1) * 0.47;
+          const bx = s.x + Math.sin(s.yaw) * along;
+          const bz = s.z + Math.cos(s.yaw) * along;
+          const sc = 0.82 + ((i + b) % 3) * 0.12;
+          placeAt(bush, i * 3 + b, bx, 0.92 + (b === 1 ? 0.1 : 0), bz, s.yaw + b, sc, sc, sc);
+          bush.setColorAt(i * 3 + b, color.set(greens[(i + b) % greens.length]));
+        }
+        for (let f = 0; f < 6; f++) {
+          const along = -0.58 + f * 0.23;
+          const across = f % 2 === 0 ? 0.2 : -0.2;
+          const fx = s.x + Math.sin(s.yaw) * along + s.nx * across;
+          const fz = s.z + Math.cos(s.yaw) * along + s.nz * across;
+          placeAt(flowers, i * 6 + f, fx, 1.06 + (f % 3) * 0.035, fz, s.yaw);
+          flowers.setColorAt(i * 6 + f, color.set(petals[(i + f) % petals.length]));
+        }
+      });
+      bush.instanceColor!.needsUpdate = true;
+      flowers.instanceColor!.needsUpdate = true;
+    }
+    const bins = byType.get('bin') ?? [];
+    if (bins.length > 0) {
+      const body = addInst(new THREE.CylinderGeometry(0.3, 0.26, 0.82, 12), matDarkMetal, bins.length);
+      const rim = addInst(new THREE.CylinderGeometry(0.33, 0.33, 0.07, 12), matStone, bins.length);
+      bins.forEach((s, i) => {
+        placeAt(body, i, s.x, 0.46, s.z, s.yaw);
+        placeAt(rim, i, s.x, 0.9, s.z, s.yaw);
+      });
+    }
+    const bollards = byType.get('bollard') ?? [];
+    if (bollards.length > 0) {
+      const post = addInst(new THREE.CylinderGeometry(0.085, 0.11, 0.78, 10), matDarkMetal, bollards.length);
+      const band = addInst(new THREE.CylinderGeometry(0.105, 0.105, 0.09, 10), matGlowTrim, bollards.length, false);
+      const cap = addInst(new THREE.SphereGeometry(0.1, 10, 8), matGlowTrim, bollards.length, false);
+      bollards.forEach((s, i) => {
+        placeAt(post, i, s.x, 0.44, s.z, s.yaw);
+        placeAt(band, i, s.x, 0.7, s.z, s.yaw);
+        placeAt(cap, i, s.x, 0.86, s.z, s.yaw);
+      });
+    }
+    const hydrants = byType.get('hydrant') ?? [];
+    if (hydrants.length > 0) {
+      const matHyd = new THREE.MeshStandardMaterial({ color: '#b33f2e', roughness: 0.55, metalness: 0.3 });
+      const body = addInst(new THREE.CylinderGeometry(0.13, 0.16, 0.58, 10), matHyd, hydrants.length);
+      const cap = addInst(new THREE.SphereGeometry(0.14, 10, 8), matHyd, hydrants.length);
+      const arms = addInst(new THREE.BoxGeometry(0.46, 0.11, 0.12), matHyd, hydrants.length);
+      hydrants.forEach((s, i) => {
+        placeAt(body, i, s.x, 0.34, s.z, s.yaw);
+        placeAt(cap, i, s.x, 0.66, s.z, s.yaw);
+        placeAt(arms, i, s.x, 0.48, s.z, s.yaw);
+      });
+    }
+    const kiosks = byType.get('kiosk') ?? [];
+    if (kiosks.length > 0) {
+      const body = addInst(new THREE.BoxGeometry(0.52, 1.8, 0.36), matDarkMetal, kiosks.length);
+      const panel = addInst(new THREE.BoxGeometry(0.4, 0.78, 0.42), matGlowTrim, kiosks.length, false);
+      const roof = addInst(new THREE.BoxGeometry(0.68, 0.09, 0.5), matStone, kiosks.length);
+      kiosks.forEach((s, i) => {
+        placeAt(body, i, s.x, 0.95, s.z, s.yaw);
+        placeAt(panel, i, s.x, 1.28, s.z, s.yaw);
+        placeAt(roof, i, s.x, 1.9, s.z, s.yaw);
+      });
+    }
+    const crates = byType.get('crate') ?? [];
+    if (crates.length > 0) {
+      const matCrate = new THREE.MeshStandardMaterial({ color: zone === 'scifi' ? '#2b4a63' : '#7c5b39', roughness: 0.78, metalness: zone === 'scifi' ? 0.35 : 0.05 });
+      const box = addInst(new THREE.BoxGeometry(0.82, 0.82, 0.82), matCrate, crates.length);
+      const trim = addInst(new THREE.BoxGeometry(0.9, 0.09, 0.9), matGlowTrim, crates.length, false);
+      crates.forEach((s, i) => {
+        placeAt(box, i, s.x, 0.48, s.z, s.yaw + 0.12);
+        placeAt(trim, i, s.x, 0.88, s.z, s.yaw + 0.12);
+      });
+    }
+    const barrels = byType.get('barrel') ?? [];
+    if (barrels.length > 0) {
+      const matBarrel = new THREE.MeshStandardMaterial({ color: '#6c4a2b', roughness: 0.82 });
+      const body = addInst(new THREE.CylinderGeometry(0.33, 0.33, 0.9, 12), matBarrel, barrels.length);
+      const band = addInst(new THREE.CylinderGeometry(0.355, 0.355, 0.075, 12), matDarkMetal, barrels.length * 2);
+      barrels.forEach((s, i) => {
+        placeAt(body, i, s.x, 0.5, s.z, s.yaw);
+        placeAt(band, i * 2, s.x, 0.27, s.z, s.yaw);
+        placeAt(band, i * 2 + 1, s.x, 0.74, s.z, s.yaw);
+      });
     }
   }
 

@@ -620,6 +620,106 @@ export function makeRoadTexture(zone: Zone): THREE.CanvasTexture {
   return toTexture(canvas);
 }
 
+// Bump sheet for the town ground, matching the joints and seams of makeGroundTexture.
+export function makeGroundBumpTexture(zone: Zone): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  const img = g.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+      let h = 128;
+      const grain = hash2(x * 1.7, y * 2.3);
+      if (zone === 'modern') {
+        const big = fbmTile(u, v, 4, 3);
+        const fine = fbmTile(u, v, 24, 2);
+        const gu = (u * 8) % 1;
+        const gv = (v * 8) % 1;
+        const joint = gu < 0.05 || gv < 0.05;
+        h = joint ? 38 : 118 + 58 * (big - 0.5) + 42 * (fine - 0.5) + 26 * (grain - 0.5) + (gu < 0.12 || gv < 0.12 ? 20 : 0);
+      } else if (zone === 'scifi') {
+        const big = fbmTile(u, v, 3, 3);
+        const fine = fbmTile(u, v, 20, 2);
+        const pu = (u * 4) % 1;
+        const pv = (v * 4) % 1;
+        const seam = pu < 0.045 || pv < 0.045;
+        const edge = (pu > 0.045 && pu < 0.09) || (pv > 0.045 && pv < 0.09);
+        const led = Math.abs(pv - 0.5) < 0.018 && pu > 0.14 && pu < 0.86;
+        h = 120 + 50 * (big - 0.5) + 30 * (fine - 0.5) + 20 * (grain - 0.5);
+        if (seam) h = 28;
+        else if (edge) h += 52;
+        if (led) h += 66;
+      } else {
+        const big = fbmTile(u, v, 3, 4);
+        const med = fbmTile(u, v, 9, 3);
+        const fine = fbmTile(u, v, 32, 2);
+        const grassK = smoothstepJs(0.42, 0.6, big);
+        h = 122 + 44 * (med - 0.5) + 34 * (fine - 0.5) + 22 * (grain - 0.5) + (grassK > 0.5 ? 18 : -10);
+      }
+      const hc = Math.max(0, Math.min(255, Math.round(h)));
+      const o = (y * size + x) * 4;
+      img.data[o] = img.data[o + 1] = img.data[o + 2] = hc;
+      img.data[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+// Soft-edged irregular alpha blob for wet puddles on roads and plazas.
+export function makePuddleTexture(seed = 311): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  const rng = makeRng(seed);
+  const blobs = 9;
+  for (let i = 0; i < blobs; i++) {
+    const a = (i / blobs) * Math.PI * 2 + rng() * 0.6;
+    const dist = 28 + rng() * 46;
+    const cx = size / 2 + Math.cos(a) * dist;
+    const cy = size / 2 + Math.sin(a) * dist * 0.82;
+    const rx = 46 + rng() * 42;
+    const ry = rx * (0.55 + rng() * 0.35);
+    const grad = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+    grad.addColorStop(0, 'rgba(255,255,255,0.82)');
+    grad.addColorStop(0.72, 'rgba(255,255,255,0.55)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(rng() * Math.PI);
+    g.scale(1, ry / rx);
+    g.translate(-cx, -cy);
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(cx, cy, rx, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  // A few pale rim glints so water reads on dark ground.
+  g.strokeStyle = 'rgba(255,255,255,0.35)';
+  g.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    const cx = size / 2 + (rng() - 0.5) * 110;
+    const cy = size / 2 + (rng() - 0.5) * 90;
+    g.beginPath();
+    g.ellipse(cx, cy, 16 + rng() * 18, 3 + rng() * 4, rng() * 0.8, 0, Math.PI * 2);
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 export interface WaterUniforms {
   [key: string]: THREE.IUniform;
   uTime: { value: number };
