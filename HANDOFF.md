@@ -6,9 +6,10 @@ Start here. This file tells the next person or agent where the work is and how t
 
 - Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.
 - New code: Arena (T13), Save store (T14), Raid loop (T21), Raid enemies (T22), 7 raid maps (T23), content depth T30-T34. See `planning/33-scrapyard-build-pass.md`.
-- Checks: dotnet 8 harness - RulesSelfTest 172 PASS, ArenaSelfTest 64 PASS, RaidLoop 58 PASS, RaidMap and Content harness pass; economy simulation numbers recorded (decision row 61).
+- Checks: dotnet 8 harness - RulesSelfTest 172 PASS, ArenaSelfTest 64 PASS, RaidLoopSelfTest 75 PASS, RaidMap and Content harness pass; economy simulation numbers recorded (decision row 61).
 - NOT compiled or run in Unity (no Editor here). Open gaps are listed in `planning/33-scrapyard-build-pass.md`.
 - Decisions rows 56-62.
+- Follow-up (same day): loose crates, exfil pad colours (rolled types) and Goblin Town trader stalls are wired in `RaidMission.cs` / `RaidActions.cs` / `TraderStall.cs` / `RaidBootstrap.cs`. Set `RaidBootstrap.mapKey = "goblin-town"` on the Raid scene to run the 2 trader stalls. Still not compiled or run in Unity.
 
 ## Links and ids
 

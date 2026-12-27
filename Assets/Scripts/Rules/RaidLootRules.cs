@@ -118,6 +118,17 @@ namespace Breachline.Rules
         public const int SideRoomPlaceholderScrapMax = 150;
         public const double SideRoomPlaceholderCardChance = 0.20;
 
+        // Loose crates (Phase C, design doc section 4.2): 10 per map at fixed spots.
+        // 30-80 scrap, 30% Ammo C, 15% common gear, 3% any card.
+        public const int LooseCratesPerMap = 10;
+        public const int CrateScrapMin = 30;
+        public const int CrateScrapMax = 80;
+        public const double CrateAmmoChance = 0.30;
+        public const double CrateCommonGearChance = 0.15;
+        public const double CrateCardChance = 0.03;
+        // Common gear roll (tool sheds and crates): Armor Plate C 50%; else Scope / Suppressor / Grip C equal.
+        public const double CommonGearArmorPlateShare = 0.50;
+
         public static int RollPrimaryScrap(Rng rng) => rng.Range(PrimaryScrapMin, PrimaryScrapMax + 1);
         public static int RollSecondaryScrap(Rng rng) => rng.Range(SecondaryScrapMin, SecondaryScrapMax + 1);
 

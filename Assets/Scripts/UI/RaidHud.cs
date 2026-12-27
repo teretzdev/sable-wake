@@ -30,6 +30,7 @@ namespace Breachline.UI
         public Text progressText;
 
         public GameObject briefingPanel;
+        public Text briefingTitle;
         public Text briefingText;
         public Button continueButton;
 
@@ -94,13 +95,13 @@ namespace Breachline.UI
             progressRoot.SetActive(false);
 
             // Briefing panel (lists room types only, clock waits at 18:00).
-            briefingPanel = SableUi.Panel(root, "BriefingPanel", new Vector2(360f, -150f), new Vector2(560f, 330f),
+            briefingPanel = SableUi.Panel(root, "BriefingPanel", new Vector2(360f, -110f), new Vector2(560f, 400f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
-            SableUi.Label(briefingPanel.transform, "BriefingTitle", "RAID BRIEFING // MECHA DEPOT", 24, TextAnchor.MiddleLeft,
+            briefingTitle = SableUi.Label(briefingPanel.transform, "BriefingTitle", "RAID BRIEFING // MECHA DEPOT", 24, TextAnchor.MiddleLeft,
                 new Vector2(24f, -18f), new Vector2(512f, 36f), SablePalette.UiText, true);
-            briefingText = SableUi.Label(briefingPanel.transform, "BriefingText", "", 20, TextAnchor.UpperLeft,
-                new Vector2(24f, -70f), new Vector2(512f, 170f), SablePalette.UiText, false, true);
-            continueButton = SableUi.Button(briefingPanel.transform, "Continue", "Continue", new Vector2(24f, -262f),
+            briefingText = SableUi.Label(briefingPanel.transform, "BriefingText", "", 18, TextAnchor.UpperLeft,
+                new Vector2(24f, -64f), new Vector2(512f, 250f), SablePalette.UiText, false, true);
+            continueButton = SableUi.Button(briefingPanel.transform, "Continue", "Continue", new Vector2(24f, -340f),
                 new Vector2(512f, 44f), null, out _, true);
 
             // Container panel (loot list, scrap, close).
@@ -212,6 +213,11 @@ namespace Breachline.UI
             float f = Mathf.Clamp01((float)fraction);
             if (progressFill != null) progressFill.rectTransform.sizeDelta = new Vector2(BarWidth * f, BarHeight);
             if (progressText != null) progressText.text = label ?? "";
+        }
+
+        public void SetBriefingTitle(string mapName)
+        {
+            if (briefingTitle != null) briefingTitle.text = "RAID BRIEFING // " + (mapName ?? "MECHA DEPOT").ToUpperInvariant();
         }
 
         public void ShowBriefing(string text, UnityEngine.Events.UnityAction onContinue)

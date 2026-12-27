@@ -44,7 +44,9 @@ namespace Breachline.EditorTools
                 CardChecks();
                 ExfilRuleChecks();
                 PadRollChecks();
+                TraderStallRoomChecks();
                 LootChecks();
+                CrateChecks();
                 BagChecks();
                 BringInChecks();
                 SaveTransitionChecks();
@@ -251,6 +253,68 @@ namespace Breachline.EditorTools
             Check("pads x50: one standard, one quiet, one hot; hot nearest vault, quiet farthest", ok);
         }
 
+        // ----- Step 13: Goblin Town trader stalls and the trader bridge -----
+
+        static void TraderStallRoomChecks()
+        {
+            var side = new List<int> { 4, 9, 2 };
+            List<int> stalls = RaidActions.TraderStallRooms(side, RaidMaps.GoblinTown.traderStalls);
+            Check("trader stalls: Goblin Town trait takes 2 of the rolled side rooms",
+                RaidMaps.GoblinTown.traderStalls == 2 && stalls.Count == 2 && stalls[0] == 4 && stalls[1] == 9);
+            Check("trader stalls: Mecha Depot has no trader stall trait",
+                RaidMaps.MechaDepot.traderStalls == 0 && RaidActions.TraderStallRooms(side, 0).Count == 0);
+            Check("trader stalls: 1 side room only gives 1 stall; null gives none",
+                RaidActions.TraderStallRooms(new List<int> { 7 }, 2).Count == 1 && RaidActions.TraderStallRooms(null, 2).Count == 0);
+
+            // Trader bridge: carried scrap only, bought items go into the raid bag.
+            var inv = new RaidInventory();
+            inv.scrap = 500;
+            var bridge = new RaidTraderBridge(inv);
+            var stall = new TraderStall();
+            Check("trader bridge: haul starts with carried scrap only", bridge.Haul.scrap == 500);
+            string msg = stall.Buy("armory-card", bridge.Haul, inv.bag);
+            bridge.AfterBuy(stall);
+            Check("trader bridge: buy Armory Card -> scrap 400, card in the raid bag, 1 slot", msg == ""
+                && inv.scrap == 400 && inv.items.Count == 1 && inv.items[0].kind == RaidItemKind.Card
+                && inv.items[0].cardKey == RaidRules.CardKey(CardType.Armory) && inv.bag.used == 1);
+            msg = stall.Buy("ammo-c", bridge.Haul, inv.bag);
+            bridge.AfterBuy(stall);
+            Check("trader bridge: buy Ammo C 50 -> scrap 350, gear in the bag, 2 slots", msg == ""
+                && inv.scrap == 350 && inv.items.Count == 2 && inv.items[1].kind == RaidItemKind.Gear
+                && inv.items[1].gearId == "ammo-c" && inv.items[1].label == "Ammo C" && inv.bag.used == 2);
+            msg = stall.Buy("fuel-cell", bridge.Haul, inv.bag);
+            bridge.AfterBuy(stall);
+            Check("trader bridge: buy Fuel cell 250 -> scrap 100, fuel cell item, 3 slots", msg == ""
+                && inv.scrap == 100 && inv.items.Count == 3 && inv.items[2].kind == RaidItemKind.FuelCell && inv.bag.used == 3);
+            msg = stall.Buy("armor-plate-u", bridge.Haul, inv.bag);
+            bridge.AfterBuy(stall);
+            Check("trader bridge: short on scrap -> Need 200 scrap, bag and scrap unchanged", msg == "Need 200 scrap"
+                && inv.scrap == 100 && inv.items.Count == 3 && inv.bag.used == 3 && !stall.Find("armor-plate-u").SoldOut);
+
+            var fullInv = new RaidInventory();
+            fullInv.scrap = 1000;
+            fullInv.bag.used = 8;
+            var fullBridge = new RaidTraderBridge(fullInv);
+            var stall2 = new TraderStall();
+            msg = stall2.Buy("scope-c", fullBridge.Haul, fullInv.bag);
+            fullBridge.AfterBuy(stall2);
+            Check("trader bridge: bag full -> Bag full, no scrap taken, nothing added", msg == "Bag full"
+                && fullInv.scrap == 1000 && fullInv.items.Count == 0);
+
+            var fuelInv = new RaidInventory();
+            fuelInv.scrap = 600;
+            var fuelBridge = new RaidTraderBridge(fuelInv);
+            var stall3 = new TraderStall();
+            string m1 = stall3.Buy("fuel-cell", fuelBridge.Haul, fuelInv.bag);
+            fuelBridge.AfterBuy(stall3);
+            string m2 = stall3.Buy("fuel-cell", fuelBridge.Haul, fuelInv.bag);
+            fuelBridge.AfterBuy(stall3);
+            string m3 = stall3.Buy("fuel-cell", fuelBridge.Haul, fuelInv.bag);
+            fuelBridge.AfterBuy(stall3);
+            Check("trader bridge: 2 fuel cells at 250 each, sold out after 2", m1 == "" && m2 == "" && m3 == ""
+                && fuelInv.scrap == 100 && fuelInv.items.Count == 2 && stall3.Find("fuel-cell").SoldOut);
+        }
+
         // ----- Step 8: loot rolls -----
 
         static void LootChecks()
@@ -325,6 +389,50 @@ namespace Breachline.EditorTools
             }
             Check("side room placeholder: scrap 50-150 and 20% any card (+-3 points)",
                 sideOk && Math.Abs(sideCards / 2000.0 - 0.20) <= 0.03, sideCards + "/2000");
+        }
+
+        // ----- Step 12: loose crates (10 per map, section 4.2) -----
+
+        static void CrateChecks()
+        {
+            var rng = new Rng(1212);
+            const int rolls = 4000;
+            int ammo = 0, commonGear = 0, cards = 0;
+            bool rangeOk = true, countOk = true;
+            for (int i = 0; i < rolls; i++)
+            {
+                LootContents c = RaidLootRoller.RollCrate(rng);
+                if (c.scrap < RaidLootRules.CrateScrapMin || c.scrap > RaidLootRules.CrateScrapMax) rangeOk = false;
+                if (c.items.Count > 3) countOk = false;
+                foreach (CarriedItem item in c.items)
+                {
+                    if (item.kind == RaidItemKind.Card) cards++;
+                    else if (item.gearId == "ammo-c") ammo++;
+                    else if (item.kind == RaidItemKind.Gear) commonGear++;
+                }
+            }
+            Check("crate: 30-80 scrap, at most 3 items", rangeOk && countOk);
+            Check("crate: Ammo C ~30% (+-2 points)", Percent(ammo, rolls, 30, 2), ammo + "/" + rolls);
+            Check("crate: common gear ~15% (+-2 points)", Percent(commonGear, rolls, 15, 2), commonGear + "/" + rolls);
+            Check("crate: any card ~3% (+-1 point)", Percent(cards, rolls, 3, 1), cards + "/" + rolls);
+            Check("crate: 10 loose crates per map default", RaidMaps.MechaDepot.looseCrates == 10 && RaidMaps.GoblinTown.looseCrates == 10
+                && RaidLootRules.LooseCratesPerMap == 10);
+
+            var gearRng = new Rng(77);
+            int plate = 0;
+            const int gearRolls = 4000;
+            var gearKinds = new HashSet<string>();
+            for (int i = 0; i < gearRolls; i++)
+            {
+                CarriedItem g = RaidLootRoller.RollCommonGear(gearRng);
+                if (g == null) continue;
+                gearKinds.Add(g.gearId);
+                if (g.gearId == "armor-plate-c") plate++;
+            }
+            Check("common gear: Armor Plate C ~50% (+-3 points)", Percent(plate, gearRolls, 50, 3), plate + "/" + gearRolls);
+            Check("common gear: Armor Plate C, Scope C, Suppressor C and Grip C only",
+                gearKinds.Contains("scope-c") && gearKinds.Contains("suppressor-c") && gearKinds.Contains("grip-c")
+                && gearKinds.Contains("armor-plate-c") && gearKinds.Count == 4);
         }
 
         static bool Percent(int count, int total, double expected, double tolerancePoints)

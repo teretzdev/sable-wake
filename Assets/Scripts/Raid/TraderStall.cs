@@ -121,4 +121,44 @@ namespace Breachline.Raid
             return "";
         }
     }
+
+    /// <summary>
+    /// Bridges the trader panel (Haul + Bag) to the raid bag (RaidInventory). The stall takes carried
+    /// scrap only: the constructor copies it into the haul, and AfterBuy copies the scrap back and
+    /// adds each bought item to the raid bag. TraderStall.Buy takes the bag slots on the shared bag.
+    /// </summary>
+    public class RaidTraderBridge
+    {
+        readonly RaidInventory inventory;
+        readonly Haul haul = new Haul();
+        int cardsDone;
+        int gearDone;
+        int fuelDone;
+
+        public RaidTraderBridge(RaidInventory inventory)
+        {
+            this.inventory = inventory ?? new RaidInventory();
+            haul.scrap = this.inventory.scrap;
+        }
+
+        public Haul Haul => haul;
+
+        /// <summary>Call after each buy in the trader panel. stall names the bought gear items.</summary>
+        public void AfterBuy(TraderStall stall)
+        {
+            inventory.scrap = haul.scrap;
+            for (; cardsDone < haul.cards.Count; cardsDone++)
+            {
+                if (RaidRules.TryParseCard(haul.cards[cardsDone], out CardType card))
+                    inventory.items.Add(CarriedItem.Card(card));
+            }
+            for (; gearDone < haul.gear.Count; gearDone++)
+            {
+                string key = haul.gear[gearDone];
+                TraderItem item = stall != null ? stall.Find(key) : null;
+                inventory.items.Add(CarriedItem.Gear(key, item != null ? item.name : key));
+            }
+            for (; fuelDone < haul.fuelCells; fuelDone++) inventory.items.Add(CarriedItem.Fuel());
+        }
+    }
 }

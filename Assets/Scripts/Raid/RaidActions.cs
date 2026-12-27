@@ -262,6 +262,15 @@ namespace Breachline.Raid
             }
         }
 
+        /// <summary>Goblin Town trait: 2 side rooms are always trader stalls. Takes the first stallCount rolled side rooms.</summary>
+        public static List<int> TraderStallRooms(IList<int> sideRoomSpots, int stallCount)
+        {
+            var list = new List<int>();
+            if (sideRoomSpots == null || stallCount <= 0) return list;
+            for (int i = 0; i < sideRoomSpots.Count && list.Count < stallCount; i++) list.Add(sideRoomSpots[i]);
+            return list;
+        }
+
         /// <summary>Bag slot cost by mech part slot (Mechanics_and_Parts.md, Raid.md).</summary>
         public static int PartSlots(PartSlot slot)
         {
@@ -452,6 +461,31 @@ namespace Breachline.Raid
             if (rng.Chance(RaidLootRules.SideRoomPlaceholderCardChance))
                 c.items.Add(CarriedItem.Card((CardType)rng.Range(0, RaidRules.CardTypeCount)));
             return c;
+        }
+
+        /// <summary>Loose crate (section 4.2): 30-80 scrap, 30% Ammo C, 15% common gear, 3% any card.</summary>
+        public static LootContents RollCrate(Rng rng)
+        {
+            var c = new LootContents();
+            if (rng == null) return c;
+            c.scrap = rng.Range(RaidLootRules.CrateScrapMin, RaidLootRules.CrateScrapMax + 1);
+            if (rng.Chance(RaidLootRules.CrateAmmoChance)) c.items.Add(CarriedItem.Gear("ammo-c", "Ammo C"));
+            if (rng.Chance(RaidLootRules.CrateCommonGearChance)) c.items.Add(RollCommonGear(rng));
+            if (rng.Chance(RaidLootRules.CrateCardChance)) c.items.Add(CarriedItem.Card((CardType)rng.Range(0, RaidRules.CardTypeCount)));
+            return c;
+        }
+
+        /// <summary>Common gear roll: Armor Plate C 50%; else Scope C, Suppressor C or Grip C at equal odds.</summary>
+        public static CarriedItem RollCommonGear(Rng rng)
+        {
+            if (rng == null) return null;
+            if (rng.Chance(RaidLootRules.CommonGearArmorPlateShare)) return CarriedItem.Gear("armor-plate-c", "Armor Plate C");
+            switch (rng.Range(0, 3))
+            {
+                case 0: return CarriedItem.Gear("scope-c", "Scope C");
+                case 1: return CarriedItem.Gear("suppressor-c", "Suppressor C");
+                default: return CarriedItem.Gear("grip-c", "Grip C");
+            }
         }
 
         public static PartTier RollMotorPoolTier(Rng rng)

@@ -1,10 +1,12 @@
-// Raid mission loop for the Mecha Depot map (T21).
+// Raid mission loop (T21). Default map: Mecha Depot. Set mapKey = "goblin-town" for the Goblin
+// Town trait (2 side rooms are trader stalls).
 // Rolls the room list at raid start, shows the briefing, runs the 18:00 clock, doors and cards,
-// the primary vault alarm, loot containers, the 8-slot bag, exfil channels, and the save result.
+// the primary vault alarm, loot containers and the 10 loose crates, the 8-slot bag, exfil channels
+// (pad colours follow the rolled types), trader stalls, and the save result.
 // Scene links come from RaidBootstrap (T20). This script installs itself when the Raid scene has a
 // RaidBootstrap and no RaidMission, so no scene file edit is needed.
-// Input: hold F to open a door, press F at a container to open the loot panel, G drops the last
-// item, M toggles the map overlay. Movement on foot is T10.
+// Input: hold F to open a door, press F at a container or crate to open the loot panel, press F at
+// a trader stall to trade, G drops the last item, M toggles the map overlay. Movement on foot is T10.
 
 using System;
 using System.Collections.Generic;
@@ -13,6 +15,7 @@ using System.Text;
 using Breachline.Data;
 using Breachline.Rules;
 using Breachline.UI;
+using Breachline.World;
 using UnityEngine;
 
 namespace Breachline.Raid
@@ -34,6 +37,17 @@ namespace Breachline.Raid
         public Vector3 innerDoorPos;
         public Vector3 containerPos;
         public readonly HoldAction openHold = new HoldAction();
+        public bool traderStall;
+        public TraderStall stall;
+        public Vector3 stallPos;
+    }
+
+    /// <summary>One loose crate on the 14.5 m ring (T33). Loot rolls on the first open.</summary>
+    public class RaidCrateRuntime
+    {
+        public Transform box;
+        public LootContents loot;
+        public bool opened;
     }
 
     public class RaidMission : MonoBehaviour
@@ -47,6 +61,10 @@ namespace Breachline.Raid
         public int seed;
         public bool chargeEntryOnLoad = true;
         public bool autoBringCardsOnStart = true;
+        // RaidMaps key for the map trait. Empty = use RaidBootstrap.mapKey ("mecha-depot" in the
+        // built Raid.unity scene; set "goblin-town" on the bootstrap for 2 trader stalls and the
+        // low-risk exfil times).
+        public string mapKey = "";
 
         public RaidInventory Inventory => inventory;
         public RaidClock Clock => clock;
@@ -74,7 +92,22 @@ namespace Breachline.Raid
         bool exfiltrated;
         bool damageReset;
         bool mapVisible;
-        RaidRoomRuntime containerRoom;
+        RaidMapDef mapDef;
+        int traderStallCount;
+        RaidCrateRuntime[] crates = new RaidCrateRuntime[0];
+        Material[] padMats = new Material[3];   // by ExfilType: Standard, Quiet, Hot
+        Material[] lampMats = new Material[3];
+        OpenContainer openContainer;
+        TraderUI traderUi;
+        RaidRoomRuntime traderRoom;
+        RaidTraderBridge traderBridge;
+
+        class OpenContainer
+        {
+            public string title;
+            public LootContents loot;
+            public RaidCrateRuntime crate; // null for a room container
+        }
 
         static readonly string[] ZoneNames =
         {
@@ -109,6 +142,10 @@ namespace Breachline.Raid
             SableData.EnsureLoaded();
             if (player == null) player = bootstrap.playerDrop;
 
+            string key = !string.IsNullOrEmpty(mapKey) ? mapKey : (bootstrap != null ? bootstrap.mapKey : "");
+            mapDef = RaidMaps.Get(key);
+            if (mapDef == null) mapDef = RaidMaps.MechaDepot;
+
             spots = LoadSpots();
             int useSeed = seed != 0 ? seed : (int)(DateTime.UtcNow.Ticks & 0x3FFFFFFF);
             rng = new Rng(useSeed);
@@ -135,12 +172,14 @@ namespace Breachline.Raid
             channel = new ExfilChannel();
 
             ApplyRoll();
+            LoadCrates();
             RollExfilPads();
 
             briefingOpen = true;
             BriefingText = BuildBriefingText();
             if (hud != null)
             {
+                hud.SetBriefingTitle(mapDef.name);
                 hud.SetClock(RaidRules.RaidSeconds);
                 hud.SetBag(0, inventory.bag.capacity);
                 hud.SetScrap(0);
@@ -148,9 +187,10 @@ namespace Breachline.Raid
                 hud.SetExfilStatus(BuildExfilStatus());
                 hud.ShowBriefing(BriefingText, OnContinueBriefing);
             }
-            Debug.Log("[RaidMission] roll seed=" + useSeed + " primary=" + roll.primarySpot
+            Debug.Log("[RaidMission] map=" + mapDef.key + " roll seed=" + useSeed + " primary=" + roll.primarySpot
                 + " secondary=" + roll.secondarySpots.Count + " armories=" + roll.armorySpots.Count
-                + " motorPools=" + roll.motorPoolSpots.Count + " sideRooms=" + roll.sideRoomSpots.Count);
+                + " motorPools=" + roll.motorPoolSpots.Count + " sideRooms=" + roll.sideRoomSpots.Count
+                + " traderStalls=" + traderStallCount + " crates=" + crates.Length);
         }
 
         // ----- Setup -----
@@ -158,6 +198,18 @@ namespace Breachline.Raid
         List<MapSpot> LoadSpots()
         {
             var list = new List<MapSpot>();
+            int bays = bootstrap.roomBays != null ? bootstrap.roomBays.Length : 0;
+            if (mapDef != null && mapDef != RaidMaps.MechaDepot)
+            {
+                // Other maps: use the map's ring of candidate spots; the scene bays limit the count.
+                MapSpot[] all = RaidMaps.Spots(mapDef);
+                int count = bays > 0 ? Math.Min(bays, all.Length) : all.Length;
+                if (bays > 0 && all.Length != bays)
+                    Debug.LogWarning("[RaidMission] " + mapDef.name + " has " + all.Length + " spots but the scene has "
+                        + bays + " bays; using " + count + " spots");
+                for (int i = 0; i < count; i++) list.Add(all[i]);
+                return list;
+            }
             try
             {
                 if (SableData.RaidMaps != null && SableData.RaidMaps.mechaDepotSpots != null)
@@ -182,6 +234,7 @@ namespace Breachline.Raid
                     list.Add(new MapSpot(i, Math.Cos(a) * 36.0, Math.Sin(a) * 36.0));
                 }
             }
+            if (bays > 0 && list.Count > bays) list.RemoveRange(bays, list.Count - bays);
             return list;
         }
 
@@ -213,6 +266,9 @@ namespace Breachline.Raid
             MarkSpots(assigned, roll.armorySpots, RaidRoomType.Armory);
             MarkSpots(assigned, roll.motorPoolSpots, RaidRoomType.MotorPool);
             MarkSpots(assigned, roll.sideRoomSpots, RaidRoomType.SideRoom);
+
+            List<int> traderSpots = RaidActions.TraderStallRooms(roll.sideRoomSpots, mapDef != null ? mapDef.traderStalls : 0);
+            traderStallCount = traderSpots.Count;
 
             rooms = new RaidRoomRuntime[bayCount];
             for (int i = 0; i < bayCount; i++)
@@ -260,8 +316,24 @@ namespace Breachline.Raid
                             break;
                         default:
                             room.opened = true; // side rooms have open doorways
-                            room.containerActive = room.lootNode != null;
-                            room.loot = RaidLootRoller.RollSideRoom(rng);
+                            if (traderSpots.Contains(i))
+                            {
+                                // Goblin Town trait: 2 side rooms are trader stalls (T33).
+                                room.traderStall = true;
+                                room.containerActive = false;
+                                room.loot = null;
+                                if (room.lootNode != null) room.lootNode.gameObject.SetActive(false);
+                                room.stall = new TraderStall();
+                                room.stallPos = room.skin != null
+                                    ? room.skin.TransformPoint(new Vector3(37.4f, 0f, 0f))
+                                    : room.containerPos;
+                                BuildTraderStall(room);
+                            }
+                            else
+                            {
+                                room.containerActive = room.lootNode != null;
+                                room.loot = RaidLootRoller.RollSideRoom(rng);
+                            }
                             break;
                     }
                 }
@@ -289,6 +361,7 @@ namespace Breachline.Raid
                 padTypes[2] = ExfilType.Hot;
                 return;
             }
+            CachePadMaterials();
             var pads = new List<MapSpot>();
             for (int i = 0; i < 3; i++)
             {
@@ -300,6 +373,79 @@ namespace Breachline.Raid
             padTypes[map[0]] = ExfilType.Standard;
             padTypes[map[1]] = ExfilType.Quiet;
             padTypes[map[2]] = ExfilType.Hot;
+            for (int i = 0; i < 3; i++) SkinPad(i, padTypes[i]);
+        }
+
+        // Pad colours follow the rolled types: Standard amber, Quiet teal, Hot orange.
+        // The scene builds three pads in fixed colours (Exfil_Standard, Exfil_Quiet, Exfil_Hot);
+        // keep one pad + lamp material per type, then re-skin each pad to its rolled type.
+        void CachePadMaterials()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                Transform p = bootstrap.exfilPads[i];
+                if (p == null) continue;
+                ExfilType built = ExfilType.Standard;
+                if (p.name.EndsWith("Quiet", StringComparison.Ordinal)) built = ExfilType.Quiet;
+                else if (p.name.EndsWith("Hot", StringComparison.Ordinal)) built = ExfilType.Hot;
+                Transform padChild = p.Find("Pad");
+                Renderer padRenderer = padChild != null ? padChild.GetComponent<Renderer>() : null;
+                if (padRenderer != null && padRenderer.sharedMaterial != null) padMats[(int)built] = padRenderer.sharedMaterial;
+                Transform lampChild = p.Find("Sign Lamp");
+                if (lampChild == null) lampChild = p.Find("Pad Mark 0");
+                Renderer lampRenderer = lampChild != null ? lampChild.GetComponent<Renderer>() : null;
+                if (lampRenderer != null && lampRenderer.sharedMaterial != null) lampMats[(int)built] = lampRenderer.sharedMaterial;
+            }
+            for (int t = 0; t < 3; t++)
+            {
+                Color colour = PadColour((ExfilType)t);
+                if (padMats[t] == null) padMats[t] = MakeSurface(Dim(colour, 0.45f), Dim(colour, 0.45f));
+                if (lampMats[t] == null) lampMats[t] = MakeSurface(colour, colour);
+            }
+        }
+
+        void SkinPad(int i, ExfilType type)
+        {
+            Transform p = bootstrap.exfilPads[i];
+            if (p == null) return;
+            p.name = "Exfil_" + type;
+            Material padMat = padMats[(int)type];
+            Material lampMat = lampMats[(int)type];
+            for (int c = 0; c < p.childCount; c++)
+            {
+                Transform child = p.GetChild(c);
+                if (child == null) continue;
+                Renderer r = child.GetComponent<Renderer>();
+                if (r == null) continue;
+                if (child.name == "Pad") r.sharedMaterial = padMat;
+                else if (child.name == "Sign Lamp" || child.name.StartsWith("Pad Mark", StringComparison.Ordinal)) r.sharedMaterial = lampMat;
+            }
+        }
+
+        static Color PadColour(ExfilType type)
+        {
+            switch (type)
+            {
+                case ExfilType.Standard: return SablePalette.SignalAmber;
+                case ExfilType.Quiet: return SablePalette.SignalTeal;
+                default: return SablePalette.SignalOrange;
+            }
+        }
+
+        static Color Dim(Color c, float k)
+        {
+            return new Color(c.r * k, c.g * k, c.b * k, c.a);
+        }
+
+        static Material MakeSurface(Color colour, Color emission)
+        {
+            Shader shader = Shader.Find("Sable/Surface");
+            if (shader == null) shader = Shader.Find("Standard");
+            var mat = new Material(shader);
+            mat.name = "RaidExfilPadRuntime";
+            if (mat.HasProperty("_Color")) mat.SetColor("_Color", colour);
+            if (mat.HasProperty("_EmissionColor")) mat.SetColor("_EmissionColor", emission);
+            return mat;
         }
 
         // ----- Briefing -----
@@ -307,6 +453,12 @@ namespace Breachline.Raid
         string BuildBriefingText()
         {
             var sb = new StringBuilder();
+            if (mapDef != null)
+            {
+                sb.AppendLine(mapDef.name);
+                string trait = RaidMaps.TraitLine(mapDef, 0);
+                if (trait.Length > 0) sb.AppendLine(trait);
+            }
             int arm = roll.armorySpots.Count;
             int secondary = roll.secondarySpots.Count;
             int pools = roll.motorPoolSpots.Count;
@@ -337,20 +489,25 @@ namespace Breachline.Raid
             alarm.Tick(dt);
 
             if (Input.GetKeyDown(KeyCode.M)) ToggleMap();
-            if (Input.GetKeyDown(KeyCode.G) && containerRoom == null) DropLastItem();
+            if (Input.GetKeyDown(KeyCode.G) && openContainer == null && !TraderOpen) DropLastItem();
 
             string prompt = "";
             double holdFraction = 0;
             string holdLabel = null;
 
-            if (containerRoom != null)
+            if (TraderOpen)
+            {
+                prompt = "Trader stall open";
+            }
+            else if (openContainer != null)
             {
                 prompt = "Container open";
             }
             else
             {
                 UpdateRooms(ref prompt, ref holdFraction, ref holdLabel);
-                if (containerRoom == null) UpdateExfil(dt, ref prompt, ref holdFraction, ref holdLabel);
+                if (openContainer == null && prompt.Length == 0) UpdateCrates(ref prompt);
+                if (openContainer == null) UpdateExfil(dt, ref prompt, ref holdFraction, ref holdLabel);
             }
 
             if (hud != null)
@@ -388,6 +545,8 @@ namespace Breachline.Raid
             float bestDoor = float.MaxValue;
             RaidRoomRuntime nearBox = null;
             float bestBox = float.MaxValue;
+            RaidRoomRuntime nearTrader = null;
+            float bestTrader = float.MaxValue;
             Vector3 pos = PlayerPos;
 
             for (int i = 0; i < rooms.Length; i++)
@@ -403,6 +562,11 @@ namespace Breachline.Raid
                 {
                     float d = DistanceXZ(pos, room.containerPos);
                     if (d <= (float)RaidActions.ContainerReachMeters && d < bestBox) { bestBox = d; nearBox = room; }
+                }
+                if (room.traderStall)
+                {
+                    float d = DistanceXZ(pos, room.stallPos);
+                    if (d <= (float)RaidActions.ContainerReachMeters && d < bestTrader) { bestTrader = d; nearTrader = room; }
                 }
             }
 
@@ -429,10 +593,17 @@ namespace Breachline.Raid
                 return;
             }
 
+            if (nearTrader != null)
+            {
+                prompt = "Press F to trade at the trader stall (" + nearTrader.zoneName + ")";
+                if (Input.GetKeyDown(KeyCode.F)) OpenTrader(nearTrader);
+                return;
+            }
+
             if (nearBox != null)
             {
                 prompt = "Press F to open container: " + RaidActions.RoomLabel(nearBox.type) + " (" + nearBox.zoneName + ")";
-                if (Input.GetKeyDown(KeyCode.F)) OpenContainer(nearBox);
+                if (Input.GetKeyDown(KeyCode.F)) OpenRoomContainer(nearBox);
             }
         }
 
@@ -481,66 +652,212 @@ namespace Breachline.Raid
             Debug.Log("[RaidMission] opened " + type + " at " + room.zoneName + " alarm=" + alarm.fired);
         }
 
-        // ----- Container -----
+        // ----- Containers (rooms and loose crates) -----
 
-        void OpenContainer(RaidRoomRuntime room)
+        void OpenRoomContainer(RaidRoomRuntime room)
         {
             if (room == null || room.loot == null) return;
-            containerRoom = room;
-            ShowContainer(room);
+            openContainer = new OpenContainer
+            {
+                title = RaidActions.RoomLabel(room.type) + " // " + room.zoneName,
+                loot = room.loot,
+            };
+            ShowContainer();
         }
 
-        void ShowContainer(RaidRoomRuntime room)
+        void ShowContainer()
         {
-            if (hud == null || room == null || room.loot == null) return;
+            OpenContainer box = openContainer;
+            if (hud == null || box == null || box.loot == null) return;
             var labels = new List<string>();
-            for (int i = 0; i < room.loot.items.Count; i++)
+            for (int i = 0; i < box.loot.items.Count; i++)
             {
-                CarriedItem item = room.loot.items[i];
+                CarriedItem item = box.loot.items[i];
                 labels.Add(item.label + "  [" + item.slots + "]");
             }
             if (labels.Count == 0) labels.Add("(empty)");
-            hud.ShowContainer(RaidActions.RoomLabel(room.type) + " // " + room.zoneName, labels, room.loot.scrap,
+            hud.ShowContainer(box.title, labels, box.loot.scrap,
                 index =>
                 {
-                    if (containerRoom != room) return;
-                    TryTake(room, index);
-                    if (containerRoom == room) ShowContainer(room);
+                    if (openContainer != box) return;
+                    TryTake(box, index);
+                    if (openContainer == box) ShowContainer();
                 },
                 () =>
                 {
-                    if (containerRoom != room) return;
-                    TakeScrap(room);
-                    ShowContainer(room);
+                    if (openContainer != box) return;
+                    TakeScrap(box);
+                    if (openContainer == box) ShowContainer();
                 },
                 () =>
                 {
-                    containerRoom = null;
-                    if (hud != null) hud.HideContainer();
+                    if (openContainer != box) return;
+                    CloseContainer();
                 });
         }
 
-        bool TryTake(RaidRoomRuntime room, int itemIndex)
+        bool TryTake(OpenContainer box, int itemIndex)
         {
-            if (room == null || room.loot == null || itemIndex < 0 || itemIndex >= room.loot.items.Count) return false;
-            CarriedItem item = room.loot.items[itemIndex];
+            if (box == null || box.loot == null || itemIndex < 0 || itemIndex >= box.loot.items.Count) return false;
+            CarriedItem item = box.loot.items[itemIndex];
             if (!inventory.TryAdd(item, out string message))
             {
                 if (hud != null) hud.SetMessage(message);
                 return false;
             }
-            room.loot.items.RemoveAt(itemIndex);
+            box.loot.items.RemoveAt(itemIndex);
             if (hud != null) hud.SetMessage("Took " + item.label);
+            if (IsLootEmpty(box.loot)) CloseContainer();
             return true;
         }
 
-        void TakeScrap(RaidRoomRuntime room)
+        void TakeScrap(OpenContainer box)
         {
-            if (room == null || room.loot == null) return;
-            if (room.loot.scrap <= 0) return;
-            inventory.scrap += room.loot.scrap;
-            if (hud != null) hud.SetMessage("Took " + room.loot.scrap + " scrap");
-            room.loot.scrap = 0;
+            if (box == null || box.loot == null) return;
+            if (box.loot.scrap <= 0) return;
+            inventory.scrap += box.loot.scrap;
+            if (hud != null) hud.SetMessage("Took " + box.loot.scrap + " scrap");
+            box.loot.scrap = 0;
+            if (IsLootEmpty(box.loot)) CloseContainer();
+        }
+
+        static bool IsLootEmpty(LootContents loot)
+        {
+            return loot != null && loot.scrap <= 0 && (loot.items == null || loot.items.Count == 0);
+        }
+
+        void CloseContainer()
+        {
+            OpenContainer box = openContainer;
+            openContainer = null;
+            if (hud != null) hud.HideContainer();
+            if (box == null || box.crate == null) return;
+            RaidCrateRuntime crate = box.crate;
+            if (!IsLootEmpty(crate.loot)) return;
+            crate.opened = true;
+            if (crate.box != null) crate.box.gameObject.SetActive(false);
+        }
+
+        // ----- Loose crates (10 per map, section 4.2) -----
+
+        void LoadCrates()
+        {
+            var list = new List<RaidCrateRuntime>();
+            GameObject root = GameObject.Find("LooseCrates");
+            if (root != null)
+            {
+                for (int i = 0; i < root.transform.childCount; i++)
+                {
+                    Transform t = root.transform.GetChild(i);
+                    if (t != null) list.Add(new RaidCrateRuntime { box = t });
+                }
+            }
+            int expected = mapDef != null ? mapDef.looseCrates : RaidLootRules.LooseCratesPerMap;
+            if (list.Count != expected)
+                Debug.LogWarning("[RaidMission] loose crates in scene: " + list.Count + ", expected " + expected);
+            crates = list.ToArray();
+        }
+
+        void UpdateCrates(ref string prompt)
+        {
+            Vector3 pos = PlayerPos;
+            RaidCrateRuntime near = null;
+            float best = (float)RaidActions.ContainerReachMeters;
+            for (int i = 0; i < crates.Length; i++)
+            {
+                RaidCrateRuntime crate = crates[i];
+                if (crate == null || crate.opened || crate.box == null) continue;
+                float d = DistanceXZ(pos, crate.box.position);
+                if (d <= best) { best = d; near = crate; }
+            }
+            if (near == null) return;
+            prompt = "Press F to open loose crate";
+            if (Input.GetKeyDown(KeyCode.F)) OpenCrate(near);
+        }
+
+        void OpenCrate(RaidCrateRuntime crate)
+        {
+            if (crate == null || crate.opened) return;
+            if (crate.loot == null) crate.loot = RaidLootRoller.RollCrate(rng);
+            openContainer = new OpenContainer { title = "Loose Crate", loot = crate.loot, crate = crate };
+            ShowContainer();
+        }
+
+        // ----- Trader stall (Goblin Town trait, T33) -----
+
+        bool TraderOpen => traderUi != null && traderUi.gameObject.activeSelf;
+
+        void BuildTraderStall(RaidRoomRuntime room)
+        {
+            // Counter box, keeper box and sign (design doc section 4.2), inside the side-room skin.
+            Transform skin = room.skin;
+            if (skin == null) return;
+            Material baseMat = room.lootNode != null ? room.lootNode.GetComponent<Renderer>().sharedMaterial : null;
+            if (baseMat == null) return;
+            WorldBuild.Box(skin, "Trader Counter", new Vector3(37.6f, 0.55f, 0f), new Vector3(0.9f, 1.1f, 3.2f), 0f,
+                TintMaterial(baseMat, SablePalette.Rust, SablePalette.HazardGlow), Layers.Wall);
+            WorldBuild.Box(skin, "Trader Keeper", new Vector3(38.7f, 0.9f, 0f), new Vector3(0.6f, 1.8f, 0.6f), 0f,
+                TintMaterial(baseMat, SablePalette.SignalTeal, SablePalette.TealGlow), Layers.Wall);
+            WorldBuild.Box(skin, "Trader Sign", new Vector3(37.55f, 2.45f, 0f), new Vector3(0.1f, 0.55f, 2.6f), 0f,
+                TintMaterial(baseMat, SablePalette.SignalAmber, SablePalette.SignalAmber), Layers.Debris);
+            var textGo = new GameObject("Trader Sign Text");
+            textGo.transform.SetParent(skin, false);
+            textGo.transform.localPosition = new Vector3(37.48f, 2.45f, 0f);
+            // TextMesh reads from its -Z side: point +Z out from the map centre so the player
+            // at the inner door reads the sign.
+            textGo.transform.rotation = skin.rotation * Quaternion.LookRotation(Vector3.right, Vector3.up);
+            var text = textGo.AddComponent<TextMesh>();
+            text.text = "TRADER";
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.fontSize = 64;
+            text.characterSize = 0.08f;
+            text.color = SablePalette.SignalAmber;
+            Font font = null;
+            try { font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); }
+            catch (Exception) { font = null; }
+            if (font != null)
+            {
+                text.font = font;
+                MeshRenderer meshRenderer = textGo.GetComponent<MeshRenderer>();
+                if (meshRenderer != null) meshRenderer.sharedMaterial = font.material;
+            }
+            else textGo.SetActive(false);
+        }
+
+        static Material TintMaterial(Material source, Color colour, Color emission)
+        {
+            var mat = new Material(source);
+            mat.name = source.name + "_Tint";
+            if (mat.HasProperty("_Color")) mat.SetColor("_Color", colour);
+            if (mat.HasProperty("_EmissionColor")) mat.SetColor("_EmissionColor", emission);
+            return mat;
+        }
+
+        void OpenTrader(RaidRoomRuntime room)
+        {
+            if (room == null || room.stall == null) return;
+            if (traderUi == null)
+            {
+                var go = new GameObject("Trader UI");
+                traderUi = go.AddComponent<TraderUI>();
+                traderUi.onChanged = OnTraderChanged;
+            }
+            traderRoom = room;
+            traderBridge = new RaidTraderBridge(inventory);
+            traderUi.stall = room.stall;
+            traderUi.haul = traderBridge.Haul;
+            traderUi.bag = inventory.bag;
+            traderUi.gameObject.SetActive(true);
+            traderUi.Refresh();
+            if (hud != null) hud.SetMessage("Trader stall open. Carried scrap only.", 3f);
+        }
+
+        void OnTraderChanged()
+        {
+            if (traderBridge == null) return;
+            traderBridge.AfterBuy(traderRoom != null ? traderRoom.stall : null);
+            UpdateHud();
         }
 
         void DropLastItem()
@@ -563,7 +880,7 @@ namespace Breachline.Raid
             if (pad >= 0)
             {
                 type = padTypes[pad];
-                open = RaidRules.ExfilOpen(type, clock.time, alarm.fired);
+                open = RaidMaps.ExfilOpen(mapDef, type, clock.time, alarm.fired, 0);
                 inside = true;
                 if (open)
                 {
@@ -629,12 +946,15 @@ namespace Breachline.Raid
             switch (type)
             {
                 case ExfilType.Standard:
-                    if (clock.time < RaidRules.StandardOpenSeconds) return "CLOSED 03:00";
-                    return clock.time < RaidRules.StandardCloseSeconds ? "OPEN" : "CLOSED";
+                    {
+                        double openAt = RaidMaps.StandardOpenTime(mapDef);
+                        if (clock.time < openAt) return "CLOSED " + RaidHud.ClockLabel(openAt);
+                        return clock.time < RaidMaps.StandardCloseTime(mapDef) ? "OPEN" : "CLOSED";
+                    }
                 case ExfilType.Quiet:
-                    return "OPEN";
+                    return RaidMaps.ExfilOpen(mapDef, ExfilType.Quiet, clock.time, alarm.fired, 0) ? "OPEN" : "CLOSED";
                 default:
-                    return RaidRules.ExfilOpen(ExfilType.Hot, clock.time, alarm.fired) ? "OPEN" : "LOCKED 12:00";
+                    return RaidMaps.ExfilOpen(mapDef, ExfilType.Hot, clock.time, alarm.fired, 0) ? "OPEN" : "LOCKED 12:00";
             }
         }
 
@@ -679,7 +999,8 @@ namespace Breachline.Raid
                 RaidRoomRuntime room = rooms[i];
                 if (room == null || !room.hasType || room.type != RaidRoomType.SideRoom) continue;
                 if (!RaidActions.SideRoomRevealed(DistanceXZ(pos, room.containerPos))) continue;
-                sb.AppendLine("  " + room.zoneName + (room.loot != null && room.loot.scrap <= 0 && (room.loot.items == null || room.loot.items.Count == 0) ? " (looted)" : ""));
+                string note = room.traderStall ? " (trader)" : (room.loot != null && room.loot.scrap <= 0 && (room.loot.items == null || room.loot.items.Count == 0) ? " (looted)" : "");
+                sb.AppendLine("  " + room.zoneName + note);
                 near = true;
             }
             if (!near) sb.AppendLine("  none");
@@ -699,8 +1020,9 @@ namespace Breachline.Raid
             if (ended) return;
             ended = true;
             exfiltrated = exfil;
-            containerRoom = null;
+            openContainer = null;
             if (hud != null) hud.HideContainer();
+            if (traderUi != null) traderUi.Close();
 
             SaveData save = LoadSave();
             string detail;
