@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Zone } from '../data/town';
 import { canStand, groundHeight } from '../data/world';
+import { findPath, NAV_RADIUS, type NavPoint } from '../game/nav';
 
 // Law units for rule R8 (planning/02-zone-rules.md, planning/10-town-plan.md).
 // One law slot per layer (R9) with three looks: City Police, Grid Security, Town Watch.
@@ -26,6 +27,12 @@ export class LawUnit {
   z: number;
   wp = 0;
   facing = 0;
+  // Navigation: the current path, the next point on it, and the goal it was made for.
+  path: NavPoint[] = [];
+  pathIdx = 0;
+  goalX = NaN;
+  goalZ = NaN;
+  repathIn = 0;
   private readonly hover: number;
   private readonly accent: string;
   private readonly legs: THREE.Group[] = [];
@@ -145,31 +152,65 @@ export class LawUnit {
   }
 }
 
-// Walk toward a target and slide around buildings with a few test angles.
-// No path-finding yet: a guard can stall behind a large block (known limit of this slice).
+const REPATH_SECONDS = 1.0; // plan again at least this often while the target moves
+const GOAL_MOVE = 1.0; // metres the target must move before a new path
+const WAYPOINT_REACH = 0.35; // metres: close enough to a path point to take the next one
+
+// Walk toward a target along a planned path around buildings (game/nav.ts).
+// A guard that was pushed inside a block edge steps out to the free path point first;
+// the old slide angles remain as a fallback when a step is blocked.
 export function moveGuard(u: LawUnit, tx: number, tz: number, speed: number, dt: number): boolean {
-  const dx = tx - u.x;
-  const dz = tz - u.z;
-  const dist = Math.hypot(dx, dz);
+  const dgx = tx - u.x;
+  const dgz = tz - u.z;
+  if (Math.sqrt(dgx * dgx + dgz * dgz) < 1e-4) {
+    u.rest(dt);
+    return false;
+  }
+  u.repathIn -= dt;
+  const goalMoved = !Number.isFinite(u.goalX) || Math.sqrt((tx - u.goalX) ** 2 + (tz - u.goalZ) ** 2) > GOAL_MOVE;
+  if (u.repathIn <= 0 || goalMoved) {
+    u.path = findPath(u.x, u.z, tx, tz);
+    u.pathIdx = 0;
+    u.goalX = tx;
+    u.goalZ = tz;
+    u.repathIn = REPATH_SECONDS;
+  }
+  // Aim at the next path point; when the path is done, aim at the target itself.
+  let ax = tx;
+  let az = tz;
+  while (u.pathIdx < u.path.length && Math.sqrt((u.path[u.pathIdx].x - u.x) ** 2 + (u.path[u.pathIdx].z - u.z) ** 2) < WAYPOINT_REACH) {
+    u.pathIdx++;
+  }
+  if (u.pathIdx < u.path.length) {
+    ax = u.path[u.pathIdx].x;
+    az = u.path[u.pathIdx].z;
+  }
+  const dx = ax - u.x;
+  const dz = az - u.z;
+  const dist = Math.sqrt(dx * dx + dz * dz);
   if (dist < 1e-4) {
     u.rest(dt);
     return false;
   }
   const step = Math.min(dist, speed * dt);
   const base = Math.atan2(dx, dz);
-  for (const off of [0, 0.45, -0.45, 0.95, -0.95, 1.55, -1.55]) {
+  const wedged = !canStand(u.x, u.z, NAV_RADIUS);
+  for (const off of wedged ? [0] : [0, 0.45, -0.45, 0.95, -0.95, 1.55, -1.55]) {
     const a = base + off;
     const nx = u.x + Math.sin(a) * step;
     const nz = u.z + Math.cos(a) * step;
-    if (canStand(nx, nz, 0.45)) {
+    if (wedged || canStand(nx, nz, NAV_RADIUS)) {
       u.x = nx;
       u.z = nz;
       u.step(dt);
-      u.turnTo(tx, tz, dt);
+      u.turnTo(ax, az, dt);
       u.syncMesh();
       return true;
     }
   }
+  // No way through: wait a moment, then plan again from here.
+  u.pathIdx = u.path.length;
+  u.repathIn = 0.25;
   u.rest(dt);
   u.turnTo(tx, tz, dt);
   u.syncMesh();

@@ -245,3 +245,29 @@ pass. Unity screens were not viewed (no Editor in the cloud workspace).
   the horizontal camera distance is under 2.2 m. Town: mouse drag or Up/Down tilts 10-66 deg,
   avatar hidden under 1.4 m or in first person (web already hides the figure in first person).
 - **Docs.** Planning doc 32 row 58; `unity/README.md` controls and weather lines.
+
+## Improvement pass — guard paths (Dec 27, 2026)
+
+- **Problem (seen in the cloud browser).** Town guards walked straight at their target and slid with 7
+  test angles. In Modern, guard 0 froze at (2.42, 15.19) on its patrol route after 20 s: it sat in the
+  0.45 m margin of a block corner, so every step was blocked. A chase could stall the same way.
+- **Web.** New `src/game/nav.ts`: A* on a 1 m grid of cells a guard can stand in (`canStand`, radius
+  0.45, x -74..74, z -45.5..46.5), 8 steps with no corner cutting, then a straight-line pull (0.25 m
+  samples, radius 0.45). `src/scene/guards.ts`: `LawUnit` keeps the path, the next point and its goal;
+  `moveGuard` re-plans every 1 s or when the target moves more than 1 m, follows the path, steps out to
+  the free path point when wedged, and keeps the old slide angles as a fallback. Guards turn toward the
+  waypoint they walk to.
+- **Core/Unity.** New `Core/TownNav.cs` (same grid and order, search buffers reused); `TownGuard` path
+  fields and `TownLaw.MoveGuard` mirror the web rule. `TownLaw.UpdateGuards` and the Unity guard drawing
+  stay as they were, so the Unity town gets the new paths with no view changes.
+- **Checked in the cloud browser (1024 × 659).** Both Modern guards walk their patrol for 150 s without a
+  pause (362 m and 356 m) and pass all three route points. A heat 3 chase from (2.5, 22): guard 1 comes
+  from the shop, catches the player, heat 3 → 2, player at the shop door, purse $150 → $120
+  (`exports/next-guard-chase.png`).
+- **Checks.** `npx tsc --noEmit` pass; `npm run build` pass; fixture adds `law.nav` (6 sample paths);
+  `CoreCheck` 329 passed, 0 failed (adds the wedged guard, both patrol guards visiting all three route
+  points without stalling, a chase around a block, and the fixture paths); `UnityCompileCheck` 0
+  warnings, 0 errors.
+- **Not checked.** The Unity town was not viewed or played (no Unity Editor in this workspace); its
+  guard paths are checked by `CoreCheck` and `UnityCompileCheck` only. Grid size, the 1 s re-plan and the
+  1 m target move are guesses.

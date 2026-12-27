@@ -68,8 +68,9 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
   sell other-layer resources for 20), **Trade & Wait** (money exchange with 10% fee, charity day with
   money or tonic, Marrow Tonic brew and sell, wait to the next storm window or dusk). **Esc** or
   **BACK** returns to Town. Time runs in both Town and Shop.
-  - Guard movement slides around buildings with a few test angles. There is no path-finding yet: a guard
-    can stall behind a large block (same limit as the web game).
+  - Guards plan a path around buildings (`Core/TownNav.cs`: A* on a 1 m walkable grid, then a straight-line
+    pull) on patrol and in a chase; a guard wedged at a block edge steps free. Same paths as the web game
+    (`src/game/nav.ts`, checked by `CoreCheck`).
   - Not in the Unity town yet: the Hinge lab rooms and Capers.
 - **Raid** — the depot map from the web slice: 60 common, 12 rare, 8 heavy and 3 fuel loot spots, two
   small exits and one Heavy Exit that opens at 2:00 and is closed by the storm at 4:00, the old mecha in

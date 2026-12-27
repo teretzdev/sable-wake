@@ -212,7 +212,31 @@ namespace Breachline.CoreCheck
                 { "hazardDps", Clock.HazardDps },
                 { "hazardRadius", Clock.HazardRadius },
                 { "fallLoss", Clock.FallCurrencyLoss },
+                { "nav", NavSamples() },
             };
+        }
+
+        // Guard paths: [fromX, fromZ, toX, toZ, path points]. Same samples as scripts/export-unity-core-fixture.mjs.
+        private static List<object> NavSamples()
+        {
+            var shop = WorldData.LandmarkPos["shop"];
+            double[][] samples =
+            {
+                new double[] { 2.42, 15.19, -0.2, -8.6 },
+                new double[] { 2.5, 13, 2.5, 22 },
+                new double[] { -30, -30, 30, 30 },
+                new double[] { 0, 5, shop.X, shop.Z + 3 },
+                new double[] { -45, 0, 45, 0 },
+                new double[] { 10, 30, 10, 30 },
+            };
+            var list = new List<object>();
+            foreach (var s in samples)
+            {
+                var path = new List<object>();
+                foreach (var p in TownNav.FindPath(s[0], s[1], s[2], s[3])) path.Add(new List<object> { p.X, p.Z });
+                list.Add(new List<object> { s[0], s[1], s[2], s[3], path });
+            }
+            return list;
         }
 
         private static List<object> ActionTuple(RaidAction a)
@@ -1108,6 +1132,46 @@ namespace Breachline.CoreCheck
             double chx = hp.X, chz = hp.Z;
             var cres = TownLaw.Tick(chan, ref chx, ref chz, 1.0, false, true);
             Expect(cres.Hazard == null && chan.Health == Clock.MaxHealth && chan.DownedLeft == 0, "hazard: no damage during a gate channel (R13)");
+
+            // Navigation (TownNav): guards plan a path around buildings. Before this a guard wedged at a
+            // block corner (2.42, 15.19 in Modern) stalled on patrol and in a chase.
+            var wg = new TownGuard { X = 2.42, Z = 15.19 };
+            Expect(!WorldData.CanStand(wg.X, wg.Z, TownLaw.GuardRadius), "nav: the old stuck spot is inside a block margin");
+            for (int i = 0; i < 100; i++) TownLaw.MoveGuard(wg, -0.2, -8.6, Heat.GuardPatrolSpeed, 0.05);
+            double wdist = Math.Sqrt((wg.X + 0.2) * (wg.X + 0.2) + (wg.Z + 8.6) * (wg.Z + 8.6));
+            Expect(WorldData.CanStand(wg.X, wg.Z, TownLaw.GuardRadius) && wdist < 17.0,
+                   "nav: a wedged guard steps free and keeps walking toward the target");
+
+            // Both patrol guards visit all three route points and never stand still for more than 1.5 s.
+            var patrol = new TownState { Elapsed = 30 };
+            double ptx = 60, ptz = -30; // the player waits far away; heat is 0, so no chase
+            var put = TownLaw.GuardsFor(patrol, Zone.Modern);
+            int[] seen0 = new int[3], seen1 = new int[3];
+            double still = 0;
+            for (int i = 0; i < 1800; i++)
+            {
+                double bx0 = put[0].X, bz0 = put[0].Z, bx1 = put[1].X, bz1 = put[1].Z;
+                TownLaw.Tick(patrol, ref ptx, ref ptz, 0.1);
+                bool moved = Math.Abs(put[0].X - bx0) + Math.Abs(put[0].Z - bz0) > 1e-9 || Math.Abs(put[1].X - bx1) + Math.Abs(put[1].Z - bz1) > 1e-9;
+                still = moved ? 0 : still + 0.1;
+                if (still > 1.5) break;
+                seen0[put[0].Wp]++;
+                seen1[put[1].Wp]++;
+            }
+            Expect(still <= 1.5 && seen0[0] > 0 && seen0[1] > 0 && seen0[2] > 0 && seen1[0] > 0 && seen1[1] > 0 && seen1[2] > 0,
+                   "nav: both patrol guards visit all three route points without stalling");
+
+            // A chase goes around a block: guard south of the block at (2.5, 13), player north at (2.5, 22).
+            var chaseBlock = new TownState { Elapsed = 30 };
+            TownRules.AddHeat(chaseBlock, Zone.Modern, 3, "test");
+            double cbx = 2.5, cbz = 22;
+            var cbguards = TownLaw.GuardsFor(chaseBlock, Zone.Modern);
+            cbguards[0].X = 2.5; cbguards[0].Z = 13;
+            cbguards[1].X = 60; cbguards[1].Z = -30;
+            bool caughtAround = false;
+            for (int i = 0; i < 300 && !caughtAround; i++) caughtAround = TownLaw.Tick(chaseBlock, ref cbx, ref cbz, 0.05).Caught;
+            Expect(caughtAround && chaseBlock.Heat[Zone.Modern] == 2,
+                   "nav: a chase walks around a block and catches the player on the far side");
         }
 
         private static void ScenarioCameraAndWeather()

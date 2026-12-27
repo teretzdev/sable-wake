@@ -23,6 +23,7 @@ await build({
     lab: path.join(root, 'src/data/lab.ts'),
     town: path.join(root, 'src/data/town.ts'),
     heat: path.join(root, 'src/game/heat.ts'),
+    nav: path.join(root, 'src/game/nav.ts'),
   },
   bundle: true,
   format: 'esm',
@@ -38,6 +39,7 @@ const clock = await imp('clock');
 const jobs = await imp('jobs');
 const campMod = await imp('camp');
 const heatMod = await imp('heat');
+const navMod = await imp('nav');
 
 const r4 = (v) => Math.round(v * 10000) / 10000;
 const samplePoints = [
@@ -126,6 +128,15 @@ fixture.law = {
   hazardDps: clock.HAZARD_DPS,
   hazardRadius: clock.HAZARD_RADIUS,
   fallLoss: clock.FALL_CURRENCY_LOSS,
+  // Guard paths (grid A*, line-of-sight smoothing): [fromX, fromZ, toX, toZ, path points].
+  nav: [
+    [2.42, 15.19, -0.2, -8.6],
+    [2.5, 13, 2.5, 22],
+    [-30, -30, 30, 30],
+    [0, 5, world.LANDMARK_POS.shop.x, world.LANDMARK_POS.shop.z + 3],
+    [-45, 0, 45, 0],
+    [10, 30, 10, 30],
+  ].map(([x, z, tx, tz]) => [x, z, tx, tz, navMod.findPath(x, z, tx, tz).map((p) => [r4(p.x), r4(p.z)])]),
 };
 
 // gateStatus needs the town gates; compute from the bundled town module.

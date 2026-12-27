@@ -17,6 +17,11 @@ namespace Breachline.Core
         public bool Active = true;
         public double Facing;
         public double WalkPhase;
+        // Navigation: the current path, the next point on it, and the goal it was made for.
+        public List<Poi> Path;
+        public int PathIdx;
+        public double GoalX = double.NaN, GoalZ = double.NaN;
+        public double RepathIn;
 
         public void TurnTo(double tx, double tz, double dt)
         {
@@ -50,6 +55,9 @@ namespace Breachline.Core
         public const double ShopWakeZOffset = 2.2; // wake at shop.x, shop.z + 2.2 (R20)
         public const double GuardRadius = 0.45;
         public const double PatrolReach = 1.1;
+        private const double RepathSeconds = 1.0; // plan again at least this often while the target moves
+        private const double GoalMove = 1.0; // metres the target must move before a new path
+        private const double WaypointReach = 0.35; // metres: close enough to a path point to take the next one
         private static readonly double[] SlideOffsets = { 0, 0.45, -0.45, 0.95, -0.95, 1.55, -1.55 };
 
         // Rule R8: two patrol routes in the town shape (same in all three layers, R1). Same numbers as src/main.ts.
@@ -234,10 +242,38 @@ namespace Breachline.Core
             if (r != null) r.Caught = true;
         }
 
-        // Walk toward a target and slide around buildings with a few test angles (same as moveGuard in src/scene/guards.ts).
+        // Walk toward a target along a planned path around buildings (TownNav.cs, same as moveGuard in
+        // src/scene/guards.ts). A guard pushed inside a block edge steps out to the free path point first;
+        // the old slide angles remain as a fallback when a step is blocked.
         public static bool MoveGuard(TownGuard u, double tx, double tz, double speed, double dt)
         {
-            double dx = tx - u.X, dz = tz - u.Z;
+            double dgx = tx - u.X, dgz = tz - u.Z;
+            if (Math.Sqrt(dgx * dgx + dgz * dgz) < 1e-4)
+            {
+                u.Rest(dt);
+                return false;
+            }
+            u.RepathIn -= dt;
+            bool goalMoved = double.IsNaN(u.GoalX) || Math.Sqrt((tx - u.GoalX) * (tx - u.GoalX) + (tz - u.GoalZ) * (tz - u.GoalZ)) > GoalMove;
+            if (u.RepathIn <= 0 || goalMoved)
+            {
+                u.Path = TownNav.FindPath(u.X, u.Z, tx, tz);
+                u.PathIdx = 0;
+                u.GoalX = tx;
+                u.GoalZ = tz;
+                u.RepathIn = RepathSeconds;
+            }
+            // Aim at the next path point; when the path is done, aim at the target itself.
+            double ax = tx, az = tz;
+            while (u.PathIdx < u.Path.Count &&
+                   Math.Sqrt((u.Path[u.PathIdx].X - u.X) * (u.Path[u.PathIdx].X - u.X) + (u.Path[u.PathIdx].Z - u.Z) * (u.Path[u.PathIdx].Z - u.Z)) < WaypointReach)
+                u.PathIdx++;
+            if (u.PathIdx < u.Path.Count)
+            {
+                ax = u.Path[u.PathIdx].X;
+                az = u.Path[u.PathIdx].Z;
+            }
+            double dx = ax - u.X, dz = az - u.Z;
             double dist = Math.Sqrt(dx * dx + dz * dz);
             if (dist < 1e-4)
             {
@@ -246,20 +282,25 @@ namespace Breachline.Core
             }
             double step = Math.Min(dist, speed * dt);
             double baseA = Math.Atan2(dx, dz);
-            foreach (double off in SlideOffsets)
+            bool wedged = !WorldData.CanStand(u.X, u.Z, TownNav.Radius);
+            int offsets = wedged ? 1 : SlideOffsets.Length;
+            for (int oi = 0; oi < offsets; oi++)
             {
-                double a = baseA + off;
+                double a = baseA + SlideOffsets[oi];
                 double nx = u.X + Math.Sin(a) * step;
                 double nz = u.Z + Math.Cos(a) * step;
-                if (WorldData.CanStand(nx, nz, GuardRadius))
+                if (wedged || WorldData.CanStand(nx, nz, TownNav.Radius))
                 {
                     u.X = nx;
                     u.Z = nz;
                     u.Step(dt);
-                    u.TurnTo(tx, tz, dt);
+                    u.TurnTo(ax, az, dt);
                     return true;
                 }
             }
+            // No way through: wait a moment, then plan again from here.
+            u.PathIdx = u.Path.Count;
+            u.RepathIn = 0.25;
             u.Rest(dt);
             u.TurnTo(tx, tz, dt);
             return false;
