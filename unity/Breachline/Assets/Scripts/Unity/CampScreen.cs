@@ -212,16 +212,21 @@ namespace Breachline.UnityRuntime
 
             // Right side buttons.
             float rx = w - 300f;
-            if (GuiKit.Btn(new Rect(rx, 24f, 276f, 46f), "MECHA HANGAR  (46 mechs)", 15))
+            if (GuiKit.Btn(new Rect(rx, 24f, 276f, 46f), "ENTER TOWN", 17, true))
+            {
+                _game.ShowTown();
+                return;
+            }
+            if (GuiKit.Btn(new Rect(rx, 80f, 276f, 40f), "MECHA HANGAR  (46 mechs)", 15))
             {
                 _game.ShowHangar();
             }
-            if (GuiKit.Btn(new Rect(rx, 80f, 276f, 36f), "RESET SAVE", 13))
+            if (GuiKit.Btn(new Rect(rx, 130f, 276f, 36f), "RESET SAVE", 13))
             {
                 SaveIO.Reset();
                 _game.ResetCamp();
             }
-            GuiKit.Text(new Rect(rx, 124f, 276f, 40f), "Progress saves to PlayerPrefs after every change.", 12, Pal.TextDim, TextAnchor.UpperLeft, false, true);
+            GuiKit.Text(new Rect(rx, 174f, 276f, 54f), "Progress saves to PlayerPrefs after every change. The town has breacher shops, gates and zone keys.", 12, Pal.TextDim, TextAnchor.UpperLeft, false, true);
 
             if (_report.Length > 0)
             {

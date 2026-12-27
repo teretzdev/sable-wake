@@ -9,6 +9,7 @@ namespace Breachline.UnityRuntime
     public static class SaveIO
     {
         private const string Key = "breachline.save.v1";
+        private const string TownKey = "breachline.town.v1";
 
         public static CampState LoadCamp()
         {
@@ -44,9 +45,30 @@ namespace Breachline.UnityRuntime
             PlayerPrefs.Save();
         }
 
+        public static TownState LoadTown()
+        {
+            string raw = PlayerPrefs.GetString(TownKey, "");
+            if (raw.Length > 0 && Save.TryParseSave(raw, out var state, out _))
+            {
+                var town = TownState.Parse(state);
+                if (town != null) return town;
+            }
+            return new TownState();
+        }
+
+        public static void SaveTown(TownState town)
+        {
+            string json = "{\"saveVersion\":" + Save.SaveVersion
+                + ",\"savedAt\":\"" + System.DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ") + "\""
+                + ",\"state\":" + town.ToStateJson() + "}";
+            PlayerPrefs.SetString(TownKey, json);
+            PlayerPrefs.Save();
+        }
+
         public static void Reset()
         {
             PlayerPrefs.DeleteKey(Key);
+            PlayerPrefs.DeleteKey(TownKey);
             PlayerPrefs.Save();
         }
     }

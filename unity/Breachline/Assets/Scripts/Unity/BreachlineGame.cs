@@ -1,5 +1,5 @@
-// Breachline game root: boots in any scene with no inspector setup, owns the camp state,
-// and switches between the Camp, Hangar and Raid screens.
+// Breachline game root: boots in any scene with no inspector setup, owns the camp and town state,
+// and switches between the Camp, Hangar, Raid, Town and Shop screens.
 
 using Breachline.Core;
 using UnityEngine;
@@ -13,13 +13,16 @@ namespace Breachline.UnityRuntime
 
         public Camera Cam;
         public CampState Camp;
+        public TownState Town;
 
-        private enum Screen { None, Camp, Hangar, Raid }
+        private enum Screen { None, Camp, Hangar, Raid, Town, Shop }
 
         private Screen _screen = Screen.None;
         private CampScreen _campScreen;
         private HangarScreen _hangarScreen;
         private RaidController _raid;
+        private TownScreen _townScreen;
+        private ShopScreen _shopScreen;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
@@ -58,9 +61,12 @@ namespace Breachline.UnityRuntime
 
             MechKit.Load();
             Camp = SaveIO.LoadCamp();
+            Town = SaveIO.LoadTown();
             _campScreen = new CampScreen(this);
             _hangarScreen = new HangarScreen(this);
             _raid = new RaidController(this);
+            _townScreen = new TownScreen(this);
+            _shopScreen = new ShopScreen(this);
             ShowCamp();
         }
 
@@ -72,15 +78,49 @@ namespace Breachline.UnityRuntime
         public void ResetCamp()
         {
             Camp = Breachline.Core.Camp.CreateCampState();
+            Town = new TownState();
             SaveCamp();
+            SaveTown();
+            if (_townScreen != null) _townScreen.Exit();
+        }
+
+        public void SaveTown()
+        {
+            SaveIO.SaveTown(Town);
         }
 
         public void ShowCamp()
         {
             if (_screen == Screen.Raid) _raid.Exit();
             if (_screen == Screen.Hangar) _hangarScreen.Exit();
+            if (_screen == Screen.Town) _townScreen.Exit();
+            if (_screen == Screen.Shop) _shopScreen.Exit();
             _screen = Screen.Camp;
             _campScreen.Enter();
+        }
+
+        public void ShowTown()
+        {
+            if (_screen == Screen.Camp) _campScreen.Exit();
+            else if (_screen == Screen.Hangar) _hangarScreen.Exit();
+            else if (_screen == Screen.Raid) _raid.Exit();
+            else if (_screen == Screen.Shop) _shopScreen.Exit();
+            _screen = Screen.Town;
+            _townScreen.Enter();
+        }
+
+        public void ShowShop()
+        {
+            if (_screen == Screen.Town) _townScreen.Exit();
+            _screen = Screen.Shop;
+            _shopScreen.Enter();
+        }
+
+        public void CloseShop()
+        {
+            if (_screen == Screen.Shop) _shopScreen.Exit();
+            _screen = Screen.Town;
+            _townScreen.Enter();
         }
 
         public void ShowHangar()
@@ -101,6 +141,8 @@ namespace Breachline.UnityRuntime
             }
             if (_screen == Screen.Camp) _campScreen.Exit();
             else if (_screen == Screen.Hangar) _hangarScreen.Exit();
+            else if (_screen == Screen.Town) _townScreen.Exit();
+            else if (_screen == Screen.Shop) _shopScreen.Exit();
             _screen = Screen.Raid;
             var rs = RaidRules.CreateRaidState(mode, Camp.Goal);
             _raid.Enter(rs, mode);
@@ -134,6 +176,7 @@ namespace Breachline.UnityRuntime
         public void OnApplicationQuit()
         {
             if (Camp != null) SaveCamp();
+            if (Town != null) SaveTown();
         }
 
         private void Update()
@@ -144,6 +187,8 @@ namespace Breachline.UnityRuntime
                 case Screen.Camp: _campScreen.Update(dt); break;
                 case Screen.Hangar: _hangarScreen.Update(dt); break;
                 case Screen.Raid: _raid.Update(dt); break;
+                case Screen.Town: _townScreen.Update(dt); break;
+                case Screen.Shop: _shopScreen.Update(dt); break;
             }
         }
 
@@ -154,6 +199,8 @@ namespace Breachline.UnityRuntime
                 case Screen.Camp: _campScreen.OnGUI(); break;
                 case Screen.Hangar: _hangarScreen.OnGUI(); break;
                 case Screen.Raid: _raid.OnGUI(); break;
+                case Screen.Town: _townScreen.OnGUI(); break;
+                case Screen.Shop: _shopScreen.OnGUI(); break;
             }
         }
     }

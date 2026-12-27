@@ -41,6 +41,7 @@ namespace Breachline.CoreCheck
             ScenarioCatchWarning();
             ScenarioCampBuild();
             ScenarioMiscRules();
+            ScenarioTownAndShop();
 
             Console.WriteLine();
             Console.WriteLine($"Passed: {_pass}  Failed: {Fails.Count}");
@@ -524,6 +525,114 @@ namespace Breachline.CoreCheck
             Expect(Clock.FormatDayClock(35.99) == "35:59", "clock: day clock");
             Expect(Math.Abs(WorldData.Spawn.X + 1.4) < 1e-9 && Math.Abs(WorldData.Spawn.Z + 9.8) < 1e-9, "world: spawn at Hinge front");
             Expect(TownData.Gates.Length == 9 && TownData.Districts.Length == 8 && ShopsData.Shops.Count == 3, "town: table sizes");
+        }
+
+        private static void ScenarioTownAndShop()
+        {
+            // Start state matches the web game (150 local money each, clock 30:00, bag empty).
+            var s = new TownState();
+            Expect(s.Zone == Zone.Modern && s.Currencies[Zone.Modern] == 150 && s.Currencies[Zone.Scifi] == 150 && s.Currencies[Zone.Fantasy] == 150,
+                "town: start money 150 each");
+            Expect(Math.Abs(s.Elapsed - 30) < 1e-9 && s.Day == 1 && s.Bag.Count == 0, "town: start clock and bag");
+
+            // Stock: buy, rank lock, bag full.
+            Expect(TownRules.BuyItem(s, "phase-watch") && s.Currencies[Zone.Modern] == 90 && Inventory.CountItem(s.Bag, "phase-watch") == 1, "shop: buy phase watch");
+            Expect(!TownRules.BuyItem(s, "filter-mask") && s.Currencies[Zone.Modern] == 90, "shop: rank 3 ward locked at rank 1");
+            Expect(!TownRules.BuyItem(s, "keycard") && s.Currencies[Zone.Modern] == 90, "shop: gate keys are not sold");
+            // Fill all 8 bag slots, then check that a new item is refused but a stack still works.
+            var full = new TownState();
+            string[] ids = { "phase-band", "phase-watch", "medkit", "copper-wire", "keycard-copy", "filter-mask", "anchor-modern", "coolant-cell" };
+            foreach (var id in ids) Inventory.AddItem(full.Bag, id);
+            int beforeMoney = full.Currencies[Zone.Modern];
+            Expect(!TownRules.BuyItem(full, "keycard") && full.Currencies[Zone.Modern] == beforeMoney, "shop: bad item does not charge");
+            Expect(!Inventory.AddItem(full.Bag, "shield-cell") && full.Bag.Count == 8, "shop: new item refused at 8 slots");
+            Expect(TownRules.BuyItem(full, "phase-watch") && Inventory.CountItem(full.Bag, "phase-watch") == 2 && full.Currencies[Zone.Modern] == 90, "shop: stack still fits in a full bag");
+
+            // Key pickup, key gate, stabilizer, crossing and key cooldown (R11, R13, R15).
+            var t = new TownState();
+            Expect(!TownRules.TakeKey(t, "cipher"), "town: other layer key rejected");
+            Expect(TownRules.TakeKey(t, "keycard") && t.KeysTaken.Contains("keycard") && Inventory.CountItem(t.Bag, "keycard") == 1, "town: take keycard");
+            Expect(t.Heat[Zone.Modern] == 2, "town: key theft raises heat");
+            GateDef b02 = TownData.GateById("B02");
+            Expect(TownRules.HasGateKey(t, b02) && TownRules.CrossBlockReason(t, b02).Contains("stabilizer"), "gate: keyed gate needs stabilizer");
+            t.Currencies[Zone.Modern] += 200;
+            Expect(TownRules.BuyItem(t, "phase-band") && TownRules.CrossBlockReason(t, b02) == null, "gate: keyed gate ready with key and stabilizer");
+            Zone? arrived = TownRules.CompleteCrossing(t, b02);
+            Expect(arrived == Zone.Fantasy && t.Zone == Zone.Fantasy, "gate: B02 crosses Modern to Fantasy");
+            Expect(TownRules.KeyCooldownLeft(t, b02) > 9.9 && TownRules.CrossBlockReason(t, b02).Contains("recharging"), "gate: key recharges 10 min after use");
+            TownRules.Tick(t, 10.5);
+            Expect(TownRules.KeyCooldownLeft(t, b02) == 0, "gate: key ready after recharge");
+
+            // Timed gate, job completion and rank up.
+            var j = new TownState();
+            j.Elapsed = 36.2; // B01 opens at 36.0 for 1.5 min
+            Inventory.AddItem(j.Bag, "phase-band");
+            GateDef b01 = TownData.GateById("B01");
+            Expect(TownRules.GateReadinessAt(j, b01).Open, "gate: B01 open in its window");
+            var job = JobsData.GetJobs(Zone.Modern, 1)[0];
+            Expect(job.GateId == "B01" && TownRules.TakeJob(j, job.Id) && j.ActiveJob[Zone.Modern] == job.Id, "job: take job");
+            Expect(TownRules.CompleteCrossing(j, b01) == Zone.Scifi && j.Zone == Zone.Scifi, "gate: B01 crosses Modern to Sci-fi");
+            Expect(j.JobsDone[Zone.Modern] == 1 && j.Currencies[Zone.Modern] == 150 + job.Reward + 0 && j.CompletedJobIds.Contains(job.Id) && string.IsNullOrEmpty(j.ActiveJob[Zone.Modern]),
+                "job: crossing the job gate pays and clears it");
+            var rankState = new TownState();
+            rankState.JobsDone[Zone.Modern] = 3;
+            Expect(TownRules.RankOf(rankState, Zone.Modern) == 2, "shop: 3 jobs reach rank 2");
+            Expect(TownRules.BuyKeyHint(rankState) && rankState.KeyHintLevel[Zone.Modern] == 1 && rankState.Currencies[Zone.Modern] == 125, "shop: rank 2 key hint");
+            Expect(TownRules.BuyGateHint(rankState) && rankState.GateHint[Zone.Modern].Length > 0 && rankState.Currencies[Zone.Modern] == 100, "shop: rank 2 gate hint");
+            Expect(TownRules.TakeJob(rankState, JobsData.GetJobs(Zone.Modern, 1)[2].Id) && !TownRules.TakeJob(rankState, JobsData.GetJobs(Zone.Modern, 1)[1].Id), "job: one active job per shop");
+            Expect(TownRules.DropJob(rankState) && string.IsNullOrEmpty(rankState.ActiveJob[Zone.Modern]), "job: drop job");
+
+            // Rank 3 key recharge service.
+            var r3 = new TownState();
+            r3.JobsDone[Zone.Modern] = 8;
+            r3.Currencies[Zone.Modern] = 150;
+            r3.KeyReadyAt["keycard"] = r3.Elapsed + 5;
+            Expect(TownRules.RankOf(r3, Zone.Modern) == 3 && TownRules.RechargeKeyNow(r3), "shop: rank 3 recharge key");
+            Expect(r3.Currencies[Zone.Modern] == 50 && TownRules.KeyCooldownLeft(r3, b02) == 0, "shop: recharge costs 100 and clears cooldown");
+
+            // Sell other-layer resource, exchange, cover, tonic, wait.
+            var trade = new TownState();
+            Expect(TownRules.BuyItem(trade, "copper-wire") && trade.Currencies[Zone.Modern] == 140, "shop: buy local resource for 10");
+            trade.Zone = Zone.Fantasy;
+            Expect(TownRules.SellResource(trade, "copper-wire") && trade.Currencies[Zone.Fantasy] == 170 && Inventory.CountItem(trade.Bag, "copper-wire") == 0, "shop: sell other-layer resource for 20");
+            Expect(!TownRules.SellResource(trade, "phase-watch"), "shop: cannot sell non-resource");
+            trade.Currencies[Zone.Modern] = 50;
+            Expect(TownRules.Exchange(trade, Zone.Modern, Zone.Scifi) && trade.Currencies[Zone.Modern] == 0 && trade.Currencies[Zone.Scifi] == 195, "shop: exchange 50 for 45 (10% fee)");
+            Expect(!TownRules.Exchange(trade, Zone.Modern, Zone.Scifi) && trade.Currencies[Zone.Modern] == 0, "shop: exchange needs 50");
+            trade.Suspicion[Zone.Fantasy] = 2;
+            trade.Currencies[Zone.Fantasy] = 100;
+            Expect(TownRules.CharityDay(trade, true) && trade.Suspicion[Zone.Fantasy] == 1 && trade.Currencies[Zone.Fantasy] == 40, "shop: charity day with money lowers suspicion");
+            trade.TonicRecipe = true;
+            trade.TonicBottles = 3;
+            trade.Currencies[Zone.Fantasy] = 50;
+            Expect(TownRules.SellTonic(trade) && trade.TonicBottles == 2 && trade.TonicDoses == 1 && trade.Currencies[Zone.Fantasy] == 70, "shop: sell one tonic bottle for 20");
+            Expect(TownRules.BrewTonic(trade) && trade.TonicBottles == 5 && trade.Currencies[Zone.Fantasy] == 40, "shop: brew 3 bottles for 30");
+            Expect(TownRules.CharityDay(trade, false) && trade.TonicBottles == 2 && trade.Suspicion[Zone.Fantasy] == 0, "shop: charity day with 3 tonic bottles");
+            var wait = new TownState();
+            Expect(TownRules.WaitAtShop(wait, true) && Math.Abs(wait.Elapsed - 34) < 1e-9, "shop: wait to next storm window");
+            Expect(TownRules.WaitAtShop(wait, false) && Math.Abs(wait.Elapsed - 36) < 1e-9, "shop: wait to next dusk");
+            var day = new TownState();
+            day.Elapsed = 71.5;
+            Expect(TownRules.TakeJob(day, JobsData.GetJobs(Zone.Modern, 1)[0].Id), "day: take job before midnight");
+            TownRules.Tick(day, 1.0);
+            Expect(day.Day == 2 && string.IsNullOrEmpty(day.ActiveJob[Zone.Modern]), "day: new day turns the job board over");
+
+            // Save round trip.
+            var saveState = new TownState();
+            TownRules.BuyItem(saveState, "phase-watch");
+            TownRules.TakeKey(saveState, "keycard");
+            TownRules.TakeJob(saveState, JobsData.GetJobs(Zone.Modern, 1)[1].Id);
+            saveState.Suspicion[Zone.Scifi] = 3;
+            saveState.TonicRecipe = true;
+            saveState.TonicBottles = 2;
+            string raw = "{\"saveVersion\":1,\"savedAt\":\"2026-12-27T00:00:00Z\",\"state\":" + saveState.ToStateJson() + "}";
+            bool ok = Save.TryParseSave(raw, out var st, out _) && TownState.Parse(st) != null;
+            var back = ok ? TownState.Parse(st) : null;
+            Expect(ok && back.Zone == Zone.Modern && back.Currencies[Zone.Modern] == 90 && Inventory.CountItem(back.Bag, "phase-watch") == 1 &&
+                   Inventory.CountItem(back.Bag, "keycard") == 1 && back.KeysTaken.Contains("keycard") && back.Heat[Zone.Modern] == 2 &&
+                   back.ActiveJob[Zone.Modern] == JobsData.GetJobs(Zone.Modern, 1)[1].Id && back.Suspicion[Zone.Scifi] == 3 &&
+                   back.TonicRecipe && back.TonicBottles == 2 && back.Day == 1, "town: save round trip");
+            Expect(TownState.Parse("nope") == null && TownState.Parse(null) == null, "town: parse rejects bad blob");
         }
     }
 }
