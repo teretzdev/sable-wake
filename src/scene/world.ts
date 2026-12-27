@@ -21,11 +21,13 @@ import {
   flatPolygon,
   makeAwningTexture,
   makeConcreteSet,
+  makeContactShadowTexture,
   makeEnvTexture,
   makeFacadeTextures,
   makeGlowTexture,
   makeGroundBumpTexture,
   makeGroundTexture,
+  makeLeafTexture,
   makePuddleTexture,
   makeRoadTexture,
   makeRoofTexture,
@@ -45,6 +47,11 @@ export interface ZoneAtmosphere {
   nightBackground: number;
   nightFogColor: number;
   exposure: number;
+  nightExposure: number;
+  saturation: number;
+  contrast: number;
+  nightSaturation: number;
+  nightContrast: number;
   bloomStrength: number;
   bloomRadius: number;
   bloomThreshold: number;
@@ -99,6 +106,11 @@ interface ZoneConfig {
   sunIntensity: number;
   sunPos: [number, number, number];
   exposure: number;
+  nightExposure: number;
+  saturation: number;
+  contrast: number;
+  nightSaturation: number;
+  nightContrast: number;
   bloomStrength: number;
   bloomRadius: number;
   bloomThreshold: number;
@@ -122,8 +134,8 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     roof: ['#5a5f66', '#4c5158', '#6b5f55'],
     roofStyle: 'flat',
     windowEmissive: '#ffd9a0',
-    windowLit: 0.04,
-    windowNight: 1.25,
+    windowLit: 0.05,
+    windowNight: 1.5,
     roughness: 0.82,
     metalness: 0.06,
     skyDay: {
@@ -150,22 +162,27 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     },
     gradeTint: 0xfff6e8,
     nightGradeTint: 0xe0e8ff,
-    vignette: 0.3,
-    envIntensity: 0.5,
-    nightEnvIntensity: 0.55,
+    vignette: 0.26,
+    envIntensity: 0.58,
+    nightEnvIntensity: 0.6,
     fogColor: 0xb3d2e3,
-    fogDensity: 0.004,
+    fogDensity: 0.0032,
     background: 0xa6cbe2,
     nightBackground: 0x0e1a30,
     nightFogColor: 0x1c2c48,
     hemiSky: '#e3efff',
     hemiGround: '#7a7164',
-    hemiIntensity: 0.68,
+    hemiIntensity: 0.78,
     sun: '#fff0d2',
-    sunIntensity: 2.5,
+    sunIntensity: 2.85,
     sunPos: [38, 56, 26],
-    exposure: 1.02,
-    bloomStrength: 0.12,
+    exposure: 1.1,
+    nightExposure: 1.04,
+    saturation: 1.16,
+    contrast: 1.1,
+    nightSaturation: 1.08,
+    nightContrast: 1.06,
+    bloomStrength: 0.14,
     bloomRadius: 0.5,
     bloomThreshold: 0.9,
     waterDeep: '#235f80',
@@ -175,12 +192,12 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     park: '#5f8a4e',
   },
   scifi: {
-    ground: '#0c1728',
-    groundRough: 0.4,
-    groundMetal: 0.45,
-    road: '#0f2a45',
+    ground: '#14263c',
+    groundRough: 0.36,
+    groundMetal: 0.35,
+    road: '#12314f',
     roadEmissive: '#1f8fd0',
-    roadEmissiveIntensity: 0.26,
+    roadEmissiveIntensity: 0.34,
     roadLine: '#6fe6ff',
     body: ['#21396a', '#27467c', '#303472', '#1b4470', '#38306e', '#1e3e60', '#263b68'],
     roof: ['#0e1c36', '#132648'],
@@ -214,27 +231,32 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     },
     gradeTint: 0xeaf4ff,
     nightGradeTint: 0xeaf4ff,
-    vignette: 0.36,
-    envIntensity: 0.55,
-    nightEnvIntensity: 0.55,
+    vignette: 0.32,
+    envIntensity: 0.85,
+    nightEnvIntensity: 0.85,
     fogColor: 0x040a19,
-    fogDensity: 0.0055,
+    fogDensity: 0.0042,
     background: 0x030812,
     nightBackground: 0x030812,
     nightFogColor: 0x040a19,
-    hemiSky: '#2b4f95',
-    hemiGround: '#05070f',
-    hemiIntensity: 0.78,
+    hemiSky: '#3a63b5',
+    hemiGround: '#0a101a',
+    hemiIntensity: 1.0,
     sun: '#8ec4ff',
-    sunIntensity: 1.0,
+    sunIntensity: 1.05,
     sunPos: [-35, 60, -25],
-    exposure: 1.0,
-    bloomStrength: 0.4,
+    exposure: 1.12,
+    nightExposure: 1.12,
+    saturation: 1.12,
+    contrast: 1.1,
+    nightSaturation: 1.12,
+    nightContrast: 1.1,
+    bloomStrength: 0.36,
     bloomRadius: 0.55,
-    bloomThreshold: 0.8,
-    waterDeep: '#06182e',
-    waterShallow: '#0f4a7a',
-    waterGlow: '#2fd0ff',
+    bloomThreshold: 0.82,
+    waterDeep: '#082342',
+    waterShallow: '#16609a',
+    waterGlow: '#45dcff',
     foliage: '#1fae86',
     park: '#123e3c',
   },
@@ -251,7 +273,7 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     roofStyle: 'cone',
     windowEmissive: '#ffcf80',
     windowLit: 0.1,
-    windowNight: 1.2,
+    windowNight: 1.35,
     roughness: 0.86,
     metalness: 0.03,
     skyDay: {
@@ -278,22 +300,27 @@ const ZONE_CONFIG: Record<Zone, ZoneConfig> = {
     },
     gradeTint: 0xfff2e0,
     nightGradeTint: 0xeef2ff,
-    vignette: 0.32,
-    envIntensity: 0.42,
-    nightEnvIntensity: 0.72,
+    vignette: 0.27,
+    envIntensity: 0.5,
+    nightEnvIntensity: 0.76,
     fogColor: 0xb59d78,
-    fogDensity: 0.0085,
+    fogDensity: 0.0065,
     background: 0xa89070,
     nightBackground: 0x0e1422,
     nightFogColor: 0x1a2233,
     hemiSky: '#f5ecd8',
     hemiGround: '#3f4c28',
-    hemiIntensity: 0.85,
+    hemiIntensity: 0.95,
     sun: '#ffd79c',
-    sunIntensity: 2.45,
+    sunIntensity: 2.65,
     sunPos: [-44, 30, 46],
-    exposure: 1.0,
-    bloomStrength: 0.2,
+    exposure: 1.07,
+    nightExposure: 0.98,
+    saturation: 1.13,
+    contrast: 1.07,
+    nightSaturation: 1.08,
+    nightContrast: 1.05,
+    bloomStrength: 0.24,
     bloomRadius: 0.55,
     bloomThreshold: 0.84,
     waterDeep: '#123031',
@@ -641,12 +668,12 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
 
     // Puddles: dark reflective patches on roads and plazas.
     const puddleMat = new THREE.MeshStandardMaterial({
-      color: zone === 'modern' ? '#404e59' : zone === 'scifi' ? '#173a52' : '#2a4038',
+      color: zone === 'modern' ? '#4c5c68' : zone === 'scifi' ? '#1b435e' : '#2f473e',
       roughness: 0.07,
       metalness: 0.42,
       envMapIntensity: 1.4,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.42,
       alphaMap: makePuddleTexture(310 + zone.length * 7),
       depthWrite: false,
       polygonOffset: true,
@@ -1013,6 +1040,25 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   addBodies(lowBuildings, lowMats);
   addBodies(tallBuildings, tallMats);
 
+  // ----- Pass 4: soft contact shadow under each building -----
+  {
+    const csGeo = new THREE.PlaneGeometry(1, 1);
+    csGeo.rotateX(-Math.PI / 2);
+    const csMat = new THREE.MeshBasicMaterial({
+      color: '#000000',
+      alphaMap: makeContactShadowTexture(),
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
+    });
+    const cs = new THREE.InstancedMesh(csGeo, csMat, BUILDINGS.length);
+    BUILDINGS.forEach((b, i) => {
+      m4.compose(v3.set(b.x, 0.032, b.z), q.identity(), s3.set(b.w + 2.0, 1, b.d + 2.0));
+      cs.setMatrixAt(i, m4);
+    });
+    group.add(cs);
+  }
+
   // ----- Pass 2: facade relief, belt courses, corner piers, shop fronts, balconies and roof detail -----
   {
     const trimColor =
@@ -1204,7 +1250,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
           roughness: 0.85,
           metalness: 0.04,
           emissive: zone === 'scifi' ? awningColors[m][1] : '#000000',
-          emissiveIntensity: zone === 'scifi' ? 0.35 : 0,
+          emissiveIntensity: zone === 'scifi' ? 0.16 : 0,
         });
         const mesh = addTrimInst(new THREE.BoxGeometry(1, 0.09, 0.78), mat, list.length);
         list.forEach((a, i) => {
@@ -1739,6 +1785,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   // ----- Zone extras -----
   let rainUpdate: ((dt: number) => void) | null = null;
   let moteUpdate: ((t: number) => void) | null = null;
+  const animUpdaters: Array<(t: number, dt: number, dark: boolean) => void> = [];
   const torches: THREE.PointLight[] = [];
 
   if (zone === 'scifi') {
@@ -1922,6 +1969,247 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     };
   }
 
+  // ----- Pass 4: birds, drifting leaves, embers and hover traffic -----
+  {
+    const lifeRng = makeRng(9500 + zone.length * 67);
+    if (zone === 'modern' || zone === 'fantasy') {
+      const isFantasy = zone === 'fantasy';
+      const count = isFantasy ? 100 : 110;
+      const leafTex = makeLeafTexture();
+      const leafA = isFantasy ? '#f0c96a' : '#c58a3a';
+      const leafB = isFantasy ? '#e07a5f' : '#7fa04a';
+      const basePos: Array<{ x: number; y: number; z: number; ph: number; sp: number; sway: number }> = [];
+      for (let i = 0; i < count; i++) {
+        basePos.push({
+          x: -60 + lifeRng() * 120,
+          y: 0.6 + lifeRng() * 10,
+          z: -45 + lifeRng() * 90,
+          ph: lifeRng() * Math.PI * 2,
+          sp: 0.45 + lifeRng() * 0.65,
+          sway: 1.2 + lifeRng() * 2.2,
+        });
+      }
+      const idxA = basePos.map((_, i) => i).filter((i) => i % 2 === 0);
+      const idxB = basePos.map((_, i) => i).filter((i) => i % 2 === 1);
+      const makeLeafSet = (color: string, idxs: number[]): THREE.Points => {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(idxs.length * 3), 3));
+        const mat = new THREE.PointsMaterial({
+          map: leafTex,
+          color,
+          size: 0.36,
+          transparent: true,
+          opacity: 0.85,
+          alphaTest: 0.25,
+          depthWrite: false,
+          sizeAttenuation: true,
+        });
+        const pts = new THREE.Points(geo, mat);
+        pts.frustumCulled = false;
+        group.add(pts);
+        return pts;
+      };
+      const ptsA = makeLeafSet(leafA, idxA);
+      const ptsB = makeLeafSet(leafB, idxB);
+      animUpdaters.push((t) => {
+        const arrA = ptsA.geometry.attributes.position.array as Float32Array;
+        const arrB = ptsB.geometry.attributes.position.array as Float32Array;
+        for (let k = 0; k < idxA.length; k++) {
+          const p0 = basePos[idxA[k]];
+          const fall = (t * p0.sp + p0.ph * 2) % 10;
+          arrA[k * 3] = p0.x + Math.sin(t * 0.6 + p0.ph) * p0.sway;
+          arrA[k * 3 + 1] = 0.4 + ((((p0.y - fall) % 10) + 10) % 10) * 0.85;
+          arrA[k * 3 + 2] = p0.z + Math.cos(t * 0.5 + p0.ph) * p0.sway;
+        }
+        for (let k = 0; k < idxB.length; k++) {
+          const p0 = basePos[idxB[k]];
+          const fall = (t * p0.sp + p0.ph * 2) % 10;
+          arrB[k * 3] = p0.x + Math.sin(t * 0.6 + p0.ph) * p0.sway;
+          arrB[k * 3 + 1] = 0.4 + ((((p0.y - fall) % 10) + 10) % 10) * 0.85;
+          arrB[k * 3 + 2] = p0.z + Math.cos(t * 0.5 + p0.ph) * p0.sway;
+        }
+        ptsA.geometry.attributes.position.needsUpdate = true;
+        ptsB.geometry.attributes.position.needsUpdate = true;
+      });
+
+      // Birds: small flocks circling above the city.
+      const isCrow = zone === 'fantasy';
+      const birdMat = new THREE.MeshBasicMaterial({ color: isCrow ? '#1c1a18' : '#2a2f36', side: THREE.DoubleSide });
+      const wingGeo = new THREE.PlaneGeometry(isCrow ? 0.75 : 0.62, 0.22);
+      wingGeo.rotateX(-Math.PI / 2);
+      const bodyGeo = new THREE.ConeGeometry(0.08, 0.5, 5);
+      bodyGeo.rotateX(Math.PI / 2);
+      const nBirds = isCrow ? 6 : 9;
+      const birds: Array<{
+        g: THREE.Group;
+        wl: THREE.Mesh;
+        wr: THREE.Mesh;
+        cx: number;
+        cz: number;
+        rx: number;
+        rz: number;
+        y: number;
+        sp: number;
+        ph: number;
+        flap: number;
+      }> = [];
+      for (let i = 0; i < nBirds; i++) {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(bodyGeo, birdMat);
+        const wl = new THREE.Mesh(wingGeo, birdMat);
+        const wr = new THREE.Mesh(wingGeo, birdMat);
+        wl.position.x = isCrow ? -0.38 : -0.31;
+        wr.position.x = isCrow ? 0.38 : 0.31;
+        g.add(body, wl, wr);
+        birds.push({
+          g,
+          wl,
+          wr,
+          cx: -8 + lifeRng() * 22,
+          cz: -14 + lifeRng() * 26,
+          rx: 16 + lifeRng() * 16,
+          rz: 10 + lifeRng() * 10,
+          y: (isCrow ? 16 : 20) + lifeRng() * 12,
+          sp: (isCrow ? 0.16 : 0.2) + lifeRng() * 0.12,
+          ph: lifeRng() * Math.PI * 2,
+          flap: 5 + lifeRng() * 4,
+        });
+        group.add(g);
+      }
+      animUpdaters.push((t) => {
+        for (const b of birds) {
+          const a = t * b.sp + b.ph;
+          const x = b.cx + Math.cos(a) * b.rx;
+          const z = b.cz + Math.sin(a) * b.rz;
+          b.g.position.set(x, b.y + Math.sin(t * 0.7 + b.ph) * 1.1, z);
+          b.g.rotation.y = Math.atan2(-Math.sin(a) * b.rx, Math.cos(a) * b.rz);
+          const f = Math.sin(t * b.flap + b.ph);
+          b.wl.rotation.z = 0.25 + f * 0.65;
+          b.wr.rotation.z = -0.25 - f * 0.65;
+        }
+      });
+    }
+    if (zone === 'fantasy') {
+      const emberTex = makeGlowTexture('rgba(255,235,180,1)', 'rgba(255,150,60,0.5)');
+      const spots: Array<[number, number, number]> = [
+        [LANDMARK_POS.market.x, 2.2, LANDMARK_POS.market.z],
+        [LANDMARK_POS.shop.x, 2.4, LANDMARK_POS.shop.z],
+        [LANDMARK_POS.docks.x, 2.2, LANDMARK_POS.docks.z],
+        [LANDMARK_POS.harbor.x, 6.2, LANDMARK_POS.harbor.z],
+        [LANDMARK_POS.vault.x, 2.2, LANDMARK_POS.vault.z + 2.9],
+        [LANDMARK_POS.tower.x, 2.2, LANDMARK_POS.tower.z + 2.5],
+      ];
+      const per = 14;
+      const pos = new Float32Array(spots.length * per * 3);
+      const seeds: Array<{ x: number; z: number; y0: number; ph: number; sp: number; rad: number }> = [];
+      for (const [sx, sy, sz] of spots) {
+        for (let k = 0; k < per; k++) {
+          seeds.push({
+            x: sx + (lifeRng() - 0.5) * 2.2,
+            z: sz + (lifeRng() - 0.5) * 2.2,
+            y0: sy + lifeRng() * 0.8,
+            ph: lifeRng() * Math.PI * 2,
+            sp: 0.5 + lifeRng() * 0.9,
+            rad: 0.25 + lifeRng() * 0.6,
+          });
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        map: emberTex,
+        color: '#ffb45c',
+        size: 0.32,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true,
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      group.add(pts);
+      animUpdaters.push((t) => {
+        for (let i = 0; i < seeds.length; i++) {
+          const s = seeds[i];
+          const rise = ((t * s.sp + s.ph) % 4.5) / 4.5;
+          pos[i * 3] = s.x + Math.sin(t * 1.3 + s.ph) * s.rad * (0.4 + rise);
+          pos[i * 3 + 1] = s.y0 + rise * 4.2;
+          pos[i * 3 + 2] = s.z + Math.cos(t * 1.1 + s.ph) * s.rad * (0.4 + rise);
+        }
+        geo.attributes.position.needsUpdate = true;
+        mat.opacity = 0.72 + Math.sin(t * 2.3) * 0.12;
+      });
+    }
+    if (zone === 'scifi') {
+      const hullMat = new THREE.MeshStandardMaterial({
+        color: '#1a2f47',
+        roughness: 0.35,
+        metalness: 0.6,
+        emissive: '#112233',
+        emissiveIntensity: 0.4,
+      });
+      const glowTex2 = makeGlowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0.4)');
+      const cars: Array<{ g: THREE.Group; cx: number; cz: number; rx: number; rz: number; y: number; sp: number; ph: number }> = [];
+      for (let k = 0; k < 6; k++) {
+        const r = ROAD_RINGS[k % 2];
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.9, 3, 8), hullMat);
+        body.rotation.x = Math.PI / 2;
+        const stripe = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, 0.06, 1.15),
+          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? '#3fe6ff' : '#ff4fd8' }),
+        );
+        const trail = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex2,
+            color: k % 2 === 0 ? '#3fe6ff' : '#ff4fd8',
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          }),
+        );
+        trail.position.z = -0.75;
+        trail.scale.set(0.9, 0.7, 1);
+        const head = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex2,
+            color: '#ffffff',
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          }),
+        );
+        head.position.z = 0.62;
+        head.scale.set(0.45, 0.35, 1);
+        g.add(body, stripe, trail, head);
+        g.scale.setScalar(1.0 + (k % 3) * 0.15);
+        cars.push({
+          g,
+          cx: r.cx,
+          cz: r.cz,
+          rx: r.rx + 0.5 + (k % 2) * 0.5,
+          rz: r.rz + 0.5 + (k % 2) * 0.3,
+          y: 10.5 + (k % 3) * 2.2,
+          sp: 0.32 + (k % 3) * 0.06,
+          ph: (k / 6) * Math.PI * 2,
+        });
+        group.add(g);
+      }
+      animUpdaters.push((t) => {
+        for (const c of cars) {
+          const a = t * c.sp + c.ph;
+          const x = c.cx + Math.cos(a) * c.rx;
+          const z = c.cz + Math.sin(a) * c.rz;
+          c.g.position.set(x, c.y + Math.sin(t * 1.6 + c.ph) * 0.35, z);
+          c.g.rotation.y = Math.atan2(-Math.sin(a) * c.rx, Math.cos(a) * c.rz);
+        }
+      });
+    }
+  }
+
   const landmarks = buildLandmarks(zone);
   group.add(landmarks.group);
   // The Hinge front (clinic / Ward Nine / hospice) at Foundry Row: one footprint, three skins.
@@ -1937,6 +2225,11 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     bloomStrength: cfg.bloomStrength,
     bloomRadius: cfg.bloomRadius,
     bloomThreshold: cfg.bloomThreshold,
+    nightExposure: cfg.nightExposure,
+    saturation: cfg.saturation,
+    contrast: cfg.contrast,
+    nightSaturation: cfg.nightSaturation,
+    nightContrast: cfg.nightContrast,
     gradeTint: cfg.gradeTint,
     nightGradeTint: cfg.nightGradeTint,
     vignette: cfg.vignette,
@@ -1972,7 +2265,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       waterU.uSky.value.set(look.horizon).lerp(tmpColor.set(look.top), 0.35);
       waterU.uSunColor.value.set(look.diskColor).multiplyScalar(0.45 + 0.55 * look.diskGlow);
       waterU.uFog.value.setHex(nightSky ? cfg.nightFogColor : cfg.fogColor);
-      const wf = nightSky ? 0.3 : 1;
+      const wf = nightSky ? 0.45 : 1;
       waterU.uDeep.value.copy(waterBase.deep).multiplyScalar(wf);
       waterU.uShallow.value.copy(waterBase.shallow).multiplyScalar(wf);
       waterU.uGlow.value.copy(waterBase.glow).multiplyScalar(nightSky ? 0.4 : 1);
@@ -1983,9 +2276,9 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
         poolMat.opacity = 0.46 * lampLevel;
       }
       if (zone === 'modern') {
-        sun.intensity = dark ? 0.52 : cfg.sunIntensity;
+        sun.intensity = dark ? 0.66 : cfg.sunIntensity;
         sun.color.set(dark ? '#8fa6d8' : cfg.sun);
-        hemi.intensity = dark ? 0.72 : cfg.hemiIntensity;
+        hemi.intensity = dark ? 0.82 : cfg.hemiIntensity;
         hemi.color.set(dark ? '#5266a0' : cfg.hemiSky);
       } else if (zone === 'fantasy') {
         sun.intensity = dark ? 0.85 : cfg.sunIntensity;
@@ -1999,6 +2292,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       }
       if (rainUpdate) rainUpdate(dt);
       if (moteUpdate) moteUpdate(timeSec);
+      for (const fn of animUpdaters) fn(timeSec, dt, dark);
     },
   };
 }

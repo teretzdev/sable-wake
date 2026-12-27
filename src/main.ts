@@ -1085,7 +1085,10 @@ function applySky(zone: Zone, dark: boolean): void {
   fog.density = night ? a.fogDensity * 1.15 : a.fogDensity;
   scene.environment = night ? a.envNight : a.envDay;
   scene.environmentIntensity = night ? a.nightEnvIntensity : a.envIntensity;
+  renderer.toneMappingExposure = night ? a.nightExposure : a.exposure;
   (gradePass.uniforms.uTint.value as THREE.Color).setHex(night ? a.nightGradeTint : a.gradeTint);
+  gradePass.uniforms.uSaturation.value = night ? a.nightSaturation : a.saturation;
+  gradePass.uniforms.uContrast.value = night ? a.nightContrast : a.contrast;
   gradePass.uniforms.uVignette.value = a.vignette;
   lastSkyKey = `${zone}:${night ? 'dark' : 'light'}`;
 }
@@ -1128,7 +1131,6 @@ function applyZone(zone: Zone): void {
   for (const z of ZONE_ORDER) zoneWorlds[z].group.visible = z === zone;
   const a = zoneWorlds[zone].atmosphere;
   applySky(zone, isDark(state.elapsed));
-  renderer.toneMappingExposure = a.exposure;
   bloomPass.strength = a.bloomStrength;
   bloomPass.radius = a.bloomRadius;
   bloomPass.threshold = a.bloomThreshold;

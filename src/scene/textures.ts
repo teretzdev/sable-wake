@@ -622,6 +622,50 @@ export function makeSignTexture(seed: number, colorA: string, colorB: string): T
   return tex;
 }
 
+// Soft contact shadow blob used under buildings to ground them.
+export function makeContactShadowTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  const grad = g.createRadialGradient(size / 2, size / 2, 8, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.78)');
+  grad.addColorStop(0.82, 'rgba(255,255,255,0.32)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
+
+// Small leaf or petal silhouette for drifting points.
+export function makeLeafTexture(): THREE.CanvasTexture {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  g.translate(size / 2, size / 2);
+  g.rotate(-0.55);
+  g.fillStyle = '#ffffff';
+  g.beginPath();
+  g.moveTo(0, -24);
+  g.bezierCurveTo(16, -14, 16, 10, 0, 24);
+  g.bezierCurveTo(-16, 10, -16, -14, 0, -24);
+  g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.28)';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(0, -20);
+  g.lineTo(0, 22);
+  g.stroke();
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 // Soft round sprite for lamps, light pools, and stars.
 export function makeGlowTexture(inner: string, outer: string): THREE.CanvasTexture {
   const size = 64;
@@ -717,9 +761,9 @@ export function makeGroundTexture(zone: Zone): THREE.CanvasTexture {
         if (seam) t *= 0.5;
         if (edge) t *= 1.22;
         const led = Math.abs(pv - 0.5) < 0.013 && pu > 0.14 && pu < 0.86 ? 1 : 0;
-        r = 15 * t + led * 10;
-        gr = 34 * t + led * 46;
-        b = 56 * t + led * 70;
+        r = 44 * t + led * 24;
+        gr = 82 * t + led * 78;
+        b = 124 * t + led * 108;
       } else {
         const big = fbmTile(u, v, 3, 4);
         const med = fbmTile(u, v, 9, 3);
@@ -776,9 +820,9 @@ export function makeRoadTexture(zone: Zone): THREE.CanvasTexture {
         const seam = gu < 0.035 || gv < 0.035 ? 1 : 0;
         let t = 0.82 + 0.26 * big + 0.12 * fine;
         if (seam) t *= 0.55;
-        r = 15 * t;
-        gr = 34 * t;
-        b = 56 * t;
+        r = 36 * t;
+        gr = 72 * t;
+        b = 110 * t;
       } else {
         const cells = 8;
         const row = Math.floor(v * cells);
@@ -974,12 +1018,14 @@ export function makeWaterMaterial(deep: string, shallow: string, glow: string): 
         float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 3.2);
         float depthMix = clamp(0.45 + 0.10 * w1 + 0.07 * w2 + 0.05 * w4, 0.0, 1.0);
         vec3 col = mix(uDeep, uShallow, depthMix);
-        col = mix(col, uSky, clamp(fres * 0.7, 0.0, 0.55));
+        col = mix(col, uSky, clamp(fres * 0.78 + 0.05, 0.0, 0.6));
         vec3 hdir = normalize(viewDir + normalize(uSunDir));
         float spec = pow(max(dot(n, hdir), 0.0), 110.0);
-        float glint = smoothstep(0.86, 0.99, w3 * 0.5 + 0.5) * (0.35 + 0.35 * w4);
-        col += uSunColor * spec * 1.5;
-        col += uGlow * glint * 0.45 * (0.35 + fres);
+        float spec2 = pow(max(dot(n, hdir), 0.0), 560.0);
+        float glint = smoothstep(0.84, 0.99, w3 * 0.5 + 0.5) * (0.35 + 0.35 * w4);
+        float foam = smoothstep(0.72, 0.98, w2 * 0.5 + 0.5 + 0.18 * sin(p.x * 1.7 + p.y * 2.1 + t));
+        col += uSunColor * (spec * 1.15 + spec2 * 2.4);
+        col += uGlow * (glint * 0.45 + foam * 0.12) * (0.35 + fres);
         float dist = length(cameraPosition - vWorld);
         col = mix(col, uFog, clamp(1.0 - exp(-dist * 0.011), 0.0, 0.8) * 0.8);
         gl_FragColor = vec4(col, 0.95);
@@ -1088,13 +1134,18 @@ export function makeSkyDome(top: string, horizon: string, sunDir: [number, numbe
         vec3 col = mix(uHorizon, uTop, pow(t, 0.62));
         vec3 sunFlat = normalize(vec3(uSunDir.x, 0.0, uSunDir.z) + vec3(1e-5));
         float sunAmt = max(dot(normalize(vec3(d.x, 0.0, d.z) + vec3(1e-5)), sunFlat), 0.0);
-        col += uGlowColor * uGlow * exp(-abs(h) * 9.0) * (0.35 + 0.65 * sunAmt);
+        col += uGlowColor * uGlow * exp(-abs(h) * 8.0) * (0.35 + 0.65 * sunAmt);
+        col = mix(col, uHorizon, exp(-abs(h) * 17.0) * 0.22);
         if (uCloud > 0.001 && h > 0.0) {
-          vec2 cuv = d.xz / (h + 0.28) * 0.55 + vec2(uTime * 0.006, uTime * 0.003);
-          float c = fbm(cuv * 1.35);
-          float cm = smoothstep(0.52, 0.86, c) * smoothstep(0.015, 0.22, h);
-          float shade = 0.72 + 0.28 * smoothstep(0.5, 0.95, c);
-          col = mix(col, uCloudColor * shade, cm * uCloud);
+          vec2 base = d.xz / (h + 0.27);
+          vec2 c1 = base * 0.72 + vec2(uTime * 0.007, uTime * 0.003);
+          vec2 c2 = base * 1.55 + vec2(-uTime * 0.004, uTime * 0.006 + 3.7);
+          float n1 = fbm(c1 * 1.3);
+          float n2 = fbm(c2 * 1.5);
+          float c = mix(n1, n2, 0.34) + 0.12 * (n1 - 0.5);
+          float cm = smoothstep(0.43, 0.8, c) * smoothstep(0.01, 0.2, h);
+          float lit = 0.68 + 0.32 * smoothstep(0.48, 0.95, c) + 0.24 * sunAmt * (1.0 - smoothstep(0.46, 0.78, c));
+          col = mix(col, uCloudColor * lit + uGlowColor * 0.16 * sunAmt * uGlow, cm * uCloud);
         }
         float sd = max(dot(d, normalize(uSunDir)), 0.0);
         float disk = smoothstep(0.99915, 0.99965, sd);
