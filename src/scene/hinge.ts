@@ -1173,5 +1173,29 @@ export function buildHingeFront(zone: Zone): THREE.Group {
     g.add(orb);
   }
 
+  // Pass 3: forecourt paving, planters, bench and a lamp over the signboard.
+  const pave = std(zone === 'scifi' ? '#132a44' : zone === 'fantasy' ? '#7a6a50' : '#9a958b', { roughness: 0.9 });
+  box(5.6, 0.05, 2.3, pave, cx, 0.03, front + 1.25).castShadow = false;
+  const planterCols = zone === 'scifi' ? ['#1fae86', '#2bd0a0'] : zone === 'fantasy' ? ['#4f9440', '#f0c96a'] : ['#4f8f48', '#e58aa0'];
+  const boxCol = zone === 'scifi' ? '#1a3248' : zone === 'fantasy' ? '#5a4630' : '#6a655d';
+  for (const dx of [-2.55, 2.62]) {
+    box(0.62, 0.46, 0.62, std(boxCol, { roughness: 0.9 }), cx + dx, 0.25, front + 0.95);
+    const shrub = new THREE.Mesh(new THREE.SphereGeometry(0.27, 10, 8), std(planterCols[0], { roughness: 0.9 }));
+    shrub.position.set(cx + dx, 0.66, front + 0.95);
+    shrub.scale.set(1, 0.9, 1);
+    solid(shrub);
+    for (let k = 0; k < 3; k++) {
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 5), glowMat(planterCols[1], 0.4));
+      fl.position.set(cx + dx + (k - 1) * 0.18, 0.86, front + 0.95 + (k % 2 === 0 ? 0.1 : -0.1));
+      g.add(fl);
+    }
+  }
+  const benchWood = std(zone === 'scifi' ? '#2b4a63' : '#6b4a2e', { roughness: 0.8 });
+  box(1.4, 0.09, 0.44, benchWood, cx + 0.05, 0.46, front + 0.85);
+  box(1.4, 0.4, 0.07, benchWood, cx + 0.05, 0.68, front + 1.05);
+  for (const dx of [-0.55, 0.55]) box(0.08, 0.44, 0.4, std('#2f353c', { roughness: 0.55, metalness: 0.45 }), cx + 0.05 + dx, 0.23, front + 0.85);
+  box(1.2, 0.05, 0.4, std('#2f353c', { roughness: 0.5, metalness: 0.45 }), cx - 0.35, 4.74, front + 0.34);
+  box(1.0, 0.04, 0.16, glowMat(st.glow, zone === 'scifi' ? 1.9 : 1.3), cx - 0.35, 4.69, front + 0.34).castShadow = false;
+
   return g;
 }

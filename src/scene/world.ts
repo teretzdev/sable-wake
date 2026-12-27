@@ -1476,9 +1476,10 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
     if (zone === 'fantasy') {
       // Stacked pine layers.
       const layers: Array<{ y: number; r: number; h: number }> = [
-        { y: 1.2, r: 1.05, h: 1.5 },
-        { y: 2.1, r: 0.82, h: 1.35 },
-        { y: 2.9, r: 0.58, h: 1.15 },
+        { y: 1.2, r: 1.08, h: 1.5 },
+        { y: 2.05, r: 0.88, h: 1.35 },
+        { y: 2.85, r: 0.64, h: 1.18 },
+        { y: 3.52, r: 0.38, h: 0.98 },
       ];
       const coneMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.92 });
       const cones = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 8), coneMat, TREES.length * layers.length);
@@ -1505,7 +1506,7 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
         emissive: zone === 'scifi' ? cfg.foliage : '#000000',
         emissiveIntensity: zone === 'scifi' ? 0.22 : 0,
       });
-      const blobs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), crownMat, TREES.length * 3);
+      const blobs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), crownMat, TREES.length * 5);
       const greens =
         zone === 'scifi' ? ['#1f9e86', '#26b394', '#178a7a', '#2bbfa0'] : ['#4d8f48', '#5a9b4f', '#69a55a', '#427d42'];
       let idx = 0;
@@ -1514,6 +1515,8 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
           [0, 2.05, 0, 1.02],
           [-0.62, 1.68, 0.32, 0.72],
           [0.58, 1.78, -0.34, 0.66],
+          [0.12, 2.62, 0.1, 0.62],
+          [-0.32, 2.32, -0.36, 0.58],
         ];
         parts.forEach(([ox, oy, oz, sc]) => {
           m4.compose(
@@ -1531,6 +1534,118 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       blobs.castShadow = true;
       blobs.receiveShadow = true;
       group.add(blobs);
+    }
+  }
+
+  // ----- Pass 3: park flowers, grass tufts, river reeds and bank rocks -----
+  {
+    const parkRng = makeRng(6120 + zone.length * 89);
+    const parkRect = districtRect('glasshouse-green');
+    const flowerSpots: Array<{ x: number; z: number; c: number }> = [];
+    const grassSpots: Array<{ x: number; z: number; s: number; yaw: number }> = [];
+    const petals =
+      zone === 'scifi'
+        ? ['#36e6c4', '#ff4fd8', '#ffb347', '#7fe8ff']
+        : zone === 'fantasy'
+          ? ['#f0c96a', '#e07a5f', '#d8d8a0', '#c9a0dc']
+          : ['#e56b8a', '#f0c756', '#e8e4ff', '#f2a65a'];
+    let tries = 0;
+    while (flowerSpots.length < 64 && tries++ < 700) {
+      const x = parkRect.x1 + 1.0 + parkRng() * (parkRect.x2 - parkRect.x1 - 2.0);
+      const z = parkRect.z1 + 1.0 + parkRng() * (parkRect.z2 - parkRect.z1 - 2.0);
+      if (!canStand(x, z, 0.2)) continue;
+      if (Math.hypot(x - LANDMARK_POS.glasshouse.x, z - LANDMARK_POS.glasshouse.z) < 6.9) continue;
+      flowerSpots.push({ x, z, c: Math.floor(parkRng() * 4) });
+    }
+    for (const [cx2, cz2, rad] of [
+      [LANDMARK_POS.glasshouse.x, LANDMARK_POS.glasshouse.z, 11],
+      [-40, 34, 5],
+      [-30, -38, 4],
+      [42, 38, 4],
+    ] as Array<[number, number, number]>) {
+      for (let k = 0; k < 28; k++) {
+        const a = parkRng() * Math.PI * 2;
+        const rr = Math.sqrt(parkRng()) * rad;
+        const x = cx2 + Math.cos(a) * rr;
+        const z = cz2 + Math.sin(a) * rr;
+        if (!canStand(x, z, 0.2)) continue;
+        if (Math.hypot(x - LANDMARK_POS.glasshouse.x, z - LANDMARK_POS.glasshouse.z) < 6.9) continue;
+        grassSpots.push({ x, z, s: 0.7 + parkRng() * 0.8, yaw: parkRng() * Math.PI });
+        if (parkRng() < 0.45) flowerSpots.push({ x: x + 0.15, z: z + 0.1, c: Math.floor(parkRng() * 4) });
+      }
+    }
+    let guardSpots = 0;
+    while (grassSpots.length < 130 && guardSpots++ < 900) {
+      const x = parkRect.x1 + 1.0 + parkRng() * (parkRect.x2 - parkRect.x1 - 2.0);
+      const z = parkRect.z1 + 1.0 + parkRng() * (parkRect.z2 - parkRect.z1 - 2.0);
+      if (!canStand(x, z, 0.2)) continue;
+      if (Math.hypot(x - LANDMARK_POS.glasshouse.x, z - LANDMARK_POS.glasshouse.z) < 6.9) continue;
+      grassSpots.push({ x, z, s: 0.7 + parkRng() * 0.8, yaw: parkRng() * Math.PI });
+    }
+    if (grassSpots.length > 0) {
+      const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 });
+      const tufts = new THREE.InstancedMesh(new THREE.ConeGeometry(0.11, 0.5, 5), grassMat, grassSpots.length);
+      const greens =
+        zone === 'scifi'
+          ? ['#1fae86', '#27b596', '#178a7a']
+          : zone === 'fantasy'
+            ? ['#3a7a40', '#4a8a44', '#2f6a3a']
+            : ['#5a9b4f', '#4d8f48', '#6aa85c'];
+      grassSpots.forEach((g, i) => {
+        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), g.yaw);
+        m4.compose(v3.set(g.x, 0.045 + 0.25 * g.s, g.z), q, s3.set(g.s, g.s, g.s));
+        tufts.setMatrixAt(i, m4);
+        tufts.setColorAt(i, color.set(greens[i % 3]));
+      });
+      tufts.instanceColor!.needsUpdate = true;
+      tufts.receiveShadow = true;
+      group.add(tufts);
+    }
+    if (flowerSpots.length > 0) {
+      const stemMat = new THREE.MeshStandardMaterial({ color: zone === 'scifi' ? '#1c7a6a' : '#417a3c', roughness: 0.9 });
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: '#ffffff',
+        emissive: '#ffffff',
+        emissiveIntensity: zone === 'scifi' ? 0.35 : 0.04,
+        roughness: 0.7,
+      });
+      const stems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.014, 0.02, 0.36, 4), stemMat, flowerSpots.length);
+      const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 6, 5), petalMat, flowerSpots.length);
+      flowerSpots.forEach((f, i) => {
+        m4.compose(v3.set(f.x, 0.21, f.z), q.identity(), s3.set(1, 1, 1));
+        stems.setMatrixAt(i, m4);
+        m4.compose(v3.set(f.x, 0.42, f.z), q.identity(), s3.set(1, 0.8, 1));
+        heads.setMatrixAt(i, m4);
+        heads.setColorAt(i, color.set(petals[f.c]));
+      });
+      heads.instanceColor!.needsUpdate = true;
+      stems.receiveShadow = true;
+      group.add(stems, heads);
+    }
+    const reedSpots: Array<{ x: number; z: number; h: number; c: number }> = [];
+    for (let i = 0; i < 72; i++) {
+      const x = -46 + parkRng() * 92;
+      if (x > -4.2 && x < 1.4) continue;
+      const north = parkRng() < 0.5;
+      const z = north ? -2.35 - parkRng() * 0.4 : 8.75 + parkRng() * 0.4;
+      reedSpots.push({ x, z, h: 0.7 + parkRng() * 0.9, c: i % 3 });
+    }
+    if (reedSpots.length > 0) {
+      const reedMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 });
+      const reeds = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 1, 4), reedMat, reedSpots.length);
+      const reedCols =
+        zone === 'scifi'
+          ? ['#1fae86', '#27b596', '#147a72']
+          : zone === 'fantasy'
+            ? ['#5a7a3a', '#6f8f44', '#4a6a32']
+            : ['#5a8f48', '#6fa058', '#4a7d40'];
+      reedSpots.forEach((r, i) => {
+        m4.compose(v3.set(r.x, 0.08 + 0.5 * r.h, r.z), q.identity(), s3.set(1, r.h, 1));
+        reeds.setMatrixAt(i, m4);
+        reeds.setColorAt(i, color.set(reedCols[r.c]));
+      });
+      reeds.instanceColor!.needsUpdate = true;
+      group.add(reeds);
     }
   }
 
