@@ -59,6 +59,7 @@ namespace Breachline.UnityRuntime
             _gateBeacons.Clear();
             _pickupNodes.Clear();
             _pickupDefs.Clear();
+            ClearGuardVisuals();
             _channelGate = null;
         }
 
@@ -68,66 +69,85 @@ namespace Breachline.UnityRuntime
             var s = _game.Town;
             float dt = Mathf.Min(rawDt, 0.1f);
             _anim += dt;
-            TownRules.Tick(s, dt);
 
-            if (Input.GetKey(KeyCode.LeftArrow)) _camYawDeg -= 120f * dt;
-            if (Input.GetKey(KeyCode.RightArrow)) _camYawDeg += 120f * dt;
-
-            float camRad = _camYawDeg * Mathf.Deg2Rad;
-            Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
-            Vector3 right = new Vector3(-fwd.z, 0f, fwd.x);
-            float hIn = (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f);
-            float vIn = (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f);
-            Vector3 wish = new Vector3(fwd.x * vIn + right.x * hIn, 0f, fwd.z * vIn + right.z * hIn);
-            bool moving = wish.sqrMagnitude > 0.001f;
-            if (moving) wish.Normalize();
-
-            if (moving)
+            // While downed (R19) the player cannot move, turn the camera, channel or interact.
+            bool downed = s.DownedLeft > 0;
+            bool moving = false;
+            if (!downed)
             {
-                float nx = _x + wish.x * WalkSpeed * dt;
-                float nz = _z + wish.z * WalkSpeed * dt;
-                if (WorldData.CanStand(nx, nz, PlayerRadius)) { _x = nx; _z = nz; }
-                else if (WorldData.CanStand(nx, _z, PlayerRadius)) { _x = nx; }
-                else if (WorldData.CanStand(_x, nz, PlayerRadius)) { _z = nz; }
-                _facingRad = Mathf.Atan2(wish.x, wish.z);
-            }
+                if (Input.GetKey(KeyCode.LeftArrow)) _camYawDeg -= 120f * dt;
+                if (Input.GetKey(KeyCode.RightArrow)) _camYawDeg += 120f * dt;
 
-            // Channel a gate: stand still for 4 s.
-            if (_channelGate != null)
-            {
+                float camRad = _camYawDeg * Mathf.Deg2Rad;
+                Vector3 fwd = new Vector3(Mathf.Sin(camRad), 0f, Mathf.Cos(camRad));
+                Vector3 right = new Vector3(-fwd.z, 0f, fwd.x);
+                float hIn = (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f);
+                float vIn = (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f);
+                Vector3 wish = new Vector3(fwd.x * vIn + right.x * hIn, 0f, fwd.z * vIn + right.z * hIn);
+                moving = wish.sqrMagnitude > 0.001f;
+                if (moving) wish.Normalize();
+
                 if (moving)
                 {
-                    _channelGate = null;
-                    TownRules.Message(s, "Crossing cancelled — you moved.");
+                    float nx = _x + wish.x * WalkSpeed * dt;
+                    float nz = _z + wish.z * WalkSpeed * dt;
+                    if (WorldData.CanStand(nx, nz, PlayerRadius)) { _x = nx; _z = nz; }
+                    else if (WorldData.CanStand(nx, _z, PlayerRadius)) { _x = nx; }
+                    else if (WorldData.CanStand(_x, nz, PlayerRadius)) { _z = nz; }
+                    _facingRad = Mathf.Atan2(wish.x, wish.z);
                 }
-                else
+
+                // Channel a gate: stand still for 4 s.
+                if (_channelGate != null)
                 {
-                    _channelLeft -= dt;
-                    if (_channelLeft <= 0f)
+                    if (moving)
                     {
-                        GateDef g = _channelGate;
                         _channelGate = null;
-                        Zone? arrived = TownRules.CompleteCrossing(s, g);
-                        if (arrived.HasValue)
+                        TownRules.Message(s, "Crossing cancelled — you moved.");
+                    }
+                    else
+                    {
+                        _channelLeft -= dt;
+                        if (_channelLeft <= 0f)
                         {
-                            var gp = WorldData.GatePos[g.Id];
-                            _x = (float)gp.X;
-                            _z = (float)gp.Z;
-                            _game.SaveTown();
-                            BuildWorld();
-                            return;
+                            GateDef g = _channelGate;
+                            _channelGate = null;
+                            Zone? arrived = TownRules.CompleteCrossing(s, g);
+                            if (arrived.HasValue)
+                            {
+                                var gp = WorldData.GatePos[g.Id];
+                                _x = (float)gp.X;
+                                _z = (float)gp.Z;
+                                _game.SaveTown();
+                                BuildWorld();
+                                return;
+                            }
                         }
                     }
                 }
-            }
-            else if (Input.GetKeyDown(KeyCode.E))
-            {
-                Interact();
-                if (_root == null) return;
+                else if (Input.GetKeyDown(KeyCode.E))
+                {
+                    Interact();
+                    if (_root == null) return;
+                }
             }
 
+            // Clock, then town law: hazard damage, downed timer, heat, guards and chases.
+            TownRules.Tick(s, dt);
+            double lawX = _x, lawZ = _z;
+            LawTickResult ev = TownLaw.Tick(s, ref lawX, ref lawZ, dt, false, _channelGate != null);
+            _x = (float)lawX;
+            _z = (float)lawZ;
+            if (ev.Caught || ev.WentDown)
+            {
+                _channelGate = null;
+                _channelLeft = 0f;
+            }
+            if (ev.Caught || ev.Woke) _game.SaveTown();
+
             UpdateAnimated();
-            UpdatePlayerVisual(moving);
+            UpdateGuardsView(s);
+            UpdatePlayerVisual(moving && s.DownedLeft <= 0);
             PlaceCamera();
             UpdateGateBeacons(s);
         }
@@ -220,8 +240,15 @@ namespace Breachline.UnityRuntime
         private void UpdatePlayerVisual(bool moving)
         {
             if (_player == null) return;
-            float bob = moving ? 0.05f * Mathf.Abs(Mathf.Sin(_anim * 11f)) : 0f;
             float ground = (float)WorldData.GroundHeight(_x, _z);
+            if (_game.Town.DownedLeft > 0)
+            {
+                // Downed (R19): the figure lies on its side until you wake at the shop.
+                _player.localPosition = new Vector3(_x, ground + 0.3f, _z);
+                _player.localRotation = Quaternion.Euler(0f, _facingRad * Mathf.Rad2Deg, 90f);
+                return;
+            }
+            float bob = moving ? 0.05f * Mathf.Abs(Mathf.Sin(_anim * 11f)) : 0f;
             _player.localPosition = new Vector3(_x, ground + bob, _z);
             _player.localRotation = Quaternion.Euler(0f, _facingRad * Mathf.Rad2Deg, 0f);
         }

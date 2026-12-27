@@ -31,6 +31,16 @@ namespace Breachline.Core
         public HashSet<string> KeysTaken = new HashSet<string>();
         public Dictionary<Zone, int> Suspicion = NewMap(0);
         public Dictionary<Zone, double> Heat = NewDoubleMap();
+        // Town law state (not saved: guards reset to their patrol starts on load, like the web game).
+        public double Health = Clock.MaxHealth;
+        public double DownedLeft; // > 0 while downed (R19)
+        public double WarrantUntil; // game minute when the cross-zone warrant ends (R8)
+        public Dictionary<Zone, double> HeatCool = NewDoubleMap();
+        public string ChaseZone = ""; // zone key of the active chase; empty when none
+        public int ChaseGuard = -1;
+        public double ChaseLinger;
+        public string HazardGate = ""; // unstable gate whose hazard hurts now (R16)
+        public Dictionary<Zone, TownGuard[]> Guards = new Dictionary<Zone, TownGuard[]>();
         public bool TonicRecipe;
         public int TonicBottles;
         public int TonicDoses;
@@ -411,18 +421,10 @@ namespace Breachline.Core
             return "E — Cross " + g.Id + " " + g.Name + " → " + Zones.Title(other) + " (" + suffix + ")";
         }
 
-        // ----- Heat (R8 basics kept for the town HUD) -----
+        // ----- Heat (R8: local heat, warrant, cooling and chases live in TownLaw) -----
         public static bool AddHeat(TownState s, Zone zone, double amount, string why)
         {
-            double before = s.Heat.TryGetValue(zone, out var h) ? h : 0;
-            double after = Heat.ClampHeat(before + amount);
-            s.Heat[zone] = after;
-            if (after > before)
-            {
-                Message(s, "Heat rose: " + why + " (" + Heat.HeatTitle(after) + ").");
-                return true;
-            }
-            return false;
+            return TownLaw.AddHeat(s, zone, amount, why);
         }
 
         public static bool AddSuspicion(TownState s, Zone zone, int delta, string why)

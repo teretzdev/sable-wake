@@ -141,6 +141,8 @@ namespace Breachline.UnityRuntime
 
             BuildPlayerVisual();
             UpdatePlayerVisual(false);
+            BuildGuardVisuals(zone);
+            UpdateGuardsView(_game.Town);
         }
 
         private void ApplyLook(Zone zone, ZonePalette pal)

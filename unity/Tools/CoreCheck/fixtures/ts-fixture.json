@@ -2042,6 +2042,29 @@
   "canBuildFresh": false,
   "crewMax": 6
  },
+ "law": {
+  "max": 5,
+  "chaseAt": 3,
+  "warrantAt": 5,
+  "warrantGameHours": 8,
+  "warrantMinutes": 24,
+  "coolMinutes": 4,
+  "stealKey": 2,
+  "unstableCross": 1,
+  "timedCross": 1,
+  "handoff": 1,
+  "catchRadius": 1.8,
+  "safeRadius": 3,
+  "speed": 5.2,
+  "patrolSpeed": 2.6,
+  "linger": 8,
+  "fineRate": 0.2,
+  "downedSeconds": 30,
+  "maxHealth": 100,
+  "hazardDps": 10,
+  "hazardRadius": 5.5,
+  "fallLoss": 0.1
+ },
  "jobs": {
   "rank": [
    1,

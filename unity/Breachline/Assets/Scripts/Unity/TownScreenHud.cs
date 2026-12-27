@@ -28,7 +28,7 @@ namespace Breachline.UnityRuntime
 
         private void DrawTownHeader(TownState s, ZonePalette pal)
         {
-            var rr = new Rect(16f, 16f, 388f, 204f);
+            var rr = new Rect(16f, 16f, 404f, 248f);
             GuiKit.Panel(rr, Pal.A(Pal.Panel, 0.9f), Pal.Line);
             float x = rr.x + 16f, y = rr.y + 10f, tw = rr.width - 32f;
             GuiKit.Text(new Rect(x, y, tw, 34f), pal.Title, 28, Pal.Hex(pal.Accent), TextAnchor.UpperLeft, true);
@@ -54,11 +54,35 @@ namespace Breachline.UnityRuntime
             }
             GuiKit.Text(new Rect(x, y, tw, 20f), jobLine, 13, string.IsNullOrEmpty(activeId) ? Pal.TextDim : Pal.Cyan);
             y += 24f;
+            // Health (R16 hazard damage, R19 downed, R20 wake at full health).
+            bool isDowned = s.DownedLeft > 0;
+            Color hpColor = isDowned ? Pal.Bad : s.Health <= 30 ? Pal.Warn : Pal.Good;
+            GuiKit.Text(new Rect(x, y, 150f, 20f), "HEALTH — " + (isDowned ? "DOWNED" : System.Math.Ceiling(s.Health).ToString("0") + " / " + Clock.MaxHealth.ToString("0")), 13, hpColor, TextAnchor.UpperLeft, true);
+            GuiKit.Bar(new Rect(x + 130f, y + 5f, 200f, 10f), (float)(s.Health / Clock.MaxHealth), hpColor, Pal.PanelLight);
+            y += 22f;
             double heat = s.Heat.TryGetValue(s.Zone, out var hv) ? hv : 0;
             Color heatColor = heat >= 4 ? Pal.Bad : heat >= 3 ? Pal.Warn : Pal.TextDim;
             GuiKit.Text(new Rect(x, y, 150f, 20f), "HEAT — " + Heat.HeatTitle(heat), 13, heatColor, TextAnchor.UpperLeft, true);
             GuiKit.Bar(new Rect(x + 130f, y + 5f, 200f, 10f), (float)(heat / Heat.HeatMax), heatColor, Pal.PanelLight);
-            GuiKit.Text(new Rect(x, y + 20f, tw, 18f), "Law: " + (Heat.LawNames.TryGetValue(s.Zone, out var law) ? law : "Guards") + "  ·  " + (s.Bag.Count > 0 ? BagLine(s) : "Bag empty"), 12, Pal.TextDim);
+            y += 20f;
+            // Warrant (R8) and chase (R8, R22) lines, or the law name and the bag.
+            string lawLine;
+            Color lawColor = Pal.TextDim;
+            if (TownLaw.WarrantActive(s))
+            {
+                lawLine = "CROSS-ZONE WARRANT · " + Clock.FormatMMSS(System.Math.Max(0, s.WarrantUntil - s.Elapsed)) + " left";
+                lawColor = Pal.Bad;
+            }
+            else if (s.ChaseZone == Zones.Key(s.Zone))
+            {
+                lawLine = "CHASE — the " + TownLaw.LawName(s.Zone) + " want you. Reach the shop or leave the layer (R8, R22).";
+                lawColor = Pal.Bad;
+            }
+            else
+            {
+                lawLine = "Law: " + TownLaw.LawName(s.Zone) + "  ·  " + (s.Bag.Count > 0 ? BagLine(s) : "Bag empty");
+            }
+            GuiKit.Text(new Rect(x, y, tw, 34f), lawLine, 12, lawColor, TextAnchor.UpperLeft, false, true);
         }
 
         private static string BagLine(TownState s)
@@ -124,12 +148,22 @@ namespace Breachline.UnityRuntime
                 float ky = SY(kp.Z / WorldData.Scale + WorldData.Cy);
                 GuiKit.Fill(new Rect(kx - 2.5f, ky - 2.5f, 5f, 5f), Pal.Hex(kp.Color));
             }
+            // Guards in this layer (R8): orange on patrol, red while chasing.
+            var units = TownLaw.GuardsFor(s, s.Zone);
+            for (int i = 0; i < units.Length; i++)
+            {
+                if (!units[i].Active) continue;
+                float ux = SX(units[i].X / WorldData.Scale + WorldData.Cx);
+                float uy = SY(units[i].Z / WorldData.Scale + WorldData.Cy);
+                GuiKit.Fill(new Rect(ux - 3f, uy - 3f, 6f, 6f), units[i].Alert ? Pal.Bad : Pal.Warn);
+                GuiKit.Frame(new Rect(ux - 4f, uy - 4f, 8f, 8f), Pal.Bg);
+            }
             // Player.
             float px = SX(_x / WorldData.Scale + WorldData.Cx);
             float py = SY(_z / WorldData.Scale + WorldData.Cy);
             GuiKit.Fill(new Rect(px - 3.5f, py - 3.5f, 7f, 7f), Pal.Cyan);
             GuiKit.Frame(new Rect(px - 4.5f, py - 4.5f, 9f, 9f), Pal.Bg);
-            GuiKit.Text(new Rect(r.x, r.y + r.height - 22f, r.width, 18f), "N ^   ·   square = shop   ·   dot = gate", 11, Pal.TextDim, TextAnchor.UpperCenter);
+            GuiKit.Text(new Rect(r.x, r.y + r.height - 22f, r.width, 18f), "N ^ · square = shop · dot = gate · orange = guard", 11, Pal.TextDim, TextAnchor.UpperCenter);
         }
 
         private void DrawTownLog(TownState s, float h)
@@ -159,6 +193,31 @@ namespace Breachline.UnityRuntime
 
         private void DrawTownPrompt(TownState s, float w, float h)
         {
+            // Downed (R19–R20): no teammate nearby; you wake at the shop after 30 s.
+            if (s.DownedLeft > 0)
+            {
+                var dr = new Rect(w * 0.5f - 320f, h - 96f, 640f, 58f);
+                GuiKit.Panel(dr, Pal.A(Pal.Hex("#1a0b0b"), 0.94f), Pal.Bad);
+                GuiKit.Text(new Rect(dr.x + 10f, dr.y + 2f, dr.width - 20f, 26f),
+                    "DOWNED — no teammate nearby. You wake at the shop in " + Mathf.Max(0f, (float)s.DownedLeft).ToString("0.0") + " s",
+                    16, Pal.Bad, TextAnchor.MiddleCenter, true);
+                GuiKit.Bar(new Rect(dr.x + 24f, dr.y + 38f, dr.width - 48f, 8f),
+                    1f - (float)s.DownedLeft / (float)Clock.DownedSeconds, Pal.Bad, Pal.PanelLight);
+                return;
+            }
+            // Hazard warning (R16): an unstable gate hurts without its ward.
+            if (s.HazardGate.Length > 0)
+            {
+                GateDef hz = TownData.GateById(s.HazardGate);
+                if (hz != null)
+                {
+                    var hr = new Rect(w * 0.5f - 320f, 78f, 640f, 40f);
+                    GuiKit.Panel(hr, Pal.A(Pal.Hex("#2a1508"), 0.94f), Pal.Warn);
+                    GuiKit.Text(new Rect(hr.x + 10f, hr.y, hr.width - 20f, hr.height),
+                        "HAZARD: " + hz.Hazard + " — no " + TownRules.WardName(hz) + " · −" + Clock.HazardDps.ToString("0.#") + " health/s",
+                        14, Pal.Warn, TextAnchor.MiddleCenter, true);
+                }
+            }
             var rr = new Rect(w * 0.5f - 320f, h - 84f, 640f, 46f);
             if (_channelGate != null)
             {

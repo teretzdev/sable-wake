@@ -22,6 +22,7 @@ await build({
     shops: path.join(root, 'src/data/shops.ts'),
     lab: path.join(root, 'src/data/lab.ts'),
     town: path.join(root, 'src/data/town.ts'),
+    heat: path.join(root, 'src/game/heat.ts'),
   },
   bundle: true,
   format: 'esm',
@@ -36,6 +37,7 @@ const world = await imp('world');
 const clock = await imp('clock');
 const jobs = await imp('jobs');
 const campMod = await imp('camp');
+const heatMod = await imp('heat');
 
 const r4 = (v) => Math.round(v * 10000) / 10000;
 const samplePoints = [
@@ -92,6 +94,31 @@ const fixture = {
     canBuildFresh: campMod.campCanBuild(campMod.createCampState()),
     crewMax: campMod.campCrewMax(),
   },
+};
+
+// Town law numbers (R8, R16, R19, R20, R22): guards, warrant, hazard and downed state.
+fixture.law = {
+  max: heatMod.HEAT_MAX,
+  chaseAt: heatMod.HEAT_CHASE_AT,
+  warrantAt: heatMod.HEAT_WARRANT_AT,
+  warrantGameHours: heatMod.WARRANT_GAME_HOURS,
+  warrantMinutes: r4(heatMod.WARRANT_MINUTES),
+  coolMinutes: heatMod.HEAT_COOL_MINUTES,
+  stealKey: heatMod.HEAT_STEAL_KEY,
+  unstableCross: heatMod.HEAT_UNSTABLE_CROSS,
+  timedCross: heatMod.HEAT_TIMED_CROSS,
+  handoff: heatMod.HEAT_HANDOFF,
+  catchRadius: heatMod.GUARD_CATCH_RADIUS,
+  safeRadius: heatMod.SHOP_SAFE_RADIUS,
+  speed: heatMod.GUARD_SPEED,
+  patrolSpeed: heatMod.GUARD_PATROL_SPEED,
+  linger: heatMod.GUARD_LINGER_SECONDS,
+  fineRate: heatMod.HEAT_FINE_RATE,
+  downedSeconds: clock.DOWNED_SECONDS,
+  maxHealth: clock.MAX_HEALTH,
+  hazardDps: clock.HAZARD_DPS,
+  hazardRadius: clock.HAZARD_RADIUS,
+  fallLoss: clock.FALL_CURRENCY_LOSS,
 };
 
 // gateStatus needs the town gates; compute from the bundled town module.

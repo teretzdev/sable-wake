@@ -127,6 +127,15 @@ these fixes were made by hand (no OhMyGame turn):
   player who stands at (30, -34) in the guard's sight is caught. Fixture regenerated.
 - Unity raid now also emits the start alarm noise (parity with the web game).
 
+## Fix batch 7 — town law in Unity (Dec 27, 2026)
+
+- The Unity town had no guards, no chases, no hazard damage and no downed state. These rules now run in
+  `Core/TownLaw.cs` and are checked by `CoreCheck` (`ScenarioTownLaw`, TS fixture group `law`; 305 checks, 0 failed).
+- The Unity town screen draws the guards (three layer looks), a health bar, a warrant or chase line, guard
+  dots on the minimap, a hazard banner and a downed banner with the 30 s timer.
+- Not in the Unity town yet: the Hinge lab rooms and Capers. Not in the Unity raid yet: mecha combat,
+  attack loops, the crawler and multiplayer.
+
 ## Fix batch 6 — guard and goal balance (Dec 27, 2026)
 
 - Bug 4 ("being seen means losing") and plan item C are fixed for mechas: guards catch only a player on

@@ -26,8 +26,8 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
 
 | Path | Content |
 | --- | --- |
-| `Assets/Scripts/Core/` | Engine-free pure C# port of the web data and rules (namespace `Breachline.Core`): raid data, raid rules, clock, camp, save, town, shops, jobs, lab, inventory, heat, lock, capers, vat, world map. No UnityEngine references. |
-| `Assets/Scripts/Unity/` | Unity runtime layer: `BreachlineGame` (boot + screen switch), `CampScreen`, `HangarScreen`, `TownScreen`, `ShopScreen`, `RaidController`, `RaidWorld`, `MechKit`, `Prim`, `GuiKit`, `SaveIO`. |
+| `Assets/Scripts/Core/` | Engine-free pure C# port of the web data and rules (namespace `Breachline.Core`): raid data, raid rules, clock, camp, save, town, shops, jobs, lab, inventory, heat, town law (guards, chases, warrant, hazard, downed), lock, capers, vat, world map. No UnityEngine references. |
+| `Assets/Scripts/Unity/` | Unity runtime layer: `BreachlineGame` (boot + screen switch), `CampScreen`, `HangarScreen`, `TownScreen` (with `TownScreenGuards`), `ShopScreen`, `RaidController`, `RaidWorld`, `MechKit`, `Prim`, `GuiKit`, `SaveIO`. |
 | `Assets/Editor/BreachlineSetup.cs` | Editor menu item that creates the Main scene. |
 | `Assets/StreamingAssets/mech-kit.json` | The mecha component kit converted from `docs/reference/ironhold-3d-ring/mech-components.mjs`: 374 parts (boxes + cylinders), 9 groups, 14 samples, 8 mech classes, 17 roster specs, 6 runner classes, material colours. |
 | `Assets/StreamingAssets/mech-roster.json` | The 46 roster mechs (10 attack loops each, 460 loops, 10 AI loop profiles) from `mech-roster-40.mjs`. |
@@ -46,16 +46,26 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
   - Move: **W A S D** relative to the camera. Turn the camera: **Left/Right arrows**.
   - **E** takes the layer's key crystal at its landmark, opens the shop at the shop door, or starts a
     gate channel. Stand still for 4 s to cross a gate to its other layer.
-  - HUD: layer name, day and clock, light or dark, wallet, bag, shop rank, active job, heat, law name,
-    a minimap (shop, gates, key) and the message log. Town progress saves to `PlayerPrefs`.
+  - Town law: two guards per layer walk the patrol routes (one at night, R29). At heat 3 or more they
+    chase you at 5.2 m/s; at 1.8 m or less they catch you: 20% fine of that zone's money, heat −1, and
+    you are put at the shop door. The shop and its doorstep (3 m) are a safe spot: a chase pauses there
+    and gives up after 8 s. At heat 5 the law posts a cross-zone warrant for 8 game hours. Heat cools
+    1 level per 4 minutes when you are not chased, not in the shop and not downed. An unstable gate's
+    hazard (glass dust, cold static, rune heat) takes 10 health a second near the gate in its own zone
+    until you have its ward in the bag. At 0 health you are downed for 30 s, wake at the shop door with
+    full health, keep your bag and lose 10% of that zone's money (R8, R16, R19, R20, R22).
+  - HUD: layer name, day and clock, light or dark, wallet, bag, shop rank, active job, health, heat,
+    warrant or chase line, a minimap (shop, gates, key, guards in orange, red on a chase), hazard and
+    downed banners, and the message log. Town progress saves to `PlayerPrefs`.
 - **Shop** — opens from the shop in Town. A 3D shop interior (hardware store, neon kiosk or alchemist
   shop) behind a tabbed panel: **Jobs** (take and drop jobs, one at a time), **Stock** (rank-locked
   items, buy), **Hints** (key steps and gate hint at Rank 2), **Services** (key recharge at Rank 3,
   sell other-layer resources for 20), **Trade & Wait** (money exchange with 10% fee, charity day with
   money or tonic, Marrow Tonic brew and sell, wait to the next storm window or dusk). **Esc** or
   **BACK** returns to Town. Time runs in both Town and Shop.
-  - Not in the Unity town yet: guards and chases (heat is shown and rises on key theft and gate
-    crossings), the unstable-gate hazard damage and downed state, the Hinge lab rooms and Capers.
+  - Guard movement slides around buildings with a few test angles. There is no path-finding yet: a guard
+    can stall behind a large block (same limit as the web game).
+  - Not in the Unity town yet: the Hinge lab rooms and Capers.
 - **Raid** — the depot map from the web slice: 60 common, 12 rare, 8 heavy and 3 fuel loot spots, two
   small exits and one Heavy Exit that opens at 2:00 and is closed by the storm at 4:00, the old mecha in
   the old bay (30 s loud start; the start raises an alarm noise), one big guard in the old bay behind the
@@ -80,7 +90,8 @@ without the HDRP/URP packages so the default Built-in pipeline is used.
 numbers). It checks the loot table, blockers, zone lookup, AI spawns, world buildings and trees, clock
 labels, gate windows, jobs, camp and rule labels against the TypeScript output, and runs rule scenarios
 (timer loss, bag limits, old mecha run, spawn safety, 1.5 s catch warning, camp build/commit, inventory,
-heat, shop, lock, capers, vat, save).
+heat, shop, town law (guard patrol, chase, catch and fine, safe spot, warrant, heat cooling, gate hazard,
+downed and wake), lock, capers, vat, save).
 
 `UnityCompileCheck` compiles `Assets/Scripts/Core` + `Assets/Scripts/Unity` against `UnityStubs.cs`.
 It proves the scripts are valid C# with the APIs named correctly; it does not run Unity.

@@ -31,6 +31,7 @@ namespace Breachline.CoreCheck
             CompareGroup("jobs", fixture.GetObj("jobs"), ActualJobs());
             CompareGroup("camp", fixture.GetObj("camp"), ActualCamp(fixture.GetObj("camp")));
             CompareGroup("rules", fixture.GetObj("rules"), ActualRules(fixture.GetObj("rules")));
+            CompareGroup("law", fixture.GetObj("law"), ActualLaw());
             // Clock gateStatus is compared directly (fixture carries the gates and times).
             CheckGateStatus(fixture.GetObj("clock"));
 
@@ -44,6 +45,7 @@ namespace Breachline.CoreCheck
             ScenarioCampBuild();
             ScenarioMiscRules();
             ScenarioTownAndShop();
+            ScenarioTownLaw();
 
             Console.WriteLine();
             Console.WriteLine($"Passed: {_pass}  Failed: {Fails.Count}");
@@ -166,6 +168,34 @@ namespace Breachline.CoreCheck
             {
                 { "canBuildFresh", Camp.CampCanBuild(Camp.CreateCampState()) },
                 { "crewMax", (double)Camp.CampCrewMax() },
+            };
+        }
+
+        private static Dictionary<string, object> ActualLaw()
+        {
+            return new Dictionary<string, object>
+            {
+                { "max", (double)Heat.HeatMax },
+                { "chaseAt", (double)Heat.HeatChaseAt },
+                { "warrantAt", (double)Heat.HeatWarrantAt },
+                { "warrantGameHours", (double)Heat.WarrantGameHours },
+                { "warrantMinutes", Heat.WarrantMinutes },
+                { "coolMinutes", Heat.HeatCoolMinutes },
+                { "stealKey", (double)Heat.HeatStealKey },
+                { "unstableCross", (double)Heat.HeatUnstableCross },
+                { "timedCross", (double)Heat.HeatTimedCross },
+                { "handoff", (double)Heat.HeatHandoff },
+                { "catchRadius", Heat.GuardCatchRadius },
+                { "safeRadius", Heat.ShopSafeRadius },
+                { "speed", Heat.GuardSpeed },
+                { "patrolSpeed", Heat.GuardPatrolSpeed },
+                { "linger", Heat.GuardLingerSeconds },
+                { "fineRate", Heat.HeatFineRate },
+                { "downedSeconds", Clock.DownedSeconds },
+                { "maxHealth", Clock.MaxHealth },
+                { "hazardDps", Clock.HazardDps },
+                { "hazardRadius", Clock.HazardRadius },
+                { "fallLoss", Clock.FallCurrencyLoss },
             };
         }
 
@@ -912,6 +942,156 @@ namespace Breachline.CoreCheck
                    back.ActiveJob[Zone.Modern] == JobsData.GetJobs(Zone.Modern, 1)[1].Id && back.Suspicion[Zone.Scifi] == 3 &&
                    back.TonicRecipe && back.TonicBottles == 2 && back.Day == 1, "town: save round trip");
             Expect(TownState.Parse("nope") == null && TownState.Parse(null) == null, "town: parse rejects bad blob");
+        }
+
+        // Town law with guards on: patrols, chases, warrant, hazard damage and the downed state.
+        private static void ScenarioTownLaw()
+        {
+            var shop = WorldData.LandmarkPos["shop"];
+            double shopDoorX = shop.X, shopDoorZ = shop.Z + TownLaw.ShopWakeZOffset;
+
+            // R8: two patrol routes in all three zones; guards start at the first route point.
+            var s = new TownState();
+            foreach (var z in Zones.Order)
+            {
+                var units = TownLaw.GuardsFor(s, z);
+                Expect(units.Length == 2 &&
+                       Math.Abs(units[0].X - TownLaw.PatrolRoutes[0][0].X) < 1e-9 && Math.Abs(units[0].Z - TownLaw.PatrolRoutes[0][0].Z) < 1e-9 &&
+                       Math.Abs(units[1].X - TownLaw.PatrolRoutes[1][0].X) < 1e-9 && Math.Abs(units[1].Z - TownLaw.PatrolRoutes[1][0].Z) < 1e-9,
+                       "law: two guards start on the routes in " + Zones.Key(z));
+            }
+
+            // Patrol moves by day; at night (R29) one unit is active and the other is hidden.
+            double x = 0, zp = 5;
+            var g = TownLaw.GuardsFor(s, Zone.Modern);
+            double g0x = g[0].X, g0z = g[0].Z;
+            var r = TownLaw.Tick(s, ref x, ref zp, 1.0);
+            Expect(Math.Abs(g[0].X - g0x) + Math.Abs(g[0].Z - g0z) > 0.1 && g[0].Active && g[1].Active, "law: patrol moves by day, both units active");
+            Expect(s.ChaseZone.Length == 0 && s.Heat[Zone.Modern] == 0 && !r.ChaseStarted, "law: no chase at calm heat");
+            var n = new TownState { Elapsed = 40 };
+            double nx = 0, nz = 5;
+            TownLaw.Tick(n, ref nx, ref nz, 0.5);
+            var ng = TownLaw.GuardsFor(n, Zone.Modern);
+            Expect(ng[0].Active && !ng[1].Active, "law: one guard active at night (R29)");
+            Expect(TownLaw.IsSafeSpot(s, shopDoorX, shopDoorZ, false) && TownLaw.IsSafeSpot(s, 999, 999, true) &&
+                   !TownLaw.IsSafeSpot(s, 0, 5, false), "law: the shop and its doorstep are a safe spot (R22)");
+
+            // Heat 3 (Wanted): a chase starts, the nearest guard runs at the player and catches him.
+            var c = new TownState { Elapsed = 30 };
+            TownRules.AddHeat(c, Zone.Modern, 3, "test");
+            Expect(c.Heat[Zone.Modern] == 3 && !TownLaw.WarrantActive(c) && c.LastMessage.Contains("start a chase"), "law: heat 3 is Wanted, no warrant yet");
+            double cx = 0, cz = 5;
+            var cg = TownLaw.GuardsFor(c, Zone.Modern);
+            cg[0].X = 0; cg[0].Z = 9; // 4 m from the player, both points on open ground
+            cg[1].X = 30; cg[1].Z = 30;
+            bool caught = false, started = false, alerted = false;
+            for (int i = 0; i < 200 && !caught; i++)
+            {
+                var rr = TownLaw.Tick(c, ref cx, ref cz, 0.05);
+                started |= rr.ChaseStarted;
+                alerted |= cg[0].Alert;
+                caught = rr.Caught;
+                if (c.ChaseZone.Length == 0 && !caught) break;
+            }
+            Expect(started && alerted && caught, "law: chase starts at heat 3 with the nearest guard and catches the player");
+            Expect(caught && c.Heat[Zone.Modern] == 2 && c.Currencies[Zone.Modern] == 120, "law: caught, heat −1 and 20% fine");
+            Expect(Math.Abs(cx - shopDoorX) < 1e-9 && Math.Abs(cz - shopDoorZ) < 1e-9 && c.ChaseZone.Length == 0 && !cg[0].Alert,
+                   "law: caught player is put at the shop door and the chase ends");
+            Expect(c.LastMessage.Contains("Caught by the City Police") && c.LastMessage.Contains("$30"), "law: caught message with the fine");
+
+            // R22: a safe shop pauses a chase; the guard rests and gives up after 8 s.
+            var p = new TownState { Elapsed = 30 };
+            TownRules.AddHeat(p, Zone.Modern, 3, "test");
+            double px = 0, pz = 5;
+            var pg = TownLaw.GuardsFor(p, Zone.Modern);
+            pg[0].X = 0; pg[0].Z = 9;
+            pg[1].X = 30; pg[1].Z = 30;
+            TownLaw.Tick(p, ref px, ref pz, 0.05);
+            Expect(p.ChaseZone == "modern" && pg[0].Alert, "law: chase starts in the open");
+            px = shopDoorX; pz = shopDoorZ; // step into the shop's safe spot
+            TownLaw.Tick(p, ref px, ref pz, 1.0);
+            Expect(p.ChaseZone == "modern" && p.ChaseLinger > 0.9 && pg[0].Alert, "law: chase pauses in the safe spot");
+            double holdX = pg[0].X, holdZ = pg[0].Z;
+            for (int i = 0; i < 6; i++) TownLaw.Tick(p, ref px, ref pz, 1.0);
+            Expect(p.ChaseZone == "modern" && pg[0].Alert && Math.Abs(pg[0].X - holdX) < 1e-9 && Math.Abs(pg[0].Z - holdZ) < 1e-9,
+                   "law: guard rests outside the safe spot while the chase pauses");
+            TownLaw.Tick(p, ref px, ref pz, 1.0);
+            Expect(p.ChaseZone.Length == 0 && p.LastMessage.Contains("gives up") && !pg[0].Alert, "law: chase gives up after 8 s at the shop");
+
+            // Leaving the zone ends the chase (R8).
+            var l = new TownState { Elapsed = 30 };
+            l.ChaseZone = "scifi"; l.ChaseGuard = 0;
+            double lx = 0, lz = 5;
+            var lr = TownLaw.Tick(l, ref lx, ref lz, 0.05);
+            Expect(lr.ChaseEnded && l.ChaseZone.Length == 0 && l.LastMessage.Contains("You left NEON GRID"), "law: leaving the zone ends the chase");
+
+            // Heat cools 1 level per 4 minutes in the open; it pauses in a safe spot, downed, and during a chase.
+            var h = new TownState { Elapsed = 30 };
+            h.Heat[Zone.Modern] = 2; h.Heat[Zone.Scifi] = 2;
+            TownLaw.TickHeat(h, 0, 5, 4.0, false);
+            Expect(h.Heat[Zone.Modern] == 1 && h.Heat[Zone.Scifi] == 1, "law: heat cools 1 per 4 minutes");
+            var hs = new TownState { Elapsed = 30 };
+            hs.Heat[Zone.Modern] = 2; hs.Heat[Zone.Scifi] = 2;
+            TownLaw.TickHeat(hs, shopDoorX, shopDoorZ, 4.0, false);
+            Expect(hs.Heat[Zone.Modern] == 2 && hs.Heat[Zone.Scifi] == 1, "law: heat cooling pauses in the safe spot (current zone only)");
+            var hd = new TownState { Elapsed = 30 };
+            hd.Heat[Zone.Modern] = 2; hd.DownedLeft = 5;
+            TownLaw.TickHeat(hd, 0, 5, 4.0, false);
+            Expect(hd.Heat[Zone.Modern] == 2, "law: heat cooling pauses while downed");
+            var hc = new TownState { Elapsed = 30 };
+            hc.Heat[Zone.Modern] = 2; hc.ChaseZone = "modern";
+            TownLaw.TickHeat(hc, 0, 5, 4.0, false);
+            Expect(hc.Heat[Zone.Modern] == 2, "law: heat cooling pauses during a chase");
+
+            // Heat 5 (Crackdown): a cross-zone warrant for 8 game hours, then it expires.
+            var w = new TownState { Elapsed = 30 };
+            TownLaw.AddHeat(w, Zone.Modern, 5, "test");
+            Expect(w.Heat[Zone.Modern] == 5 && TownLaw.WarrantActive(w) && Math.Abs(w.WarrantUntil - (30 + Heat.WarrantMinutes)) < 1e-9,
+                   "law: heat 5 posts a warrant for 8 game hours");
+            Expect(w.LastMessage.Contains("Cross-zone warrant posted"), "law: warrant message");
+            w.Elapsed = w.WarrantUntil + 0.5;
+            TownLaw.TickHeat(w, shopDoorX, shopDoorZ, 0.05, false);
+            Expect(!TownLaw.WarrantActive(w) && w.WarrantUntil == 0 && w.LastMessage.Contains("expired"), "law: warrant expires after 8 game hours");
+
+            // R19: no chase starts while downed.
+            var dn = new TownState { Elapsed = 30, DownedLeft = 10 };
+            TownRules.AddHeat(dn, Zone.Modern, 5, "test");
+            double dnx = 0, dnz = 5;
+            TownLaw.Tick(dn, ref dnx, ref dnz, 0.1);
+            Expect(dn.ChaseZone.Length == 0 && dn.DownedLeft > 9.8, "law: no chase starts while downed");
+
+            // R16/R19/R20: unstable gate B09 (glass dust) in Modern without its ward.
+            GateDef b09 = TownData.GateById("B09");
+            var hp = WorldData.GatePos["B09"];
+            Expect(b09 != null && b09.Kind == "unstable" && b09.HazardZone == Zone.Modern, "hazard: B09 glass dust sits in Modern");
+            var hz = new TownState { Elapsed = 30 };
+            Inventory.AddItem(hz.Bag, "phase-watch");
+            double hx = hp.X, hzz = hp.Z;
+            var hr = TownLaw.Tick(hz, ref hx, ref hzz, 1.0);
+            Expect(hr.HazardNew && hr.Hazard == b09 && Math.Abs(hz.Health - 90) < 1e-9 && hz.HazardGate == "B09", "hazard: 10 health lost per second without the ward");
+            Expect(hz.LastMessage.Contains("glass dust") && hz.LastMessage.Contains("10 health a second"), "hazard: warning message");
+            bool wentDown = false;
+            for (int i = 0; i < 20 && !wentDown; i++) wentDown = TownLaw.Tick(hz, ref hx, ref hzz, 1.0).WentDown;
+            Expect(wentDown && hz.Health == 0 && hz.DownedLeft > 0 && hz.DownedLeft <= Clock.DownedSeconds, "hazard: at 0 health the player goes down (R19)");
+            Expect(hz.LastMessage.Contains("downed by glass dust") && hz.LastMessage.Contains("30 s"), "hazard: downed message");
+            var wr = TownLaw.Tick(hz, ref hx, ref hzz, 30.5);
+            Expect(wr.Woke && hz.DownedLeft == 0 && hz.Health == Clock.MaxHealth, "downed: wakes after 30 s at full health");
+            Expect(Math.Abs(hx - shopDoorX) < 1e-9 && Math.Abs(hzz - shopDoorZ) < 1e-9, "downed: wakes at the shop door");
+            Expect(hz.Currencies[Zone.Modern] == 135 && Inventory.CountItem(hz.Bag, "phase-watch") == 1, "downed: lose 10% of zone money and keep the bag (R20)");
+            Expect(hz.LastMessage.Contains("Lost $15") && hz.LastMessage.Contains("kept your bag"), "downed: wake message");
+
+            // The ward blocks the hazard; the hazard hurts only in its own zone; no damage during a channel.
+            var war = new TownState { Elapsed = 30 };
+            Inventory.AddItem(war.Bag, "filter-mask");
+            double wx = hp.X, wz = hp.Z;
+            var wres = TownLaw.Tick(war, ref wx, ref wz, 1.0);
+            Expect(wres.Hazard == null && war.Health == Clock.MaxHealth && TownLaw.HazardExposure(war, hp.X, hp.Z, false) == null, "hazard: the filter mask blocks glass dust");
+            var other = new TownState { Elapsed = 30, Zone = Zone.Scifi };
+            Expect(TownLaw.HazardExposure(other, hp.X, hp.Z, false) == null, "hazard: hurts only in its own zone");
+            var chan = new TownState { Elapsed = 30 };
+            double chx = hp.X, chz = hp.Z;
+            var cres = TownLaw.Tick(chan, ref chx, ref chz, 1.0, false, true);
+            Expect(cres.Hazard == null && chan.Health == Clock.MaxHealth && chan.DownedLeft == 0, "hazard: no damage during a gate channel (R13)");
         }
     }
 }
