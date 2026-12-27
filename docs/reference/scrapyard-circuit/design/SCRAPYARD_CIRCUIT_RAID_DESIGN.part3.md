@@ -220,6 +220,7 @@ Without a suppressor, gunfire is heard within 25 m.
 | Arena loss | No prize. The wager stake is lost. Pay the repair cost (or use 1 repair kit) before the mech can fight or raid again. |
 | Arena draw | No prize and no repair cost. A wager stake comes back. |
 | Stash | Parts, gear, cards, fuel cells, repair kits, scrap, and blueprints stay between runs. |
+| Quit (Esc to menu or window close) | Same as loss: a raid or junkyard run loses the haul; an arena quit counts as a loss (mech wrecked, wager lost). |
 
 ## 9. Unity prototype build order (from scratch)
 

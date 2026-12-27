@@ -2,6 +2,14 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
+
+- Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.
+- New code: Arena (T13), Save store (T14), Raid loop (T21), Raid enemies (T22), 7 raid maps (T23), content depth T30-T34. See `planning/33-scrapyard-build-pass.md`.
+- Checks: dotnet 8 harness - RulesSelfTest 172 PASS, ArenaSelfTest 64 PASS, RaidLoop 58 PASS, RaidMap and Content harness pass; economy simulation numbers recorded (decision row 61).
+- NOT compiled or run in Unity (no Editor here). Open gaps are listed in `planning/33-scrapyard-build-pass.md`.
+- Decisions rows 56-62.
+
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake

@@ -8,8 +8,10 @@
 // bar owns the keyboard.
 
 using System.Collections.Generic;
+using Breachline.Arena;
 using Breachline.Garage;
 using Breachline.Rules;
+using Breachline.Save;
 using Breachline.World;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,7 +55,7 @@ namespace Breachline.UI
 
         void Awake()
         {
-            if (model == null) model = new GarageModel();
+            if (model == null) model = new GarageModel(SaveStore.Load());
             if (mechView == null) mechView = Object.FindFirstObjectByType<BoxMechView>();
             BuildUi();
             Refresh();
@@ -96,7 +98,7 @@ namespace Breachline.UI
         {
             if (built) return;
             built = true;
-            if (model == null) model = new GarageModel();
+            if (model == null) model = new GarageModel(SaveStore.Load());
             SableUi.EnsureEventSystem();
 
             Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
@@ -186,7 +188,7 @@ namespace Breachline.UI
         public void Refresh()
         {
             if (!built) return;
-            if (model == null) model = new GarageModel();
+            if (model == null) model = new GarageModel(SaveStore.Load());
 
             ratingText.text = "RATING " + model.Rating;
             scrapText.text = "SCRAP " + model.Scrap;
@@ -300,9 +302,24 @@ namespace Breachline.UI
 
         public void OnLeague(int index)
         {
-            model.TryEnterLeague(index, false, out string msg);
+            if (model.TryEnterLeague(index, false, out string msg))
+            {
+                SaveStore.Save(model.State);
+                // Entry paid: carry the league choice into the Arena scene.
+                ArenaSession.League = index;
+                ArenaSession.RivalIndex = -1;
+                ArenaSession.Overdrive = false;
+                ArenaSession.HasEntry = true;
+                SableUi.LoadScene(ArenaSession.SceneName);
+                return;
+            }
             messageText.text = msg;
             Refresh();
+        }
+
+        void Persist()
+        {
+            SaveStore.Save(model.State);
         }
 
         public void OnBench()
@@ -330,6 +347,7 @@ namespace Breachline.UI
             else
                 messageText.text = model.BenchMessage;
             Refresh();
+            Persist();
         }
 
         public void OnRepair()
@@ -343,12 +361,14 @@ namespace Breachline.UI
                 messageText.text = model.RepairKits > 0 ? "Cannot repair" : "Need " + model.RepairCost + " scrap";
             }
             Refresh();
+            Persist();
         }
 
         public void OnEquip(string partId)
         {
             messageText.text = model.TryEquip(partId) ? "Equipped " + partId : "Cannot equip that part";
             Refresh();
+            Persist();
         }
 
         public void OnNewGame()
@@ -365,6 +385,7 @@ namespace Breachline.UI
             benchPanel.SetActive(false);
             messageText.text = "New game";
             Refresh();
+            Persist();
         }
 
         void OnNewGameConfirm()
@@ -406,6 +427,7 @@ namespace Breachline.UI
             PartDef part = model.AddTestUncommonPart();
             messageText.text = "F1: added " + GarageModel.PartLabel(part);
             Refresh();
+            Persist();
             return part;
         }
 
@@ -414,6 +436,7 @@ namespace Breachline.UI
             model.AddScrap(100);
             messageText.text = "F2: +100 scrap";
             Refresh();
+            Persist();
         }
 
         public void AddTestFuel()
@@ -421,6 +444,7 @@ namespace Breachline.UI
             model.AddFuel(1);
             messageText.text = "F3: +1 fuel cell";
             Refresh();
+            Persist();
         }
 
     }

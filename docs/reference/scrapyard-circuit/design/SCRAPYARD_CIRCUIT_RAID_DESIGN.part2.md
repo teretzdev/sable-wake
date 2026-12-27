@@ -2,7 +2,7 @@
 
 - **Variant 1: 2 armories, 0 motor pools.**
 - **Variant 2: 2 secondary vaults.** All three vaults are at least 40 m apart. Side rooms: 1–3.
-- **Variant 3: 2 motor pools.** The hot exfil opens only at 15:00 and ignores the vault alarm.
+- **Variant 3: 2 motor pools.** The hot exfil opens only at 15:00 and ignores the vault alarm. Variant 3 wins over every map trait: on that raid the hot exfil opens only at 15:00.
 
 Keep the primary vault in every raid. It is the main event.
 
@@ -28,7 +28,7 @@ Every map has 3 exfil points. Each map rolls their types and spots at mission st
 - Leaving the zone or taking damage restarts the hold.
 - On finish, you leave with everything you carry.
 
-Map traits change the exfil times: Cyberpunk City opens the hot exfil at 10:00. Goblin Town keeps the standard exfil open 01:30–16:00. Klown Funhouse closes the standard and quiet exfils at 06:00 and opens the hot exfil. Variant 3 opens the hot exfil only at 15:00. See sections 4.4 and 6.
+Map traits change the exfil times: Cyberpunk City opens the hot exfil at 10:00. Goblin Town keeps the standard exfil open 01:30–16:00. Klown Funhouse closes the standard and quiet exfils at 06:00 and opens the hot exfil. Variant 3 opens the hot exfil only at 15:00. Variant 3 wins over the map traits: on that raid the hot exfil opens only at 15:00. See sections 4.4 and 6.
 
 ## 5. Loop 3: The Arena
 

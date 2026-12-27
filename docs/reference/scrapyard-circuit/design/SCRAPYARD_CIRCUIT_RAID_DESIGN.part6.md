@@ -87,7 +87,7 @@ Phase C completes the game on the Phase A and B spine. It adds the full rooms an
 7. **Raid variants.** Roll at mission start, 1 in 6 raids. 5 in 6: no variant.
    - Variant 1: 2 armories, 0 motor pools.
    - Variant 2: 2 secondary vaults (all three vaults at least 40 m apart), side rooms 1–3.
-   - Variant 3: 2 motor pools; the hot exfil opens only at 15:00 and ignores the vault alarm.
+   - Variant 3: 2 motor pools; the hot exfil opens only at 15:00 and ignores the vault alarm. Variant 3 wins over map traits: the hot exfil opens only at 15:00.
    - The briefing adds one line: «Variant: …».
 8. **Blueprints.** 1 carry slot. They go to the stash at exfil (and are lost on death, like any carried item). Unlocking and crafting come in Step 13. Personal weapons and gear stay inert in the stash until Step 14.
 

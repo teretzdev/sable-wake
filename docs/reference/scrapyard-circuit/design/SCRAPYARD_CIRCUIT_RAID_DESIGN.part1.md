@@ -12,7 +12,7 @@ The arena pays scrap and prizes. The prizes let you reach higher leagues and dee
 The game has three loops, and they feed one ladder:
 
 - **Junkyard loop (gather).** Low risk. Scavenge junk for scrap, fuel, and common parts.
-- **Raid loop (contest).** High risk, player against player. Find cards, open loot rooms, and exfil with rare and epic parts and blueprints.
+- **Raid loop (contest).** High risk, player against rival raiders in the single-player build. (Player-against-player raids are a possible later mode and need network play.) Find cards, open loot rooms, and exfil with rare and epic parts and blueprints.
 - **Arena loop (prove).** Fight your built mech. Earn scrap, parts, and the next league.
 
 ```
