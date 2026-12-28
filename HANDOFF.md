@@ -5,7 +5,7 @@ Start here. This file tells the next person or agent where the work is and how t
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake
-- Main: https://github.com/teretzdev/sable-wake/tree/main — local `main` = `origin/main`; last handoff update `1812da4`
+- Main: https://github.com/teretzdev/sable-wake/tree/main — `origin/main` at `9eac211` (28 Dec 2026); Junkyard fix on `main`
 - Chat id: `653e47ef-87a6-422e-a5ee-21c323a37863`
 - Session note: `.session/sessions/s-20261226-1422-b7e4.md`
 - Unity: 6000.3.22f1, Built-in pipeline, Unity CLI 1.4.0
@@ -27,9 +27,26 @@ Start here. This file tells the next person or agent where the work is and how t
 4. Switched back to `main`, rewrote this handoff, saved the handoff fields as a default for
    every project (account skill `session-handoff`, rule row 55).
 
-## Junkyard fix (27 Dec 2026)
+## Junkyard fix (27-28 Dec 2026)
 
-Follow-up to `2e7fcf3` on `main`, on branch `agent/t12-junkyard-fix`:
+### `2e7fcf3` on `main` (pushed by the previous agent; now under `26c54f5` and 8 commits later)
+
+`215a3d6` (the first Junkyard push) had 11 C# files, 8 mesh `.asset` files and 5 `.mat` files.
+`2e7fcf3` then fixed:
+
+- **Compile error:** `Assets/Junkyard/JunkyardSceneChain.cs` pointed at `ArenaMatchManager` and
+  `MatchPhase`, which do not exist. The chain now advances by ContextMenu (Junkyard to Garage
+  to Arena to Raids). `ArenaMatchManager`/`MatchPhase` have 0 refs.
+- **Pink materials:** the 5 `Assets/Materials/Junkyard/*.mat` files used the URP Lit shader.
+  All 5 now use the Built-in Standard shader (GUID `168f5226e495f434b900ae1c334b1369`).
+- **Orphan meta:** deleted `Assets/Junkyard/JunkyardApplyJunkMeshes.cs.meta` (no `.cs`).
+- **Scene:** `Assets/Scenes/Junkyard.unity` now holds the `LLMController.Junkyard` scene.
+  Added `Assets/Scenes/arena_a.unity` and `warehouse_garages.unity` (with metas) so the
+  chain scene names resolve.
+
+### `9eac211` on `main` (pushed 28 Dec 2026; `3711ff9` rebased onto `26c54f5`)
+
+Fix on top of `2e7fcf3`:
 
 - Removed the placeholder `AddBoxVerts(...)` stub in `Assets/Editor/JunkyardProceduralMeshes.cs`.
   It duplicated the real helper and stopped compilation (error CS8635).
@@ -44,10 +61,17 @@ Follow-up to `2e7fcf3` on `main`, on branch `agent/t12-junkyard-fix`:
 - Added missing folder metas `Assets/Junkyard.meta` and `Assets/Materials/Junkyard.meta`.
 - Checks: headless run compiles with no `error CS` and ends `Exiting batchmode successfully`;
   `Breachline.EditorTools.JunkyardSelfTest.Run` prints 105 PASS and `JUNKYARD ALL PASS`.
-- Open: the two Junkyard systems still coexist (`Breachline.Junkyard` official in
-  `Assets/Scripts/Junkyard`, `LLMController.Junkyard` prototype in `Assets/Junkyard`);
-  `Assets/Scenes/arena_a.unity` and `warehouse_garages.unity` are unused copies added by
-  `2e7fcf3`; `JunkyardSceneChain` is in no scene; the prototype scene was not played.
+- Choice (row 61): the official `Breachline.Junkyard` system is canonical
+  (`Assets/Scripts/Junkyard`, `Assets/Editor/JunkyardSceneBuilder.cs`,
+  `Assets/Scenes/Junkyard.unity` in Build Settings). The `LLMController.Junkyard` prototype
+  is kept only as `Assets/Scenes/JunkyardPrototype.unity` and is not in Build Settings.
+  Its `JunkyardSceneChain` stays with the prototype; it is not in the main flow.
+- Open: the two Junkyard systems still coexist in the code tree; `Assets/Scenes/arena_a.unity`
+  and `warehouse_garages.unity` are unused copies added by `2e7fcf3`; the prototype scene
+  was not played. Remove the prototype files later if the team wants one system only.
+- Counts: `215a3d6` added 8 mesh assets and 5 materials, not 48/48.
+- Unity compile of `3711ff9` was checked by headless run; `2e7fcf3` alone was checked by static
+  inspection only. The rebased commit `9eac211` was checked again by headless run.
 
 ## Earlier in this chat (same session)
 
