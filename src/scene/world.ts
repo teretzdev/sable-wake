@@ -28,6 +28,7 @@ import {
   makeGroundBumpTexture,
   makeGroundTexture,
   makeLeafTexture,
+  makePuddleMaterial,
   makePuddleTexture,
   makeRoadTexture,
   makeRoofTexture,
@@ -35,6 +36,7 @@ import {
   makeSignTexture,
   makeSkyDome,
   makeWaterMaterial,
+  type PuddleUniforms,
   type SkyLook,
   type SkyUniforms,
   type WaterUniforms,
@@ -606,6 +608,9 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   }
 
   // ----- Pass 1: paved sidewalks, wet puddles, covers and street furniture -----
+  // Puddle material state lives here so the zone update can change the sky look.
+  let puddleU: PuddleUniforms;
+  let puddleBase = new THREE.Color('#ffffff');
   {
     const sc = makeConcreteSet(
       9100 + zone.length * 37,
@@ -666,19 +671,12 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       }
     }
 
-    // Puddles: dark reflective patches on roads and plazas.
-    const puddleMat = new THREE.MeshStandardMaterial({
-      color: zone === 'modern' ? '#4c5c68' : zone === 'scifi' ? '#1b435e' : '#2f473e',
-      roughness: 0.07,
-      metalness: 0.42,
-      envMapIntensity: 1.4,
-      transparent: true,
-      opacity: 0.42,
-      alphaMap: makePuddleTexture(310 + zone.length * 7),
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-    });
+    // Puddles: shallow water that mirrors the sky, the moon or sun disk, stars and lamp heads.
+    const puddleTint = zone === 'modern' ? '#2c3a45' : zone === 'scifi' ? '#143750' : '#22332a';
+    const puddleMat = makePuddleMaterial(makePuddleTexture(310 + zone.length * 7), puddleTint);
+    puddleU = puddleMat.uniforms as PuddleUniforms;
+    puddleU.uLampColor.value.set(zone === 'modern' ? '#ffd9a0' : zone === 'scifi' ? '#7fe8ff' : '#ffb45c');
+    puddleBase = new THREE.Color(puddleTint);
     const puddleGeo = new THREE.PlaneGeometry(1, 1);
     puddleGeo.rotateX(-Math.PI / 2);
     const puddleRng = makeRng(8801 + zone.length * 53);
@@ -2263,6 +2261,25 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
   // The Hinge front (clinic / Ward Nine / hospice) at Foundry Row: one footprint, three skins.
   group.add(buildHingeFront(zone));
 
+  // Lamp heads for the puddle mirrors: street lamps plus the fantasy torches.
+  {
+    const lampVecs = puddleU.uLamps.value;
+    let li = 0;
+    for (const [x, z] of LAMP_POSTS) {
+      if (li >= lampVecs.length) break;
+      const towardRoad = Math.abs(x + 1.4) < 2.6 ? (x < -1.4 ? 1 : -1) : 1;
+      const lx = x + (zone === 'scifi' ? 0 : towardRoad * 0.36);
+      const ly = zone === 'scifi' ? 2.92 : zone === 'fantasy' ? 2.5 : 2.72;
+      lampVecs[li++].set(lx, ly, z);
+    }
+    for (const tch of torches) {
+      if (li >= lampVecs.length) break;
+      lampVecs[li++].copy(tch.position);
+    }
+    puddleU.uLampCount.value = li;
+    puddleU.uSunDir.value.set(cfg.sunPos[0], cfg.sunPos[1], cfg.sunPos[2]).normalize();
+  }
+
   const atmosphere: ZoneAtmosphere = {
     background: cfg.background,
     fogColor: cfg.fogColor,
@@ -2317,6 +2334,20 @@ export function buildZone(zone: Zone, shadowSize = 2048): ZoneWorld {
       waterU.uDeep.value.copy(waterBase.deep).multiplyScalar(wf);
       waterU.uShallow.value.copy(waterBase.shallow).multiplyScalar(wf);
       waterU.uGlow.value.copy(waterBase.glow).multiplyScalar(nightSky ? 0.4 : 1);
+      // Puddles mirror the same sky look as the dome, plus the lamp heads.
+      puddleU.uTime.value = timeSec;
+      puddleU.uSkyTop.value.set(look.top);
+      puddleU.uSkyHorizon.value.set(look.horizon);
+      puddleU.uGlowColor.value.set(look.glowColor);
+      puddleU.uGlow.value = look.glow;
+      puddleU.uDiskColor.value.set(look.diskColor);
+      puddleU.uDiskGlow.value = look.diskGlow;
+      puddleU.uStars.value = look.stars;
+      puddleU.uFogColor.value.setHex(nightSky ? cfg.nightFogColor : cfg.fogColor);
+      puddleU.uFogDensity.value = cfg.fogDensity;
+      puddleU.uTint.value.copy(puddleBase).multiplyScalar(nightSky ? 0.5 : 1);
+      puddleU.uLampLevel.value = zone === 'scifi' ? 1 : dark ? 1 : zone === 'fantasy' ? 0.22 : 0.1;
+      puddleU.uRain.value = zone === 'scifi' ? 1 : storm ? 0.6 : 0;
       // Lamps: bright sprites and ground pools at night (Sci-fi always on).
       if (lampGlowMat && poolMat) {
         const lampLevel = zone === 'scifi' ? 1 : dark ? 1 : zone === 'fantasy' ? 0.22 : 0.1;

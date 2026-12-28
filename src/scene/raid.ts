@@ -27,10 +27,13 @@ import {
   makeGrateSet,
   makeHazardTexture,
   makeMetalPanelSet,
+  makePuddleMaterial,
+  makePuddleTexture,
   makeRaidMarkingsTexture,
   makeSkyDome,
   makeTankSet,
   type PbrSet,
+  type PuddleUniforms,
   type SkyLook,
   type SkyUniforms,
 } from './textures';
@@ -665,14 +668,12 @@ export function buildRaid(): RaidScene {
   decals.renderOrder = 2;
   group.add(decals);
 
-  // Wet puddles that pick up the sky and lamp reflections.
-  const puddleMat = new THREE.MeshStandardMaterial({
-    color: '#3d464d',
-    roughness: 0.1,
-    metalness: 0.55,
-    transparent: true,
-    opacity: 0.62,
-  });
+  // Wet puddles that mirror the sky look and the work-light heads.
+  const puddleTint = '#2a3b42';
+  const puddleMat = makePuddleMaterial(makePuddleTexture(733), puddleTint);
+  const puddleU = puddleMat.uniforms as PuddleUniforms;
+  puddleU.uLampColor.value.set('#ffcf9a');
+  const puddleBase = new THREE.Color(puddleTint);
   const puddleGeo = new THREE.CircleGeometry(1, 22);
   puddleGeo.rotateX(-Math.PI / 2);
   for (const [px, pz, rx, rz] of PUDDLES) {
@@ -1033,10 +1034,36 @@ export function buildRaid(): RaidScene {
 
   let walk = 0;
 
+  // Work lights and the reactor for the puddle mirrors.
+  {
+    const lampVecs = puddleU.uLamps.value;
+    let li = 0;
+    for (const lp of lamps) {
+      if (li >= lampVecs.length) break;
+      lampVecs[li++].copy(lp.light.position);
+    }
+    puddleU.uLampCount.value = li;
+    puddleU.uSunDir.value.set(SUN_DIR[0], SUN_DIR[1], SUN_DIR[2]).normalize();
+  }
+
   function update(timeSec: number, dt: number, view: RaidView): void {
     const rs = view.rs;
     const active = rs.phase === 'active';
     skyU.uTime.value = timeSec;
+    const rainLook = stormNow ? SKY_STORM : SKY_DAY;
+    puddleU.uTime.value = timeSec;
+    puddleU.uSkyTop.value.set(rainLook.top);
+    puddleU.uSkyHorizon.value.set(rainLook.horizon);
+    puddleU.uGlowColor.value.set(rainLook.glowColor);
+    puddleU.uGlow.value = rainLook.glow;
+    puddleU.uDiskColor.value.set(rainLook.diskColor);
+    puddleU.uDiskGlow.value = rainLook.diskGlow;
+    puddleU.uStars.value = rainLook.stars;
+    puddleU.uFogColor.value.setHex(stormNow ? 0x7a3b2c : 0xb3a48f);
+    puddleU.uFogDensity.value = stormNow ? 0.022 : 0.007;
+    puddleU.uTint.value.copy(puddleBase).multiplyScalar(stormNow ? 0.6 : 1);
+    puddleU.uLampLevel.value = stormNow ? 1.3 : 1;
+    puddleU.uRain.value = stormNow ? 0.8 : 0;
 
     // Avatar
     const showFoot = active && rs.mode === 'foot' && !view.firstPerson;

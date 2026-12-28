@@ -271,3 +271,25 @@ pass. Unity screens were not viewed (no Editor in the cloud workspace).
 - **Not checked.** The Unity town was not viewed or played (no Unity Editor in this workspace); its
   guard paths are checked by `CoreCheck` and `UnityCompileCheck` only. Grid size, the 1 s re-plan and the
   1 m target move are guesses.
+
+## Improvement pass — reflective puddles (Dec 28, 2026)
+
+- **Problem.** Town puddles were dark `MeshStandardMaterial` planes (opacity 0.42) on a low-detail
+  env map. They read as dark oil stains. The old blob mask also kept alpha at the texture edge, so a
+  puddle cut off with straight edges.
+- **Web.** New `makePuddleMaterial` in `src/scene/textures.ts`: a shader that mirrors the same sky look
+  as the sky dome (horizon and top colours, glow, sun or moon disk and halo, night stars), blends it
+  with the water tint by fresnel, adds wind ripples (rain rings in Sci-fi and storms), mirrors up to 24
+  lamp heads as bright specular streaks, and adds a soft waterline rim. `makePuddleTexture` now draws
+  metaball blobs with a wobbly edge and fades alpha to exact zero at the border. `src/scene/world.ts`
+  passes the zone sky look, fog, lamp colour and level (day or night) each frame; puddles for Modern,
+  Sci-fi and Fantasy share it. Raid puddles in `src/scene/raid.ts` use the same shader with the raid
+  sky look, its work lights and storm rain.
+- **Checked in the cloud browser (1024 × 659).** Modern day (`exports/puddle-modern-day2.png`), clear
+  night (`exports/puddle-modern-night2.png`), storm night (`exports/puddle-modern-night.png`), Sci-fi
+  (`exports/puddle-scifi.png`), Fantasy day and clear night (`exports/puddle-fantasy-day.png`,
+  `exports/puddle-fantasy-night.png`, `exports/puddle-fantasy-night2.png`). Puddles now show sky colour,
+  ripples, lamp streaks and night reflections.
+- **Checks.** `npx tsc --noEmit` pass; `npm run build` pass.
+- **Not checked.** Unity has no puddles (town and raid), so no Unity change was made. Raid puddles were
+  built and type-checked but not viewed in the browser.

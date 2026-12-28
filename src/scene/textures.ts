@@ -908,51 +908,234 @@ export function makeGroundBumpTexture(zone: Zone): THREE.CanvasTexture {
   return tex;
 }
 
-// Soft-edged irregular alpha blob for wet puddles on roads and plazas.
+// Soft-edged irregular shape mask for wet puddles on roads and plazas.
+// Metaball blobs with a wobbly edge, faded to exact zero at the texture border so no
+// straight cut edge shows when the plane crosses the puddle.
 export function makePuddleTexture(seed = 311): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
   const g = canvas.getContext('2d')!;
   const rng = makeRng(seed);
-  const blobs = 9;
-  for (let i = 0; i < blobs; i++) {
-    const a = (i / blobs) * Math.PI * 2 + rng() * 0.6;
-    const dist = 28 + rng() * 46;
-    const cx = size / 2 + Math.cos(a) * dist;
-    const cy = size / 2 + Math.sin(a) * dist * 0.82;
-    const rx = 46 + rng() * 42;
-    const ry = rx * (0.55 + rng() * 0.35);
-    const grad = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
-    grad.addColorStop(0, 'rgba(255,255,255,0.82)');
-    grad.addColorStop(0.72, 'rgba(255,255,255,0.55)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(rng() * Math.PI);
-    g.scale(1, ry / rx);
-    g.translate(-cx, -cy);
-    g.fillStyle = grad;
-    g.beginPath();
-    g.arc(cx, cy, rx, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
+  const blobs: Array<{ x: number; y: number; r: number }> = [];
+  const count = 7;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + rng() * 0.75;
+    const dist = i === 0 ? 0 : 26 + rng() * 34;
+    blobs.push({ x: Math.cos(a) * dist, y: Math.sin(a) * dist * 0.74, r: i === 0 ? 60 : 34 + rng() * 24 });
   }
-  // A few pale rim glints so water reads on dark ground.
-  g.strokeStyle = 'rgba(255,255,255,0.35)';
-  g.lineWidth = 2;
-  for (let i = 0; i < 5; i++) {
-    const cx = size / 2 + (rng() - 0.5) * 110;
-    const cy = size / 2 + (rng() - 0.5) * 90;
-    g.beginPath();
-    g.ellipse(cx, cy, 16 + rng() * 18, 3 + rng() * 4, rng() * 0.8, 0, Math.PI * 2);
-    g.stroke();
+  const img = g.createImageData(size, size);
+  const phase = seed * 0.37;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const px = x - size / 2 + 0.5;
+      const py = y - size / 2 + 0.5;
+      let field = 0;
+      for (const b of blobs) {
+        const dx = px - b.x;
+        const dy = py - b.y;
+        field += (b.r * b.r) / (dx * dx + dy * dy + 1);
+      }
+      const ang = Math.atan2(py, px);
+      const wob =
+        Math.sin(ang * 4 + phase) * 0.1 + Math.sin(ang * 7 - phase * 1.7) * 0.05 + Math.sin(px * 0.08 + py * 0.06 + seed) * 0.08;
+      const edge = Math.min(1, Math.hypot(px, py) / (size / 2 - 4));
+      const a = Math.max(0, Math.min(1, (field - 0.6 + wob) * 1.9)) * (1 - edge * edge);
+      const v = Math.round(a * 255);
+      const o = (y * size + x) * 4;
+      img.data[o] = img.data[o + 1] = img.data[o + 2] = v;
+      img.data[o + 3] = 255;
+    }
   }
+  g.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.ClampToEdgeWrapping;
   tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.anisotropy = 4;
   return tex;
+}
+
+export interface PuddleUniforms {
+  [key: string]: THREE.IUniform;
+  uTime: { value: number };
+  uAlphaMap: { value: THREE.Texture | null };
+  uTint: { value: THREE.Color };
+  uSkyTop: { value: THREE.Color };
+  uSkyHorizon: { value: THREE.Color };
+  uGlowColor: { value: THREE.Color };
+  uGlow: { value: number };
+  uDiskColor: { value: THREE.Color };
+  uDiskGlow: { value: number };
+  uStars: { value: number };
+  uSunDir: { value: THREE.Vector3 };
+  uFogColor: { value: THREE.Color };
+  uFogDensity: { value: number };
+  uLampColor: { value: THREE.Color };
+  uLampLevel: { value: number };
+  uLamps: { value: THREE.Vector3[] };
+  uLampCount: { value: number };
+  uRain: { value: number };
+}
+
+// Number of lamp heads a puddle shader can mirror; extra entries stay far below ground.
+export const PUDDLE_LAMPS = 24;
+
+// Reflective water puddle: mirrors the sky look (clouds glow, sun or moon disk, stars),
+// takes a fresnel sky reflection, and mirrors lamp heads as bright streaks on the ripples.
+export function makePuddleMaterial(alphaMap: THREE.Texture, tint: string): THREE.ShaderMaterial {
+  const uniforms: PuddleUniforms = {
+    uTime: { value: 0 },
+    uAlphaMap: { value: alphaMap },
+    uTint: { value: new THREE.Color(tint) },
+    uSkyTop: { value: new THREE.Color('#3f6f9c') },
+    uSkyHorizon: { value: new THREE.Color('#c6deec') },
+    uGlowColor: { value: new THREE.Color('#ffe7c2') },
+    uGlow: { value: 0.5 },
+    uDiskColor: { value: new THREE.Color('#fff2d6') },
+    uDiskGlow: { value: 1 },
+    uStars: { value: 0 },
+    uSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.3).normalize() },
+    uFogColor: { value: new THREE.Color('#bcd0dc') },
+    uFogDensity: { value: 0.003 },
+    uLampColor: { value: new THREE.Color('#ffd9a0') },
+    uLampLevel: { value: 0.2 },
+    uLamps: { value: Array.from({ length: PUDDLE_LAMPS }, () => new THREE.Vector3(0, -500, 0)) },
+    uLampCount: { value: 0 },
+    uRain: { value: 0 },
+  };
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    uniforms,
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vWorld;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorld = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform sampler2D uAlphaMap;
+      uniform vec3 uTint;
+      uniform vec3 uSkyTop;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uGlowColor;
+      uniform float uGlow;
+      uniform vec3 uDiskColor;
+      uniform float uDiskGlow;
+      uniform float uStars;
+      uniform vec3 uSunDir;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      uniform vec3 uLampColor;
+      uniform float uLampLevel;
+      uniform vec3 uLamps[24];
+      uniform float uLampCount;
+      uniform float uRain;
+      varying vec2 vUv;
+      varying vec3 vWorld;
+
+      float pHash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      // Small wind waves plus rain rings; p is the world xz position in metres.
+      float rippleHeight(vec2 p, float t, float rain) {
+        float h = 0.0;
+        h += sin(p.x * 2.4 + p.y * 1.1 + t * 1.05) * 0.5;
+        h += sin(p.x * -1.5 + p.y * 3.1 - t * 0.8 + 1.7) * 0.34;
+        h += sin((p.x + p.y) * 5.6 + t * 2.1) * 0.13;
+        if (rain > 0.001) {
+          vec2 g = p * 0.85;
+          vec2 id = floor(g);
+          vec2 f = fract(g) - 0.5;
+          float rnd = pHash(id);
+          float tt = fract(t * (0.75 + rnd * 0.45) + rnd * 7.3);
+          vec2 c = (vec2(pHash(id + 3.1), pHash(id + 9.7)) - 0.5) * 0.5;
+          float r = length(f - c);
+          float rad = tt * 0.46;
+          h += sin((r - rad) * 54.0) * smoothstep(0.07, 0.0, abs(r - rad)) * (1.0 - tt) * 0.45 * rain;
+        }
+        return h;
+      }
+
+      // The sky look mirrored in the water, matching the sky dome colours.
+      vec3 skyAt(vec3 d) {
+        float h = max(d.y, 0.0);
+        float t = smoothstep(0.0, 0.5, h);
+        vec3 col = mix(uSkyHorizon, uSkyTop, pow(t, 0.62));
+        vec3 sunFlat = normalize(vec3(uSunDir.x, 0.0, uSunDir.z) + vec3(1e-5));
+        float sunAmt = max(dot(normalize(vec3(d.x, 0.0, d.z) + vec3(1e-5)), sunFlat), 0.0);
+        col += uGlowColor * uGlow * exp(-abs(h) * 8.0) * (0.35 + 0.65 * sunAmt);
+        float sd = max(dot(d, uSunDir), 0.0);
+        float disk = smoothstep(0.9970, 0.9988, sd);
+        float halo = pow(sd, 240.0) * 0.55 + pow(sd, 18.0) * 0.16;
+        col += uDiskColor * (disk * 2.6 + halo) * uDiskGlow;
+        if (uStars > 0.001) {
+          vec2 sp = vec2(atan(d.z, d.x) / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5) * vec2(260.0, 130.0);
+          vec2 id = floor(sp);
+          vec2 f = fract(sp) - 0.5;
+          float hs = pHash(id);
+          float h2 = pHash(id + 7.31);
+          vec2 off = (vec2(hs, h2) - 0.5) * 0.55;
+          float star = smoothstep(0.11, 0.0, length(f - off)) * step(0.972, hs);
+          float tw = 0.55 + 0.45 * sin(uTime * 1.8 + hs * 60.0);
+          col += vec3(0.82, 0.9, 1.0) * star * tw * uStars * 1.6;
+        }
+        return col;
+      }
+
+      void main() {
+        float shape = texture2D(uAlphaMap, vUv).g;
+        if (shape < 0.02) discard;
+        vec2 p = vWorld.xz;
+        float t = uTime;
+        float e = 0.05;
+        float h0 = rippleHeight(p, t, uRain);
+        float hx = rippleHeight(p + vec2(e, 0.0), t, uRain);
+        float hz = rippleHeight(p + vec2(0.0, e), t, uRain);
+        float k = 0.06;
+        vec3 n = normalize(vec3(-(hx - h0) / e * k, 1.0, -(hz - h0) / e * k));
+        vec3 V = normalize(cameraPosition - vWorld);
+        float cosT = clamp(dot(V, n), 0.0, 1.0);
+        float fres = 0.03 + 0.97 * pow(1.0 - cosT, 5.0);
+        float refl = clamp(0.16 + fres * 1.1, 0.0, 0.92);
+        vec3 R = reflect(-V, n);
+        R.y = max(R.y, 0.03);
+        R = normalize(R);
+        vec3 sky = skyAt(R);
+        vec3 body = uTint * (0.82 + 0.18 * h0);
+        vec3 col = mix(body, sky, refl);
+        // Lamp heads mirror as bright streaks that break up with the ripples.
+        float lampAcc = 0.0;
+        for (int i = 0; i < 24; i++) {
+          float on = step(float(i), uLampCount - 0.5);
+          vec3 toL = uLamps[i] - vWorld;
+          float d = length(toL);
+          vec3 H = normalize(toL / max(d, 1e-3) + V);
+          float nh = max(dot(n, H), 0.0);
+          lampAcc += (pow(nh, 140.0) * 2.8 + pow(nh, 22.0) * 0.06) / (1.0 + 0.07 * d * d) * on;
+        }
+        col += uLampColor * lampAcc * uLampLevel;
+        // Thin bright waterline where the puddle meets the road.
+        float rim = smoothstep(0.10, 0.38, shape) * smoothstep(0.72, 0.38, shape);
+        col += uSkyHorizon * rim * 0.16;
+        float dist = length(cameraPosition - vWorld);
+        float fogF = clamp(1.0 - exp(-uFogDensity * uFogDensity * dist * dist), 0.0, 0.8);
+        col = mix(col, uFogColor, fogF);
+        float a = smoothstep(0.03, 0.55, shape) * 0.94;
+        gl_FragColor = vec4(col, a);
+      }
+    `,
+  });
 }
 
 export interface WaterUniforms {
