@@ -192,8 +192,11 @@ namespace Breachline.Rules
 
         public static int FuelCost(bool overdrive) => overdrive ? OverdriveFuel : FuelPerEntry;
 
-        /// <summary>Check arena entry: full mech, unwrecked, league rating, fuel, wager scrap.</summary>
-        public static ArenaEntryBlock CanEnter(Mech mech, int leagueIndex, int fuelCells, int scrap, bool overdrive, bool wrecked)
+        /// <summary>
+        /// Check arena entry: full mech, unwrecked, league rating, fuel, and with a wager the stake scrap.
+        /// wager = false is the "no wager" choice: no scrap is needed to enter.
+        /// </summary>
+        public static ArenaEntryBlock CanEnter(Mech mech, int leagueIndex, int fuelCells, int scrap, bool overdrive, bool wrecked, bool wager = true)
         {
             LeagueDef league = League(leagueIndex);
             if (league == null) return ArenaEntryBlock.InvalidLeague;
@@ -201,7 +204,7 @@ namespace Breachline.Rules
             if (wrecked) return ArenaEntryBlock.Wrecked;
             if (mech.Rating < league.minRating) return ArenaEntryBlock.RatingTooLow;
             if (fuelCells < FuelCost(overdrive)) return ArenaEntryBlock.NotEnoughFuel;
-            if (scrap < league.wager) return ArenaEntryBlock.NotEnoughScrap;
+            if (wager && scrap < league.wager) return ArenaEntryBlock.NotEnoughScrap;
             return ArenaEntryBlock.None;
         }
 

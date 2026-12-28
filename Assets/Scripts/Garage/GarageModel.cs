@@ -53,7 +53,7 @@ namespace Breachline.Garage
 
         // ----- League buttons (Garage.md 1.9) -----
 
-        public List<LeagueButton> LeagueButtons(bool overdrive = false)
+        public List<LeagueButton> LeagueButtons(bool overdrive = false, bool wager = true)
         {
             var list = new List<LeagueButton>();
             int rating = Rating;
@@ -62,18 +62,18 @@ namespace Breachline.Garage
             {
                 LeagueDef lg = ArenaRules.Leagues[i];
                 bool locked = rating < lg.minRating;
-                bool enabled = ArenaRules.CanEnter(Mech, i, State.fuelCells, State.scrap, overdrive, State.wrecked) == ArenaEntryBlock.None;
+                bool enabled = ArenaRules.CanEnter(Mech, i, State.fuelCells, State.scrap, overdrive, State.wrecked, wager) == ArenaEntryBlock.None;
 
                 string label = lg.name;
                 if (locked) label += " LOCKED (" + lg.minRating + "+)";
                 else if (State.wrecked) label += " - " + GarageRules.WreckedMessage;
-                else label += " (" + fuelCost + " fuel)";
+                else label += " (" + fuelCost + " fuel" + (wager ? "" : ", no wager") + ")";
 
                 string reason = "";
                 if (locked) reason = "LOCKED " + lg.minRating + "+";
                 else if (State.wrecked) reason = GarageRules.WreckedMessage;
                 else if (State.fuelCells < fuelCost) reason = "Need " + fuelCost + " fuel cell" + (fuelCost == 1 ? "" : "s");
-                else if (State.scrap < lg.wager) reason = "Need " + lg.wager + " scrap";
+                else if (wager && State.scrap < lg.wager) reason = "Need " + lg.wager + " scrap";
 
                 list.Add(new LeagueButton
                 {
@@ -90,10 +90,10 @@ namespace Breachline.Garage
             return list;
         }
 
-        public bool TryEnterLeague(int index, bool overdrive, out string message)
+        public bool TryEnterLeague(int index, bool overdrive, out string message, bool wager = true)
         {
             ArenaEntryBlock block;
-            if (GarageRules.TryEnterArena(State, index, overdrive, out block))
+            if (GarageRules.TryEnterArena(State, index, overdrive, out block, wager))
             {
                 message = "Enter " + ArenaRules.League(index).name;
                 return true;

@@ -309,6 +309,7 @@ namespace Breachline.UI
                 ArenaSession.League = index;
                 ArenaSession.RivalIndex = -1;
                 ArenaSession.Overdrive = false;
+                ArenaSession.WagerOn = true; // quick entry uses the league wager
                 ArenaSession.HasEntry = true;
                 SableUi.LoadScene(ArenaSession.SceneName);
                 return;

@@ -553,7 +553,8 @@ namespace Breachline.Arena
             if (side == MatchSide.Player)
                 prize = ArenaRules.RollPrize(leagueIndex, rng, save.championshipWon);
 
-            GarageRules.ApplyArenaResult(save, leagueIndex, side, prize);
+            bool wager = ArenaSession.HasEntry && ArenaSession.WagerOn; // no entry, no stake
+            GarageRules.ApplyArenaResult(save, leagueIndex, side, prize, wager);
             SaveStore.Save(save);
             ArenaSession.Clear();
 

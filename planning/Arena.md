@@ -9,7 +9,7 @@ The arena is the payoff. You bring your built mech to fight a rival pilot's mech
 - **Clock:** 3:00. If time runs out, higher health percent wins
 - **Tie:** draw, no prize, no repair cost
 - **Entry:** 1 fuel cell (2 with overdrive), unwrecked mech, league rating ≥ minimum
-- **Wager:** stake 50, 100, 200, or 500 scrap (league value)
+- **Wager:** stake 50, 100, 200, or 500 scrap (league value), or none
 - **Overdrive:** optional 4 s boost (+40% fire rate, +25% speed, no heat) using extra fuel cell
 
 ### 1.2 Controls

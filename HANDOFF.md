@@ -10,6 +10,7 @@ Start here. This file tells the next person or agent where the work is and how t
 - NOT compiled or run in Unity (no Editor here). Open gaps are listed in `planning/33-scrapyard-build-pass.md`.
 - Decisions rows 56-62.
 - Follow-up (same day): loose crates, exfil pad colours (rolled types) and Goblin Town trader stalls are wired in `RaidMission.cs` / `RaidActions.cs` / `TraderStall.cs` / `RaidBootstrap.cs`. Set `RaidBootstrap.mapKey = "goblin-town"` on the Raid scene to run the 2 trader stalls. Still not compiled or run in Unity.
+- Follow-up (28 Dec 2026): no-wager arena option (decision row 63). `CanEnter`, `TryEnterArena` and `ApplyArenaResult` take `wager = false`; `LeagueUI` passes its wager toggle into the entry; `ArenaSession.WagerOn` carries the choice to `ArenaMatch`; `GarageModel` takes the option. Harness: RulesSelfTest 177 PASS, ArenaSelfTest 74 PASS. Still not compiled or run in Unity; `LeagueUI` is not wired into a scene yet.
 
 ## Links and ids
 

@@ -152,16 +152,17 @@ namespace Breachline.UI
 
         public void TryEnter()
         {
-            if (GarageRules.TryEnterArena(state, league, overdrive, out ArenaEntryBlock block) == false)
+            // The wager choice goes into the entry: no-wager entry needs no scrap and takes no stake.
+            if (GarageRules.TryEnterArena(state, league, overdrive, out ArenaEntryBlock block, wagerOn) == false)
             {
                 messageText.text = EnterBlockMessage(block);
                 Refresh();
                 return;
             }
             LeagueDef lg = ArenaRules.League(league);
-            if (!wagerOn && lg != null) state.scrap += lg.wager; // no wager: hand the stake back at once
+            ArenaSession.WagerOn = wagerOn;
             string vs = string.IsNullOrEmpty(rivalName) ? "Random" : rivalName;
-            messageText.text = "Enter " + lg.name + " vs " + vs;
+            messageText.text = "Enter " + lg.name + " vs " + vs + (wagerOn ? "" : " (no wager)");
             Refresh();
             if (OnEnterArena != null) OnEnterArena(league, rivalName, wagerOn, overdrive);
         }
@@ -220,11 +221,11 @@ namespace Breachline.UI
             }
 
             LeagueDef cur = ArenaRules.League(league);
-            wagerText.text = "Wager: " + (wagerOn ? cur.wager + " scrap" : "none");
+            wagerText.text = "Wager: " + (wagerOn ? cur.wager + " scrap" : "none (no stake)");
             overdriveText.text = "Overdrive: " + (overdrive ? "on (2 fuel)" : "off (1 fuel)");
             enterText.text = "Enter (" + ArenaRules.FuelCost(overdrive) + " fuel cell" + (overdrive ? "s" : "") + ")";
 
-            ArenaEntryBlock block = ArenaRules.CanEnter(mech, league, state.fuelCells, state.scrap, overdrive, state.wrecked);
+            ArenaEntryBlock block = ArenaRules.CanEnter(mech, league, state.fuelCells, state.scrap, overdrive, state.wrecked, wagerOn);
             bool canEnter = block == ArenaEntryBlock.None && OnEnterArena != null;
             enterButton.interactable = canEnter;
             enterText.color = canEnter ? SablePalette.UiText : SablePalette.UiTextDim;

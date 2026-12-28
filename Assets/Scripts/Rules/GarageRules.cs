@@ -144,31 +144,36 @@ namespace Breachline.Rules
 
         // ----- Arena entry and result -----
 
-        public static bool TryEnterArena(SaveData save, int leagueIndex, bool overdrive, out ArenaEntryBlock block)
+        /// <summary>
+        /// Take arena entry: 1 fuel cell (2 with overdrive) and, when wager is true, the league stake.
+        /// wager = false is the "no wager" choice: no scrap is needed and no stake is taken.
+        /// </summary>
+        public static bool TryEnterArena(SaveData save, int leagueIndex, bool overdrive, out ArenaEntryBlock block, bool wager = true)
         {
             block = ArenaEntryBlock.InvalidLeague;
             LeagueDef league = ArenaRules.League(leagueIndex);
             if (save == null || league == null) return false;
             Mech mech = SaveRules.BuildMech(save);
-            block = ArenaRules.CanEnter(mech, leagueIndex, save.fuelCells, save.scrap, overdrive, save.wrecked);
+            block = ArenaRules.CanEnter(mech, leagueIndex, save.fuelCells, save.scrap, overdrive, save.wrecked, wager);
             if (block != ArenaEntryBlock.None) return false;
             save.fuelCells -= ArenaRules.FuelCost(overdrive);
-            save.scrap -= league.wager;
+            if (wager) save.scrap -= league.wager;
             return true;
         }
 
         /// <summary>
         /// Apply the arena result after the fight load has taken fuel and wager.
         /// Win: 2x wager + prize. Lose: mech wrecked, repair needed. Draw: wager returns.
+        /// With wager = false no stake was taken: a win pays only the prize and a draw pays nothing.
         /// </summary>
-        public static void ApplyArenaResult(SaveData save, int leagueIndex, MatchSide result, ArenaPrize prize)
+        public static void ApplyArenaResult(SaveData save, int leagueIndex, MatchSide result, ArenaPrize prize, bool wager = true)
         {
             LeagueDef league = ArenaRules.League(leagueIndex);
             if (save == null || league == null || result == MatchSide.None) return;
 
             if (result == MatchSide.Player)
             {
-                save.scrap += league.wager * 2;
+                if (wager) save.scrap += league.wager * 2;
                 if (prize != null)
                 {
                     save.scrap += prize.scrap;
@@ -186,7 +191,7 @@ namespace Breachline.Rules
             }
             else if (result == MatchSide.Draw)
             {
-                save.scrap += league.wager;
+                if (wager) save.scrap += league.wager;
             }
         }
 

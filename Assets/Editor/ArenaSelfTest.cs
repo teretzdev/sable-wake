@@ -40,6 +40,9 @@ namespace Breachline.EditorTools
             Check(ArenaRules.CanEnter(starter, 0, 1, 50, false, false) == ArenaEntryBlock.None, "entry 1 fuel");
             Check(ArenaRules.CanEnter(starter, 0, 0, 50, false, false) == ArenaEntryBlock.NotEnoughFuel, "no fuel blocks");
             Check(ArenaRules.CanEnter(starter, 0, 2, 0, false, false) == ArenaEntryBlock.NotEnoughScrap, "no wager scrap blocks");
+            Check(ArenaRules.CanEnter(starter, 0, 2, 0, false, false, false) == ArenaEntryBlock.None, "no wager entry at 0 scrap");
+            Check(ArenaRules.CanEnter(starter, 0, 0, 0, false, false, false) == ArenaEntryBlock.NotEnoughFuel, "no wager still needs fuel");
+            Check(ArenaRules.CanEnter(Mech.AllTier(PartTier.Epic), 3, 2, 0, false, false, false) == ArenaEntryBlock.None, "no wager Championship at 0 scrap");
             Check(ArenaRules.CanEnter(starter, 0, 2, 100, false, true) == ArenaEntryBlock.Wrecked, "wrecked blocks");
             Check(ArenaRules.CanEnter(starter, 1, 2, 1000, false, false) == ArenaEntryBlock.RatingTooLow, "Circuit locks rating 12");
             Check(ArenaRules.CanEnter(Mech.AllTier(PartTier.Uncommon), 1, 2, 1000, false, false) == ArenaEntryBlock.None, "Circuit opens at 18");
@@ -135,6 +138,26 @@ namespace Breachline.EditorTools
             Check(saveDraw.scrap == 0, "wager taken at load");
             GarageRules.ApplyArenaResult(saveDraw, 0, MatchSide.Draw, null);
             Check(saveDraw.scrap == 50 && !saveDraw.wrecked, "draw returns the stake, no wreck");
+
+            // No wager: 0 scrap entry, win pays the prize only, draw returns nothing, loss still wrecks.
+            var saveNoWager = SaveRules.NewGame();
+            Check(GarageRules.TryEnterArena(saveNoWager, 0, false, out b, false) && b == ArenaEntryBlock.None, "no wager enter at 0 scrap");
+            Check(saveNoWager.fuelCells == 1 && saveNoWager.scrap == 0, "no wager takes fuel only");
+            ArenaPrize prizeNoWager = ArenaRules.RollPrize(0, new Rng(12345), false);
+            GarageRules.ApplyArenaResult(saveNoWager, 0, MatchSide.Player, prizeNoWager, false);
+            Check(saveNoWager.scrap == prizeNoWager.scrap, "no wager win pays the prize only");
+            var drawNoWager = SaveRules.NewGame();
+            GarageRules.TryEnterArena(drawNoWager, 0, false, out b, false);
+            GarageRules.ApplyArenaResult(drawNoWager, 0, MatchSide.Draw, null, false);
+            Check(drawNoWager.scrap == 0 && !drawNoWager.wrecked, "no wager draw returns nothing, no wreck");
+            var loseNoWager = SaveRules.NewGame();
+            GarageRules.TryEnterArena(loseNoWager, 0, false, out b, false);
+            GarageRules.ApplyArenaResult(loseNoWager, 0, MatchSide.Rival, null, false);
+            Check(loseNoWager.wrecked && loseNoWager.scrap == 0, "no wager loss wrecks, no stake lost");
+            Check(!GarageRules.TryEnterArena(loseNoWager, 0, false, out b, false) && b == ArenaEntryBlock.Wrecked, "no wager still blocked while wrecked");
+            ArenaSession.WagerOn = false;
+            ArenaSession.Clear();
+            Check(ArenaSession.WagerOn && !ArenaSession.HasEntry, "ArenaSession.Clear resets the wager choice to on");
 
             // ----- Rival roster and skills -----
             Check(RivalRoster.All.Length == 13, "13 rivals");

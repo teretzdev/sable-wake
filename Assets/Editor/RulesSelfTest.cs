@@ -205,6 +205,11 @@ namespace Breachline.EditorTools
                 && ArenaRules.CanEnter(starter, 0, 0, 50, false, false) == ArenaEntryBlock.NotEnoughFuel
                 && ArenaRules.CanEnter(starter, 0, 2, 49, false, false) == ArenaEntryBlock.NotEnoughScrap
                 && ArenaRules.CanEnter(new Mech(), 0, 2, 50, false, false) == ArenaEntryBlock.IncompleteMech);
+            Check("arena entry: no wager needs no scrap but still needs fuel, rating and an unwrecked mech",
+                ArenaRules.CanEnter(starter, 0, 2, 0, false, false, false) == ArenaEntryBlock.None
+                && ArenaRules.CanEnter(starter, 0, 0, 0, false, false, false) == ArenaEntryBlock.NotEnoughFuel
+                && ArenaRules.CanEnter(starter, 1, 2, 0, false, false, false) == ArenaEntryBlock.RatingTooLow
+                && ArenaRules.CanEnter(starter, 0, 2, 0, false, true, false) == ArenaEntryBlock.Wrecked);
 
             Check("arena match: 3:00 clock is 180 s", ArenaRules.MatchSeconds == 180);
             var match = new ArenaMatch(100, 100, 80, 100);
@@ -306,6 +311,24 @@ namespace Breachline.EditorTools
             GarageRules.TryEnterArena(draw, ArenaRules.JunkyardBouts, false, out block);
             GarageRules.ApplyArenaResult(draw, ArenaRules.JunkyardBouts, MatchSide.Draw, null);
             Check("arena flow: draw returns the wager and does not wreck", draw.scrap == 50 && !draw.wrecked && draw.fuelCells == 1);
+
+            // No wager option: a 0-scrap starter can enter, and no stake is taken or paid back.
+            var noWager = SaveRules.NewGame();
+            Check("arena flow: no wager lets a 0-scrap starter enter Junkyard Bouts with 1 fuel",
+                GarageRules.TryEnterArena(noWager, ArenaRules.JunkyardBouts, false, out block, false) && block == ArenaEntryBlock.None
+                && noWager.fuelCells == 1 && noWager.scrap == 0);
+            GarageRules.ApplyArenaResult(noWager, ArenaRules.JunkyardBouts, MatchSide.Player, new ArenaPrize { scrap = 200 }, false);
+            Check("arena flow: no wager win pays only the prize (200)", noWager.scrap == 200 && !noWager.wrecked);
+            var noWagerDraw = SaveRules.NewGame();
+            GarageRules.TryEnterArena(noWagerDraw, ArenaRules.JunkyardBouts, false, out block, false);
+            GarageRules.ApplyArenaResult(noWagerDraw, ArenaRules.JunkyardBouts, MatchSide.Draw, null, false);
+            Check("arena flow: no wager draw pays nothing and does not wreck",
+                noWagerDraw.scrap == 0 && noWagerDraw.fuelCells == 1 && !noWagerDraw.wrecked);
+            var noWagerLose = SaveRules.NewGame();
+            GarageRules.TryEnterArena(noWagerLose, ArenaRules.JunkyardBouts, false, out block, false);
+            GarageRules.ApplyArenaResult(noWagerLose, ArenaRules.JunkyardBouts, MatchSide.Rival, null, false);
+            Check("arena flow: no wager loss wrecks the mech and still needs the 60 scrap repair",
+                noWagerLose.wrecked && noWagerLose.scrap == 0 && GarageRules.RepairCost(noWagerLose) == 60);
 
             var champSave = SaveRules.NewGame();
             champSave.equipped = new[] { "chassis:epic", "core:epic", "legs:epic", "arms:epic", "weaponL:machine-gun:epic", "weaponR:scatter-cannon:epic" };

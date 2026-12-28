@@ -92,6 +92,10 @@ namespace Breachline.EditorTools
                 starter[0].enabled == false && starter[0].reason == "Need 50 scrap" && starter[0].label.Contains("1 fuel"));
             Check("leagues: overdrive button label shows 2 fuel and needs 2 fuel",
                 model.LeagueButtons(true)[0].fuelCost == 2 && model.LeagueButtons(true)[0].label.Contains("2 fuel"));
+            List<LeagueButton> noWagerStarter = model.LeagueButtons(false, false);
+            Check("leagues with no wager at 0 scrap: Junkyard Bouts enabled and labelled no wager",
+                noWagerStarter[0].enabled && noWagerStarter[0].reason == "" && noWagerStarter[0].label.Contains("no wager")
+                && !noWagerStarter[1].enabled);
 
             model.AddScrap(500);
             starter = model.LeagueButtons();
@@ -124,6 +128,14 @@ namespace Breachline.EditorTools
             Check("entry: Junkyard Bouts takes 1 fuel and 50 scrap",
                 entry.TryEnterLeague(0, false, out msg) && msg == "Enter Junkyard Bouts"
                 && entry.FuelCells == 1 && entry.Scrap == 0);
+
+            var freeEntry = new GarageModel();
+            Check("entry: no wager Junkyard Bouts works at 0 scrap and takes 1 fuel only",
+                freeEntry.TryEnterLeague(0, false, out msg, false) && freeEntry.FuelCells == 1 && freeEntry.Scrap == 0);
+            var freeOver = new GarageModel();
+            freeOver.State.fuelCells = 1;
+            Check("entry: no wager overdrive still needs 2 fuel cells",
+                !freeOver.TryEnterLeague(0, true, out msg, false) && msg == "Need 2 fuel cells" && freeOver.FuelCells == 1);
 
             var lockedEntry = new GarageModel();
             lockedEntry.AddScrap(500);
