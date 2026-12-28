@@ -43,7 +43,10 @@ namespace Breachline.Rules
             "weaponL:machine-gun", "weaponR:scatter-cannon"
         };
 
-        /// <summary>Starter save: 6 Common parts, rating 12, 2 fuel cells, 0 scrap, 0 kits, not wrecked.</summary>
+        /// <summary>Gear keys a new game starts with in the stash (design doc section 7.5): Pistol C + Armor Plate C.</summary>
+        public static readonly string[] StarterGear = { "pistol", "armor-plate-c" };
+
+        /// <summary>Starter save: 6 Common parts, rating 12, 2 fuel cells, 0 scrap, 0 kits, not wrecked, Pistol C + Armor Plate C in the stash.</summary>
         public static SaveData NewGame()
         {
             return new SaveData
@@ -55,10 +58,18 @@ namespace Breachline.Rules
                 wrecked = false,
                 wreckedLeague = -1,
                 equipped = CopyStarterEquipped(),
-                stash = new StashData(),
+                stash = StarterStash(),
                 championshipWon = false,
                 savedAt = "",
             };
+        }
+
+        /// <summary>New stash with the starter gear (Pistol C + Armor Plate C).</summary>
+        public static StashData StarterStash()
+        {
+            var stash = new StashData();
+            for (int i = 0; i < StarterGear.Length; i++) stash.gear.Add(StarterGear[i]);
+            return stash;
         }
 
         public static string[] CopyStarterEquipped()

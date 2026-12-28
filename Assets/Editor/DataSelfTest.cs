@@ -431,9 +431,10 @@ namespace Breachline.EditorTools
                     if (!PartRules.TryParsePart(id, out _)) equipParseOk = false;
                 Check("save defaults: every equipped id parses with PartRules and gives rating 12",
                     equipParseOk && Mech.FromEquipped(save.equipped).Rating == save.starterRating && Mech.FromEquipped(save.equipped).IsFull);
-                Check("save defaults: empty stash parts, cards, blueprints, gear; loadout empty",
+                Check("save defaults: empty stash parts, cards, blueprints; starter gear Pistol C + Armor Plate C; loadout empty",
                     save.stash.parts != null && save.stash.parts.Length == 0 && save.stash.cards != null && save.stash.cards.Length == 0
-                    && save.stash.blueprints != null && save.stash.blueprints.Length == 0 && save.stash.gear != null && save.stash.gear.Length == 0
+                    && save.stash.blueprints != null && save.stash.blueprints.Length == 0 && save.stash.gear != null
+                    && save.stash.gear.Length == 2 && save.stash.gear[0] == "pistol" && save.stash.gear[1] == "armor-plate-c"
                     && string.IsNullOrEmpty(save.stash.loadout));
 
                 // ----- Data agrees with the C# rules (Assets/Scripts/Rules) -----
@@ -523,6 +524,11 @@ namespace Breachline.EditorTools
                 for (int i = 0; i < starter.equipped.Length; i++)
                     if (save.equipped[i] != starter.equipped[i]) equipSame = false;
                 Check("rules match: starter equipped ids equal SaveRules.NewGame", equipSame);
+                bool gearSame = save.stash.gear != null && starter.stash.gear != null
+                    && save.stash.gear.Length == starter.stash.gear.Count && save.stash.gear.Length == SaveRules.StarterGear.Length;
+                for (int i = 0; gearSame && i < save.stash.gear.Length; i++)
+                    if (save.stash.gear[i] != starter.stash.gear[i]) gearSame = false;
+                Check("rules match: starter gear ids equal SaveRules.NewGame (Pistol C + Armor Plate C)", gearSame);
 
                 // ----- Lookup helpers -----
                 Check("lookups: Slot, Tier, Part, BenchCost, Weapon, League, JunkyardTable, LootVault, BlueprintSource, Card, Map",

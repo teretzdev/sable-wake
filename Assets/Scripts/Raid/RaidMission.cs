@@ -155,9 +155,14 @@ namespace Breachline.Raid
             if (chargeEntryOnLoad)
             {
                 if (!GarageRules.TryEnterRaid(save))
-                    Debug.LogWarning("[RaidMission] save has no fuel cell; the raid starts without entry cost");
+                    Debug.LogWarning("[RaidMission] save cannot pay the entry (wrecked or no fuel cell); the raid starts without entry cost");
             }
-            if (autoBringCardsOnStart) RaidBringIn.AutoBringCards(save, inventory);
+            if (autoBringCardsOnStart)
+            {
+                // Cards picked in the Garage loadout come first; with no pick, bring the first cards in the stash.
+                int picked = RaidBringIn.BringLoadoutCards(save, inventory);
+                if (picked == 0) RaidBringIn.AutoBringCards(save, inventory);
+            }
             WriteSave(save);
 
             roll = RaidMapRules.Roll(spots, rng);

@@ -197,9 +197,10 @@ namespace Breachline.Rules
 
         // ----- Raid entry and save transitions (SaveSystem.md 6) -----
 
+        /// <summary>Raid entry: 1 fuel cell. A wrecked mech must be repaired first (section 8).</summary>
         public static bool TryEnterRaid(SaveData save)
         {
-            if (save == null || save.fuelCells < RaidRules.EntryFuelCells) return false;
+            if (save == null || save.wrecked || save.fuelCells < RaidRules.EntryFuelCells) return false;
             save.fuelCells -= RaidRules.EntryFuelCells;
             return true;
         }

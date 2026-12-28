@@ -4,6 +4,7 @@
 // A blueprint unlocks only on exfil (GarageRules.ApplyRaidExfil calls BlueprintRules.Unlock),
 // so a blueprint carried in a raid cannot be crafted until the raid ends.
 
+using System;
 using System.Collections.Generic;
 using Breachline.Rules;
 using Breachline.World;
@@ -27,6 +28,8 @@ namespace Breachline.UI
     {
         public const string NeedBlueprintMessage = "Need blueprint";
         public SaveData state;
+        public Action onChanged; // called after a craft (the Garage saves and refreshes)
+        public Action onClose;   // called after the screen closes (the Garage takes the focus back)
 
         public Text titleText;
         public Text scrapText;
@@ -82,6 +85,7 @@ namespace Breachline.UI
         public void Close()
         {
             gameObject.SetActive(false);
+            if (onClose != null) onClose();
         }
 
         // ----- Blueprint bag item (picked in a raid, unlocks on exfil) -----
@@ -171,14 +175,19 @@ namespace Breachline.UI
             scrapText.text = "SCRAP " + state.scrap;
 
             for (int i = 0; i < rows.Count; i++)
-                if (rows[i] != null && rows[i].root != null) Destroy(rows[i].root);
+            {
+                if (rows[i] == null || rows[i].root == null) continue;
+                if (Application.isPlaying) Destroy(rows[i].root);
+                else DestroyImmediate(rows[i].root);
+            }
             rows.Clear();
 
             List<CraftEntry> entries = BuildEntries(state);
             if (entries.Count == 0)
             {
-                SableUi.Label(listRoot, "Empty", "No unlocked blueprints. Find one in a vault or an office safe, then exfil.", 18, TextAnchor.MiddleLeft,
-                    new Vector2(0f, 0f), new Vector2(860f, 32f), SablePalette.UiTextDim);
+                if (listRoot.Find("Empty") == null)
+                    SableUi.Label(listRoot, "Empty", "No unlocked blueprints. Find one in a vault or an office safe, then exfil.", 18, TextAnchor.MiddleLeft,
+                        new Vector2(0f, 0f), new Vector2(860f, 32f), SablePalette.UiTextDim);
                 return;
             }
             for (int i = 0; i < entries.Count && i < 8; i++)
@@ -217,6 +226,7 @@ namespace Breachline.UI
             GarageRules.TryCraftBlueprint(state, bp, slot);
             messageText.text = "Crafted " + bp.Name + (PartRules.IsWeaponSlot(slot) ? (slot == PartSlot.WeaponL ? " (Weapon L)" : " (Weapon R)") : "");
             Refresh();
+            if (onChanged != null) onChanged();
             return true;
         }
 
@@ -234,6 +244,7 @@ namespace Breachline.UI
             GarageRules.TryCraftUncommon(state, slot, family);
             messageText.text = "Crafted Uncommon " + PartRules.SlotKey(slot);
             Refresh();
+            if (onChanged != null) onChanged();
             return true;
         }
     }

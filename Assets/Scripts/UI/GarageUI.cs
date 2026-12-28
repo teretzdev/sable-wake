@@ -2,10 +2,13 @@
 // Scene objects: a GarageUI component and a BoxMechView reference (set by GarageSceneBuilder).
 // Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
 // Esc opens the pause menu (PauseMenu, T41). Keyboard: arrows / Tab move through the usable
-// controls (nav bar shortcuts, Junkyard run, open leagues, bench, Repair, New Game, stash Equip
-// buttons, bench slots while the bench panel is open), Enter chooses. New Game asks for confirm
-// first (SableConfirm). The test keys and the menu do nothing while a menu, a confirm or the nav
-// bar owns the keyboard.
+// controls (nav bar shortcuts, Junkyard run, Raid, open leagues, Loadout, bench, Craft, Repair,
+// New Game, stash Equip buttons, bench slots while the bench panel is open), Enter chooses.
+// New Game asks for confirm first (SableConfirm). The league buttons open LeagueUI (fight setup),
+// Loadout opens LoadoutUI, Craft opens CraftUI; those screens sit over the Garage and the Garage
+// menu is off while one is open. The raid button loads the Raid scene (the Raid scene charges the
+// fuel cell and brings the loadout cards). The test keys and the menu do nothing while a screen,
+// a confirm or the nav bar owns the keyboard.
 
 using System.Collections.Generic;
 using Breachline.Arena;
@@ -24,6 +27,7 @@ namespace Breachline.UI
         public const bool PhaseATestKeys = true;
         public const string NewGameTitle = "Start a new game?";
         public const string NewGameBody = "Scrap, parts, fuel and stash reset to the starter mech.";
+        public const string RaidSceneName = "Raid";
 
         public GarageModel model;
         public BoxMechView mechView;
@@ -38,8 +42,12 @@ namespace Breachline.UI
         public Text benchPanelText;
         public Text stashEmptyText;
         public Button junkyardButton;
+        public Button raidButton;
+        public Text raidText;
         public Button newGameButton;
         public Button benchButton;
+        public Button loadoutButton;
+        public Button craftButton;
         public Button repairButton;
         public GameObject benchPanel;
         public Button[] leagueButtons;
@@ -50,7 +58,13 @@ namespace Breachline.UI
         public readonly List<Button> stashEquipButtons = new List<Button>();
         public SableMenu menu;
         public SableConfirm confirm; // child of this object, built on first use
+        public LeagueUI leagueUi;    // fight setup screen, child of this object, built on first open
+        public CraftUI craftUi;      // blueprint craft screen, child of this object, built on first open
+        public LoadoutUI loadoutUi;  // raid loadout screen, child of this object, built on first open
 
+        Canvas garageCanvas;
+        GameObject overlayGo;        // the open content screen, or null
+        Button overlayReturn;        // Garage button that gets the focus back when the screen closes
         bool built;
 
         void Awake()
@@ -85,7 +99,7 @@ namespace Breachline.UI
 
         void Update()
         {
-            if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused) return; // a menu owns the keyboard
+            if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused || overlayGo != null) return; // a menu or screen owns the keyboard
             if (!PhaseATestKeys) return;
             if (Input.GetKeyDown(KeyCode.F1)) AddTestUncommonPart();
             else if (Input.GetKeyDown(KeyCode.F2)) AddTestScrap();
@@ -102,6 +116,7 @@ namespace Breachline.UI
             SableUi.EnsureEventSystem();
 
             Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
+            garageCanvas = root.GetComponent<Canvas>();
 
             // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
             GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 58f), SablePalette.UiBar);
@@ -117,13 +132,15 @@ namespace Breachline.UI
             SableUi.Label(topBar.transform, "ScreenTitle", "GARAGE BAY // SABLE-WAKE", 16, TextAnchor.MiddleRight,
                 new Vector2(950f, -8f), new Vector2(304f, 42f), SablePalette.UiTextDim);
 
-            // Left column: run and league buttons, bench, repair, New Game.
-            GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f - SableNav.BarHeight), new Vector2(324f, 470f),
+            // Left column: run, raid, leagues, loadout, bench, craft, repair, New Game.
+            GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f - SableNav.BarHeight), new Vector2(324f, 524f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             Transform col = left.transform;
-            junkyardButton = SableUi.Button(col, "JunkyardRun", "Junkyard run", new Vector2(12f, -14f), new Vector2(300f, 44f),
+            junkyardButton = SableUi.Button(col, "JunkyardRun", "Junkyard run", new Vector2(12f, -10f), new Vector2(300f, 40f),
                 OnJunkyardRun, out Text junkyardLabel, true);
             junkyardLabel.color = SablePalette.SignalAmber;
+            raidButton = SableUi.Button(col, "Raid", "Raid (1 fuel cell)", new Vector2(12f, -54f), new Vector2(300f, 40f),
+                OnRaid, out raidText);
 
             leagueButtons = new Button[ArenaRules.Leagues.Length];
             leagueTexts = new Text[ArenaRules.Leagues.Length];
@@ -131,20 +148,24 @@ namespace Breachline.UI
             {
                 int index = i;
                 leagueButtons[i] = SableUi.Button(col, "League" + i, ArenaRules.Leagues[i].name,
-                    new Vector2(12f, -66f - i * 52f), new Vector2(300f, 44f), () => OnLeague(index), out leagueTexts[i]);
+                    new Vector2(12f, -98f - i * 44f), new Vector2(300f, 40f), () => OnLeague(index), out leagueTexts[i]);
             }
 
-            benchButton = SableUi.Button(col, "PartBench", "Part bench (200 scrap)", new Vector2(12f, -274f), new Vector2(300f, 44f),
+            loadoutButton = SableUi.Button(col, "Loadout", "Loadout", new Vector2(12f, -274f), new Vector2(300f, 40f),
+                OnLoadout, out _);
+            benchButton = SableUi.Button(col, "PartBench", "Part bench (200 scrap)", new Vector2(12f, -318f), new Vector2(300f, 40f),
                 OnBench, out _);
-            benchMessageText = SableUi.Label(col, "BenchMessage", "", 17, TextAnchor.MiddleLeft,
-                new Vector2(16f, -320f), new Vector2(292f, 26f), SablePalette.SignalAmber);
+            benchMessageText = SableUi.Label(col, "BenchMessage", "", 16, TextAnchor.MiddleLeft,
+                new Vector2(16f, -360f), new Vector2(292f, 22f), SablePalette.SignalAmber);
+            craftButton = SableUi.Button(col, "Craft", "Craft (blueprints)", new Vector2(12f, -384f), new Vector2(300f, 40f),
+                OnCraft, out _);
 
-            repairButton = SableUi.Button(col, "Repair", "Repair", new Vector2(12f, -354f), new Vector2(300f, 44f),
+            repairButton = SableUi.Button(col, "Repair", "Repair", new Vector2(12f, -428f), new Vector2(300f, 40f),
                 OnRepair, out Text repairLabel);
             repairLabel.color = SablePalette.SignalOrange;
             repairButton.gameObject.SetActive(false);
 
-            newGameButton = SableUi.Button(col, "NewGame", "New Game", new Vector2(12f, -406f), new Vector2(300f, 44f),
+            newGameButton = SableUi.Button(col, "NewGame", "New Game", new Vector2(12f, -472f), new Vector2(300f, 40f),
                 OnNewGame, out _);
 
             // Right column: stash.
@@ -195,13 +216,22 @@ namespace Breachline.UI
             fuelText.text = "FUEL " + model.FuelCells;
             kitsText.text = "KITS " + model.RepairKits;
 
-            List<LeagueButton> leagues = model.LeagueButtons();
+            // The Garage league buttons open the League screen, where the wager is picked: the stake is
+            // not a gate here (wager: false). The gate is the rating, an unwrecked mech and 1 fuel cell.
+            List<LeagueButton> leagues = model.LeagueButtons(false, false);
             for (int i = 0; i < leagueButtons.Length && i < leagues.Count; i++)
             {
                 leagueButtons[i].interactable = leagues[i].enabled;
                 leagueTexts[i].text = leagues[i].label;
                 leagueTexts[i].color = leagues[i].enabled ? SablePalette.UiText : SablePalette.UiTextDim;
             }
+
+            string raidBlock = model.RaidBlock();
+            if (raidText != null)
+                raidText.text = raidBlock.Length > 0
+                    ? "Raid: " + raidBlock
+                    : "Raid (" + RaidRules.EntryFuelCells + " fuel cell" + (RaidRules.EntryFuelCells == 1 ? "" : "s") + ")";
+            if (raidButton != null) raidButton.interactable = raidBlock.Length == 0;
 
             benchButton.interactable = model.BenchEnabled;
             benchButton.GetComponentInChildren<Text>().color = model.BenchEnabled ? SablePalette.UiText : SablePalette.UiTextDim;
@@ -230,13 +260,14 @@ namespace Breachline.UI
 
         /// <summary>
         /// Lists the controls a keyboard player can use right now: the nav bar shortcuts on screen,
-        /// Junkyard run, open leagues, Part bench, Repair, New Game and the stash Equip buttons; while
-        /// the bench panel is open, its slot buttons and the Part bench button (to close it). The
-        /// selected control keeps the focus when it is still in the list.
+        /// Junkyard run, Raid, open leagues, Loadout, Part bench, Craft, Repair, New Game and the stash
+        /// Equip buttons; while the bench panel is open, its slot buttons and the Part bench button (to
+        /// close it). Nothing is listed while a content screen is open. The selected control keeps the
+        /// focus when it is still in the list.
         /// </summary>
         void RebuildMenu()
         {
-            if (menu == null) return;
+            if (menu == null || overlayGo != null) return; // a content screen owns the keyboard
             var list = new List<Button>();
             SableNav nav = SableNav.Instance;
             if (nav != null && nav.canvas != null && nav.canvas.gameObject.activeSelf)
@@ -254,9 +285,12 @@ namespace Breachline.UI
             else
             {
                 if (junkyardButton != null) list.Add(junkyardButton);
+                if (raidButton != null && raidButton.interactable) list.Add(raidButton);
                 for (int i = 0; i < leagueButtons.Length; i++)
                     if (leagueButtons[i] != null && leagueButtons[i].interactable) list.Add(leagueButtons[i]);
+                if (loadoutButton != null) list.Add(loadoutButton);
                 if (benchButton != null && benchButton.interactable) list.Add(benchButton);
+                if (craftButton != null) list.Add(craftButton);
                 if (repairButton != null && repairButton.gameObject.activeSelf && repairButton.interactable) list.Add(repairButton);
                 if (newGameButton != null && newGameButton.gameObject.activeSelf && newGameButton.interactable) list.Add(newGameButton);
                 for (int i = 0; i < stashEquipButtons.Count; i++)
@@ -300,22 +334,185 @@ namespace Breachline.UI
             SableUi.LoadScene(MainMenuUI.JunkyardSceneName);
         }
 
-        public void OnLeague(int index)
+        /// <summary>Start a raid: the Raid scene charges the fuel cell and brings the loadout cards at load.</summary>
+        public void OnRaid()
         {
-            if (model.TryEnterLeague(index, false, out string msg))
+            if (overlayGo != null || SableConfirm.IsOpen) return;
+            string block = model.RaidBlock();
+            if (block.Length > 0)
             {
-                SaveStore.Save(model.State);
-                // Entry paid: carry the league choice into the Arena scene.
-                ArenaSession.League = index;
-                ArenaSession.RivalIndex = -1;
-                ArenaSession.Overdrive = false;
-                ArenaSession.WagerOn = true; // quick entry uses the league wager
-                ArenaSession.HasEntry = true;
-                SableUi.LoadScene(ArenaSession.SceneName);
+                messageText.text = block;
+                Refresh();
                 return;
             }
-            messageText.text = msg;
+            SaveStore.Save(model.State);
+            SableUi.LoadScene(RaidSceneName);
+        }
+
+        /// <summary>A league button opens the League screen (rival, wager, overdrive) for that league.</summary>
+        public void OnLeague(int index)
+        {
+            if (overlayGo != null || SableConfirm.IsOpen) return;
+            if (index < 0 || index >= ArenaRules.Leagues.Length) return;
+            LeagueUI ui = EnsureLeagueUi();
+            ui.state = model.State;
+            ui.league = index;
+            ui.rivalName = "";
+            ui.wagerOn = true;
+            ui.overdrive = false;
+            OpenOverlay(ui.gameObject, leagueButtons[index]);
+            ui.BuildUi(); // no-op in play mode (Awake built it); needed when an edit-mode self-test opens it
+            ui.Refresh();
+            SelectFirstButton(ui.gameObject);
+        }
+
+        /// <summary>Opens the raid loadout screen over the Garage.</summary>
+        public void OnLoadout()
+        {
+            if (overlayGo != null || SableConfirm.IsOpen) return;
+            LoadoutUI ui = EnsureLoadoutUi();
+            ui.state = model.State;
+            ui.model = new LoadoutModel(model.State);
+            OpenOverlay(ui.gameObject, loadoutButton);
+            ui.BuildUi();
+            ui.messageText.text = "";
+            ui.Refresh();
+            SelectFirstButton(ui.gameObject);
+        }
+
+        /// <summary>Opens the blueprint craft screen over the Garage.</summary>
+        public void OnCraft()
+        {
+            if (overlayGo != null || SableConfirm.IsOpen) return;
+            CraftUI ui = EnsureCraftUi();
+            ui.state = model.State;
+            OpenOverlay(ui.gameObject, craftButton);
+            ui.BuildUi();
+            ui.messageText.text = "";
+            ui.Refresh();
+            SelectFirstButton(ui.gameObject);
+        }
+
+        // ----- Content screens over the Garage (League, Loadout, Craft) -----
+
+        LeagueUI EnsureLeagueUi()
+        {
+            if (leagueUi != null) return leagueUi;
+            var go = new GameObject("League Screen");
+            go.transform.SetParent(transform, false);
+            go.SetActive(false);
+            leagueUi = go.AddComponent<LeagueUI>();
+            leagueUi.OnEnterArena = OnEnterArenaFromLeague;
+            leagueUi.OnBack = CloseOverlay;
+            return leagueUi;
+        }
+
+        LoadoutUI EnsureLoadoutUi()
+        {
+            if (loadoutUi != null) return loadoutUi;
+            var go = new GameObject("Loadout Screen");
+            go.transform.SetParent(transform, false);
+            go.SetActive(false);
+            loadoutUi = go.AddComponent<LoadoutUI>();
+            loadoutUi.onSaved = OnLoadoutSaved;
+            loadoutUi.onClose = CloseOverlay;
+            return loadoutUi;
+        }
+
+        CraftUI EnsureCraftUi()
+        {
+            if (craftUi != null) return craftUi;
+            var go = new GameObject("Craft Screen");
+            go.transform.SetParent(transform, false);
+            go.SetActive(false);
+            craftUi = go.AddComponent<CraftUI>();
+            craftUi.onChanged = OnCraftChanged;
+            craftUi.onClose = CloseOverlay;
+            return craftUi;
+        }
+
+        /// <summary>League screen entry paid: carry the choice into the Arena scene.</summary>
+        public void OnEnterArenaFromLeague(int league, string rivalName, bool wagerOn, bool overdrive)
+        {
+            SaveStore.Save(model.State);
+            ArenaSession.League = league;
+            ArenaSession.RivalIndex = RivalIndexByName(rivalName);
+            ArenaSession.Overdrive = overdrive;
+            ArenaSession.WagerOn = wagerOn;
+            ArenaSession.HasEntry = true;
+            SableUi.LoadScene(ArenaSession.SceneName);
+        }
+
+        /// <summary>Index in RivalRoster.All for a chosen rival name; "" (Random) gives -1.</summary>
+        public static int RivalIndexByName(string rivalName)
+        {
+            if (string.IsNullOrEmpty(rivalName)) return -1;
+            for (int i = 0; i < RivalRoster.All.Length; i++)
+                if (RivalRoster.All[i].name == rivalName) return i;
+            return -1;
+        }
+
+        void OnCraftChanged()
+        {
             Refresh();
+            Persist();
+        }
+
+        void OnLoadoutSaved()
+        {
+            Refresh();
+            Persist();
+        }
+
+        void OpenOverlay(GameObject go, Button returnButton)
+        {
+            overlayGo = go;
+            overlayReturn = returnButton;
+            if (benchPanel != null) benchPanel.SetActive(false);
+            if (menu != null) menu.enabled = false;
+            LockGarageNavigation();
+            SableUi.ClearSelection();
+            go.SetActive(true);
+        }
+
+        /// <summary>Close the open content screen, refresh and save the Garage, and give the focus back.</summary>
+        public void CloseOverlay()
+        {
+            if (overlayGo == null) return;
+            if (overlayGo.activeSelf) overlayGo.SetActive(false);
+            overlayGo = null;
+            Refresh();
+            Persist();
+            if (menu != null) menu.enabled = true;
+            if (overlayReturn != null && overlayReturn.gameObject.activeInHierarchy && overlayReturn.interactable)
+                SableUi.Select(overlayReturn.gameObject);
+            if (menu != null) menu.Sync();
+        }
+
+        static void SelectFirstButton(GameObject root)
+        {
+            if (root == null) return;
+            Button[] buttons = root.GetComponentsInChildren<Button>(false);
+            for (int i = 0; i < buttons.Length; i++)
+                if (buttons[i] != null && buttons[i].interactable)
+                {
+                    SableUi.Select(buttons[i].gameObject);
+                    return;
+                }
+        }
+
+        /// <summary>Stops the hidden Garage buttons from taking arrow-key focus while a content screen is open.</summary>
+        void LockGarageNavigation()
+        {
+            if (garageCanvas == null) return;
+            Button[] buttons = garageCanvas.GetComponentsInChildren<Button>(true);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                if (buttons[i] == null) continue;
+                Navigation nav = buttons[i].navigation;
+                nav.mode = Navigation.Mode.None;
+                buttons[i].navigation = nav;
+            }
         }
 
         void Persist()

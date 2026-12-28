@@ -18,6 +18,7 @@ namespace Breachline.UI
         public SaveData state;
         public LoadoutModel model;
         public Action onSaved;
+        public Action onClose; // called after the screen closes (the Garage takes the focus back)
 
         public Text statusText;
         public Text messageText;
@@ -208,11 +209,13 @@ namespace Breachline.UI
         {
             Save();
             gameObject.SetActive(false);
+            if (onClose != null) onClose();
         }
 
         public void Close()
         {
             gameObject.SetActive(false);
+            if (onClose != null) onClose();
         }
 
         public void Refresh()

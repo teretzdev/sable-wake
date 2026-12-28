@@ -578,6 +578,10 @@ namespace Breachline.EditorTools
             Check("raid entry: costs 1 fuel cell",
                 GarageRules.TryEnterRaid(rs) && rs.fuelCells == 1 && GarageRules.TryEnterRaid(rs) && rs.fuelCells == 0
                 && !GarageRules.TryEnterRaid(rs));
+            var wreckedRaid = SaveRules.NewGame();
+            wreckedRaid.wrecked = true;
+            Check("raid entry: a wrecked mech cannot enter a raid and pays no fuel",
+                !GarageRules.TryEnterRaid(wreckedRaid) && wreckedRaid.fuelCells == 2);
             var rhaul = new Haul { scrap = 400 };
             rhaul.parts.Add("core:rare");
             rhaul.cards.Add("primary-vault-card");
@@ -903,6 +907,8 @@ namespace Breachline.EditorTools
             Check("save: starter equipped ids match the save sample",
                 ng.equipped[0] == "chassis:common" && ng.equipped[1] == "core:common" && ng.equipped[2] == "legs:common"
                 && ng.equipped[3] == "arms:common" && ng.equipped[4] == "weaponL:machine-gun" && ng.equipped[5] == "weaponR:scatter-cannon");
+            Check("save: New Game adds Pistol C and Armor Plate C to the stash",
+                ng.stash.gear.Count == 2 && ng.stash.gear.Contains("pistol") && ng.stash.gear.Contains("armor-plate-c"));
 
             var st = SaveRules.NewGame();
             st.scrap = 123;

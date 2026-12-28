@@ -3,6 +3,8 @@
 
 using System;
 using System.Collections.Generic;
+using Breachline.Data;
+using Breachline.Garage;
 using Breachline.Rules;
 
 namespace Breachline.Raid
@@ -645,6 +647,20 @@ namespace Breachline.Raid
             if (!inv.TryAdd(CarriedItem.Card(type), out _)) return false;
             save.stash.cards.RemoveAt(at);
             return true;
+        }
+
+        /// <summary>Bring the cards picked in the Garage loadout (loadout.cards, up to 2) from the stash into the bag.</summary>
+        public static int BringLoadoutCards(SaveData save, RaidInventory inv)
+        {
+            int count = 0;
+            if (save == null || inv == null) return 0;
+            Loadout loadout = LoadoutModel.LoadFrom(save);
+            for (int i = 0; i < loadout.cards.Count && count < RaidRules.MaxBringInCards; i++)
+            {
+                if (!RaidRules.TryParseCard(loadout.cards[i], out CardType type)) continue;
+                if (BringCard(save, type, inv)) count++;
+            }
+            return count;
         }
 
         /// <summary>Take up to two cards from the stash, in fixed type order.</summary>

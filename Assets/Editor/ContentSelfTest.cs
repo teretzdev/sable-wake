@@ -341,13 +341,17 @@ namespace Breachline.EditorTools
         {
             SaveData save = SaveRules.NewGame();
             var model = new LoadoutModel(save);
-            Check("loadout: new game has no weapon -> Pick a weapon", model.loadout.Validate() == "Pick a weapon" && !model.loadout.IsValid);
-            Check("loadout: default HP 100, bag 8, range x1, rate x1, heard 25",
-                model.loadout.MaxHp == 100 && model.loadout.BagCapacity == 8 && Near(model.loadout.RangeMultiplier, 1.0)
+            Check("loadout: New Game stash holds Pistol C + Armor Plate C and the default loadout is valid",
+                save.stash.gear.Contains("pistol") && save.stash.gear.Contains("armor-plate-c")
+                && model.loadout.weaponKey == "pistol" && model.loadout.armorKey == "armor-plate-c" && model.loadout.IsValid);
+            Check("loadout: default HP 125 (Armor Plate C), bag 8, range x1, rate x1, heard 25",
+                model.loadout.MaxHp == 125 && model.loadout.BagCapacity == 8 && Near(model.loadout.RangeMultiplier, 1.0)
                 && Near(model.loadout.FireRateMultiplier, 1.0) && Near(model.loadout.HeardRange, 25));
+            Check("loadout: no armor is base HP 100", Loadout.FromSaveString("weapon=pistol").MaxHp == 100);
+            SaveData unarmed = SaveRules.NewGame();
+            unarmed.stash.gear.Remove("pistol");
+            Check("loadout: no weapon -> Pick a weapon", new LoadoutModel(unarmed).loadout.Validate() == "Pick a weapon");
 
-            save.stash.gear.Add("pistol");
-            save.stash.gear.Add("armor-plate-c");
             save.stash.gear.Add("backpack-rig-u");
             save.stash.gear.Add("scope-u");
             save.stash.gear.Add("ammo-c");
@@ -385,6 +389,13 @@ namespace Breachline.EditorTools
             Check("loadout: suppression takes gunfire heard to 10 m (U)",
                 Loadout.FromSaveString("weapon=smg;attachment=suppressor-u").HeardRange == 10);
             Check("loadout: grip U gives rate x1.15", Near(Loadout.FromSaveString("weapon=smg;attachment=grip-u").FireRateMultiplier, 1.15));
+
+            // The cards picked in the Loadout screen are the cards the raid brings in.
+            var cardInv = new RaidInventory();
+            int pickedCards = RaidBringIn.BringLoadoutCards(save, cardInv);
+            Check("loadout: raid brings the picked Armory Card from the stash (1 card) and leaves the rest",
+                pickedCards == 1 && cardInv.Cards().Count == 1 && !save.stash.cards.Contains("armory-card")
+                && save.stash.cards.Contains("motor-pool-card"));
         }
     }
 }
