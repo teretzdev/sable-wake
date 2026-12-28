@@ -15,6 +15,9 @@ namespace Breachline.Rules
         public List<string> blueprints = new List<string>();
         public List<string> gear = new List<string>();
         public string loadout;
+
+        // AI module inventory (save v2): AI modules owned but not yet equipped to a slot
+        public List<string> aiModules = new List<string>();
     }
 
     [Serializable]
@@ -30,11 +33,18 @@ namespace Breachline.Rules
         public StashData stash = new StashData();
         public bool championshipWon;
         public string savedAt;
+
+        // AI slot system (save v2): additive fields applied to existing mecha without data loss
+        public int aiSlotCount;
+        public string[] aiSlotTypes;      // serialized as size keywords: "Small", "Medium", "Large"
+        public string[] aiModuleIds;      // moduleId per slot, null = empty
+        public bool[] aiModuleActive;     // active flag per slot
+        public float aiPowerBudgetWatts;
     }
 
     public static class SaveRules
     {
-        public const int SaveVersion = 1;
+        public const int SaveVersion = 2;
         public const int StarterFuelCells = 2;
 
         public static readonly string[] StarterEquipped =
@@ -42,6 +52,9 @@ namespace Breachline.Rules
             "chassis:common", "core:common", "legs:common", "arms:common",
             "weaponL:machine-gun", "weaponR:scatter-cannon"
         };
+
+        public static readonly AISlotSize[] StarterAiSlotTypes = new[] { AISlotSize.Small, AISlotSize.Small };
+        public const float StarterAiPowerBudgetWatts = 50f;
 
         /// <summary>Starter save: 6 Common parts, rating 12, 2 fuel cells, 0 scrap, 0 kits, not wrecked.</summary>
         public static SaveData NewGame()
@@ -58,6 +71,11 @@ namespace Breachline.Rules
                 stash = new StashData(),
                 championshipWon = false,
                 savedAt = "",
+                aiSlotCount = StarterAiSlotTypes.Length,
+                aiSlotTypes = CopyAiSlotTypes(StarterAiSlotTypes),
+                aiModuleIds = null,
+                aiModuleActive = null,
+                aiPowerBudgetWatts = StarterAiPowerBudgetWatts,
             };
         }
 
@@ -65,6 +83,13 @@ namespace Breachline.Rules
         {
             var copy = new string[StarterEquipped.Length];
             for (int i = 0; i < copy.Length; i++) copy[i] = StarterEquipped[i];
+            return copy;
+        }
+
+        public static string[] CopyAiSlotTypes(AISlotSize[] types)
+        {
+            var copy = new string[types.Length];
+            for (int i = 0; i < copy.Length; i++) copy[i] = types[i].ToString();
             return copy;
         }
 
@@ -82,7 +107,25 @@ namespace Breachline.Rules
 
         public static Mech BuildMech(SaveData save)
         {
-            return Mech.FromEquipped(save != null ? save.equipped : null);
+            var m = Mech.FromEquipped(save != null ? save.equipped : null);
+            if (save != null)
+            {
+                m.aiSlotCount = save.aiSlotCount;
+                m.aiSlotTypes = save.aiSlotTypes != null
+                    ? Array.ConvertAll(save.aiSlotTypes, s => (AISlotSize)Enum.Parse(typeof(AISlotSize), s))
+                    : new AISlotSize[0];
+                m.aiPowerBudgetWatts = save.aiPowerBudgetWatts;
+                if (save.aiModuleIds != null && save.aiModuleActive != null)
+                {
+                    m.aiModules = new AIModule[save.aiModuleIds.Length];
+                    for (int i = 0; i < save.aiModuleIds.Length; i++)
+                    {
+                        if (!string.IsNullOrEmpty(save.aiModuleIds[i]))
+                            m.aiModules[i] = new AIModule(save.aiModuleIds[i], i, true, save.aiModuleActive[i]);
+                    }
+                }
+            }
+            return m;
         }
 
         public static Mech StarterMech()
@@ -111,7 +154,20 @@ namespace Breachline.Rules
             try
             {
                 SaveData data = JsonUtility.FromJson<SaveData>(raw);
-                if (data == null || data.saveVersion != SaveVersion) return null;
+                if (data == null) return null;
+
+                // Migration: v1 saves lack AI slot fields — upgrade to v2 (additive, no data loss)
+                if (data.saveVersion == 1)
+                {
+                    data.aiSlotCount = 0;
+                    data.aiSlotTypes = new string[0];
+                    data.aiModuleIds = new string[0];
+                    data.aiModuleActive = new bool[0];
+                    data.aiPowerBudgetWatts = StarterAiPowerBudgetWatts;
+                    data.saveVersion = SaveVersion;
+                }
+                if (data.saveVersion != SaveVersion) return null;
+
                 if (raw.IndexOf("\"fuelCells\"", StringComparison.Ordinal) < 0) data.fuelCells = StarterFuelCells;
                 if (raw.IndexOf("\"wreckedLeague\"", StringComparison.Ordinal) < 0) data.wreckedLeague = -1;
                 Normalize(data);
@@ -140,6 +196,12 @@ namespace Breachline.Rules
             if (data.equipped == null || data.equipped.Length != PartRules.SlotCount)
                 data.equipped = NormalizeEquipped(data.equipped);
             if (data.wreckedLeague < -1 || data.wreckedLeague >= ArenaRules.Leagues.Length) data.wreckedLeague = -1;
+
+            // AI slot normalization: v1 saves get empty AI slots (additive, no data loss)
+            if (data.aiSlotTypes == null) data.aiSlotTypes = new string[0];
+            if (data.aiModuleIds == null) data.aiModuleIds = new string[0];
+            if (data.aiModuleActive == null) data.aiModuleActive = new bool[0];
+            if (data.aiPowerBudgetWatts <= 0) data.aiPowerBudgetWatts = StarterAiPowerBudgetWatts;
         }
     }
 }

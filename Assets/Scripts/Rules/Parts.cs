@@ -11,6 +11,10 @@ namespace Breachline.Rules
 
     public enum WeaponFamily { MachineGun = 0, Autocannon = 1, ScatterCannon = 2, PlasmaRepeater = 3, RocketPod = 4, RailCannon = 5 }
 
+    public enum AISlotSize { Small = 0, Medium = 1, Large = 2 }
+
+    public enum AIModuleType { Combat = 0, Nav = 1, Support = 2 }
+
     public class PartDef
     {
         public PartSlot slot;
@@ -277,11 +281,139 @@ namespace Breachline.Rules
         }
     }
 
+    public static class AIRegistry
+    {
+        public static readonly AIModuleDef[] All = new AIModuleDef[]
+        {
+            new AIModuleDef("ai_combat_01", "Vanguard Combat AI", AIModuleType.Combat, AISlotSize.Medium, 45, "Aggressive", "target_priority_high_value"),
+            new AIModuleDef("ai_combat_02", "Brawler Combat AI", AIModuleType.Combat, AISlotSize.Small, 30, "Aggressive", "target_priority_nearest"),
+            new AIModuleDef("ai_nav_01", "Pathfinder Nav AI", AIModuleType.Nav, AISlotSize.Medium, 40, "Cautious", "obstacle_avoidance"),
+            new AIModuleDef("ai_support_01", "Scout Support AI", AIModuleType.Support, AISlotSize.Small, 25, "Curious", "recon_sweep"),
+        };
+
+        public static AIModuleDef Get(string moduleId)
+        {
+            for (int i = 0; i < All.Length; i++)
+                if (All[i].moduleId == moduleId) return All[i];
+            return null;
+        }
+    }
+
+    public class AIModuleDef
+    {
+        public string moduleId;
+        public string name;
+        public AIModuleType type;
+        public AISlotSize size;
+        public float powerDrawWatts; // watts per second while active
+        public string personality;
+        public string behaviorProfile;
+        public string[] compatibleChassis; // null or ["all"] = any chassis
+
+        public AIModuleDef() { }
+
+        public AIModuleDef(string moduleId, string name, AIModuleType type, AISlotSize size, float powerDrawWatts,
+            string personality = null, string behaviorProfile = null, string[] compatibleChassis = null)
+        {
+            this.moduleId = moduleId;
+            this.name = name;
+            this.type = type;
+            this.size = size;
+            this.powerDrawWatts = powerDrawWatts;
+            this.personality = personality;
+            this.behaviorProfile = behaviorProfile;
+            this.compatibleChassis = compatibleChassis;
+        }
+
+        public bool IsCompatibleWithChassis(string chassisKey)
+        {
+            if (compatibleChassis == null || compatibleChassis.Length == 0) return true;
+            foreach (string c in compatibleChassis) if (c == "all" || c == chassisKey) return true;
+            return false;
+        }
+    }
+
+    public class AIModule
+    {
+        public string moduleId;
+        public int slotIndex;
+        public bool occupied;
+        public bool active;
+
+        public AIModule() { }
+
+        public AIModule(string moduleId, int slotIndex, bool occupied = true, bool active = true)
+        {
+            this.moduleId = moduleId;
+            this.slotIndex = slotIndex;
+            this.occupied = occupied;
+            this.active = active;
+        }
+    }
+
     public class Mech
     {
         readonly PartDef[] slots = new PartDef[PartRules.SlotCount];
 
+        // AI slot system
+        public int aiSlotCount;
+        public AISlotSize[] aiSlotTypes;
+        public AIModule[] aiModules;
+        public float aiPowerBudgetWatts;
+
+        public int AISlotCount => aiSlotCount;
+        public float TotalAIPowerDraw
+        {
+            get
+            {
+                float draw = 0;
+                if (aiModules == null) return 0;
+                for (int i = 0; i < aiModules.Length; i++)
+                {
+                    if (aiModules[i] != null && aiModules[i].occupied && aiModules[i].active)
+                    {
+                        AIModuleDef def = AIRegistry.Get(aiModules[i].moduleId);
+                        if (def != null) draw += def.powerDrawWatts;
+                    }
+                }
+                return draw;
+            }
+        }
+
+        public bool AIOverBudget => aiModules != null && TotalAIPowerDraw > aiPowerBudgetWatts;
+
         public PartDef Get(PartSlot slot) => slots[(int)slot];
+
+        /// <summary>Equip an AI module into a specific AI slot index.</summary>
+        public bool EquipAIModule(AIModuleDef module, int slotIndex)
+        {
+            if (module == null) return false;
+            if (aiSlotTypes == null || slotIndex < 0 || slotIndex >= aiSlotTypes.Length) return false;
+            if (module.size != aiSlotTypes[slotIndex]) return false;
+            if (aiModules == null) aiModules = new AIModule[aiSlotTypes.Length];
+            if (aiModules[slotIndex] != null && aiModules[slotIndex].occupied) return false;
+            if (!module.IsCompatibleWithChassis("all")) return false;
+            aiModules[slotIndex] = new AIModule(module.moduleId, slotIndex, true, true);
+            return true;
+        }
+
+        /// <summary>Remove the AI module from a specific slot index.</summary>
+        public bool UnequipAIModule(int slotIndex)
+        {
+            if (aiModules == null || slotIndex < 0 || slotIndex >= aiModules.Length) return false;
+            if (aiModules[slotIndex] == null || !aiModules[slotIndex].occupied) return false;
+            aiModules[slotIndex] = null;
+            return true;
+        }
+
+        /// <summary>Toggle an AI module active/inactive.</summary>
+        public bool SetAIModuleActive(int slotIndex, bool active)
+        {
+            if (aiModules == null || slotIndex < 0 || slotIndex >= aiModules.Length) return false;
+            if (aiModules[slotIndex] == null || !aiModules[slotIndex].occupied) return false;
+            aiModules[slotIndex].active = active;
+            return true;
+        }
 
         public bool Equip(PartDef part)
         {
@@ -345,6 +477,31 @@ namespace Breachline.Rules
             m.Equip(new PartDef(PartSlot.Arms, tier));
             m.Equip(new PartDef(PartSlot.WeaponL, tier, WeaponFamily.MachineGun));
             m.Equip(new PartDef(PartSlot.WeaponR, tier, WeaponFamily.ScatterCannon));
+
+            // AI slot hardpoints by chassis tier (additive, existing mechs stay at 0)
+            switch (tier)
+            {
+                case PartTier.Common:
+                    m.aiSlotCount = 2;
+                    m.aiSlotTypes = new[] { AISlotSize.Small, AISlotSize.Small };
+                    m.aiPowerBudgetWatts = 50f;
+                    break;
+                case PartTier.Uncommon:
+                    m.aiSlotCount = 3;
+                    m.aiSlotTypes = new[] { AISlotSize.Small, AISlotSize.Small, AISlotSize.Small };
+                    m.aiPowerBudgetWatts = 75f;
+                    break;
+                case PartTier.Rare:
+                    m.aiSlotCount = 2;
+                    m.aiSlotTypes = new[] { AISlotSize.Medium, AISlotSize.Medium };
+                    m.aiPowerBudgetWatts = 100f;
+                    break;
+                case PartTier.Epic:
+                    m.aiSlotCount = 2;
+                    m.aiSlotTypes = new[] { AISlotSize.Large, AISlotSize.Medium };
+                    m.aiPowerBudgetWatts = 150f;
+                    break;
+            }
             return m;
         }
 

@@ -58,17 +58,12 @@ Next open tasks, in the order of the phases:
 
 ## Resources
 
-- Rules and spec: `AGENTS.md`, `TASKS.md`, `planning/` (`Game_Overview.md`,
-  `Game Design Document.md`, `Raid.md`, `Maps.md`, `LootTables.md`, `SaveSystem.md`, ...).
+- Rules and spec: `AGENTS.md`, `TASKS.md`, `planning/` (`Game_Overview.md`, `Game Design Document.md`, `Raid.md`, `Maps.md`, `LootTables.md`, `SaveSystem.md`, `20-scrapyard-circuit.md`, `23-raid-basis.md`, `29-unity-move.md`, `32-decisions-log.md`, `36-ai-slot-system.md`, `39-ai-slots-designer-docs.md`, ...).
 - Decisions: `planning/32-decisions-log.md` rows 1-55.
-- Raid scene: `Assets/Editor/RaidSceneBuilder.cs`, `Assets/Scripts/Raid/RaidBootstrap.cs`,
-  `Assets/Scenes/Raid.unity`, `Assets/StreamingAssets/data/raid-maps.json`.
-  Rebuild: `NODE_OPTIONS= unity run . -- -nographics -executeMethod
-  Breachline.EditorTools.RaidSceneBuilder.Build -logFile Temp/raid-build.log`.
-- Layout audit and walk evidence: `artifacts/unity-graphics/map-audit.md`,
-  `artifacts/unity-graphics/walk3/`, `artifacts/unity-graphics/final-evidence.md`.
-- Reference copies (reference only, no code used): `planning/reference/` including
-  `worldsmith-planner/` (upstream https://github.com/teretzdev/worldsmith-planner @ `a2166c30`).
+- Raid scene: `Assets/Editor/RaidSceneBuilder.cs`, `Assets/Scripts/Raid/RaidBootstrap.cs`, `Assets/Scenes/Raid.unity`, `Assets/StreamingAssets/data/raid-maps.json`.
+  Rebuild: `NODE_OPTIONS= unity run . -- -nographics -executeMethod Breachline.EditorTools.RaidSceneBuilder.Build -logFile Temp/raid-build.log`.
+- Layout audit and walk evidence: `artifacts/unity-graphics/map-audit.md`, `artifacts/unity-graphics/walk3/`, `artifacts/unity-graphics/final-evidence.md`.
+- Reference copies (reference only, no code used): `planning/archive/reference/` including `worldsmith-planner/` (upstream https://github.com/teretzdev/worldsmith-planner @ `a2166c30`). Superseded docs live in `planning/archive/` (Breachline town docs, Three.js plans, OhMyGame setup, resource tables, chat merges).
 - Account skills: `sable-map-layout` (default map layout), `session-handoff` (default handoff
   fields for every project).
 - Self-tests: `Assets/Editor/RulesSelfTest.cs`, `DataSelfTest.cs`, `GarageSelfTest.cs`,

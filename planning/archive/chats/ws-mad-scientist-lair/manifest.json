@@ -1,0 +1,55 @@
+{
+  "chat": "WS - Mad scientist lair with interdimensional capers",
+  "thread": "17f2cacd-1042-4516-8bc1-eac34da63232",
+  "thread_note": "Thread id of the hand-off turn; earlier turns use other thread ids. The first export was pasted from thread 36c9f8dd-a143-4429-a6ed-414b8eb30b56.",
+  "status": "merged",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github-branch",
+      "url": "https://github.com/teretzdev/crossworlds/blob/freebuff/ws-mad-scientist-lair-with-interdimensional-capers/planning/19-chat-export.md",
+      "note": "Conversation export. The first link in the reply had a typo (19-chat-130-export.md); this is the corrected path."
+    },
+    {
+      "kind": "github-branch",
+      "url": "https://github.com/teretzdev/crossworlds/tree/freebuff/ws-mad-scientist-lair-with-interdimensional-capers",
+      "ref": "freebuff/ws-mad-scientist-lair-with-interdimensional-capers",
+      "commit": "0d036cc3abc9fffb630db2343d98b899e28dc305"
+    }
+  ],
+  "files": [
+    {
+      "name": "Handoff reply, second export",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/ws-mad-scientist-lair/reply.md"
+    },
+    {
+      "name": "Conversation export (19-chat-export.md, 17,017 bytes, 176 lines)",
+      "source": "github teretzdev/crossworlds @ freebuff/ws-mad-scientist-lair-with-interdimensional-capers (0d036cc), planning/19-chat-export.md",
+      "licence": "project",
+      "dest": "planning/chats/ws-mad-scientist-lair/conversation.md (also planning/19-chat-export.md)"
+    },
+    {
+      "name": "Design docs 13-19 (evil lab, capers, tuning, playtest, fixes, session summary, chat export)",
+      "source": "github teretzdev/crossworlds @ 0d036cc",
+      "licence": "project",
+      "dest": "planning/13-evil-lab.md .. planning/19-chat-export.md"
+    },
+    {
+      "name": "WorldSmith prompts 05-14 and raw results 05-14",
+      "source": "github teretzdev/crossworlds @ 0d036cc",
+      "licence": "project",
+      "dest": "raw/prompts/, raw/output/"
+    },
+    {
+      "name": "Lab steps 1-4 code: Day 1 at 30:00, Wait shortcuts, Caper 2, Marrow Tonic, Suspicion, back doors, Room Dial Lock",
+      "source": "github teretzdev/crossworlds @ 0d036cc; copied into the working tree on Dec 23, 2026",
+      "licence": "project; original project art, no external assets or licence file seen; no audio",
+      "dest": "src/data/lab.ts, src/data/shops.ts, src/game/clock.ts, src/main.ts, src/scene/hinge.ts, src/scene/lab.ts, src/ui/shop.ts"
+    }
+  ],
+  "assets": []
+}

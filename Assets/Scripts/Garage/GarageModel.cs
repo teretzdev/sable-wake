@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Breachline.Rules;
+using UnityEngine;
 
 namespace Breachline.Garage
 {
@@ -234,5 +235,66 @@ namespace Breachline.Garage
             GarageRules.AddPart(State, part);
             return part;
         }
+
+        // ----- AI slot system (save v2) -----
+
+        public int AiSlotCount => Mech.aiSlotCount;
+        public AISlotSize[] AiSlotTypes => Mech.aiSlotTypes;
+        public float AiPowerBudgetWatts => Mech.aiPowerBudgetWatts;
+        public float TotalAiPowerDraw => Mech.TotalAIPowerDraw;
+        public bool AiOverBudget => Mech.AIOverBudget;
+
+        public List<AiStashEntry> AiStashEntries()
+        {
+            var list = new List<AiStashEntry>();
+            if (State.stash == null || State.stash.aiModules == null) return list;
+            for (int i = 0; i < State.stash.aiModules.Count; i++)
+            {
+                string id = State.stash.aiModules[i];
+                AIModuleDef def = AIRegistry.Get(id);
+                if (def == null) continue;
+                list.Add(new AiStashEntry { moduleId = id, label = def.name, type = def.type, size = def.size, powerDrawWatts = def.powerDrawWatts });
+            }
+            return list;
+        }
+
+        public string AiModuleLabel(string moduleId)
+        {
+            AIModuleDef def = AIRegistry.Get(moduleId);
+            return def != null ? def.name : moduleId;
+        }
+
+        public CraftBlock CanAssignAiModule(int slotIndex, string moduleId) =>
+            GarageRules.CanAssignAiModule(State, slotIndex, moduleId);
+
+        public bool TryAssignAiModule(int slotIndex, string moduleId) =>
+            GarageRules.TryAssignAiModule(State, slotIndex, moduleId);
+
+        public bool TryUnassignAiModule(int slotIndex) =>
+            GarageRules.TryUnassignAiModule(State, slotIndex);
+
+        public bool SetAiModuleActive(int slotIndex, bool active) =>
+            Mech.SetAIModuleActive(slotIndex, active);
+
+        /// <summary>Add an AI module to the stash inventory (test key / acquisition path).</summary>
+        public void AddAiModule(string moduleId) => GarageRules.AddAiModule(State, moduleId);
+
+        // ----- Phase A test keys (Garage.md 1.11; T14 removes them later) -----
+
+        /// <summary>F4: add a random AI module to the stash inventory.</summary>
+        public void AddTestAiModule()
+        {
+            AIModuleDef def = AIRegistry.All[UnityEngine.Random.Range(0, AIRegistry.All.Length)];
+            AddAiModule(def.moduleId);
+        }
+    }
+
+    public class AiStashEntry
+    {
+        public string moduleId;
+        public string label;
+        public AIModuleType type;
+        public AISlotSize size;
+        public float powerDrawWatts;
     }
 }

@@ -49,6 +49,14 @@ namespace Breachline.UI
         public SableMenu menu;
         public SableConfirm confirm; // child of this object, built on first use
 
+        // AI slot editor UI (right column, below stash)
+        public GameObject aiPanel;
+        public Text aiTitleText;
+        public Text aiPowerText;
+        public Text aiInventoryText;
+        public Button[] aiSlotButtons;
+        public Text[] aiSlotTexts;
+
         bool built;
 
         void Awake()
@@ -146,13 +154,27 @@ namespace Breachline.UI
                 OnNewGame, out _);
 
             // Right column: stash.
-            GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f - SableNav.BarHeight), new Vector2(332f, 470f),
+            GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f - SableNav.BarHeight), new Vector2(332f, 380f),
                 SablePalette.UiPanel, SablePalette.UiLine);
             SableUi.Label(stash.transform, "StashTitle", "STASH", 20, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(300f, 32f), SablePalette.UiText, true);
             stashEmptyText = SableUi.Label(stash.transform, "StashEmpty", "No spare parts", 18, TextAnchor.MiddleLeft,
                 new Vector2(16f, -52f), new Vector2(300f, 30f), SablePalette.UiTextDim);
-            stashList = SableUi.Rect("StashList", stash.transform, new Vector2(16f, -50f), new Vector2(300f, 400f));
+            stashList = SableUi.Rect("StashList", stash.transform, new Vector2(16f, -50f), new Vector2(300f, 300f));
+
+            // Right column: AI slot editor (blueprint editor for AI slots).
+            aiPanel = SableUi.Panel(root, "AiPanel", new Vector2(936f, -492f), new Vector2(332f, 120f),
+                SablePalette.UiPanel, SablePalette.UiLine);
+            SableUi.Label(aiPanel.transform, "AiTitle", "AI SLOTS", 16, TextAnchor.MiddleLeft,
+                new Vector2(16f, -8f), new Vector2(300f, 24f), SablePalette.UiText, true);
+            aiPowerText = SableUi.Label(aiPanel.transform, "AiPower", "", 14, TextAnchor.MiddleLeft,
+                new Vector2(16f, -32f), new Vector2(300f, 20f), SablePalette.UiTextDim);
+            aiInventoryText = SableUi.Label(aiPanel.transform, "AiInventory", "", 14, TextAnchor.MiddleLeft,
+                new Vector2(16f, -52f), new Vector2(300f, 18f), SablePalette.UiTextDim);
+
+            // AI slot rows (built lazily in RebuildAiPanel once Mech slot count is known).
+            aiSlotButtons = new Button[0];
+            aiSlotTexts = new Text[0];
 
             // Bottom message line.
             GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1248f, 42f), SablePalette.UiBar);
@@ -219,6 +241,7 @@ namespace Breachline.UI
             }
 
             RebuildStash();
+            RebuildAiPanel();
 
             if (mechView != null) mechView.Build(model.Mech);
             RebuildMenu();
@@ -259,6 +282,8 @@ namespace Breachline.UI
                 if (newGameButton != null && newGameButton.gameObject.activeSelf && newGameButton.interactable) list.Add(newGameButton);
                 for (int i = 0; i < stashEquipButtons.Count; i++)
                     if (stashEquipButtons[i] != null) list.Add(stashEquipButtons[i]);
+            for (int i = 0; i < aiSlotButtons.Length; i++)
+                if (aiSlotButtons[i] != null && aiSlotButtons[i].interactable) list.Add(aiSlotButtons[i]);
             }
             if (list.Count == 0) return;
             menu.SetButtons(list.ToArray(), true);
@@ -289,6 +314,73 @@ namespace Breachline.UI
                 stashEquipButtons.Add(b);
                 SableUi.Block(row.transform, "RowLine", new Vector2(0f, -37f), new Vector2(300f, 1f), SablePalette.UiLine);
             }
+        }
+
+        void RebuildAiPanel()
+        {
+            if (aiPanel == null) return;
+
+            // Clear old slot rows.
+            for (int i = aiSlotButtons.Length - 1; i >= 0; i--)
+            {
+                if (aiSlotButtons[i] != null)
+                    GameObject.Destroy(aiSlotButtons[i].gameObject);
+                if (aiSlotTexts[i] != null)
+                    GameObject.Destroy(aiSlotTexts[i].gameObject);
+            }
+            aiSlotButtons = new Button[0];
+            aiSlotTexts = new Text[0];
+
+            int slotCount = model.AiSlotCount;
+            if (slotCount == 0)
+            {
+                aiPowerText.text = "No AI slots";
+                aiInventoryText.text = "";
+                return;
+            }
+
+            aiPowerText.text = "POWER: " + model.TotalAiPowerDraw.ToString("F0") + "W / " +
+                model.AiPowerBudgetWatts.ToString("F0") + "W" +
+                (model.AiOverBudget ? "  (OVER BUDGET)" : "");
+            aiPowerText.color = model.AiOverBudget ? SablePalette.SignalRed : SablePalette.UiTextDim;
+
+            List<AiStashEntry> inventory = model.AiStashEntries();
+            aiInventoryText.text = "Inventory: " + inventory.Count + " module" +
+                (inventory.Count != 1 ? "s" : "");
+
+            aiSlotButtons = new Button[slotCount];
+            aiSlotTexts = new Text[slotCount];
+            for (int i = 0; i < slotCount; i++)
+            {
+                int slotIndex = i;
+                AISlotSize size = model.AiSlotTypes[i];
+                string moduleId = model.aiModules != null && i < model.aiModules.Length &&
+                    model.aiModules[i] != null && model.aiModules[i].occupied
+                    ? model.aiModules[i].moduleId : null;
+                bool active = moduleId != null &&
+                    model.aiModules != null && i < model.aiModules.Length &&
+                    model.aiModules[i] != null && model.aiModules[i].active;
+
+                string label = "Slot " + (i + 1) + " (" + size + ")";
+                if (moduleId != null) label += ": " + model.AiModuleLabel(moduleId);
+                else label += " — Empty";
+
+                if (!active && moduleId != null) label += "  [OFF]";
+
+                Text t = SableUi.Label(aiPanel.transform, "AiSlotLabel" + i, label, 13,
+                    TextAnchor.MiddleLeft, new Vector2(16f, -84f - i * 14f), new Vector2(200f, 14f),
+                    active && moduleId != null ? SablePalette.UiText : SablePalette.UiTextDim);
+                aiSlotTexts[i] = t;
+
+                string btnText = moduleId != null ? "Unequip" : "Equip";
+                Button b = SableUi.Button(aiPanel.transform, "AiSlotBtn" + i, btnText,
+                    new Vector2(222f, -84f - i * 14f), new Vector2(94f, 14f),
+                    () => OnAiSlot(slotIndex), out _);
+                aiSlotButtons[i] = b;
+            }
+
+            SableUi.Block(aiPanel.transform, "AiBottomLine", new Vector2(0f, -84f - slotCount * 14f - 2f),
+                new Vector2(300f, 1f), SablePalette.UiLine);
         }
 
         // ----- Button actions -----
@@ -348,6 +440,45 @@ namespace Breachline.UI
         public void OnEquip(string partId)
         {
             messageText.text = model.TryEquip(partId) ? "Equipped " + partId : "Cannot equip that part";
+            Refresh();
+        }
+
+        public void OnAiSlot(int slotIndex)
+        {
+            string moduleId = model.aiModules != null && slotIndex < model.aiModules.Length &&
+                model.aiModules[slotIndex] != null && model.aiModules[slotIndex].occupied
+                ? model.aiModules[slotIndex].moduleId : null;
+
+            if (moduleId != null)
+            {
+                // Unequip: return module to stash inventory
+                if (model.TryUnassignAiModule(slotIndex))
+                    messageText.text = "Unequipped " + model.AiModuleLabel(moduleId);
+                else
+                    messageText.text = "Cannot unequip AI module";
+            }
+            else
+            {
+                // Equip: take first compatible module from inventory
+                List<AiStashEntry> inventory = model.AiStashEntries();
+                string chosen = null;
+                for (int i = 0; i < inventory.Count; i++)
+                {
+                    CraftBlock block = model.CanAssignAiModule(slotIndex, inventory[i].moduleId);
+                    if (block == CraftBlock.None) { chosen = inventory[i].moduleId; break; }
+                }
+                if (chosen != null)
+                {
+                    if (model.TryAssignAiModule(slotIndex, chosen))
+                        messageText.text = "Equipped " + model.AiModuleLabel(chosen);
+                    else
+                        messageText.text = "Cannot equip AI module";
+                }
+                else
+                {
+                    messageText.text = "No compatible AI module in inventory";
+                }
+            }
             Refresh();
         }
 

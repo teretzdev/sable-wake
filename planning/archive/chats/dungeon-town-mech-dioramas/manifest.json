@@ -1,0 +1,79 @@
+{
+  "chat": "Mech diorama rebuild (chat title not available in this session)",
+  "thread": "Not available",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/dungeon-town/tree/453545cb954f768fdfdc7b2acd3ca6b2207af835",
+      "ref": "main @ 453545cb954f768fdfdc7b2acd3ca6b2207af835",
+      "note": "Public repo. Reply says mech content came from 63d5bcc; files were fetched at 453545c. Branch main has newer commits from other chats."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/dungeon-town/blob/453545cb954f768fdfdc7b2acd3ca6b2207af835/docs/session-log-2026-12-23-mech-dioramas.md"
+    },
+    {
+      "kind": "site",
+      "url": "https://dungeon-town-galleries-9p311o.freebuff.site/",
+      "note": "Public gallery (Freebuff Sites project id f2376b27-de9a-435f-b53e-ab9250abd5bb). Deployed from a staged copy, not from the repo; redeploy after any file change."
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/dungeon-town; GitHub reports no licence. Reply says license is not stated in the repo. Reference only in docs/reference/dungeon-town-mech-dioramas/.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/dungeon-town-mech-dioramas/reply.md"
+    },
+    {
+      "name": "Session log (docs/session-log-2026-12-23-mech-dioramas.md, 8,322 bytes, 105 lines, md5 949c300e64471401d6261ddba2d1da01)",
+      "source": "github teretzdev/dungeon-town @ 453545c, docs/",
+      "licence": "project",
+      "dest": "planning/chats/dungeon-town-mech-dioramas/conversation.md"
+    },
+    {
+      "name": "Mech scripts: mech_env.py (15,310), crawler_scene.py (56,733), crawler_shots.py (636), walker_scene.py (37,718), walker_shots.py (532), apc_scene.py (32,290), apc_shots.py (517), arena_lib.py (44,928), setup.sh (3,039)",
+      "source": "github teretzdev/dungeon-town @ 453545c, repo root",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-mech-dioramas/"
+    },
+    {
+      "name": "Gallery pages: files/index.html (with the new \"The mechs\" section), files/crawler.html, files/walker.html, files/apc.html; thumbnails files/crawler-thumb.jpg (91,299), walker-thumb.jpg (92,778), apc-thumb.jpg (112,571)",
+      "source": "github teretzdev/dungeon-town @ 453545c, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-mech-dioramas/files/"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "15 mech render PNGs (1500 x 1500 px): files/{crawler,walker,apc}-{hero,side,front,plan,vtt}.png",
+      "source": "github teretzdev/dungeon-town @ 453545c, files/",
+      "reason": "Left on GitHub only (2 MB rule; the 15 renders are several MB each). The gallery HTML pages in this copy refer to them by file name."
+    },
+    {
+      "name": "3 Blender scenes: files/crawler-diorama.blend, files/walker-diorama.blend, files/apc-diorama.blend",
+      "source": "github teretzdev/dungeon-town @ 453545c, files/",
+      "reason": "Large binary files. Left on GitHub only; rebuild with the scene scripts or fetch from GitHub."
+    },
+    {
+      "name": "Rest of files/ and the repo: arena/quarry/dungeon renders, .blend/.glb files, other galleries",
+      "source": "github teretzdev/dungeon-town @ 453545c",
+      "reason": "Other workstreams. Left on GitHub only."
+    }
+  ],
+  "not_copied": [
+    "LOCAL ONLY (untracked, from other work): C:/Users/Owner/.freebuff/worktrees/ac994398/81afbb59d13bc5b330627ebbc6d8b98a4e58ccabe8d1acff/files/HMS-Relentless-Book.pdf, HMS-Relentless-Map-Pack.pdf, hms-relentless.html, hms-relentless/, and hms_*.py. Not part of this chat; not touched.",
+    "The live gallery site is deployed from a staged copy, not from the repo. https://dungeon-town-galleries-9p311o.freebuff.site/"
+  ],
+  "large_files_added_dec_23": {
+    "added": "files/{crawler,walker,apc}-{hero,vtt}.png",
+    "still_remote": "remaining 9 PNG renders and 3 .blend files"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

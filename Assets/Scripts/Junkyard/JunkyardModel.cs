@@ -70,6 +70,58 @@ namespace Breachline.Junkyard
         float holdStartX;
         float holdStartZ;
 
+        // ----- AI module integration (item 5) -----
+
+        /// <summary>Returns the active, occupied AI module definitions equipped on this save's mech.</summary>
+        AIModuleDef[] ActiveAiModules()
+        {
+            var mech = SaveRules.BuildMech(Save);
+            if (mech.aiModules == null) return new AIModuleDef[0];
+            var list = new List<AIModuleDef>();
+            for (int i = 0; i < mech.aiModules.Length; i++)
+            {
+                var inst = mech.aiModules[i];
+                if (inst != null && inst.occupied && inst.active)
+                {
+                    AIModuleDef def = AIRegistry.Get(inst.moduleId);
+                    if (def != null) list.Add(def);
+                }
+            }
+            return list.ToArray();
+        }
+
+        /// <summary>True when at least one active AI module of the given type is equipped.</summary>
+        bool HasAiType(AIModuleType type)
+        {
+            foreach (AIModuleDef def in ActiveAiModules())
+                if (def.type == type) return true;
+            return false;
+        }
+
+        /// <summary>Returns the first active Combat AI module, or null.</summary>
+        AIModuleDef GetCombatAi()
+        {
+            foreach (AIModuleDef def in ActiveAiModules())
+                if (def.type == AIModuleType.Combat) return def;
+            return null;
+        }
+
+        /// <summary>Returns the first active Nav AI module, or null.</summary>
+        AIModuleDef GetNavAi()
+        {
+            foreach (AIModuleDef def in ActiveAiModules())
+                if (def.type == AIModuleType.Nav) return def;
+            return null;
+        }
+
+        /// <summary>Returns the first active Support AI module, or null.</summary>
+        AIModuleDef GetSupportAi()
+        {
+            foreach (AIModuleDef def in ActiveAiModules())
+                if (def.type == AIModuleType.Support) return def;
+            return null;
+        }
+
         public JunkyardModel(SaveData save, int seed, int bagCapacity = Bag.BaseSlots)
         {
             Save = save ?? SaveRules.NewGame();
@@ -134,10 +186,18 @@ namespace Breachline.Junkyard
             return dx * dx + dz * dz <= MechReach * MechReach;
         }
 
-        /// <summary>Move speed: mech legs speed when mounted, 5 m/s on foot.</summary>
+        /// <summary>Move speed: mech legs speed when mounted, 5 m/s on foot. Nav AI adds +15% per active Nav module.</summary>
         public float MoveSpeed
         {
-            get { return mounted && mechSpeed > 0f ? mechSpeed : (float)JunkyardRules.PlayerSpeed; }
+            get
+            {
+                float speed = mounted && mechSpeed > 0f ? mechSpeed : (float)JunkyardRules.PlayerSpeed;
+                int navCount = 0;
+                foreach (AIModuleDef def in ActiveAiModules())
+                    if (def.type == AIModuleType.Nav) navCount++;
+                if (navCount > 0) speed *= 1f + 0.15f * navCount;
+                return speed;
+            }
         }
 
         /// <summary>Advance the run by dt seconds with the given input.</summary>
@@ -306,9 +366,14 @@ namespace Breachline.Junkyard
                 float dz = playerZ - s.z;
                 float d = (float)Math.Sqrt(dx * dx + dz * dz);
                 if (d <= 0.0001f) continue;
+                // Support AI: +20% scavenger detection range per active Support module.
+                float supportBonus = 1f;
+                foreach (AIModuleDef def in ActiveAiModules())
+                    if (def.type == AIModuleType.Support) supportBonus += 0.20f;
+                float aggroRange = JunkyardLayout.ScavengerAggroRange * supportBonus;
                 if (d <= (float)JunkyardRules.ScavengerRange + 1e-4f)
                     playerHealth -= (float)(JunkyardRules.ScavengerDamagePerSecond * dt);
-                if (d > JunkyardLayout.ScavengerStopRange && d <= JunkyardLayout.ScavengerAggroRange)
+                if (d > JunkyardLayout.ScavengerStopRange && d <= aggroRange)
                 {
                     float step = (float)(JunkyardRules.ScavengerSpeed * dt);
                     float room = d - JunkyardLayout.ScavengerStopRange;
@@ -319,12 +384,20 @@ namespace Breachline.Junkyard
             }
         }
 
-        /// <summary>Fire one pistol shot at the nearest living scavenger in range and in the aim cone.</summary>
+        /// <summary>Fire one pistol shot at a scavenger in range and in the aim cone.
+        /// Combat AI: high-value priority targets highest HP; nearest priority targets nearest.
+        /// Combat AI narrows the aim cone for better accuracy.</summary>
         public bool Shoot()
         {
-            double cone = Math.Cos(ShotConeDegrees * Math.PI / 180.0);
+            AIModuleDef combat = GetCombatAi();
+            double coneDeg = ShotConeDegrees;
+            if (combat != null) coneDeg *= 0.75; // combat AI: 25% tighter aim cone
+            double cone = Math.Cos(coneDeg * Math.PI / 180.0);
+            bool highValue = combat != null && combat.behaviorProfile == "target_priority_high_value";
+
             ScavengerState best = null;
             float bestD = float.MaxValue;
+            int bestHp = -1;
             for (int i = 0; i < Scavengers.Length; i++)
             {
                 ScavengerState s = Scavengers[i];
@@ -338,7 +411,14 @@ namespace Breachline.Junkyard
                     double dot = (dx / d) * aimX + (dz / d) * aimZ;
                     if (dot < cone) continue;
                 }
-                if (d < bestD) { bestD = d; best = s; }
+                if (highValue)
+                {
+                    if (s.health > bestHp) { bestHp = s.health; best = s; bestD = d; }
+                }
+                else
+                {
+                    if (d < bestD) { bestD = d; best = s; }
+                }
             }
             lastShotHit = best != null;
             lastShotKilled = false;
@@ -372,7 +452,14 @@ namespace Breachline.Junkyard
             float dz = playerZ - holdStartZ;
             bool movedTooFar = Math.Sqrt(dx * dx + dz * dz) > JunkyardRules.SalvageCancelMove + 1e-5;
 
-            SalvageResult result = hold.Tick(dt, holding, movedTooFar, bag);
+            // Support AI: +25% salvage speed per active Support module.
+            double effectiveDt = dt;
+            int supportCount = 0;
+            foreach (AIModuleDef def in ActiveAiModules())
+                if (def.type == AIModuleType.Support) supportCount++;
+            if (supportCount > 0) effectiveDt = dt * (1.0 + 0.25 * supportCount);
+
+            SalvageResult result = hold.Tick(effectiveDt, holding, movedTooFar, bag);
             if (result == SalvageResult.InProgress) return;
 
             JunkNodeState current = holdNode;

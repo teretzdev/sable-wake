@@ -1,6 +1,7 @@
 // Garage rules: bench, repair, arena/raid entry, arena result, gear swaps and save transitions.
 // Source: planning/Garage.md, planning/Blueprints.md, planning/Arena.md, planning/SaveSystem.md. Plain C#.
 
+using System;
 using System.Collections.Generic;
 
 namespace Breachline.Rules
@@ -112,6 +113,89 @@ namespace Breachline.Rules
             if (save.stash.parts == null) save.stash.parts = new List<string>();
             save.stash.parts.Add(old);
             save.equipped[(int)slot] = "";
+            return true;
+        }
+
+        // ----- AI module inventory (save v2) -----
+
+        /// <summary>Add an AI module to the stash inventory. No-op if already present.</summary>
+        public static void AddAiModule(SaveData save, string moduleId)
+        {
+            if (save == null || string.IsNullOrEmpty(moduleId)) return;
+            if (save.stash == null) save.stash = new StashData();
+            if (save.stash.aiModules == null) save.stash.aiModules = new List<string>();
+            if (!save.stash.aiModules.Contains(moduleId)) save.stash.aiModules.Add(moduleId);
+        }
+
+        /// <summary>True if the module id is in the stash inventory.</summary>
+        public static bool HasAiModule(SaveData save, string moduleId)
+        {
+            if (save == null || save.stash == null || save.stash.aiModules == null) return false;
+            return save.stash.aiModules.Contains(moduleId);
+        }
+
+        /// <summary>Remove one copy of the module id from the stash inventory.</summary>
+        public static bool RemoveAiModule(SaveData save, string moduleId)
+        {
+            if (save == null || save.stash == null || save.stash.aiModules == null) return false;
+            return save.stash.aiModules.Remove(moduleId);
+        }
+
+        /// <summary>Assign an owned AI module from inventory to a slot on the mech.</summary>
+        public static CraftBlock CanAssignAiModule(SaveData save, int slotIndex, string moduleId)
+        {
+            if (save == null) return CraftBlock.InvalidPart;
+            AIModuleDef def = AIRegistry.Get(moduleId);
+            if (def == null) return CraftBlock.InvalidPart;
+            if (!HasAiModule(save, moduleId)) return CraftBlock.InvalidPart;
+
+            Mech mech = SaveRules.BuildMech(save);
+            if (slotIndex < 0 || slotIndex >= mech.aiSlotTypes.Length) return CraftBlock.InvalidPart;
+            if (def.size != mech.aiSlotTypes[slotIndex]) return CraftBlock.InvalidPart;
+            if (mech.aiModules != null && slotIndex < mech.aiModules.Length && mech.aiModules[slotIndex] != null && mech.aiModules[slotIndex].occupied)
+                return CraftBlock.InvalidPart;
+
+            float newDraw = mech.TotalAIPowerDraw + def.powerDrawWatts;
+            if (newDraw > mech.aiPowerBudgetWatts) return CraftBlock.NeedScrap; // reuse: over power budget
+            return CraftBlock.None;
+        }
+
+        public static bool TryAssignAiModule(SaveData save, int slotIndex, string moduleId)
+        {
+            if (CanAssignAiModule(save, slotIndex, moduleId) != CraftBlock.None) return false;
+            if (!RemoveAiModule(save, moduleId)) return false;
+
+            // Set the equipped module on the save
+            if (save.aiModuleIds == null || slotIndex >= save.aiModuleIds.Length)
+            {
+                var ids = new string[slotIndex + 1];
+                if (save.aiModuleIds != null) System.Array.Copy(save.aiModuleIds, ids, save.aiModuleIds.Length);
+                save.aiModuleIds = ids;
+            }
+            save.aiModuleIds[slotIndex] = moduleId;
+
+            if (save.aiModuleActive == null || slotIndex >= save.aiModuleActive.Length)
+            {
+                var acts = new bool[slotIndex + 1];
+                if (save.aiModuleActive != null) System.Array.Copy(save.aiModuleActive, acts, save.aiModuleActive.Length);
+                save.aiModuleActive = acts;
+            }
+            save.aiModuleActive[slotIndex] = true;
+            return true;
+        }
+
+        /// <summary>Unassign an AI module from a slot, returning it to the stash inventory.</summary>
+        public static bool TryUnassignAiModule(SaveData save, int slotIndex)
+        {
+            if (save == null || save.aiModuleIds == null || slotIndex < 0 || slotIndex >= save.aiModuleIds.Length) return false;
+            string moduleId = save.aiModuleIds[slotIndex];
+            if (string.IsNullOrEmpty(moduleId)) return false;
+
+            save.aiModuleIds[slotIndex] = null;
+            if (save.aiModuleActive != null && slotIndex < save.aiModuleActive.Length)
+                save.aiModuleActive[slotIndex] = false;
+
+            AddAiModule(save, moduleId);
             return true;
         }
 

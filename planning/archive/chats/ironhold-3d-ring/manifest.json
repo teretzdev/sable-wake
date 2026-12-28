@@ -1,0 +1,72 @@
+{
+  "chat": "IRONHOLD 3D ring level from WorldSmith.io map item 54, then a walk-through test of the ring viewer (collision, doors, round hall, stairs) with fixes.",
+  "thread": null,
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/ironhold",
+      "ref": "main",
+      "commit": "b9432beb4c26e35d8724342d82f1fe5abc23ff69"
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/ironhold/blob/main/worldsmith/mecha-depot/3d-ring/session-log-2026-12-23.md"
+    }
+  ],
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/ironhold-3d-ring/reply.md"
+    },
+    {
+      "name": "Session log 2026-12-23 (conversation export, 6,716 bytes)",
+      "source": "github teretzdev/ironhold @ b9432be, worldsmith/mecha-depot/3d-ring/session-log-2026-12-23.md",
+      "licence": "not stated in repo; do not ship",
+      "dest": "planning/chats/ironhold-3d-ring/conversation.md"
+    },
+    {
+      "name": "Ring builder, viewer, validator, renderer, server, HTML and module dependencies",
+      "source": "github teretzdev/ironhold @ b9432be, repo root (README.md, package.json, build-ring3d.mjs, ring-viewer.config.mjs, level-viewer.mjs, ring-3d.html, serve.mjs, validate-glb.mjs, render-ring.mjs, ring-glb.mjs, ring-atlas.mjs, ring-textures.mjs, yard3d-geom.mjs, mech-*.mjs)",
+      "licence": "not stated in repo; do not ship",
+      "dest": "docs/reference/ironhold-3d-ring/"
+    },
+    {
+      "name": "Ring README, renders manifest, ring-collision.json (196,038 bytes)",
+      "source": "github teretzdev/ironhold @ b9432be, worldsmith/mecha-depot/3d-ring/",
+      "licence": "not stated in repo; do not ship",
+      "dest": "docs/reference/ironhold-3d-ring/worldsmith/mecha-depot/3d-ring/"
+    },
+    {
+      "name": "WorldSmith map item 54: md, raw json, map json, floorplan png",
+      "source": "github teretzdev/ironhold @ b9432be, worldsmith/mecha-depot/{md,raw,maps,images}/54_*",
+      "licence": "not stated in repo; do not ship",
+      "dest": "docs/reference/ironhold-3d-ring/worldsmith/mecha-depot/{md,raw,maps,images}/"
+    }
+  ],
+  "linked_only": [
+    {
+      "name": "ironhold-mecha-depot-ring.glb (5,447,436 bytes)",
+      "source": "github teretzdev/ironhold @ b9432be",
+      "path": "worldsmith/mecha-depot/3d-ring/ironhold-mecha-depot-ring.glb",
+      "note": "Too large for the 2 MB rule. Fetch from GitHub when the ring is ported."
+    },
+    {
+      "name": "12 ring renders (about 7.6 MB total)",
+      "source": "github teretzdev/ironhold @ b9432be",
+      "path": "worldsmith/mecha-depot/3d-ring/renders/*.png",
+      "note": "The 12 filenames are in docs/reference/ironhold-3d-ring/worldsmith/mecha-depot/3d-ring/renders/manifest.json."
+    }
+  ],
+  "assets": [],
+  "large_files_added_dec_23": {
+    "added": "worldsmith/mecha-depot/3d-ring/ironhold-mecha-depot-ring.glb + renders/*.png (12)",
+    "still_remote": "none from the ring folder"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

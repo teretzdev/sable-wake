@@ -1,0 +1,47 @@
+{
+  "chat": "Scrapyard Circuit (Junkyard → Garage → Arena, plus raids) — chat id 1c2dda8e002b2b4b411d3fb4",
+  "thread": "1c2dda8e002b2b4b411d3fb4",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/scrapyard-circuit/blob/3a123795cefaf965f26c5a67988fedaac2c9df1f/HANDOFF.md",
+      "ref": "main @ 3a123795cefaf965f26c5a67988fedaac2c9df1f",
+      "note": "Public repo. Files pulled on Dec 23, 2026 with a read token; byte sizes match the GitHub tree listing."
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/scrapyard-circuit (checked via tree listing: README.md, HANDOFF.md, SESSION_LOG.md and design/ only). Reference copy only. The user reserves all rights (decision row 24).",
+  "files": [
+    {
+      "name": "Handoff reply, pasted by the user",
+      "source": "chat message, Dec 23, 2026",
+      "licence": "project; reference only",
+      "dest": "planning/chats/scrapyard-circuit/reply.md"
+    },
+    {
+      "name": "Session log (SESSION_LOG.md, 10,209 bytes)",
+      "source": "github teretzdev/scrapyard-circuit @ 3a12379, SESSION_LOG.md",
+      "licence": "project; reference only",
+      "dest": "planning/chats/scrapyard-circuit/conversation.md"
+    },
+    {
+      "name": "Design doc v0.2, sections 1–10 (8 parts, 99,769 bytes together) and assemble-design-doc.sh (685 bytes)",
+      "source": "github teretzdev/scrapyard-circuit @ 3a12379, design/",
+      "licence": "project; reference only; no LICENSE file",
+      "dest": "docs/reference/scrapyard-circuit/design/"
+    },
+    {
+      "name": "Repo guide README.md (1,588 bytes), HANDOFF.md (8,723 bytes), SESSION_LOG.md (10,209 bytes)",
+      "source": "github teretzdev/scrapyard-circuit @ 3a12379",
+      "licence": "project; reference only; no LICENSE file",
+      "dest": "docs/reference/scrapyard-circuit/"
+    }
+  ],
+  "local_only": [
+    "The single-file copy SCRAPYARD_CIRCUIT_RAID_DESIGN.md in /workspace/chats/1c2dda8e002b2b4b411d3fb4/ was not copied; it is the same bytes as the 8 parts.",
+    "Section 11 work record exists only in the chat artifact 01a2a254-0259-76de-b774-d714502c565a, not in the repo."
+  ]
+}

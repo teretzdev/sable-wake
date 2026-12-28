@@ -30,8 +30,15 @@ The planning files in `planning/` are the spec:
 - `Blueprints.md` — blueprint items, sources, carry rules and crafting bench.
 - `SaveSystem.md` — save file, core state, phase state and transitions.
 - `32-decisions-log.md` — new decisions made while building in this repo.
+- `36-ai-slot-system.md` — AI slot system design spec (all 9 items implemented).
+- `39-ai-slots-designer-docs.md` — AI slot designer documentation (includes Section 9: AI × Junkyard Integration).
+- `20-scrapyard-circuit.md` — Scrapyard Circuit design doc (Junkyard → Garage → Arena + raids).
+- `23-raid-basis.md` — raid loop basis and merged-game mapping.
+- `29-unity-move.md` — Unity move plan.
+- `34-action-combat.md` — action combat doc.
+- `35-mecha-strike-arena-reference.md` — Mecha Strike Arena reference.
 
-`planning/reference/` (earlier prototypes) and `planning/screenshots/` are reference only.
+`planning/archive/reference/` (earlier prototypes) and `planning/screenshots/` are reference only. `planning/archive/` holds archived Breachline town docs, Three.js plans, OhMyGame setup, resource tables, chat merges, and other superseded material.
 Earlier prototypes named in the planning files are **not** in this tree. Do not assume that
 code exists here.
 

@@ -1,0 +1,97 @@
+{
+  "chat": "5bb83aa5-6665-42f9-9402-526fe266c941",
+  "chat_title_note": "The handoff gave the chat title as an id. The intake folder is named from the work: dungeon-town VTT maps and public gallery.",
+  "thread": "9cd752cea5b42313afa26455 (branch freebuff/9cd752cea5b42313afa26455)",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-23",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/dungeon-town/tree/b7fc2230364e22fd694e8e29ba7cb79dc56be3f6",
+      "ref": "main @ b7fc2230364e22fd694e8e29ba7cb79dc56be3f6",
+      "note": "Public repo. Work commits in the reply: 2924821 and 1244d15; the session log was pushed in b7fc223 (a merge of remote main). Branch main has newer commits from other chats; files were fetched at b7fc223."
+    },
+    {
+      "kind": "conversation-export",
+      "url": "https://github.com/teretzdev/dungeon-town/blob/b7fc2230364e22fd694e8e29ba7cb79dc56be3f6/SESSION-LOG.md"
+    },
+    {
+      "kind": "site",
+      "url": "https://dungeon-town-galleries-9p311o.freebuff.site",
+      "note": "Public gallery (site id f2376b27-de9a-435f-b53e-ab9250abd5bb); preview: https://dungeon-town-galleries-9p311o-preview.freebuff.site. Reply says all 5 pages and 47 assets returned 200."
+    }
+  ],
+  "licence": "No LICENSE file in teretzdev/dungeon-town; GitHub reports no licence. The maps rebuild two battle maps from Afternoon Maps (Patreon); the reply says never reproduce the Patreon/Afternoon Maps watermark/logo. The 3D renders are project-made in Blender. Reference only in docs/reference/dungeon-town-vtt-galleries/.",
+  "files": [
+    {
+      "name": "Handoff reply",
+      "source": "chat reply, pasted by the user",
+      "licence": "project",
+      "dest": "planning/chats/dungeon-town-vtt-galleries/reply.md"
+    },
+    {
+      "name": "Session log (SESSION-LOG.md, 9,157 bytes, 80 lines, md5 34917fe64bfa201b1f6a00b7308a5ee0)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, SESSION-LOG.md",
+      "licence": "project",
+      "dest": "planning/chats/dungeon-town-vtt-galleries/conversation.md"
+    },
+    {
+      "name": "VTT scripts: arena_shots.py (5,301), quarry_shots.py (5,279), arena_grid.py (1,666), arena_jpeg.py (1,425), arena_compress.py (948), arena_lib.py (44,928), setup.sh (3,039)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, repo root",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-vtt-galleries/"
+    },
+    {
+      "name": "Gallery pages: files/index.html (14,168), files/arena.html (4,421), files/quarry.html (5,224)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-vtt-galleries/files/"
+    },
+    {
+      "name": "VTT map previews: shot-vtt.jpg (436,323), shot-vtt-grid.jpg (467,671), shot-quarry-vtt.jpg (247,572), shot-quarry-vtt-grid.jpg (254,833)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, files/",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-vtt-galleries/files/"
+    },
+    {
+      "name": "Repo README as UPSTREAM-README.md (37,392 bytes; denoise method, commands, production gallery URL)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, README.md",
+      "licence": "project; reference only",
+      "dest": "docs/reference/dungeon-town-vtt-galleries/UPSTREAM-README.md"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "Full 4K VTT masters and JPEG copies",
+      "source": "github teretzdev/dungeon-town @ b7fc223, files/",
+      "reason": "Each file is 2 MB or more (2 MB rule). Fetch from GitHub if needed.",
+      "files": [
+        "arena-vtt.png (4096x4096, 3.90 MB)",
+        "arena-vtt-grid.png (4.14 MB)",
+        "arena-vtt.jpg (4,094,623 bytes)",
+        "arena-vtt-grid.jpg (4,343,364 bytes)",
+        "quarry-vtt.png (4096x2048, 1.98 MB)",
+        "quarry-vtt-grid.png (2.09 MB)",
+        "quarry-vtt.jpg (2,080,216 bytes)",
+        "quarry-vtt-grid.jpg (2,189,998 bytes)"
+      ]
+    },
+    {
+      "name": "Diorama models and other courts: files/arena-diorama.blend, files/arena-diorama.glb, files/quarry-diorama.blend, and the rest of files/ (other maps, renders, galleries)",
+      "source": "github teretzdev/dungeon-town @ b7fc223, files/",
+      "reason": "Large binaries and other workstreams. Left on GitHub only."
+    }
+  ],
+  "not_copied": [
+    "LOCAL ONLY (gitignored): site/worker.js, site/manifest.json, site/site-id.txt and site/assets/ are in the other chat folder /workspace/chats/9cd752cea5b42313afa26455/site/. Not touched; the public URL serves the content.",
+    "Public gallery content itself is hosted at https://dungeon-town-galleries-9p311o.freebuff.site."
+  ],
+  "large_files_added_dec_23": {
+    "added": "files/{arena,quarry}-vtt*.jpg (4 JPEG copies)",
+    "still_remote": "4K PNG masters (each >=25 MB on current commits), .blend/.glb, other files"
+  },
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}
