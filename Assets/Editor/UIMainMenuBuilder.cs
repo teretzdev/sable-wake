@@ -29,7 +29,7 @@ namespace Breachline.EditorTools
             "Assets/Scenes/Garage.unity",
             "Assets/Scenes/Arena.unity",
             "Assets/Scenes/Junkyard.unity",
-            "Assets/Scenes/Main.unity",
+            "Assets/Scenes/Raid.unity",
         };
 
         [MenuItem("Breachline/Build Main Menu Scene")]
