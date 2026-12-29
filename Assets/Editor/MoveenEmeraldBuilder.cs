@@ -193,8 +193,17 @@ namespace Breachline.EditorTools
 
             AddRobotBody(go.transform, robotPrefab);
 
+            // The bridge has RequireComponent(FactionExtension and TargetPositionModifier), so the
+            // faction extension already exists after the bridge is added; reuse it (no duplicate).
             AddEmeraldComponent(go, "EmeraldAI.EmeraldGeneralTargetBridge", so => SetProp(so, "StartingHealth", 100));
-            AddEmeraldComponent(go, "EmeraldAI.FactionExtension", so => SetProp(so, "CurrentFaction", PlayerFaction));
+            var faction = go.GetComponent("FactionExtension");
+            if (faction == null) faction = AddEmeraldComponent(go, "EmeraldAI.FactionExtension", null);
+            if (faction != null)
+            {
+                var fso = new SerializedObject(faction);
+                SetProp(fso, "CurrentFaction", PlayerFaction);
+                fso.ApplyModifiedPropertiesWithoutUndo();
+            }
 
             var unit = go.AddComponent<MoveenUnit>();
             unit.role = MoveenUnit.UnitRole.Player;
