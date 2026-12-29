@@ -1120,6 +1120,17 @@ namespace Breachline.EditorTools
                 && !hud.resultPanel.activeSelf && !hud.progressRoot.activeSelf && hud.messageText.text == ""
                 && hud.mountText.text == "");
 
+            // Objectives panel in the upper left: goal and next two steps at run start.
+            RectTransform objRect = hud.objectivesPanel != null ? hud.objectivesPanel.GetComponent<RectTransform>() : null;
+            Check("hud: objectives panel sits in the upper left and shows the goal and next two steps at run start",
+                hud.objectivesPanel != null && hud.objectivesPanel.activeSelf && objRect != null
+                && Near(objRect.anchoredPosition.x, 16f) && Near(objRect.anchoredPosition.y, -(SableNav.BarHeight + 52f))
+                && objRect.anchorMin == new Vector2(0f, 1f) && objRect.anchorMax == new Vector2(0f, 1f)
+                && hud.goalText.text == "Salvage junk and leave by the exit truck"
+                && hud.step1Text.text == "1. Walk to a junk pile and hold F for 2.5 s to salvage"
+                && hud.step2Text.text == "2. Then hold E at the exit truck for 5 s to leave",
+                "goal=\"" + (hud.goalText != null ? hud.goalText.text : "null") + "\" step1=\"" + (hud.step1Text != null ? hud.step1Text.text : "null") + "\"");
+
             // Mount prompt and mount hold bar near the parked mech.
             var mm = new JunkyardModel(SaveRules.NewGame(), 46);
             mm.Warp(JunkyardModel.MechX - 2.9f, JunkyardModel.MechZ);
@@ -1152,6 +1163,11 @@ namespace Breachline.EditorTools
             SalvageNode(hf, hf.Nodes[4]);
             hud.Refresh(hf);
             Check("hud: BAG 8/8 and «Bag full» message", hud.bagText.text == "BAG 8/8" && hud.messageText.text == "Bag full");
+            Check("hud: a full bag changes the objectives to leave by the truck",
+                hud.goalText.text == "Leave by the exit truck with your full bag"
+                && hud.step1Text.text == "1. Bag is full - walk to the exit truck"
+                && hud.step2Text.text == "2. Hold E at the truck for 5 s to leave",
+                "goal=\"" + hud.goalText.text + "\" step1=\"" + hud.step1Text.text + "\"");
 
             // Clock warning at 55 s left.
             hm.run.time = 545;
@@ -1165,6 +1181,10 @@ namespace Breachline.EditorTools
             Step(hm, HoldExit, 2.5);
             hud.Refresh(hm);
             Check("hud: exit bar shows LEAVING 50% after 2.5 s", hud.progressRoot.activeSelf && hud.progressText.text == "LEAVING 50%");
+            Check("hud: near the truck the objectives say hold E for 5 s to leave",
+                hud.step1Text.text == "1. Hold E here for 5 s to leave with the haul"
+                && hud.step2Text.text == "2. Or move away and salvage more junk first",
+                "step1=\"" + hud.step1Text.text + "\" step2=\"" + hud.step2Text.text + "\"");
             Step(hm, HoldExit, 2.6);
             hud.Refresh(hm);
             Check("hud: escape shows the result panel with ESCAPED, the haul lines and the restart hint",
@@ -1173,6 +1193,11 @@ namespace Breachline.EditorTools
                 && hud.resultBodyText.text.Contains("Fuel cells " + hm.haul.fuelCells)
                 && hud.resultBodyText.text.Contains("Haul saved to stash.") && hud.resultBodyText.text.Contains("Press Enter")
                 && !hud.progressRoot.activeSelf);
+            Check("hud: after the run ends the objectives panel stays up with the restart hint",
+                hud.objectivesPanel.activeSelf && hud.goalText.text == "Run over - press Enter for a new run"
+                && hud.step1Text.text == "1. Read the result panel for your haul"
+                && hud.step2Text.text == "2. Press Enter to start a new run",
+                "goal=\"" + hud.goalText.text + "\"");
 
             // Crusher warning and slam on the HUD.
             var cm = new JunkyardModel(SaveRules.NewGame(), 44);

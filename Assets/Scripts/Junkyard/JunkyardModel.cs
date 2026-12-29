@@ -100,6 +100,39 @@ namespace Breachline.Junkyard
             }
         }
 
+        // ----- Objective panel (upper left of the HUD, always shown while the scene is loaded) -----
+
+        /// <summary>The current goal line for the objectives panel.</summary>
+        public string GoalText()
+        {
+            if (Ended) return "Run over - press Enter for a new run";
+            if (bag.used >= bag.capacity) return "Leave by the exit truck with your full bag";
+            return "Salvage junk and leave by the exit truck";
+        }
+
+        /// <summary>The next step line for the objectives panel.</summary>
+        public string NextStep1()
+        {
+            if (Ended) return "Read the result panel for your haul";
+            if (NearTruck()) return "Hold E here for 5 s to leave with the haul";
+            if (bag.used >= bag.capacity) return "Bag is full - walk to the exit truck";
+            if (hold.active) return "Keep holding F to finish salvaging";
+            if (NearestNode() != null) return "Hold F for 2.5 s to salvage this junk pile";
+            if (!mounted && NearMech()) return "Hold E for 1 s to mount the mech (optional)";
+            return "Walk to a junk pile and hold F for 2.5 s to salvage";
+        }
+
+        /// <summary>The second next step line for the objectives panel.</summary>
+        public string NextStep2()
+        {
+            if (Ended) return "Press Enter to start a new run";
+            if (NearTruck()) return bag.used >= bag.capacity
+                ? "Your bag is full - leave now to keep the haul"
+                : "Or move away and salvage more junk first";
+            if (bag.used >= bag.capacity) return "Hold E at the truck for 5 s to leave";
+            return "Then hold E at the exit truck for 5 s to leave";
+        }
+
         public List<string> SummaryLines()
         {
             var lines = new List<string>();

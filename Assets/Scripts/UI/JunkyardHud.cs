@@ -3,6 +3,8 @@
 // The uGUI screen is built from code at runtime (SableUi shared style, T41). It starts below the
 // top nav bar (SableNav.BarHeight). A mount line shows "Hold E to mount the mech" near the parked
 // mech and "PILOT IN MECH" once mounted; the hold bar also shows the mount hold.
+// An Objectives panel sits in the upper left at all times: the current goal and the next two
+// steps (texts come from the model: GoalText, NextStep1, NextStep2).
 // The scene holds the JunkyardHud component.
 
 using System;
@@ -25,6 +27,10 @@ namespace Breachline.UI
         public Text bagText;
         public Text hpText;
         public Text crusherText;
+        public GameObject objectivesPanel;
+        public Text goalText;
+        public Text step1Text;
+        public Text step2Text;
         public Text messageText;
         public Text mountText;
         public GameObject progressRoot;
@@ -65,11 +71,27 @@ namespace Breachline.UI
                 new Vector2(244f, -4f), new Vector2(366f, 24f), SablePalette.SignalAmber, true);
             HudChipDrag.Attach(topBar, top + 12f, false);
 
-            // Warning line (gate warning or crusher warning) and message line.
+            // Objectives panel in the upper left, below the status chip: current goal and next two steps.
+            const float objW = 372f;
+            const float objH = 142f;
+            objectivesPanel = SableUi.Panel(root, "Objectives", new Vector2(16f, -(top + 52f)), new Vector2(objW, objH),
+                SablePalette.UiPanel, SablePalette.SignalAmber);
+            SableUi.Label(objectivesPanel.transform, "GoalCaption", "GOAL", 11, TextAnchor.MiddleLeft,
+                new Vector2(14f, -10f), new Vector2(80f, 16f), SablePalette.SignalAmber, true);
+            goalText = SableUi.Label(objectivesPanel.transform, "Goal", "", 16, TextAnchor.UpperLeft,
+                new Vector2(14f, -26f), new Vector2(objW - 28f, 40f), SablePalette.UiText, true, true);
+            SableUi.Label(objectivesPanel.transform, "NextCaption", "NEXT", 11, TextAnchor.MiddleLeft,
+                new Vector2(14f, -70f), new Vector2(80f, 16f), SablePalette.SignalAmber, true);
+            step1Text = SableUi.Label(objectivesPanel.transform, "Step1", "", 14, TextAnchor.UpperLeft,
+                new Vector2(14f, -86f), new Vector2(objW - 28f, 24f), SablePalette.UiText, false, true);
+            step2Text = SableUi.Label(objectivesPanel.transform, "Step2", "", 14, TextAnchor.UpperLeft,
+                new Vector2(14f, -110f), new Vector2(objW - 28f, 24f), SablePalette.UiText, false, true);
+
+            // Warning line (gate warning or crusher warning) and message line, below the objectives panel.
             warningText = SableUi.Label(root, "Warning", "", 22, TextAnchor.MiddleLeft,
-                new Vector2(24f, -(top + 66f)), new Vector2(760f, 34f), SablePalette.SignalAmber, true);
+                new Vector2(24f, -(top + 204f)), new Vector2(760f, 34f), SablePalette.SignalAmber, true);
             messageText = SableUi.Label(root, "Message", "", 20, TextAnchor.MiddleLeft,
-                new Vector2(24f, -(top + 100f)), new Vector2(900f, 32f), SablePalette.UiText);
+                new Vector2(24f, -(top + 238f)), new Vector2(900f, 32f), SablePalette.UiText);
             // Mount line just above the hold bar.
             mountText = SableUi.Label(root, "MountPrompt", "", 20, TextAnchor.MiddleCenter,
                 new Vector2(340f, -598f), new Vector2(600f, 30f), SablePalette.SignalAmber, true);
@@ -126,6 +148,11 @@ namespace Breachline.UI
             crusherText.color = (model.Ended && model.run.end == JunkyardEnd.Crusher)
                 || (!model.Ended && CrusherRules.IsSlam(model.run.time)) ? SablePalette.SignalOrange : SablePalette.SignalAmber;
             messageText.text = model.VisibleMessage();
+
+            // Objectives panel: goal and the next two steps, always shown.
+            goalText.text = model.GoalText();
+            step1Text.text = "1. " + model.NextStep1();
+            step2Text.text = "2. " + model.NextStep2();
 
             // Mount line: prompt by the parked mech, then the mounted state.
             if (model.mounted)

@@ -497,6 +497,13 @@ namespace Breachline.EditorTools
                 Check("hud style: Junkyard top bar uses the same steel bar and amber line as the Garage",
                     topBar != null && Same(topBar.GetComponent<Image>().color, SablePalette.UiBarFloating)
                     && topBar.Find("Line") != null && Same(topBar.Find("Line").GetComponent<Image>().color, SablePalette.SignalAmber));
+                Transform objPanel = hud.transform.Find("Junkyard Canvas/Objectives");
+                Check("hud style: Junkyard objectives panel uses the steel panel and amber accent in the upper left",
+                    objPanel != null && Same(objPanel.GetComponent<Image>().color, SablePalette.UiPanel)
+                    && objPanel.Find("Accent") != null && Same(objPanel.Find("Accent").GetComponent<Image>().color, SablePalette.SignalAmber)
+                    && objPanel.GetComponent<RectTransform>().anchoredPosition.x >= 0f && objPanel.GetComponent<RectTransform>().anchoredPosition.x < 100f
+                    && objPanel.GetComponent<RectTransform>().anchoredPosition.y < -40f
+                    && objPanel.Find("Goal") != null && objPanel.Find("Step1") != null && objPanel.Find("Step2") != null);
                 Transform resultPanel = hud.transform.Find("Junkyard Canvas/ResultPanel");
                 Check("hud style: Junkyard result panel uses the steel panel and amber accent",
                     resultPanel != null && Same(resultPanel.GetComponent<Image>().color, SablePalette.UiPanel)
