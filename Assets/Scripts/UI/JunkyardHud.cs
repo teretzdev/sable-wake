@@ -61,14 +61,15 @@ namespace Breachline.UI
             // Floating status chip in the top-left corner (clock, bag, health, crusher). Drag to a corner.
             GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(620f, 30f), SablePalette.UiBarFloating);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(620f, 1f), SablePalette.SignalAmber);
+            // Clock needs room for "CLOCK 09:58" in bold 16 px; bag and health follow it without overlap.
             clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 10:00", 16, TextAnchor.MiddleLeft,
-                new Vector2(10f, -2f), new Vector2(86f, 26f), SablePalette.UiText, true);
+                new Vector2(10f, -2f), new Vector2(126f, 26f), SablePalette.UiText, true);
             bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 13, TextAnchor.MiddleLeft,
-                new Vector2(100f, -4f), new Vector2(70f, 24f), SablePalette.UiText);
+                new Vector2(140f, -4f), new Vector2(70f, 24f), SablePalette.UiText);
             hpText = SableUi.Label(topBar.transform, "Health", "HP 100", 13, TextAnchor.MiddleLeft,
-                new Vector2(174f, -4f), new Vector2(64f, 24f), SablePalette.UiText);
+                new Vector2(214f, -4f), new Vector2(64f, 24f), SablePalette.UiText);
             crusherText = SableUi.Label(topBar.transform, "Crusher", "CRUSHER: SECTION 1", 11, TextAnchor.MiddleRight,
-                new Vector2(244f, -4f), new Vector2(366f, 24f), SablePalette.SignalAmber, true);
+                new Vector2(284f, -4f), new Vector2(326f, 24f), SablePalette.SignalAmber, true);
             HudChipDrag.Attach(topBar, top + 12f, false);
 
             // Objectives panel in the upper left, below the status chip: current goal and next two steps.
