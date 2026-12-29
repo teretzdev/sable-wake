@@ -119,8 +119,8 @@ namespace Breachline.UI
             garageCanvas = root.GetComponent<Canvas>();
 
             // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 58f), SablePalette.UiBar);
-            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -56f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1920f, 58f), SablePalette.UiBar);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -56f), new Vector2(1920f, 2f), SablePalette.SignalAmber);
             ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 26, TextAnchor.MiddleLeft,
                 new Vector2(28f, -8f), new Vector2(240f, 42f), SablePalette.SignalAmber, true);
             scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft,
@@ -171,6 +171,7 @@ namespace Breachline.UI
             // Right column: stash.
             GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f - SableNav.BarHeight), new Vector2(332f, 470f),
                 SablePalette.UiPanel, SablePalette.UiLine);
+            SableUi.PinRight((RectTransform)stash.transform, 12f); // stays on the right edge at the 1920 canvas width
             SableUi.Label(stash.transform, "StashTitle", "STASH", 20, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(300f, 32f), SablePalette.UiText, true);
             stashEmptyText = SableUi.Label(stash.transform, "StashEmpty", "No spare parts", 18, TextAnchor.MiddleLeft,
@@ -178,9 +179,9 @@ namespace Breachline.UI
             stashList = SableUi.Rect("StashList", stash.transform, new Vector2(16f, -50f), new Vector2(300f, 400f));
 
             // Bottom message line.
-            GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1248f, 42f), SablePalette.UiBar);
+            GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1888f, 42f), SablePalette.UiBar);
             messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
-                new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
+                new Vector2(14f, -4f), new Vector2(1860f, 34f), SablePalette.UiText);
 
             // Bench panel (on top, hidden until the Part bench button is pressed).
             benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f - SableNav.BarHeight), new Vector2(520f, 400f),
