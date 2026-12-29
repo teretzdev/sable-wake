@@ -12,6 +12,8 @@ using Breachline.Rules;
 using UnityEditor;
 using UnityEngine;
 
+using PersonalWeapons = Breachline.Data.PersonalWeapons;
+
 namespace Breachline.EditorTools
 {
     public static class RaidLoopSelfTest

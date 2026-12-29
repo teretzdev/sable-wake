@@ -15,6 +15,9 @@ using Breachline.UI;
 using UnityEditor;
 using UnityEngine;
 
+using PersonalWeapons = Breachline.Data.PersonalWeapons;
+using PersonalWeaponDef = Breachline.Data.PersonalWeaponDef;
+
 namespace Breachline.EditorTools
 {
     public static class ContentSelfTest
