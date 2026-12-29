@@ -172,7 +172,7 @@ namespace LLMController.Junkyard
             string msg = escaped ? "ESCAPED — run complete." : "TIME UP — gate closed.";
             hud?.ShowMessage(msg, 8f);
             Debug.Log($"[JunkyardManager] Run ended: {msg}");
-            // Advance chain: Junkyard -> Garage (warehouse_garages)
+            // Advance chain: Junkyard -> Garage -> Raids
             JunkyardSceneChain.Instance?.AdvanceToGarage();
         }
     }

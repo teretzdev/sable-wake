@@ -16,6 +16,8 @@ The main build target is **Unity 6000.3.22f1** at the repo root. Render pipeline
 terminal. The old Vite + Three.js starter in `reference/web-starter/` is **reference only**.
 Do not add features there.
 
+The active Unity scenes live in `Assets/Scenes/`: `Main.unity`, `MainMenu.unity`, `Garage.unity`, `Junkyard.unity`, `Raid.unity`. The old prototype scenes (Breathline town, Three.js-era dungeons, test maps) were moved out of `Assets/Scenes/` into `planning/archive/scenes/` (with a notes `README.md`); they are not imported.
+
 The planning files in `planning/` are the spec:
 
 - `Game_Overview.md` — the idea, the three loops and the quick numbers.

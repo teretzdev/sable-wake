@@ -6,7 +6,7 @@ using System.Collections;
 namespace LLMController.Junkyard
 {
     /// <summary>
-    /// Runtime scene chain: Junkyard -> Garage (warehouse_garages) -> Arena (arena_a) -> Raids (Raid).
+    /// Runtime scene chain: Junkyard -> Garage -> Raids.
     /// Persists across scenes (DontDestroyOnLoad). Advances via ContextMenu hooks.
     /// </summary>
     public class JunkyardSceneChain : MonoBehaviour
@@ -14,12 +14,10 @@ namespace LLMController.Junkyard
         public static JunkyardSceneChain Instance { get; private set; }
 
         [Header("Chain Scenes (additive load order)")]
-        [SerializeField] private string garageScene = "warehouse_garages";
-        [SerializeField] private string arenaScene = "arena_a";
+        [SerializeField] private string garageScene = "Garage";
         [SerializeField] private string raidScene = "Raid";
 
         private bool _garageLoaded = false;
-        private bool _arenaLoaded = false;
         private bool _raidLoaded = false;
 
         protected void Awake()
@@ -31,7 +29,7 @@ namespace LLMController.Junkyard
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            Debug.Log("[JunkyardSceneChain] Chain manager active. Junkyard -> Garage -> Arena -> Raids");
+            Debug.Log("[JunkyardSceneChain] Chain manager active. Junkyard -> Garage -> Raids");
         }
 
         protected void OnDestroy()
@@ -47,17 +45,6 @@ namespace LLMController.Junkyard
             StartCoroutine(LoadChainScene(garageScene, () =>
             {
                 Debug.Log("[JunkyardSceneChain] Garage loaded.");
-            }));
-        }
-
-        [ContextMenu("Advance to Arena")]
-        public void AdvanceToArena()
-        {
-            if (_arenaLoaded) return;
-            _arenaLoaded = true;
-            StartCoroutine(LoadChainScene(arenaScene, () =>
-            {
-                Debug.Log("[JunkyardSceneChain] Arena loaded.");
             }));
         }
 

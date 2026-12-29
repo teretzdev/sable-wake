@@ -8,11 +8,10 @@ namespace LLMController.Junkyard
 {
     public static class JunkyardSceneChainSetup
     {
-        // Chain order: Junkyard -> Garage -> Arena -> Raids
+        // Chain order: Junkyard -> Garage -> Raid
         static readonly string[] ChainScenes = {
             "Assets/Scenes/Junkyard.unity",
-            "Assets/Scenes/warehouse_garages.unity",
-            "Assets/Scenes/arena_a.unity",
+            "Assets/Scenes/Garage.unity",
             "Assets/Scenes/Raid.unity",
         };
 

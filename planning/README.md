@@ -33,6 +33,8 @@ Scavenge parts in the **Junkyard**, build a mech in the **Garage**, fight rivals
 
 `planning/archive/` holds superseded material: Breachline town docs (01–12), villain mode (13–17), chat merge records (18–19), the old Three.js/Unity unified plan (21), old data shapes (22), resource table (24), unattracted attractions (25), OhMyGame/9Router AI setup (26), three-towns doc (33), session logs, chat merges and reference copies. Use `planning/archive/reference/` for earlier prototypes (reference only, no code used here).
 
+The old prototype Unity scenes (Breathline town, Three.js-era dungeons, test maps) were moved out of `Assets/Scenes/` into `planning/archive/scenes/` (with a notes `README.md`). The active Sable-Wake scenes stay in `Assets/Scenes/`: `Main.unity`, `MainMenu.unity`, `Garage.unity`, `Junkyard.unity`, `Raid.unity`.
+
 `screenshots/` holds reference screenshots.
 
 ## Rules for this folder

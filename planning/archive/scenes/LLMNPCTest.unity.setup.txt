@@ -1,0 +1,136 @@
+# LLM NPC Test Scene Setup Instructions
+
+## Scene: Assets/Scenes/LLMNPCTest.unity
+
+This file contains setup instructions for creating the LLM NPC test scene in Unity Editor.
+
+### Step 1: Create New Scene
+1. In Unity Editor, go to File > New Scene
+2. Choose "Basic (URP)" or use your existing scene template
+3. Save as "Assets/Scenes/LLMNPCTest.unity"
+
+### Step 2: Setup Basic Environment
+1. Add a Ground plane (GameObject > 3D Object > Plane)
+2. Add Directional Light for lighting
+3. Add a simple environment (optional):
+   - Add some cubes or walls as obstacles
+   - Add a few interactable objects with tags: "Interactable", "Loot", "Chest"
+
+### Step 3: Create Test NPC
+1. Create an empty GameObject named "LLMNPCGladiator"
+2. Add the following components:
+   - NPCBrain (Assets/llm-controller/Scripts/NPCBrain.cs)
+   - MemoryManager (Assets/llm-controller/Scripts/MemoryManager.cs)
+   - EmeraldAIAdapter (Assets/llm-controller/Scripts/EmeraldAIAdapter.cs)
+   - HuggingFaceClient (Assets/llm-controller/Scripts/HuggingFaceClient.cs)
+   - DebugUI (Assets/llm-controller/Scripts/DebugUI.cs)
+
+3. Configure NPCBrain:
+   - NPC Name: "Terrence"
+   - Role: "Gladiator"
+   - Personality: "You are Terrence, a brave gladiator. You are loyal but fierce. Speak like a warrior of old."
+
+4. Configure HuggingFaceClient:
+   - Model Name: "distilgpt2"
+   - API Token: Set via LLM_TOKEN environment variable or in the inspector
+   - Max New Tokens: 100
+   - Temperature: 0.7
+
+5. Configure EmeraldAIAdapter:
+   - Default Search Radius: 20
+   - Enable Verbose Logging: true
+
+6. Configure DebugUI:
+   - Memory Entries To Show: 3
+   - Update Interval: 0.5
+   - Show Debug UI: true
+
+### Step 4: Add Visual Representation
+Option 1: Use existing gladiator model
+- Find "Gladiator Terrence" or similar model in your project
+- Add it as a child of the LLMNPCGladiator GameObject
+- Position at (0, 0, 0)
+
+Option 2: Use simple placeholder
+- Add a Capsule GameObject as child
+- Scale to (1, 2, 1)
+- Add a simple material
+
+### Step 5: Setup Chat UI
+1. Create a Canvas (GameObject > UI > Canvas)
+2. Set Render Mode to "Screen Space - Overlay"
+3. Add the following UI elements:
+   - InputField (TMP) for user input
+   - Button for sending commands
+   - Text (TMP) for displaying conversation history
+
+4. Create ChatUI component:
+   - Add ChatUI script (Assets/llm-controller/Scripts/UI/ChatUI.cs) to Canvas
+   - Assign InputField reference
+   - Assign Button reference
+   - Assign NPCBrain reference (link to LLMNPCGladiator)
+
+### Step 6: Add Test Objects
+1. Create a few test interactables:
+   - Create a Cube, name it "TestChest"
+   - Add tag "Chest"
+   - Position at (5, 0.5, 5)
+
+   - Create another Cube, name it "TestLoot"
+   - Add tag "Loot"
+   - Position at (-5, 0.5, 5)
+
+2. Create a dummy enemy (optional):
+   - Create a Capsule, name it "TestEnemy"
+   - Add EmeraldHealth component if available
+   - Position at (0, 1, 10)
+
+### Step 7: Configure Environment Variables
+Set the HuggingFace API token:
+- Windows: set LLM_TOKEN=your_token_here
+- Linux/Mac: export LLM_TOKEN=your_token_here
+- Or set it directly in HuggingFaceClient component in inspector
+
+### Step 8: Test the Scene
+1. Enter Play mode
+2. Type commands in the ChatUI input field:
+   - "Move forward"
+   - "Attack the nearest enemy"
+   - "Go to the chest"
+   - "Pick up the loot"
+   - "Switch to weapon 1"
+   - "Hello, how are you?"
+
+3. Observe:
+   - NPC responses in console and debug UI
+   - NPC actions (movement, combat, interaction)
+   - Memory history in debug UI
+   - Response times
+
+### Expected Behavior
+- NPC should respond to commands with character-appropriate dialogue
+- Debug UI should show current action, recent memory, and response time
+- NPC should move, attack, and interact based on commands
+- Memory should track conversation history
+
+### Troubleshooting
+1. If NPC doesn't respond:
+   - Check HuggingFaceClient API token is set
+   - Check console for error messages
+   - Verify network connectivity
+
+2. If actions don't execute:
+   - Check EmeraldAIAdapter components are present
+   - Check console for Emerald AI errors
+   - Verify target objects are within detection radius
+
+3. If debug UI doesn't show:
+   - Check DebugUI component is enabled
+   - Verify TextMeshPro is installed in project
+   - Check canvas is properly configured
+
+### Notes
+- This scene is for testing purposes only
+- HuggingFace distilgpt2 returns plain text, not JSON
+- Action parsing uses pattern matching on natural language
+- For production, consider using more advanced models or fine-tuning

@@ -1,0 +1,37 @@
+%YAML 1.1
+--- !u!29 &1
+OcclusionCullingSettings: {m_ObjectClassVersion: 2}
+--- !u!1 &N60_CASE
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: N60 Grudge Match Pack (TER-246 / n60-grudge-pack rev1)
+  m_TagString: case
+--- N60 DETAIL BLOCK (locked stat rows v1.0, 2026-09-27):
+  sword_shield: 14/3/85 | greatsword: 20/1/90 | polearm: 17/2/88 | dual_wield: 11/1/82
+  basis: Human Melee Animations 2.0 (10 dummies, 6 weapons, 104 clips, 64 controllers)
+  prefab refs (verified disk): Assets/Prefabs/Weapons/Human_Sword.prefab, Human_Greatsword.prefab, Human_Polearm.prefab, Human_Shield.prefab
+--- !u!4 &transform_case
+Transform:
+  m_PrefabParentObject: {fileID: 0}
+--- !u!1 &npc_01
+GameObject:
+  m_Name: npc.grudge_duelist_sword_shield (14 dmg, 3 armor, 85 weight)
+  m_Component:
+  - component: {fileID: 0}
+--- !u!4 &t_01
+Transform: {}
+--- !u!1 &npc_02
+GameObject:
+  m_Name: npc.grudge_duelist_greatsword (20 dmg, 1 armor, 90 weight)
+--- !u!4 &t_02
+Transform: {}
+--- !u!1 &npc_03
+GameObject:
+  m_Name: npc.grudge_duelist_polearm (17 dmg, 2 armor, 88 weight)
+--- !u!4 &t_03
+Transform: {}
+--- !u!1 &npc_04
+GameObject:
+  m_Name: npc.grudge_duelist_dual_wield (11 dmg, 1 armor, 82 weight)
+--- !u!4 &t_04
+Transform: {}
