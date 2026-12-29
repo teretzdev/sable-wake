@@ -311,7 +311,7 @@ namespace Breachline.EditorTools
             GarageRules.TryCraftBlueprint(save, new BlueprintDef { tier = PartTier.Rare, kind = "legs" }, PartSlot.Legs);
             int legsCount = 0;
             for (int i = 0; i < save.stash.parts.Count; i++) if (save.stash.parts[i] == "legs:rare") legsCount++;
-            Check("craft: crafting twice makes two parts, 500 scrap spent", legsCount == 2 && save.scrap == 0);
+            Check("craft: crafting twice more adds two parts, 500 scrap spent", legsCount == 3 && save.scrap == 0);
 
             BlueprintRules.Unlock(save, "epic:rocket-pod");
             entries = CraftUI.BuildEntries(save);

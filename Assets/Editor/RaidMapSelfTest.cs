@@ -65,7 +65,7 @@ namespace Breachline.EditorTools
             Check("maps: Mad Scientist's Lab 12/8/6 90x90 4 raiders 4 creatures rare parts",
                 Matches(RaidMaps.MadScientistLab, "Mad Scientist's Lab", 90, 90, 12, 8, 6, 4, 0, 0, 4, 0, 0, 0, "Rare parts"));
             Check("maps: Goblin Town 14/10/6 90x90 10 goblins low risk 2 trader stalls",
-                Matches(RaidMaps.GoblinTown, "Goblin Town", 90, 90, 14, 10, 6, 0, 10, 0, 0, 0, 0, 0, "Low risk")
+                Matches(RaidMaps.GoblinTown, "Goblin Town", 90, 90, 14, 10, 6, 0, 10, 0, 0, 0, 0, 2, "Low risk")
                 && RaidMaps.GoblinTown.traderStalls == 2);
             Check("maps: Dungeon 16/11/8 90x120 6 creatures 1 boss boss vault",
                 Matches(RaidMaps.Dungeon, "Dungeon", 90, 120, 16, 11, 8, 0, 0, 0, 6, 0, 1, 0, "Boss")
