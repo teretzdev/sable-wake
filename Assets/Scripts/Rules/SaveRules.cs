@@ -30,6 +30,9 @@ namespace Breachline.Rules
         public StashData stash = new StashData();
         public bool championshipWon;
         public string savedAt;
+        // HUD chip corners: "topLeft", "topRight", "bottomLeft" or "bottomRight".
+        public string raidHudCorner = "topLeft";
+        public string junkyardHudCorner = "topLeft";
     }
 
     public static class SaveRules

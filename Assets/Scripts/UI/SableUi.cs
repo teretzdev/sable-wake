@@ -6,6 +6,8 @@
 // Every colour comes from SablePalette.
 
 using System;
+using Breachline.Rules;
+using Breachline.Save;
 using Breachline.World;
 using UnityEngine;
 using UnityEngine.Events;
@@ -213,6 +215,123 @@ namespace Breachline.UI
             if (button == null) return;
             Transform mark = button.transform.Find(SelectMarkName);
             if (mark != null && mark.gameObject.activeSelf != on) mark.gameObject.SetActive(on);
+        }
+    }
+
+    /// <summary>
+    /// Drag handle for a floating HUD chip. The player drags the chip anywhere; on release it
+    /// snaps to the nearest canvas corner and saves that corner in save.json. Also usable without
+    /// dragging: the lighting self-test can call SnapTo.
+    /// </summary>
+    public class HudChipDrag : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndDragHandler
+    {
+        public const float Margin = 16f;
+        public const string TopLeft = "topLeft";
+        public const string TopRight = "topRight";
+        public const string BottomLeft = "bottomLeft";
+        public const string BottomRight = "bottomRight";
+
+        public float topOffset = 52f;  // distance from the top edge when the chip is at the top (below the nav bar)
+        public bool raidChip;          // true: saves to raidHudCorner; false: saves to junkyardHudCorner
+        public string Corner { get { return corner; } }
+
+        RectTransform chip;
+        Canvas canvas;
+        string corner = TopLeft;
+        Vector2 startPos;
+        Vector2 startPointer;
+        bool dragging;
+
+        public static HudChipDrag Attach(GameObject chipObject, float topOffset, bool raidChip)
+        {
+            Image img = chipObject.GetComponent<Image>();
+            if (img != null) img.raycastTarget = true; // the chip panel is the drag handle
+            HudChipDrag d = chipObject.AddComponent<HudChipDrag>();
+            d.chip = (RectTransform)chipObject.transform;
+            d.canvas = chipObject.GetComponentInParent<Canvas>();
+            d.topOffset = topOffset;
+            d.raidChip = raidChip;
+            d.corner = Normalize(d.LoadCorner());
+            d.Apply(d.corner);
+            return d;
+        }
+
+        void Start()
+        {
+            Apply(corner); // canvas size is final after the first layout
+        }
+
+        public static string Normalize(string c)
+        {
+            if (c == TopRight || c == BottomLeft || c == BottomRight) return c;
+            return TopLeft;
+        }
+
+        string LoadCorner()
+        {
+            SaveData state = SaveStore.Load();
+            if (state == null) return TopLeft;
+            return raidChip ? state.raidHudCorner : state.junkyardHudCorner;
+        }
+
+        void SaveCorner(string c)
+        {
+            SaveData state = SaveStore.Load();
+            if (state == null) return;
+            if (raidChip) state.raidHudCorner = c; else state.junkyardHudCorner = c;
+            SaveStore.Save(state);
+        }
+
+        /// <summary>Snaps the chip to a corner and saves it.</summary>
+        public void SnapTo(string c)
+        {
+            corner = Normalize(c);
+            Apply(corner);
+            SaveCorner(corner);
+        }
+
+        void Apply(string c)
+        {
+            if (chip == null || canvas == null) return;
+            RectTransform cr = (RectTransform)canvas.transform;
+            float cw = cr.rect.width, ch = cr.rect.height;
+            float w = chip.sizeDelta.x, h = chip.sizeDelta.y;
+            bool right = c == TopRight || c == BottomRight;
+            bool top = c == TopLeft || c == TopRight;
+            float x = right ? cw - Margin - w : Margin;
+            float y = top ? -topOffset : -(ch - Margin - h);
+            chip.anchorMin = new Vector2(0f, 1f);
+            chip.anchorMax = new Vector2(0f, 1f);
+            chip.pivot = new Vector2(0f, 1f);
+            chip.anchoredPosition = new Vector2(x, y);
+        }
+
+        public void OnPointerDown(PointerEventData e)
+        {
+            dragging = true;
+            startPos = chip.anchoredPosition;
+            startPointer = e.position;
+        }
+
+        public void OnDrag(PointerEventData e)
+        {
+            if (!dragging) return;
+            float s = canvas.scaleFactor > 0f ? canvas.scaleFactor : 1f;
+            chip.anchoredPosition = startPos + (e.position - startPointer) / s;
+        }
+
+        public void OnEndDrag(PointerEventData e)
+        {
+            if (!dragging) return;
+            dragging = false;
+            RectTransform cr = (RectTransform)canvas.transform;
+            float cw = cr.rect.width, ch = cr.rect.height;
+            float w = chip.sizeDelta.x, h = chip.sizeDelta.y;
+            float cx = chip.anchoredPosition.x + w * 0.5f;       // chip centre, from the canvas left
+            float cy = -chip.anchoredPosition.y + h * 0.5f;      // chip centre, from the canvas top
+            bool left = cx < cw * 0.5f;
+            bool top = cy < ch * 0.5f;
+            SnapTo(top ? (left ? TopLeft : TopRight) : (left ? BottomLeft : BottomRight));
         }
     }
 }

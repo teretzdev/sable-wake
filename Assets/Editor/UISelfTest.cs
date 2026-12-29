@@ -469,7 +469,7 @@ namespace Breachline.EditorTools
                 hud.BuildUi();
                 Transform topBar = hud.transform.Find("Junkyard Canvas/TopBar");
                 Check("hud style: Junkyard top bar uses the same steel bar and amber line as the Garage",
-                    topBar != null && Same(topBar.GetComponent<Image>().color, SablePalette.UiBar)
+                    topBar != null && Same(topBar.GetComponent<Image>().color, SablePalette.UiBarFloating)
                     && topBar.Find("Line") != null && Same(topBar.Find("Line").GetComponent<Image>().color, SablePalette.SignalAmber));
                 Transform resultPanel = hud.transform.Find("Junkyard Canvas/ResultPanel");
                 Check("hud style: Junkyard result panel uses the steel panel and amber accent",

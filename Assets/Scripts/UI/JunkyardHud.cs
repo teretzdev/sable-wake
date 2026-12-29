@@ -52,17 +52,18 @@ namespace Breachline.UI
 
             // The HUD starts below the top nav bar (SableNav.BarHeight).
             const float top = SableNav.BarHeight;
-            // Top bar: clock, bag, health and crusher status.
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -top), new Vector2(1280f, 56f), SablePalette.UiBar);
-            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
-            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 10:00", 28, TextAnchor.MiddleLeft,
-                new Vector2(24f, -6f), new Vector2(220f, 42f), SablePalette.UiText, true);
-            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 22, TextAnchor.MiddleLeft,
-                new Vector2(264f, -8f), new Vector2(180f, 38f), SablePalette.UiText);
-            hpText = SableUi.Label(topBar.transform, "Health", "HP 100", 22, TextAnchor.MiddleLeft,
-                new Vector2(464f, -8f), new Vector2(160f, 38f), SablePalette.UiText);
-            crusherText = SableUi.Label(topBar.transform, "Crusher", "CRUSHER: SECTION 1", 22, TextAnchor.MiddleRight,
-                new Vector2(700f, -8f), new Vector2(556f, 38f), SablePalette.SignalAmber, true);
+            // Floating status chip in the top-left corner (clock, bag, health, crusher). Drag to a corner.
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(620f, 30f), SablePalette.UiBarFloating);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(620f, 1f), SablePalette.SignalAmber);
+            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 10:00", 16, TextAnchor.MiddleLeft,
+                new Vector2(10f, -2f), new Vector2(86f, 26f), SablePalette.UiText, true);
+            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 13, TextAnchor.MiddleLeft,
+                new Vector2(100f, -4f), new Vector2(70f, 24f), SablePalette.UiText);
+            hpText = SableUi.Label(topBar.transform, "Health", "HP 100", 13, TextAnchor.MiddleLeft,
+                new Vector2(174f, -4f), new Vector2(64f, 24f), SablePalette.UiText);
+            crusherText = SableUi.Label(topBar.transform, "Crusher", "CRUSHER: SECTION 1", 11, TextAnchor.MiddleRight,
+                new Vector2(244f, -4f), new Vector2(366f, 24f), SablePalette.SignalAmber, true);
+            HudChipDrag.Attach(topBar, top + 12f, false);
 
             // Warning line (gate warning or crusher warning) and message line.
             warningText = SableUi.Label(root, "Warning", "", 22, TextAnchor.MiddleLeft,

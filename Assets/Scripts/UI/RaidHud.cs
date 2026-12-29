@@ -68,6 +68,7 @@ namespace Breachline.UI
             // Top bar: clock, bag, scrap, speed and exfil status.
             // Floating status chip row in the top-left corner (no full-width bar).
             GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(560f, 30f), SablePalette.UiBarFloating);
+            HudChipDrag.Attach(topBar, top + 12f, true);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(560f, 1f), SablePalette.SignalAmber);
             clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 16, TextAnchor.MiddleLeft,
                 new Vector2(10f, -2f), new Vector2(92f, 26f), SablePalette.UiText, true);
