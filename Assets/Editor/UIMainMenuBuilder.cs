@@ -145,7 +145,7 @@ namespace Breachline.EditorTools
             GameObject mech = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             mech.name = "Menu Mech";
             mech.transform.position = new Vector3(3.2f, MechFootOffset * MechScale, 0.7f);
-            mech.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
+            mech.transform.rotation = Quaternion.Euler(0f, 200f, 0f); // the prefab faces +Z, so turn it to face the camera, 20 degrees off centre
             mech.transform.localScale = Vector3.one * MechScale;
             mech.layer = Layers.Mech;
 
