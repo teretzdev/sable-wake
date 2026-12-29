@@ -3,8 +3,10 @@
 - Part tier colors: Common grey, Uncommon green, Rare blue, Epic purple.
 - Three scenes: Garage, Arena, Junkyard. One `GameState` object holds the save and carries it across scenes.
 - Save file: JSON at `Application.persistentDataPath/save.json`. Write on every change. Load on boot. If the file is bad, start a new save.
+- Save version: the save has a version field, `saveVersion: 1`. A save with a missing or unknown version starts a new save.
 - `PartDefinition` ScriptableObject fields: id, name, slot, tier, rating, damage, fire rate, range, heat per shot.
 - UI: TextMeshPro. Input: the Input System package. Lock the cursor in the Arena and Junkyard scenes. Esc unlocks it.
+- Pause menu: Esc opens it in the Garage, Arena, Junkyard, and Raid. It shows Resume, Restart (runs only), Main menu, and Quit. Quit follows the quit rule in section 8.
 - Test keys, allowed in Steps 1–3 only: F1 adds one Uncommon part. F2 adds 100 scrap. F3 adds 1 fuel cell. F4 sets rival HP to 50 (Arena). F5 sets the clock to 10 s (Arena). F6 makes you take no damage (Arena) or sets the run clock to 8 s (Junkyard).
 
 ---

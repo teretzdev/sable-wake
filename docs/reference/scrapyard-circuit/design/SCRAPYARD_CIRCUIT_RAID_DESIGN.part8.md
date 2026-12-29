@@ -151,3 +151,4 @@ Start a new save. Use no debug keys. One sitting must reach all of this without 
 - Resolved (section 5): the arena stays against rival pilots only. It has no player-against-player matches. The plan has no network play, and all wagers and repairs stay tied to rival fights.
 - Resolved in Step 13: a blueprint unlocks the part, and the craft costs scrap (Rare 250, Epic 500).
 - Resolved in Step 7: the vault head start fits the 90 × 90 m maps. Raiders spawn at least 50 m from the primary vault door.
+- Resolved (section 1): the raid is against rival raiders in the single-player build. Player-against-player raids are a later mode and need network play.

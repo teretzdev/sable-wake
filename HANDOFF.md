@@ -2,6 +2,17 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
+
+- Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.
+- New code: Arena (T13), Save store (T14), Raid loop (T21), Raid enemies (T22), 7 raid maps (T23), content depth T30-T34. See `planning/33-scrapyard-build-pass.md`.
+- Checks: dotnet 8 harness - RulesSelfTest 172 PASS, ArenaSelfTest 64 PASS, RaidLoopSelfTest 75 PASS, RaidMap and Content harness pass; economy simulation numbers recorded (decision row 61).
+- NOT compiled or run in Unity (no Editor here). Open gaps are listed in `planning/33-scrapyard-build-pass.md`.
+- Decisions rows 56-62.
+- Follow-up (same day): loose crates, exfil pad colours (rolled types) and Goblin Town trader stalls are wired in `RaidMission.cs` / `RaidActions.cs` / `TraderStall.cs` / `RaidBootstrap.cs`. Set `RaidBootstrap.mapKey = "goblin-town"` on the Raid scene to run the 2 trader stalls. Still not compiled or run in Unity.
+- Follow-up (28 Dec 2026): no-wager arena option (decision row 63). `CanEnter`, `TryEnterArena` and `ApplyArenaResult` take `wager = false`; `LeagueUI` passes its wager toggle into the entry; `ArenaSession.WagerOn` carries the choice to `ArenaMatch`; `GarageModel` takes the option. Harness: RulesSelfTest 177 PASS, ArenaSelfTest 74 PASS. Still not compiled or run in Unity; `LeagueUI` is not wired into a scene yet.
+- Follow-up (28 Dec 2026): Garage screens wired (decision row 64): `LeagueUI` (league buttons), `LoadoutUI` and `CraftUI` open over the Garage; `TraderUI` stays raid-only from Goblin Town stalls. New Garage raid button (`GarageModel.RaidBlock`, loads `Raid`); New Game adds Pistol C + Armor Plate C (`SaveRules.StarterGear`); the raid brings the loadout's picked cards (`RaidBringIn.BringLoadoutCards`). Harness: RulesSelfTest 179 PASS, ArenaSelfTest 74 PASS. Still not compiled or run in Unity.
+
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake

@@ -11,6 +11,7 @@
 
 using Breachline.Garage;
 using Breachline.Rules;
+using Breachline.Save;
 using Breachline.UI;
 using Breachline.World;
 using UnityEngine;
@@ -56,7 +57,7 @@ namespace Breachline.Junkyard
         /// <summary>Start a fresh run on the same save (the save keeps the haul from an earlier escape).</summary>
         public void StartRun(int newSeed)
         {
-            if (save == null || save.equipped == null || save.equipped.Length == 0) save = SaveRules.NewGame();
+            if (save == null || save.equipped == null || save.equipped.Length == 0) save = SaveStore.Load();
             int useSeed = newSeed != 0 ? newSeed : System.Environment.TickCount;
             model = new JunkyardModel(save, useSeed);
             EnsureMech();
@@ -92,6 +93,8 @@ namespace Breachline.Junkyard
             };
             double prevTime = model.run.time;
             model.Tick(Time.deltaTime, input);
+            // T14: write the save when the run ends (payout on escape, no change on a loss).
+            if (model.Ended) SaveStore.Save(save);
 
             // Crusher horn: one beep when the 10 s warning starts.
             if (!model.Ended && HornStarts(prevTime, model.run.time)) PlayHorn();

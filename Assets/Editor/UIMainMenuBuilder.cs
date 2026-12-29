@@ -27,6 +27,7 @@ namespace Breachline.EditorTools
         {
             ScenePath,
             "Assets/Scenes/Garage.unity",
+            "Assets/Scenes/Arena.unity",
             "Assets/Scenes/Junkyard.unity",
             "Assets/Scenes/Main.unity",
         };

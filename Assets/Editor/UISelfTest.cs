@@ -581,14 +581,20 @@ namespace Breachline.EditorTools
             SableNav.ScreenMenuOwnsKeys = true; // what GarageUI.OnEnable does at runtime
             garage.model = new GarageModel();
             garage.BuildUi();
-            garage.Refresh(); // the screen's own Awake does BuildUi then Refresh; at 0 scrap only the bar, run and New Game are usable
+            garage.Refresh(); // the screen's own Awake does BuildUi then Refresh; at 0 scrap the bench is skipped
             es = Es();
-            Check("nav garage: the Garage menu holds the bar shortcuts, Junkyard run, bench and New Game; Junkyard run has the focus",
-                garage.menu != null && garage.menu.buttons.Length == 4
+            Check("nav garage: the Garage menu holds the bar shortcuts, Junkyard run, Raid, Junkyard Bouts, Loadout, Craft and New Game; Junkyard run has the focus",
+                garage.menu != null && garage.menu.buttons.Length == 8
                 && garage.menu.buttons[0] == nav.menuButton && garage.menu.buttons[1] == nav.junkyardButton
-                && garage.menu.buttons[2] == garage.junkyardButton && garage.menu.buttons[3] == garage.newGameButton
+                && garage.menu.buttons[2] == garage.junkyardButton && garage.menu.buttons[3] == garage.raidButton
+                && garage.menu.buttons[4] == garage.leagueButtons[0] && garage.menu.buttons[5] == garage.loadoutButton
+                && garage.menu.buttons[6] == garage.craftButton && garage.menu.buttons[7] == garage.newGameButton
                 && es.currentSelectedGameObject == garage.junkyardButton.gameObject);
-            Check("nav garage key: Down moves Junkyard run -> New Game", Move(MoveDirection.Down) == garage.newGameButton.gameObject);
+            Check("nav garage key: Down moves Junkyard run -> Raid", Move(MoveDirection.Down) == garage.raidButton.gameObject);
+            Check("nav garage key: Down moves Raid -> Junkyard Bouts (league screen)", Move(MoveDirection.Down) == garage.leagueButtons[0].gameObject);
+            Check("nav garage key: Down moves Junkyard Bouts -> Loadout", Move(MoveDirection.Down) == garage.loadoutButton.gameObject);
+            Check("nav garage key: Down moves Loadout -> Craft", Move(MoveDirection.Down) == garage.craftButton.gameObject);
+            Check("nav garage key: Down moves Craft -> New Game", Move(MoveDirection.Down) == garage.newGameButton.gameObject);
             Check("nav garage key: Down wraps New Game -> nav Main menu (skips the disabled nav Garage)",
                 Move(MoveDirection.Down) == nav.menuButton.gameObject);
             Check("nav garage key: Down moves nav Main menu -> nav Junkyard", Move(MoveDirection.Down) == nav.junkyardButton.gameObject);
@@ -630,16 +636,17 @@ namespace Breachline.EditorTools
                 !SableConfirm.IsOpen && garage.model.Scrap == 0 && garage.ratingText.text == "RATING 12"
                 && garage.messageText.text == "New game" && es.currentSelectedGameObject == garage.newGameButton.gameObject);
 
-            // League and bench buttons join the list once they can be used; disabled ones are skipped.
+            // The bench button joins the list once it can be used; disabled ones are skipped.
             garage.model.AddScrap(1000);
             garage.Refresh();
             Button[] list = garage.menu.buttons;
-            Check("nav garage: open league and bench join the keyboard list",
-                list.Length >= 6 && list[2] == garage.junkyardButton && list[3] == garage.leagueButtons[0]
-                && list[4] == garage.benchButton && list[5] == garage.newGameButton);
+            Check("nav garage: bench joins the keyboard list between Loadout and Craft",
+                list.Length >= 9 && list[2] == garage.junkyardButton && list[3] == garage.raidButton
+                && list[4] == garage.leagueButtons[0] && list[5] == garage.loadoutButton
+                && list[6] == garage.benchButton && list[7] == garage.craftButton && list[8] == garage.newGameButton);
             es.SetSelectedGameObject(garage.junkyardButton.gameObject);
-            Check("nav garage key: Down moves Junkyard run -> open Junkyard Bouts league",
-                Move(MoveDirection.Down) == garage.leagueButtons[0].gameObject);
+            Check("nav garage key: Down moves Junkyard run -> Raid", Move(MoveDirection.Down) == garage.raidButton.gameObject);
+            Check("nav garage key: Down moves Raid -> Junkyard Bouts league", Move(MoveDirection.Down) == garage.leagueButtons[0].gameObject);
 
             SableNav.ScreenMenuOwnsKeys = false;
             SableUi.LoadScene = s => { };

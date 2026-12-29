@@ -53,7 +53,11 @@ namespace Breachline.Garage
 
         // ----- League buttons (Garage.md 1.9) -----
 
-        public List<LeagueButton> LeagueButtons(bool overdrive = false)
+        /// <summary>
+        /// League buttons. wager = false (what the Garage screen uses, because its league buttons open the
+        /// League screen where the wager is picked) ignores the stake scrap in the gate.
+        /// </summary>
+        public List<LeagueButton> LeagueButtons(bool overdrive = false, bool wager = true)
         {
             var list = new List<LeagueButton>();
             int rating = Rating;
@@ -62,7 +66,7 @@ namespace Breachline.Garage
             {
                 LeagueDef lg = ArenaRules.Leagues[i];
                 bool locked = rating < lg.minRating;
-                bool enabled = ArenaRules.CanEnter(Mech, i, State.fuelCells, State.scrap, overdrive, State.wrecked) == ArenaEntryBlock.None;
+                bool enabled = ArenaRules.CanEnter(Mech, i, State.fuelCells, State.scrap, overdrive, State.wrecked, wager) == ArenaEntryBlock.None;
 
                 string label = lg.name;
                 if (locked) label += " LOCKED (" + lg.minRating + "+)";
@@ -73,7 +77,7 @@ namespace Breachline.Garage
                 if (locked) reason = "LOCKED " + lg.minRating + "+";
                 else if (State.wrecked) reason = GarageRules.WreckedMessage;
                 else if (State.fuelCells < fuelCost) reason = "Need " + fuelCost + " fuel cell" + (fuelCost == 1 ? "" : "s");
-                else if (State.scrap < lg.wager) reason = "Need " + lg.wager + " scrap";
+                else if (wager && State.scrap < lg.wager) reason = "Need " + lg.wager + " scrap";
 
                 list.Add(new LeagueButton
                 {
@@ -90,10 +94,10 @@ namespace Breachline.Garage
             return list;
         }
 
-        public bool TryEnterLeague(int index, bool overdrive, out string message)
+        public bool TryEnterLeague(int index, bool overdrive, out string message, bool wager = true)
         {
             ArenaEntryBlock block;
-            if (GarageRules.TryEnterArena(State, index, overdrive, out block))
+            if (GarageRules.TryEnterArena(State, index, overdrive, out block, wager))
             {
                 message = "Enter " + ArenaRules.League(index).name;
                 return true;
@@ -111,6 +115,23 @@ namespace Breachline.Garage
             }
             return false;
         }
+
+        // ----- Raid entry -----
+
+        /// <summary>
+        /// Message for the Raid button, or empty when a raid can start: mech not wrecked, 1 fuel cell,
+        /// and a loadout with a weapon (section 7.5: «Pick a weapon»).
+        /// </summary>
+        public string RaidBlock()
+        {
+            if (State.wrecked) return GarageRules.WreckedMessage;
+            if (State.fuelCells < RaidRules.EntryFuelCells) return "Need " + RaidRules.EntryFuelCells + " fuel cell";
+            string loadout = LoadoutModel.LoadFrom(State).Validate();
+            if (loadout.Length > 0) return loadout;
+            return "";
+        }
+
+        public bool CanRaid => RaidBlock().Length == 0;
 
         // ----- Part bench (Garage.md 1.8) -----
 

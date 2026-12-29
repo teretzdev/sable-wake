@@ -19,6 +19,9 @@ namespace Breachline.Raid
         public const float BakeHeight = 12f;
 
         public Transform playerDrop;
+        // RaidMaps key for the map trait: "mecha-depot" (this scene) or "goblin-town"
+        // (low-risk exfil times; 2 side rooms are trader stalls).
+        public string mapKey = "mecha-depot";
         public Transform[] roomBays = new Transform[0];       // 12 candidate spot bays, each with 5 skins
         public Transform[] exfilPads = new Transform[0];      // Standard, Quiet, Hot
         public Transform[] spawnAnchors = new Transform[0];   // 12 raider spawn points on the outer corridor

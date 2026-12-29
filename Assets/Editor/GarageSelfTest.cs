@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using Breachline.Arena;
 using Breachline.Garage;
 using Breachline.Rules;
 using Breachline.UI;
@@ -92,6 +93,25 @@ namespace Breachline.EditorTools
                 starter[0].enabled == false && starter[0].reason == "Need 50 scrap" && starter[0].label.Contains("1 fuel"));
             Check("leagues: overdrive button label shows 2 fuel and needs 2 fuel",
                 model.LeagueButtons(true)[0].fuelCost == 2 && model.LeagueButtons(true)[0].label.Contains("2 fuel"));
+            List<LeagueButton> noWagerStarter = model.LeagueButtons(false, false);
+            Check("leagues without the wager gate at 0 scrap: Junkyard Bouts enabled (1 fuel), Circuit still locked",
+                noWagerStarter[0].enabled && noWagerStarter[0].reason == "" && noWagerStarter[0].label == "Junkyard Bouts (1 fuel)"
+                && !noWagerStarter[1].enabled);
+
+            // Raid gate: not wrecked, 1 fuel cell, a weapon in the loadout.
+            var raidModel = new GarageModel();
+            Check("raid: starter can raid (Pistol C + Armor Plate C in the stash, 2 fuel)",
+                raidModel.RaidBlock() == "" && raidModel.CanRaid);
+            raidModel.State.wrecked = true;
+            Check("raid: a wrecked mech is blocked with Mech is wrecked",
+                raidModel.RaidBlock() == "Mech is wrecked" && !raidModel.CanRaid);
+            raidModel.State.wrecked = false;
+            raidModel.State.fuelCells = 0;
+            Check("raid: 0 fuel cells blocked with Need 1 fuel cell", raidModel.RaidBlock() == "Need 1 fuel cell");
+            var unarmedModel = new GarageModel();
+            unarmedModel.State.stash.gear.Remove("pistol");
+            unarmedModel.State.stash.loadout = "";
+            Check("raid: no weapon blocked with Pick a weapon", unarmedModel.RaidBlock() == "Pick a weapon");
 
             model.AddScrap(500);
             starter = model.LeagueButtons();
@@ -124,6 +144,14 @@ namespace Breachline.EditorTools
             Check("entry: Junkyard Bouts takes 1 fuel and 50 scrap",
                 entry.TryEnterLeague(0, false, out msg) && msg == "Enter Junkyard Bouts"
                 && entry.FuelCells == 1 && entry.Scrap == 0);
+
+            var freeEntry = new GarageModel();
+            Check("entry: no wager Junkyard Bouts works at 0 scrap and takes 1 fuel only",
+                freeEntry.TryEnterLeague(0, false, out msg, false) && freeEntry.FuelCells == 1 && freeEntry.Scrap == 0);
+            var freeOver = new GarageModel();
+            freeOver.State.fuelCells = 1;
+            Check("entry: no wager overdrive still needs 2 fuel cells",
+                !freeOver.TryEnterLeague(0, true, out msg, false) && msg == "Need 2 fuel cells" && freeOver.FuelCells == 1);
 
             var lockedEntry = new GarageModel();
             lockedEntry.AddScrap(500);
@@ -314,9 +342,10 @@ namespace Breachline.EditorTools
             model.State.wrecked = true;
             model.State.repairKits = 3;
             model.NewGame();
-            Check("New Game: starter rating 12, fuel 2, scrap 0, kits 0, not wrecked, empty stash",
+            Check("New Game: starter rating 12, fuel 2, scrap 0, kits 0, not wrecked, empty parts stash, Pistol C + Armor Plate C",
                 model.Rating == 12 && model.FuelCells == 2 && model.Scrap == 0 && model.RepairKits == 0
-                && !model.Wrecked && model.StashEntries().Count == 0 && model.Mech.IsFull);
+                && !model.Wrecked && model.StashEntries().Count == 0 && model.Mech.IsFull
+                && model.State.stash.gear.Contains("pistol") && model.State.stash.gear.Contains("armor-plate-c"));
             Check("New Game: F1 cycle restarts at Chassis",
                 model.AddTestUncommonPart().Id == "chassis:uncommon");
         }
@@ -399,11 +428,14 @@ namespace Breachline.EditorTools
             Check("ui: buttons Junkyard run, 4 leagues, Part bench (200 scrap), New Game",
                 Label(ui.junkyardButton) == "Junkyard run" && ui.leagueButtons.Length == 4
                 && Label(ui.benchButton) == "Part bench (200 scrap)" && Label(ui.newGameButton) == "New Game");
+            Check("ui: buttons Raid (1 fuel cell), Loadout and Craft (blueprints) exist",
+                Label(ui.raidButton) == "Raid (1 fuel cell)" && ui.raidButton.interactable
+                && Label(ui.loadoutButton) == "Loadout" && Label(ui.craftButton) == "Craft (blueprints)");
             Check("ui: league labels at starter: Junkyard Bouts (1 fuel), Circuit LOCKED (18+), Prime LOCKED (28+), Championship LOCKED (40+)",
                 ui.leagueTexts[0].text == "Junkyard Bouts (1 fuel)" && ui.leagueTexts[1].text == "Circuit LOCKED (18+)"
                 && ui.leagueTexts[2].text == "Prime Circuit LOCKED (28+)" && ui.leagueTexts[3].text == "Championship LOCKED (40+)");
-            Check("ui: league buttons disabled at 0 scrap and locked gates not interactable",
-                !ui.leagueButtons[0].interactable && !ui.leagueButtons[1].interactable
+            Check("ui: at 0 scrap Junkyard Bouts is open (it opens the League screen) and the locked gates are not interactable",
+                ui.leagueButtons[0].interactable && !ui.leagueButtons[1].interactable
                 && !ui.leagueButtons[2].interactable && !ui.leagueButtons[3].interactable);
             Check("ui: bench disabled at 0 scrap with message Need 200 scrap",
                 !ui.benchButton.interactable && ui.benchMessageText.text == "Need 200 scrap");
@@ -418,6 +450,26 @@ namespace Breachline.EditorTools
             try { ui.junkyardButton.onClick.Invoke(); }
             finally { SableUi.LoadScene = oldLoad; }
             Check("ui: Junkyard run button loads Junkyard", loaded.Count == 1 && loaded[0] == "Junkyard");
+
+            // Raid button: enabled at starter (Pistol C + 2 fuel) -> loads Raid; blocked states show the reason.
+            loaded.Clear();
+            oldLoad = SableUi.LoadScene;
+            SableUi.LoadScene = s => loaded.Add(s);
+            try { ui.raidButton.onClick.Invoke(); }
+            finally { SableUi.LoadScene = oldLoad; }
+            Check("ui raid: Raid button loads the Raid scene", loaded.Count == 1 && loaded[0] == "Raid");
+            ui.model.State.fuelCells = 0;
+            ui.Refresh();
+            Check("ui raid: 0 fuel disables the button and shows Need 1 fuel cell",
+                !ui.raidButton.interactable && Label(ui.raidButton) == "Raid: Need 1 fuel cell");
+            ui.model.State.fuelCells = 2;
+            ui.model.State.stash.gear.Remove("pistol");
+            ui.model.State.stash.loadout = "";
+            ui.Refresh();
+            Check("ui raid: no weapon disables the button and shows Pick a weapon",
+                !ui.raidButton.interactable && Label(ui.raidButton) == "Raid: Pick a weapon");
+            ui.model.State.stash.gear.Add("pistol");
+            ui.Refresh();
 
             // F1 + equip Uncommon chassis -> rating 13, chassis box green.
             PartDef added = ui.AddTestUncommonPart();
@@ -479,15 +531,80 @@ namespace Breachline.EditorTools
             ui.Refresh();
             Check("ui F3: fuel goes to 3", ui.model.FuelCells == 3 && ui.fuelText.text == "FUEL 3");
 
+            // Loadout screen over the Garage.
+            ui.loadoutButton.onClick.Invoke();
+            Check("ui loadout: button opens LoadoutUI with the Garage save and default Pistol + Armor Plate C",
+                ui.loadoutUi != null && ui.loadoutUi.gameObject.activeSelf && ui.loadoutUi.state == ui.model.State
+                && ui.loadoutUi.model.loadout.weaponKey == "pistol" && ui.loadoutUi.model.loadout.armorKey == "armor-plate-c"
+                && !ui.menu.enabled);
+            ui.loadoutUi.SaveAndClose();
+            Check("ui loadout: Save and close writes the loadout, closes the screen and restores the menu",
+                !ui.loadoutUi.gameObject.activeSelf && ui.menu.enabled
+                && !string.IsNullOrEmpty(ui.model.State.stash.loadout));
+
+            // Craft screen over the Garage.
+            ui.craftButton.onClick.Invoke();
+            Check("ui craft: button opens CraftUI with no blueprint rows and a Close button",
+                ui.craftUi != null && ui.craftUi.gameObject.activeSelf && ui.craftUi.state == ui.model.State
+                && ui.craftUi.rows.Count == 0 && ui.craftUi.closeButton != null && !ui.menu.enabled);
+            ui.model.State.stash.blueprints.Add(BlueprintRules.Id(PartTier.Rare, "legs"));
+            ui.model.AddScrap(250);
+            ui.craftUi.Refresh();
+            Check("ui craft: one unlocked blueprint shows one craft row for the target slot",
+                ui.craftUi.rows.Count == 1 && ui.craftUi.rows[0].entry.slot == PartSlot.Legs
+                && ui.craftUi.rows[0].button.interactable);
+            ui.craftUi.rows[0].button.onClick.Invoke();
+            Check("ui craft: CRAFT takes 250 scrap, adds Rare Legs to the stash and saves",
+                ui.model.Scrap == 0 && ui.model.State.stash.parts.Contains("legs:rare")
+                && ui.scrapText.text == "SCRAP 0" && ui.craftUi.messageText.text.Contains("Crafted"));
+            ui.craftUi.closeButton.onClick.Invoke();
+            Check("ui craft: Close hides CraftUI and restores the Garage menu",
+                !ui.craftUi.gameObject.activeSelf && ui.menu.enabled);
+            ui.model.State.stash.parts.Clear();
+            ui.model.State.stash.blueprints.Clear();
+            ui.Refresh();
+
             // League gates on screen: 12 / 18 / 28 / 40.
             ui.model.AddScrap(1000);
             ui.Refresh();
             Check("ui leagues at 12: only Junkyard Bouts interactable",
                 ui.leagueButtons[0].interactable && !ui.leagueButtons[1].interactable
                 && !ui.leagueButtons[2].interactable && !ui.leagueButtons[3].interactable);
+            // League button opens the League screen (fight setup); Back closes it and gives the focus back.
             ui.leagueButtons[0].onClick.Invoke();
-            Check("ui leagues: Junkyard Bouts entry takes 1 fuel and 50 scrap",
-                ui.model.FuelCells == 2 && ui.model.Scrap == 950 && ui.messageText.text == "Enter Junkyard Bouts");
+            Check("ui league screen: league button opens LeagueUI for Junkyard Bouts and pays nothing yet",
+                ui.leagueUi != null && ui.leagueUi.gameObject.activeSelf && ui.leagueUi.league == 0
+                && ui.leagueUi.state == ui.model.State && !ui.menu.enabled
+                && ui.model.FuelCells == 3 && ui.model.Scrap == 1000 && ui.model.Rating == 12);
+            ui.leagueUi.backButton.onClick.Invoke();
+            Check("ui league screen: Back closes it and the Garage menu is back",
+                !ui.leagueUi.gameObject.activeSelf && ui.menu.enabled && ui.model.FuelCells == 3 && ui.model.Scrap == 1000);
+
+            // No wager: the League screen enters with 1 fuel only, carries the choice and loads Arena.
+            var arenaLoaded = new List<string>();
+            Action<string> oldArenaLoad = SableUi.LoadScene;
+            SableUi.LoadScene = s => arenaLoaded.Add(s);
+            try
+            {
+                ui.leagueButtons[0].onClick.Invoke();
+                ui.leagueUi.ToggleWager();
+                ui.leagueUi.enterButton.onClick.Invoke();
+            }
+            finally { SableUi.LoadScene = oldArenaLoad; }
+            Check("ui league screen: no-wager entry takes 1 fuel only and loads Arena",
+                arenaLoaded.Count == 1 && arenaLoaded[0] == "Arena"
+                && ui.model.FuelCells == 2 && ui.model.Scrap == 1000
+                && ArenaSession.HasEntry && ArenaSession.League == 0 && !ArenaSession.WagerOn
+                && ArenaSession.RivalIndex == -1 && !ArenaSession.Overdrive);
+            ui.CloseOverlay();
+            ArenaSession.Clear();
+            Check("ui league screen: closing the screen restores the Garage menu",
+                ui.menu.enabled && !ui.leagueUi.gameObject.activeSelf);
+            int rustfang = -1;
+            for (int i = 0; i < RivalRoster.All.Length; i++) if (RivalRoster.All[i].name == "Rustfang") rustfang = i;
+            Check("ui league screen: rival name maps to the RivalRoster.All index; Random gives -1",
+                rustfang >= 0 && GarageUI.RivalIndexByName("Rustfang") == rustfang && GarageUI.RivalIndexByName("") == -1
+                && GarageUI.RivalIndexByName("Nobody") == -1);
 
             ui.model.State.equipped = TierIds(PartTier.Uncommon);
             ui.Refresh();
