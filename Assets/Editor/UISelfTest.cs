@@ -125,6 +125,24 @@ namespace Breachline.EditorTools
                 && b.transform.Find(SableUi.SelectMarkName) != null;
         }
 
+        /// <summary>True when the button uses the Orbital Bastion palette, cyan frame and left-aligned label.</summary>
+        static bool OrbitalButton(Button b, Color normal)
+        {
+            if (b == null) return false;
+            ColorBlock cb = b.colors;
+            Text label = b.GetComponentInChildren<Text>();
+            return b.transition == Selectable.Transition.ColorTint
+                && Same(cb.normalColor, normal)
+                && Same(cb.highlightedColor, SablePalette.UiOrbitalButtonHot)
+                && Same(cb.selectedColor, SablePalette.UiOrbitalButtonHot)
+                && Same(cb.pressedColor, SablePalette.UiOrbitalButtonPressed)
+                && Same(cb.disabledColor, SablePalette.UiOrbitalDisabled)
+                && b.targetGraphic != null
+                && b.transform.Find(SableUi.SelectMarkName) != null
+                && b.transform.Find("Frame") != null && b.transform.Find("Frame").childCount == 4
+                && label != null && label.alignment == TextAnchor.MiddleLeft && Same(label.color, SablePalette.UiOrbitalText);
+        }
+
         public static void Run()
         {
             failed = 0;
@@ -197,21 +215,29 @@ namespace Breachline.EditorTools
                 && SableUi.RefResolution.x == 1280f && SableUi.RefResolution.y == 720f);
 
             Check("menu: title is SABLE-WAKE", ui.titleText != null && ui.titleText.text == MainMenuUI.Title && ui.titleText.fontStyle == FontStyle.Bold);
-            Check("menu: subtitle and hints are set",
+            Check("menu: subtitle and hints are set in uppercase",
                 ui.subtitleText != null && ui.subtitleText.text == MainMenuUI.Subtitle
-                && ui.hintText != null && ui.hintText.text.Contains("Tab") && ui.hintText.text.Contains("Enter"));
+                && ui.hintText != null && ui.hintText.text.Contains("TAB") && ui.hintText.text.Contains("ENTER"));
             GameObject panel = ui.garageButton != null ? ui.garageButton.transform.parent.gameObject : null;
             Text pauseHint = panel != null ? FindText(panel.transform, "PauseHint") : null;
-            Check("menu: panel has the amber accent line, steel body and PauseHint", panel != null && panel.name == "MenuPanel"
-                && Same(panel.GetComponent<Image>().color, SablePalette.UiPanelFloating)
-                && panel.transform.Find("Accent") != null && Same(panel.transform.Find("Accent").GetComponent<Image>().color, SablePalette.SignalAmber)
-                && pauseHint != null && pauseHint.text.Contains("Esc"));
-            Check("menu: three buttons in order: Garage, Junkyard run, Quit",
-                Label(ui.garageButton) == "Garage" && Label(ui.junkyardButton) == "Junkyard run" && Label(ui.quitButton) == "Quit");
-            Check("menu: buttons use the SableUi palette (Garage is primary)",
-                StyledButton(ui.garageButton, SablePalette.UiButtonPrimary)
-                && StyledButton(ui.junkyardButton, SablePalette.UiButton)
-                && StyledButton(ui.quitButton, SablePalette.UiButton));
+            Check("menu: panel is the 470 x 338 navy panel at (40, -40) with cyan accent line, frame and corner-bracketed title",
+                panel != null && panel.name == "MenuPanel"
+                && panel.GetComponent<RectTransform>().anchoredPosition == new Vector2(40f, -40f)
+                && panel.GetComponent<RectTransform>().sizeDelta == new Vector2(470f, 338f)
+                && Same(panel.GetComponent<Image>().color, SablePalette.UiOrbitalPanel)
+                && panel.transform.Find("Accent") != null && Same(panel.transform.Find("Accent").GetComponent<Image>().color, SablePalette.UiOrbitalCyan)
+                && panel.transform.Find("Frame") != null && panel.transform.Find("Frame").childCount == 4
+                && panel.transform.Find("Frame/Top") != null && Same(panel.transform.Find("Frame/Top").GetComponent<Image>().color, SablePalette.UiOrbitalLine)
+                && panel.transform.Find("TitleBrackets") != null && panel.transform.Find("TitleBrackets").childCount == 8
+                && panel.transform.Find("TitleBrackets/TL_H") != null && Same(panel.transform.Find("TitleBrackets/TL_H").GetComponent<Image>().color, SablePalette.UiOrbitalCyan)
+                && Same(ui.titleText.color, SablePalette.UiOrbitalText) && Same(ui.subtitleText.color, SablePalette.UiOrbitalCyan)
+                && pauseHint != null && pauseHint.text.Contains("ESC"));
+            Check("menu: three uppercase buttons in order: GARAGE, JUNKYARD RUN, QUIT",
+                Label(ui.garageButton) == "GARAGE" && Label(ui.junkyardButton) == "JUNKYARD RUN" && Label(ui.quitButton) == "QUIT");
+            Check("menu: buttons use the Orbital Bastion palette with cyan frame and left label (Garage is primary)",
+                OrbitalButton(ui.garageButton, SablePalette.UiOrbitalButtonPrimary)
+                && OrbitalButton(ui.junkyardButton, SablePalette.UiOrbitalButton)
+                && OrbitalButton(ui.quitButton, SablePalette.UiOrbitalButton));
             Check("menu: SableMenu sits on the panel and holds the three buttons",
                 panel != null && panel.GetComponent<SableMenu>() != null && panel.GetComponent<SableMenu>().buttons.Length == 3);
 

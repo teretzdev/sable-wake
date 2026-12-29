@@ -1,5 +1,6 @@
-// Main menu (T41). The uGUI screen is built from code at runtime in the SableUi style: a steel
-// panel with the title, a short tagline and three buttons: Garage, Junkyard run, Quit.
+// Main menu (T41). The uGUI screen is built from code at runtime in the Orbital Bastion style:
+// a compact navy panel in the top-left with a cyan frame, a title block inside cyan corner
+// brackets, a cyan tagline and a vertical list of uppercase buttons: Garage, Junkyard run, Quit.
 // Keyboard: arrows / Tab move, Enter (Submit) activates; mouse: click.
 // The Garage button has the keyboard focus when the menu opens.
 // The scene holds the MainMenuUI component (built by UIMainMenuBuilder).
@@ -16,8 +17,13 @@ namespace Breachline.UI
         public const string GarageSceneName = "Garage";
         public const string JunkyardSceneName = "Junkyard";
         public const string Title = "SABLE-WAKE";
-        public const string Subtitle = "Loot the Junkyard. Build the mech. Take the Arena.";
-        public const string HintText = "Arrow keys or Tab: select  ·  Enter or click: choose";
+        public const string Subtitle = "LOOT THE JUNKYARD. BUILD THE MECH. TAKE THE ARENA.";
+        public const string PauseHintText = "IN A RUN: ESC OPENS THE PAUSE MENU.";
+        public const string HintText = "ARROW KEYS OR TAB: SELECT  ·  ENTER OR CLICK: CHOOSE";
+
+        // Panel size at the 1280 x 720 canvas reference.
+        public const float PanelWidth = 470f;
+        public const float PanelHeight = 338f;
 
         // UI references (public for the editor self-test).
         public Text titleText;
@@ -44,28 +50,37 @@ namespace Breachline.UI
 
             Transform root = SableUi.MakeCanvas(transform, "Main Menu Canvas").transform;
 
-            // Small floating panel in the top-left corner; the rest of the screen shows the sky.
-            GameObject panel = SableUi.Panel(root, "MenuPanel", new Vector2(40f, -40f), new Vector2(380f, 320f),
-                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
+            // Small floating navy panel in the top-left corner; the rest of the screen shows the bay.
+            var panelSize = new Vector2(PanelWidth, PanelHeight);
+            GameObject panel = SableUi.Panel(root, "MenuPanel", new Vector2(40f, -40f), panelSize,
+                SablePalette.UiOrbitalPanel, SablePalette.UiOrbitalCyan);
+            SableUi.Frame(panel.transform, "Frame", Vector2.zero, panelSize, SablePalette.UiOrbitalLine, 2f);
             Transform p = panel.transform;
 
-            titleText = SableUi.Label(p, "Title", Title, 36, TextAnchor.MiddleLeft,
-                new Vector2(22f, -14f), new Vector2(336f, 46f), SablePalette.UiText, true);
-            SableUi.Block(p, "TitleLine", new Vector2(24f, -62f), new Vector2(64f, 3f), SablePalette.SignalAmber);
-            subtitleText = SableUi.Label(p, "Subtitle", Subtitle, 13, TextAnchor.UpperLeft,
-                new Vector2(24f, -72f), new Vector2(332f, 36f), SablePalette.UiTextDim, false, true);
+            // Title block: bold title inside cyan corner brackets, then the cyan tagline.
+            SableUi.Brackets(p, "TitleBrackets", new Vector2(22f, -12f), new Vector2(426f, 66f),
+                SablePalette.UiOrbitalCyan, 14f, 2f);
+            titleText = SableUi.Label(p, "Title", Title, 40, TextAnchor.MiddleLeft,
+                new Vector2(30f, -22f), new Vector2(410f, 46f), SablePalette.UiOrbitalText, true);
+            subtitleText = SableUi.Label(p, "Subtitle", Subtitle, 13, TextAnchor.MiddleLeft,
+                new Vector2(30f, -84f), new Vector2(412f, 20f), SablePalette.UiOrbitalCyan);
+            SableUi.Block(p, "TitleLine", new Vector2(24f, -112f), new Vector2(422f, 1f), SablePalette.UiOrbitalLine);
 
-            garageButton = SableUi.Button(p, "GarageButton", "Garage", new Vector2(24f, -118f), new Vector2(300f, 34f),
+            garageButton = SableUi.Button(p, "GarageButton", "GARAGE", new Vector2(24f, -124f), new Vector2(422f, 42f),
                 OnGarage, out _, true);
-            junkyardButton = SableUi.Button(p, "JunkyardButton", "Junkyard run", new Vector2(24f, -158f), new Vector2(300f, 34f),
+            SableUi.StyleOrbital(garageButton, true);
+            junkyardButton = SableUi.Button(p, "JunkyardButton", "JUNKYARD RUN", new Vector2(24f, -172f), new Vector2(422f, 42f),
                 OnJunkyard, out _);
-            quitButton = SableUi.Button(p, "QuitButton", "Quit", new Vector2(24f, -198f), new Vector2(300f, 34f),
+            SableUi.StyleOrbital(junkyardButton, false);
+            quitButton = SableUi.Button(p, "QuitButton", "QUIT", new Vector2(24f, -220f), new Vector2(422f, 42f),
                 OnQuit, out _);
+            SableUi.StyleOrbital(quitButton, false);
 
-            SableUi.Label(p, "PauseHint", "In a run: Esc opens the pause menu.", 11, TextAnchor.MiddleLeft,
-                new Vector2(24f, -246f), new Vector2(332f, 20f), SablePalette.UiTextDim);
+            SableUi.Block(p, "FooterLine", new Vector2(24f, -280f), new Vector2(422f, 1f), SablePalette.UiOrbitalLine);
+            SableUi.Label(p, "PauseHint", PauseHintText, 11, TextAnchor.MiddleLeft,
+                new Vector2(24f, -288f), new Vector2(422f, 16f), SablePalette.UiOrbitalTextDim);
             hintText = SableUi.Label(p, "Hint", HintText, 11, TextAnchor.MiddleLeft,
-                new Vector2(24f, -264f), new Vector2(332f, 20f), SablePalette.UiTextDim);
+                new Vector2(24f, -304f), new Vector2(422f, 16f), SablePalette.UiOrbitalTextDim);
 
             menu = SableMenu.Wire(panel, new[] { garageButton, junkyardButton, quitButton }, garageButton);
         }

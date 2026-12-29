@@ -66,6 +66,19 @@ namespace Breachline.World
         public static readonly Color UiDisabled = Hex(0x121820);
         public static readonly Color UiGood = Hex(0x6FD08C);
 
+        // Orbital Bastion style (main menu restyle): dark navy panels, cyan frames and corner
+        // brackets, light cyan text, navy buttons with a cyan hot state and an amber press.
+        public static readonly Color UiOrbitalPanel = new Color(0.030f, 0.062f, 0.105f, 0.68f);
+        public static readonly Color UiOrbitalCyan = Hex(0x49D6F2);
+        public static readonly Color UiOrbitalLine = new Color(0.29f, 0.76f, 0.90f, 0.60f);
+        public static readonly Color UiOrbitalText = Hex(0xD8F1FA);
+        public static readonly Color UiOrbitalTextDim = Hex(0x8FB6C9);
+        public static readonly Color UiOrbitalButton = new Color(0.035f, 0.085f, 0.135f, 0.80f);
+        public static readonly Color UiOrbitalButtonPrimary = new Color(0.070f, 0.170f, 0.255f, 0.88f);
+        public static readonly Color UiOrbitalButtonHot = new Color(0.150f, 0.480f, 0.640f, 0.95f);
+        public static readonly Color UiOrbitalButtonPressed = new Color(0.55f, 0.38f, 0.14f, 0.95f);
+        public static readonly Color UiOrbitalDisabled = new Color(0.040f, 0.060f, 0.080f, 0.50f);
+
         static Color Hex(int rgb)
         {
             return new Color(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f, 1f);

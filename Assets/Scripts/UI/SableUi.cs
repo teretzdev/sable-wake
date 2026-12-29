@@ -85,6 +85,37 @@ namespace Breachline.UI
             return img;
         }
 
+        /// <summary>Thin outline frame: four edge bars inside the rect, no raycast. Returns the frame object.</summary>
+        public static GameObject Frame(Transform parent, string name, Vector2 topLeft, Vector2 size, Color color, float thickness = 2f)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            Rect(go, parent, topLeft, size);
+            Transform t = go.transform;
+            Block(t, "Top", Vector2.zero, new Vector2(size.x, thickness), color);
+            Block(t, "Bottom", new Vector2(0f, -(size.y - thickness)), new Vector2(size.x, thickness), color);
+            Block(t, "Left", Vector2.zero, new Vector2(thickness, size.y), color);
+            Block(t, "Right", new Vector2(size.x - thickness, 0f), new Vector2(thickness, size.y), color);
+            return go;
+        }
+
+        /// <summary>Four thin L corner brackets at the corners of the rect (Orbital Bastion style).</summary>
+        public static GameObject Brackets(Transform parent, string name, Vector2 topLeft, Vector2 size, Color color, float length = 14f, float thickness = 2f)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            Rect(go, parent, topLeft, size);
+            Transform t = go.transform;
+            float rx = size.x - length, by = -(size.y - length);
+            Block(t, "TL_H", Vector2.zero, new Vector2(length, thickness), color);
+            Block(t, "TL_V", Vector2.zero, new Vector2(thickness, length), color);
+            Block(t, "TR_H", new Vector2(rx, 0f), new Vector2(length, thickness), color);
+            Block(t, "TR_V", new Vector2(size.x - thickness, 0f), new Vector2(thickness, length), color);
+            Block(t, "BL_H", new Vector2(0f, -(size.y - thickness)), new Vector2(length, thickness), color);
+            Block(t, "BL_V", new Vector2(0f, by), new Vector2(thickness, length), color);
+            Block(t, "BR_H", new Vector2(rx, -(size.y - thickness)), new Vector2(length, thickness), color);
+            Block(t, "BR_V", new Vector2(size.x - thickness, by), new Vector2(thickness, length), color);
+            return go;
+        }
+
         public static Text Label(Transform parent, string name, string text, int fontSize, TextAnchor align,
             Vector2 pos, Vector2 size, Color color, bool bold = false, bool wrap = false)
         {
@@ -137,6 +168,31 @@ namespace Breachline.UI
             trt.offsetMin = Vector2.zero;
             trt.offsetMax = Vector2.zero;
             return b;
+        }
+
+        /// <summary>
+        /// Applies the Orbital Bastion look to a SableUi button: navy body, thin cyan frame and a
+        /// left-aligned light-cyan label. The amber SelectMark bar stays for the keyboard focus.
+        /// </summary>
+        public static void StyleOrbital(Button b, bool primary)
+        {
+            if (b == null) return;
+            ColorBlock cb = b.colors;
+            cb.normalColor = primary ? SablePalette.UiOrbitalButtonPrimary : SablePalette.UiOrbitalButton;
+            cb.highlightedColor = SablePalette.UiOrbitalButtonHot;
+            cb.selectedColor = SablePalette.UiOrbitalButtonHot;
+            cb.pressedColor = SablePalette.UiOrbitalButtonPressed;
+            cb.disabledColor = SablePalette.UiOrbitalDisabled;
+            b.colors = cb;
+            RectTransform rt = (RectTransform)b.transform;
+            Frame(b.transform, "Frame", Vector2.zero, rt.sizeDelta, SablePalette.UiOrbitalLine, 2f);
+            Text label = b.GetComponentInChildren<Text>();
+            if (label != null)
+            {
+                label.alignment = TextAnchor.MiddleLeft;
+                label.color = SablePalette.UiOrbitalText;
+                label.rectTransform.offsetMin = new Vector2(22f, 0f);
+            }
         }
 
         // ----- Menus (keyboard and mouse) -----
