@@ -204,6 +204,19 @@ namespace Breachline.EditorTools
                 SetProp(fso, "CurrentFaction", PlayerFaction);
                 fso.ApplyModifiedPropertiesWithoutUndo();
             }
+            // TargetPositionModifier (also added by the bridge) wants a TransformSource to avoid a
+            // play-mode error; point it at the robot root.
+            var tpm = go.GetComponent("TargetPositionModifier");
+            if (tpm != null)
+            {
+                var tso = new SerializedObject(tpm);
+                var src = tso.FindProperty("TransformSource");
+                if (src != null)
+                {
+                    src.objectReferenceValue = go.transform;
+                    tso.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
 
             var unit = go.AddComponent<MoveenUnit>();
             unit.role = MoveenUnit.UnitRole.Player;
@@ -275,13 +288,17 @@ namespace Breachline.EditorTools
         static void SetProp(SerializedObject so, string name, float value)
         {
             var p = so.FindProperty(name);
-            if (p != null) p.floatValue = value;
+            if (p == null) return;
+            if (p.propertyType == SerializedPropertyType.Float) p.floatValue = value;
+            else if (p.propertyType == SerializedPropertyType.Integer) p.intValue = Mathf.RoundToInt(value);
         }
 
         static void SetProp(SerializedObject so, string name, int value)
         {
             var p = so.FindProperty(name);
-            if (p != null) p.intValue = value;
+            if (p == null) return;
+            if (p.propertyType == SerializedPropertyType.Integer) p.intValue = value;
+            else if (p.propertyType == SerializedPropertyType.Float) p.floatValue = value;
         }
 
         static Type FindType(string fullName)

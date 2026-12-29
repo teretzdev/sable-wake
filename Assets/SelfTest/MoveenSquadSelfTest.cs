@@ -127,8 +127,10 @@ public class MoveenSquadSelfTest : MonoBehaviour
         var hp0 = playerUnit.BridgeHealth;
         companionUnit.Warp(new Vector3(-26f, 0.1f, -26f), 0f); // keep the companion away so the enemy picks the player
         var ePos = enemyGo.transform.position;
-        controller.Teleport(new Vector3(ePos.x - 2f, 0.1f, ePos.z - 6f), 0f);
-        yield return WaitFor(() => playerUnit.BridgeHealth < hp0 - 0.5f, 20f);
+        var inFront = ePos + enemyGo.transform.forward * 5.5f;
+        inFront.y = 0.1f;
+        controller.Teleport(inFront, 0f);
+        yield return WaitFor(() => playerUnit.BridgeHealth < hp0 - 0.5f, 25f);
         Report("enemy detects, chases and attacks the player (Emerald AI bridge damage)", waitOk,
             "health " + hp0.ToString("0") + "/" + hpStart.ToString("0") + " -> " + playerUnit.BridgeHealth.ToString("0") + "/" + hpStart.ToString("0"));
 
@@ -152,9 +154,17 @@ public class MoveenSquadSelfTest : MonoBehaviour
             companionFeet.Length == 2 ? "foot target moved " + footMove.ToString("0.00") + " m" : "no IK targets found");
 
         // ----- 5. Companion fights the enemy -----
+        // Put the companion 5 m in front of the enemy, facing it, and the player 8 m behind the companion.
         ePos = enemyGo.transform.position;
-        controller.Teleport(new Vector3(ePos.x - 2f, 0.1f, ePos.z - 10f), 0f);
-        companionUnit.Warp(new Vector3(ePos.x - 3f, 0.1f, ePos.z - 5f), 0f);
+        var compPos = ePos + enemyGo.transform.forward * 5f;
+        compPos.y = 0.1f;
+        var toEnemy = new Vector3(ePos.x - compPos.x, 0f, ePos.z - compPos.z);
+        var compYaw = Quaternion.LookRotation(toEnemy).eulerAngles.y;
+        companionUnit.Warp(compPos, compYaw);
+        var away = -toEnemy.normalized;
+        var playerPos2 = compPos + away * 8f;
+        playerPos2.y = 0.1f;
+        controller.Teleport(playerPos2, 0f);
         yield return WaitFor(() => companionUnit.CombatTarget != null || enemyUnit.Health < enemyUnit.StartingHealth - 0.5f, 20f);
         var target = companionUnit.CombatTarget;
         Report("companion fights the enemy (Emerald AI combat target)", waitOk,

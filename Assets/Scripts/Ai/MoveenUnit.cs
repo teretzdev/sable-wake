@@ -8,6 +8,7 @@
 // On a player it only reports the bridge and faction for the self-test.
 
 using System;
+using System.Collections;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.AI;
@@ -69,7 +70,19 @@ namespace Breachline.Ai
         void Start()
         {
             Resolve();
-            if (role == UnitRole.Companion) ApplyCompanion();
+            if (role == UnitRole.Companion) StartCoroutine(ApplyCompanionRoutine());
+        }
+
+        // Emerald AI builds its components in its own Start. Wait until it is ready, then set the
+        // follower target; retry while the components are still null.
+        IEnumerator ApplyCompanionRoutine()
+        {
+            for (var i = 0; i < 30 && !companionApplied; i++)
+            {
+                yield return new WaitForSeconds(i < 2 ? 0.35f : 0.25f);
+                ApplyCompanion();
+            }
+            if (!companionApplied && verbose) Debug.LogWarning("[MoveenUnit] Companion follow target was not set for " + name);
         }
 
         public void Resolve()
@@ -115,9 +128,19 @@ namespace Breachline.Ai
                 if (verbose) Debug.LogWarning("[MoveenUnit] No leader for companion " + name);
                 return;
             }
+            try
+            {
+                var m = emeraldDetection.GetType().GetMethod("SetTargetToFollow", AnyMember);
+                if (m == null) return;
+                m.Invoke(emeraldDetection, new object[] { target, true });
+            }
+            catch (TargetInvocationException e)
+            {
+                // Emerald AI is not initialized yet; the routine calls again.
+                if (verbose) Debug.Log("[MoveenUnit] Waiting for Emerald AI before setting the follower target: " + (e.InnerException != null ? e.InnerException.Message : e.Message));
+                return;
+            }
             leader = target;
-            var m = emeraldDetection.GetType().GetMethod("SetTargetToFollow", AnyMember);
-            if (m != null) m.Invoke(emeraldDetection, new object[] { target, true });
             if (emeraldBehaviors != null) WriteFloat(emeraldBehaviors, "FollowingStoppingDistance", followStoppingDistance);
             companionApplied = true;
             if (verbose) Debug.Log("[MoveenUnit] " + name + " follows " + target.name);
