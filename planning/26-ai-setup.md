@@ -194,3 +194,73 @@ omg share publish --yes --title "Sable-Wake" \
 - Shared from the web project in the repo root (`package.json` -> `npm run build` -> `dist/`,
   the Three.js browser game, 5 files, 1.5 MB). This is **not** the Unity build.
   Republish with the same command after changes. `.ohmygame/share.json` holds the link (untracked).
+
+## Checked on Dec 29, 2026 (later) — 9Router back, Freebuff format check, WebGL publish
+
+### 9Router is available again
+
+- After the restore, `~/.local/bin/9router` was a broken link (`~/.local/lib/node_modules/9router`
+  was gone) and nothing listened on 20128. Reinstalled with
+  `npm install -g --prefix "$HOME/.local" 9router` (0.6.5) and started it with the command in
+  "After a restore".
+- `omg provider enable p9router` turned the `p9router` provider back on. Both custom providers are
+  now enabled: `p9router   set` and `freebuff   not set`.
+  `freebuff` shows `not set` because it needs no key (`--auth none`); it is set up and enabled.
+- Checked: `oc/big-pickle` through `http://127.0.0.1:20128/v1` returned `OK` (1.6 s). OhMyGame
+  chat `50989718` (`omg chat start --agent pi --model p9router/oc/big-pickle --mode ask`) replied
+  `READY` to `omg chat send "Reply with the single word: READY"`.
+- `omg chat models --agent pi` lists the 10 `p9router/...` models and the 9 `freebuff/...` models.
+
+### Freebuff bridge does NOT speak the current request format
+
+Checked `fb9r` v1.2.0 source (Oct 2026) against the current official Freebuff CLI 0.2.39
+(npm `freebuff`, binary of Dec 11, 2026) and live calls to `https://www.codebuff.com`:
+
+- **Bridge (old, per-model flow):** no catalog headers; sends the legacy model id in
+  `x-freebuff-model` and in the chat body `model`; uses root agent `base3-free-<model>`.
+- **Current Freebuff (catalog mode):**
+  1. `GET /api/v1/freebuff/models` with `Authorization`, `x-freebuff-catalog-protocol: 1`,
+     `x-freebuff-client: cli`, `x-freebuff-client-version: 0.2.39` -> rows with `key`, `handle`
+     (`fbm1....`), `displayName`, `access`, `legacyDigests`, and a `fetchId`.
+  2. `POST /api/v1/freebuff/session/admission` with `x-freebuff-model: <handle>`,
+     `x-freebuff-catalog-protocol: 1`, `x-freebuff-catalog-fetch: <fetchId>`,
+     `x-freebuff-wallet-spend-limit: session`, `x-freebuff-client-version: 0.2.39`.
+  3. `POST /api/v1/agent-runs {action:"START", agentId:"base3-free-catalog"}` with the catalog
+     headers.
+  4. `POST /api/v1/chat/completions` with body `model: <handle>`, first system message
+     `You are Buffy, the coding agent behind Codebuff.`, headers `x-freebuff-catalog-protocol`,
+     `x-freebuff-catalog-fetch`, `x-freebuff-model: <handle>`, `x-freebuff-instance-id`,
+     `x-freebuff-acting-user-id`, `x-freebuff-client-version: 0.2.39` and `x-freebuff-env`;
+     `codebuff_metadata` carries `run_id`, `cost_mode: "free"`, `freebuff_instance_id`,
+     `freebuff_client_env`.
+- **Why the 429 named deepseek, not GLM:** the current catalog (14 rows today) no longer has
+  `z-ai/glm-5.3-flash`. Freebuff silently resolves the unknown legacy id to its default
+  `DeepSeek V4.1 Flash Fast`, so the error body names `deepseek/deepseek-v4-flash`. Open models
+  today: DeepSeek V4.1 Flash Fast, DeepSeek V4.1 Flash, DeepSeek V4.1 Flash Efficient, Solar Mini
+  4.5, Solar Pro 4, Glyph Cluster, Nemotron 3.5 Lightning, Beam 1.0, Flint 1.1. Locked (paid
+  plan): GPT-6 Luna, Muse Spark 1.3, GPT-6.1 Terra, Claude Haiku 5.5, Muse Ember. MiMo 2.5,
+  MiniMax M3, Gemini 3.8 Flash and Space Bunny are gone. The OhMyGame `freebuff` model list is
+  stale for the same reason.
+- **The 429 is the account daily pool, not the format:** `freebucks` daily limit 20, spent 125
+  at 15:18 UTC (140 after two catalog admission probes — do not send more admission calls
+  before the reset), reset `2026-12-30T06:00:00Z`. A catalog admission for `Solar Pro 4` (price
+  0) did succeed (`200 active`), but the chat call then hit `409 session_superseded` ("Only one
+  instance per account is allowed") because the same account has another active Freebuff
+  session, and `428 waiting_room_required` when no seat is held. No Freebuff reply is verified.
+- **To fix:** update the bridge (or replace it with one that speaks catalog mode). `fb9r`
+  stays as is for now. Do not present the paid official API key as free. After the daily reset,
+  check the format against `fb9r` on an idle account with no other Freebuff session.
+
+### Unity WebGL build -> OhMyGame
+
+- `Assets/Editor/BuildScript.BuildWebGL` builds the scenes in Build Settings (MainMenu, Garage,
+  Junkyard, Raid) to `Builds/WebGL` (uncompressed, `index.html` + `Build/`).
+- `scripts/publish-unity-webgl.mjs` (`npm run publish:webgl`) previews the upload;
+  `node scripts/publish-unity-webgl.mjs --yes` publishes. It writes a local `ohmygame.json` in
+  `Builds/WebGL` so `omg` shares the Unity build as its own game. Without that marker, `omg share
+  publish` run inside the repo resolves the root `package.json` and re-uploads the Vite `dist/`
+  game to `Sable-Wake` instead. Default listing title: `Sable-Wake (Unity WebGL)`. Pass
+  `--game <id>` to update an existing listing.
+- Tested without a build: a stub folder previewed as 2 files (`index.html`, `Build/test.wasm`);
+  missing folder exits 1. The Unity build itself was **not** run here: this VM has no Unity
+  Editor, and the user PC Unity MCP server was not connected in this session.
