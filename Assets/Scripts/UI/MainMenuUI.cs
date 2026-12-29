@@ -1,8 +1,9 @@
 // Main menu (T41). The uGUI screen is built from code at runtime in the Orbital Bastion style:
 // a compact navy panel in the top-left with a cyan frame, a title block inside cyan corner
-// brackets, a cyan tagline and a vertical list of uppercase buttons: Garage, Junkyard run, Quit.
+// brackets, a cyan tagline and a vertical list of uppercase buttons: Configurator, Junkyard run,
+// Quit. Configurator opens the Garage scene (the mech configurator).
 // Keyboard: arrows / Tab move, Enter (Submit) activates; mouse: click.
-// The Garage button has the keyboard focus when the menu opens.
+// The Configurator button has the keyboard focus when the menu opens.
 // The scene holds the MainMenuUI component (built by UIMainMenuBuilder).
 
 using Breachline.World;
@@ -66,7 +67,8 @@ namespace Breachline.UI
                 new Vector2(30f, -84f), new Vector2(412f, 22f), SablePalette.UiOrbitalCyan, true);
             SableUi.Block(p, "TitleLine", new Vector2(24f, -112f), new Vector2(422f, 1f), SablePalette.UiOrbitalLine);
 
-            garageButton = SableUi.Button(p, "GarageButton", "GARAGE", new Vector2(24f, -124f), new Vector2(422f, 42f),
+            // Configurator opens the Garage scene, where the mech is configured.
+            garageButton = SableUi.Button(p, "GarageButton", "CONFIGURATOR", new Vector2(24f, -124f), new Vector2(422f, 42f),
                 OnGarage, out _, true);
             SableUi.StyleOrbital(garageButton, true);
             junkyardButton = SableUi.Button(p, "JunkyardButton", "JUNKYARD RUN", new Vector2(24f, -172f), new Vector2(422f, 42f),

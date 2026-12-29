@@ -48,7 +48,7 @@ namespace Breachline.EditorTools
             SableLookBuilder.FillLight(new Vector3(28f, 150f, 0f), 0.25f);
             SableLookBuilder.RimLight(new Vector3(16f, 202f, 0f), 0.32f);
 
-            // Backdrop world behind the menu: bay deck, a service mech on the right, salvage towers.
+            // Backdrop world behind the menu: bay deck, the default biped mech on the right, salvage towers.
             Material deckMat = SableLookBuilder.Surface("MenuDeckMat.mat", SablePalette.DeckFloor, 0.30f, 0.34f, 3f, 0.60f, 0.14f, 0.50f);
             Material hullMat = SableLookBuilder.Surface("MenuHullMat.mat", SablePalette.HullPlate, 0.40f, 0.40f, 2f, 0.55f, 0.14f, 0.45f);
             Material frameMat = SableLookBuilder.Surface("MenuFrameMat.mat", SablePalette.HullDark, 0.50f, 0.42f, 2.5f, 0.50f, 0.14f, 0.40f);
@@ -89,29 +89,8 @@ namespace Breachline.EditorTools
             WorldBuild.Box(null, "Menu Crane Mast", new Vector3(-14f, 12f, 32f), new Vector3(1.4f, 24f, 1.4f), 0f, towerMat, Layers.Debris);
             WorldBuild.Box(null, "Menu Crane Boom", new Vector3(-6f, 22f, 32f), new Vector3(18f, 0.9f, 0.9f), 0f, towerMat, Layers.Debris, true, false);
             WorldBuild.Box(null, "Menu Crane Light", new Vector3(2.2f, 21.3f, 32f), new Vector3(0.55f, 0.42f, 0.55f), 0f, glowMat, Layers.Debris, true, true);
-            // Service mech on the right of the frame: legs, chassis, core, arms and weapons.
-            var mech = new GameObject("Menu Mech");
-            mech.transform.position = new Vector3(3.2f, 0f, 0.7f);
-            mech.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
-            WorldBuild.Box(mech.transform, "Mech Leg L", new Vector3(-0.62f, 1.05f, 0f), new Vector3(0.62f, 2.1f, 0.72f), 0f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Leg R", new Vector3(0.62f, 1.05f, 0f), new Vector3(0.62f, 2.1f, 0.72f), 0f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Foot L", new Vector3(-0.62f, 0.18f, 0.16f), new Vector3(0.78f, 0.36f, 1.15f), 0f, hullMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Foot R", new Vector3(0.62f, 0.18f, 0.16f), new Vector3(0.78f, 0.36f, 1.15f), 0f, hullMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Chassis", new Vector3(0f, 3.0f, 0f), new Vector3(2.3f, 1.55f, 1.5f), 0f, hullMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Chest Plate", new Vector3(0f, 3.05f, 0.78f), new Vector3(1.7f, 1.0f, 0.18f), 0f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Chest Core", new Vector3(0f, 3.1f, 0.90f), new Vector3(0.55f, 0.42f, 0.08f), 0f, visorMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Chest Trim L", new Vector3(-0.62f, 3.05f, 0.88f), new Vector3(0.14f, 0.72f, 0.06f), 0f, rustMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Chest Trim R", new Vector3(0.62f, 3.05f, 0.88f), new Vector3(0.14f, 0.72f, 0.06f), 0f, rustMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Core", new Vector3(0f, 4.15f, 0f), new Vector3(0.9f, 0.7f, 0.9f), 0f, hullMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Visor", new Vector3(0f, 4.18f, 0.46f), new Vector3(0.62f, 0.18f, 0.08f), 0f, visorMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Shoulder L", new Vector3(-1.45f, 3.35f, 0f), new Vector3(0.62f, 0.72f, 1.0f), 0f, rustMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Shoulder R", new Vector3(1.45f, 3.35f, 0f), new Vector3(0.62f, 0.72f, 1.0f), 0f, rustMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Arm L", new Vector3(-1.42f, 2.55f, 0.1f), new Vector3(0.44f, 1.1f, 0.48f), 12f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Arm R", new Vector3(1.42f, 2.55f, 0.1f), new Vector3(0.44f, 1.1f, 0.48f), -12f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Gun L", new Vector3(-1.42f, 2.35f, 1.15f), new Vector3(0.32f, 0.32f, 1.9f), 0f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Gun R", new Vector3(1.42f, 2.35f, 1.15f), new Vector3(0.32f, 0.32f, 1.9f), 0f, frameMat, Layers.Mech);
-            WorldBuild.Box(mech.transform, "Mech Muzzle Glow L", new Vector3(-1.42f, 2.35f, 2.12f), new Vector3(0.22f, 0.22f, 0.08f), 0f, glowMat, Layers.Interact, true, true);
-            WorldBuild.Box(mech.transform, "Mech Muzzle Glow R", new Vector3(1.42f, 2.35f, 2.12f), new Vector3(0.22f, 0.22f, 0.08f), 0f, glowMat, Layers.Interact, true, true);
+            // Default mech in the bay: the MoveEn biped robot prefab (2 leg robot) on the right of the frame.
+            BuildMech();
             // Bay hazard ring and crates around the mech.
             WorldBuild.Box(null, "Menu Bay Line N", new Vector3(3.2f, 0.03f, 4.2f), new Vector3(6.6f, 0.05f, 0.22f), 0f, hazardMat, Layers.Interact, true, true);
             WorldBuild.Box(null, "Menu Bay Line S", new Vector3(3.2f, 0.03f, -2.8f), new Vector3(6.6f, 0.05f, 0.22f), 0f, hazardMat, Layers.Interact, true, true);
@@ -143,6 +122,70 @@ namespace Breachline.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[Breachline] MAIN MENU SCENE BUILT " + ScenePath);
+        }
+
+        // The default mech is the 2 leg robot prefab from the procedural walk / MoveEn asset.
+        // It sits in the bay on the right of the camera view. The prefab uses URP materials and
+        // raycast-driven walk scripts, so the scene gets a Built-in Standard copy of its texture and
+        // the walk scripts are turned off (the robot stands in its prefab pose).
+        const string MechPrefabPath = "Assets/Procedural Walk Animation/Prefabs/robots prefabs/2 leg robot.prefab";
+        const string MechSourceMatPath = "Assets/Procedural Walk Animation/Materials/RobotsMaterials/2LegRobot.mat";
+        const string MechMatPath = "Assets/Materials/MenuRobotMat.mat";
+        const float MechScale = 0.8f; // the prefab is 6.04 m tall at scale 1; 0.8 gives about 4.8 m
+        const float MechFootOffset = 0.42f; // prefab bounds start at y = -0.42, so feet sit at y = 0
+
+        static void BuildMech()
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MechPrefabPath);
+            if (prefab == null)
+            {
+                Debug.LogError("[Breachline] main menu mech prefab not found: " + MechPrefabPath);
+                return;
+            }
+            GameObject mech = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            mech.name = "Menu Mech";
+            mech.transform.position = new Vector3(3.2f, MechFootOffset * MechScale, 0.7f);
+            mech.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
+            mech.transform.localScale = Vector3.one * MechScale;
+            mech.layer = Layers.Mech;
+
+            Material mat = MechMaterial();
+            foreach (Renderer r in mech.GetComponentsInChildren<Renderer>(true))
+            {
+                r.gameObject.layer = Layers.Mech;
+                if (mat == null) continue;
+                Material[] mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++) mats[i] = mat;
+                r.sharedMaterials = mats;
+            }
+            // The walk scripts raycast for a ground layer that does not exist in this project.
+            foreach (MonoBehaviour mb in mech.GetComponentsInChildren<MonoBehaviour>(true))
+                if (mb != null && mb.GetType().Namespace == "Lolopupka") mb.enabled = false;
+        }
+
+        /// <summary>Built-in Standard material with the robot texture (the prefab material is URP).</summary>
+        static Material MechMaterial()
+        {
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(MechMatPath);
+            if (mat == null)
+            {
+                Shader shader = Shader.Find("Standard");
+                if (shader == null) shader = Shader.Find("Sprites/Default");
+                if (shader == null) return null;
+                mat = new Material(shader) { name = "MenuRobotMat" };
+                AssetDatabase.CreateAsset(mat, MechMatPath);
+            }
+            Material source = AssetDatabase.LoadAssetAtPath<Material>(MechSourceMatPath);
+            if (source != null)
+            {
+                Texture tex = source.mainTexture;
+                if (tex != null) mat.mainTexture = tex;
+                mat.color = Color.white;
+                mat.SetFloat("_Glossiness", 0.4f);
+                mat.SetFloat("_Metallic", 0f);
+            }
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         /// <summary>Put the main menu first and the gameplay scenes after it in Build Settings.</summary>

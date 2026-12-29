@@ -232,20 +232,20 @@ namespace Breachline.EditorTools
                 && panel.transform.Find("TitleBrackets/TL_H") != null && Same(panel.transform.Find("TitleBrackets/TL_H").GetComponent<Image>().color, SablePalette.UiOrbitalCyan)
                 && Same(ui.titleText.color, SablePalette.UiOrbitalText) && Same(ui.subtitleText.color, SablePalette.UiOrbitalCyan)
                 && pauseHint != null && pauseHint.text.Contains("ESC"));
-            Check("menu: three uppercase buttons in order: GARAGE, JUNKYARD RUN, QUIT",
-                Label(ui.garageButton) == "GARAGE" && Label(ui.junkyardButton) == "JUNKYARD RUN" && Label(ui.quitButton) == "QUIT");
-            Check("menu: buttons use the Orbital Bastion palette with cyan frame and left label (Garage is primary)",
+            Check("menu: three uppercase buttons in order: CONFIGURATOR, JUNKYARD RUN, QUIT",
+                Label(ui.garageButton) == "CONFIGURATOR" && Label(ui.junkyardButton) == "JUNKYARD RUN" && Label(ui.quitButton) == "QUIT");
+            Check("menu: buttons use the Orbital Bastion palette with cyan frame and left label (Configurator is primary)",
                 OrbitalButton(ui.garageButton, SablePalette.UiOrbitalButtonPrimary)
                 && OrbitalButton(ui.junkyardButton, SablePalette.UiOrbitalButton)
                 && OrbitalButton(ui.quitButton, SablePalette.UiOrbitalButton));
             Check("menu: SableMenu sits on the panel and holds the three buttons",
                 panel != null && panel.GetComponent<SableMenu>() != null && panel.GetComponent<SableMenu>().buttons.Length == 3);
 
-            // Keyboard: focus starts on Garage.
+            // Keyboard: focus starts on Configurator.
             EventSystem es = Es();
-            Check("menu key: Garage has the keyboard focus on open", es.currentSelectedGameObject == ui.garageButton.gameObject);
+            Check("menu key: Configurator has the keyboard focus on open", es.currentSelectedGameObject == ui.garageButton.gameObject);
             ui.menu.Sync();
-            Check("menu key: amber focus mark is on Garage only", OnlyMarked(buttons, ui.garageButton));
+            Check("menu key: amber focus mark is on Configurator only", OnlyMarked(buttons, ui.garageButton));
 
             // Keyboard: arrow keys move and wrap.
             Check("menu key: Down moves Garage -> Junkyard run", Move(MoveDirection.Down) == ui.junkyardButton.gameObject);
@@ -275,7 +275,7 @@ namespace Breachline.EditorTools
 
             es.SetSelectedGameObject(ui.garageButton.gameObject);
             Submit();
-            Check("menu key: Enter on Garage loads Garage", loaded.Count == 1 && loaded[0] == "Garage");
+            Check("menu key: Enter on Configurator loads Garage", loaded.Count == 1 && loaded[0] == "Garage");
 
             Move(MoveDirection.Down);
             Submit();
@@ -284,7 +284,7 @@ namespace Breachline.EditorTools
             Click(ui.quitButton);
             Check("menu mouse: click on Quit calls QuitGame", quits == 1 && loaded.Count == 2);
             Click(ui.garageButton);
-            Check("menu mouse: click on Garage loads Garage and selects it",
+            Check("menu mouse: click on Configurator loads Garage and selects it",
                 loaded.Count == 3 && loaded[2] == "Garage" && es.currentSelectedGameObject == ui.garageButton.gameObject);
             ui.menu.Sync();
             Check("menu mouse: amber focus mark follows the clicked button", OnlyMarked(buttons, ui.garageButton));
