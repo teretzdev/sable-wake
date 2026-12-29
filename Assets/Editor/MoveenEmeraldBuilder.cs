@@ -33,6 +33,7 @@ namespace Breachline.EditorTools
     {
         public const string GuardPrefabPath = "Assets/Prefabs/Guard_Humanoid.prefab";
         public const string RobotPrefabPath = "Assets/Procedural Walk Animation/Prefabs/robots prefabs/2 leg robot.prefab";
+        public const string RobotTexturePath = "Assets/Procedural Walk Animation/Materials/texturies/2 leg robot/robot2n_DefaultMaterial_BaseColor.png";
         public const string EnemyPrefabPath = "Assets/Prefabs/Moveen_Enemy.prefab";
         public const string CompanionPrefabPath = "Assets/Prefabs/Moveen_Companion.prefab";
         public const string PlayerPrefabPath = "Assets/Prefabs/Moveen_Player.prefab";
@@ -85,19 +86,23 @@ namespace Breachline.EditorTools
             EnsureFolder("Assets/Prefabs");
             var tmp = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
 
+            var enemyMat = RobotMaterial("MoveenEnemyMat", new Color(1f, 0.55f, 0.45f));
+            var companionMat = RobotMaterial("MoveenCompanionMat", new Color(0.55f, 0.88f, 1f));
+            var playerMat = RobotMaterial("MoveenPlayerMat", new Color(1f, 0.92f, 0.72f));
+
             var enemy = (GameObject)PrefabUtility.InstantiatePrefab(guard, tmp);
             enemy.name = "Moveen Enemy";
-            ConfigureEmeraldUnit(enemy, robot, MoveenUnit.UnitRole.Enemy, false);
+            ConfigureEmeraldUnit(enemy, robot, MoveenUnit.UnitRole.Enemy, false, enemyMat);
             PrefabUtility.SaveAsPrefabAsset(enemy, EnemyPrefabPath);
             UnityEngine.Object.DestroyImmediate(enemy);
 
             var companion = (GameObject)PrefabUtility.InstantiatePrefab(guard, tmp);
             companion.name = "Moveen Companion";
-            ConfigureEmeraldUnit(companion, robot, MoveenUnit.UnitRole.Companion, true);
+            ConfigureEmeraldUnit(companion, robot, MoveenUnit.UnitRole.Companion, true, companionMat);
             PrefabUtility.SaveAsPrefabAsset(companion, CompanionPrefabPath);
             UnityEngine.Object.DestroyImmediate(companion);
 
-            var player = BuildPlayer(robot, tmp);
+            var player = BuildPlayer(robot, tmp, playerMat);
             PrefabUtility.SaveAsPrefabAsset(player, PlayerPrefabPath);
             UnityEngine.Object.DestroyImmediate(player);
 
@@ -108,13 +113,13 @@ namespace Breachline.EditorTools
         }
 
         /// <summary>Turns a copy of the Emerald AI guard into an enemy or companion with the Moveen robot body.</summary>
-        static void ConfigureEmeraldUnit(GameObject go, GameObject robotPrefab, MoveenUnit.UnitRole role, bool companion)
+        static void ConfigureEmeraldUnit(GameObject go, GameObject robotPrefab, MoveenUnit.UnitRole role, bool companion, Material bodyMat)
         {
             // Hide the box-art humanoid body; keep it (with its Animator) so Emerald AI animation
             // state changes keep working. The Moveen robot is the visible body.
             foreach (var mr in go.GetComponentsInChildren<MeshRenderer>(true)) mr.enabled = false;
 
-            AddRobotBody(go.transform, robotPrefab);
+            AddRobotBody(go.transform, robotPrefab, bodyMat);
 
             // Collider and agent sized to the robot.
             var box = go.GetComponent<BoxCollider>();
@@ -173,7 +178,7 @@ namespace Breachline.EditorTools
         }
 
         /// <summary>Builds the player robot prefab: Moveen body, CharacterController, Emerald player bridge, Player faction.</summary>
-        static GameObject BuildPlayer(GameObject robotPrefab, Scene scene)
+        static GameObject BuildPlayer(GameObject robotPrefab, Scene scene, Material bodyMat)
         {
             var go = new GameObject("Moveen Player");
             SceneManager.MoveGameObjectToScene(go, scene);
@@ -188,7 +193,7 @@ namespace Breachline.EditorTools
             cc.slopeLimit = 50f;
             cc.skinWidth = 0.1f;
 
-            AddRobotBody(go.transform, robotPrefab);
+            AddRobotBody(go.transform, robotPrefab, bodyMat);
 
             // The bridge has RequireComponent(FactionExtension and TargetPositionModifier), so the
             // faction extension already exists after the bridge is added; reuse it (no duplicate).
@@ -222,7 +227,7 @@ namespace Breachline.EditorTools
         }
 
         /// <summary>Adds the Moveen "2 leg robot" prefab as the visible body and points its ground raycasts at the Ground layer.</summary>
-        static GameObject AddRobotBody(Transform parent, GameObject robotPrefab)
+        static GameObject AddRobotBody(Transform parent, GameObject robotPrefab, Material bodyMat)
         {
             var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab);
             robot.name = "Moveen Body";
@@ -231,6 +236,11 @@ namespace Breachline.EditorTools
             robot.transform.localRotation = Quaternion.identity;
             robot.transform.localScale = Vector3.one;
             foreach (var t in robot.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = parent.gameObject.layer;
+
+            // The robot prefab uses URP materials (Universal Render Pipeline/Lit) and shows
+            // magenta in this Built-in project, so every renderer takes the Standard material.
+            foreach (var mr in robot.GetComponentsInChildren<MeshRenderer>(true))
+                if (mr != null) mr.sharedMaterial = bodyMat;
 
             foreach (var mb in robot.GetComponentsInChildren<MonoBehaviour>(true))
             {
@@ -395,6 +405,26 @@ namespace Breachline.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
             else Debug.LogWarning("[MoveenEmerald] WaypointsList not found on " + unit.name);
+        }
+
+        // Standard (Built-in) material with the robot base texture and a role tint.
+        static Material RobotMaterial(string name, Color tint)
+        {
+            EnsureFolder("Assets/Materials");
+            var path = "Assets/Materials/" + name + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Standard"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(RobotTexturePath);
+            if (tex != null) m.mainTexture = tex;
+            m.color = tint;
+            if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.4f);
+            if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         static Material MakeMaterial(string name, Color color)
