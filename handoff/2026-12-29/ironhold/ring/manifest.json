@@ -1,0 +1,84 @@
+{
+  "generatedBy": "render-ring.mjs",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "glb": "worldsmith/mecha-depot/3d-ring/ironhold-mecha-depot-ring.glb",
+  "cams": [
+    "topdown",
+    "overview",
+    "overview2",
+    "eye-pit",
+    "eye-ring",
+    "eye-gallery",
+    "eye-construction",
+    "eye-maintenance",
+    "eye-staging",
+    "eye-practice",
+    "eye-armory",
+    "eye-warehouse"
+  ],
+  "renders": [
+    {
+      "cam": "topdown",
+      "file": "renders/topdown.png",
+      "bytes": 670523
+    },
+    {
+      "cam": "overview",
+      "file": "renders/overview.png",
+      "bytes": 725985
+    },
+    {
+      "cam": "overview2",
+      "file": "renders/overview2.png",
+      "bytes": 736683
+    },
+    {
+      "cam": "eye-pit",
+      "file": "renders/eye-pit.png",
+      "bytes": 383178
+    },
+    {
+      "cam": "eye-ring",
+      "file": "renders/eye-ring.png",
+      "bytes": 756385
+    },
+    {
+      "cam": "eye-gallery",
+      "file": "renders/eye-gallery.png",
+      "bytes": 748610
+    },
+    {
+      "cam": "eye-construction",
+      "file": "renders/eye-construction.png",
+      "bytes": 483299
+    },
+    {
+      "cam": "eye-maintenance",
+      "file": "renders/eye-maintenance.png",
+      "bytes": 559960
+    },
+    {
+      "cam": "eye-staging",
+      "file": "renders/eye-staging.png",
+      "bytes": 647497
+    },
+    {
+      "cam": "eye-practice",
+      "file": "renders/eye-practice.png",
+      "bytes": 604591
+    },
+    {
+      "cam": "eye-armory",
+      "file": "renders/eye-armory.png",
+      "bytes": 500273
+    },
+    {
+      "cam": "eye-warehouse",
+      "file": "renders/eye-warehouse.png",
+      "bytes": 559883
+    }
+  ]
+}

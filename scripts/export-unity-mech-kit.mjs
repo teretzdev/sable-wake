@@ -1,7 +1,8 @@
 // Convert the Ironhold mecha component kit (pure box/cylinder data) into JSON for Unity.
 // Run: node scripts/export-unity-mech-kit.mjs
 // Source: docs/reference/ironhold-3d-ring/mech-components.mjs and mech-roster-40.mjs
-// Output: unity/Breachline/Assets/StreamingAssets/mech-kit.json and mech-roster.json
+// Output: Assets/StreamingAssets/data/mech-kit.json and mech-roster.json (Sable-Wake Unity project)
+// The old unity/Breachline project keeps its own copies in unity/Breachline/Assets/StreamingAssets.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REF = path.join(ROOT, 'docs/reference/ironhold-3d-ring');
-const OUT_DIR = path.join(ROOT, 'unity/Breachline/Assets/StreamingAssets');
+const OUT_DIR = path.join(ROOT, 'Assets/StreamingAssets/data');
 
 const kit = await import(path.join(REF, 'mech-components.mjs'));
 const roster = await import(path.join(REF, 'mech-roster-40.mjs'));

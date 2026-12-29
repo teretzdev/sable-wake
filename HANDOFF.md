@@ -2,6 +2,16 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Ironhold mech kit and 46 roster mechs in the Garage (29 Dec 2026, chat `bcb045b224925db0a336b4ea`)
+
+- Item 1 of the reference docs: the Garage configurator now shows the Ironhold mech kit and a picker for the 46 roster mechs. Decision row 82; T11 and T51 updated; chat index row for `ironhold-3d-ring` set to Partly merged.
+- Data: [mech-kit.json](https://github.com/teretzdev/sable-wake/blob/main/Assets/StreamingAssets/data/mech-kit.json) (374 parts) and [mech-roster.json](https://github.com/teretzdev/sable-wake/blob/main/Assets/StreamingAssets/data/mech-roster.json) (46 roster mechs, 460 attacks), written by [export-unity-mech-kit.mjs](https://github.com/teretzdev/sable-wake/blob/main/scripts/export-unity-mech-kit.mjs).
+- Code: [IronholdKit.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/IronholdKit.cs), [IronholdMechView.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/IronholdMechView.cs), [RosterCatalog.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/RosterCatalog.cs), [MiniJson.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Data/MiniJson.cs), [GarageUI.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/UI/GarageUI.cs), [GarageSceneBuilder.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/GarageSceneBuilder.cs), [SceneCaptureTool.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/SceneCaptureTool.cs), [GarageSelfTest.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/GarageSelfTest.cs).
+- Checks run: `node scripts/export-unity-mech-kit.mjs` (10 export checks OK); dotnet 8 stub harness in `Temp/ironhold-check/` (not committed): 33 checks PASS, `IRONHOLD ALL PASS`, all 46 mechs build (1,296 to 6,760 vertices, 7 to 12 submeshes); `dotnet build -p:DefineConstants=UNITY_WEBGL` on the harness: 0 errors.
+- NOT checked: there is no Unity Editor in the VM and the PC Unity MCP was offline. Unity did not compile `GarageUI.cs`, `IronholdKit.cs`, `IronholdMechView.cs`, `RosterCatalog.cs`, `GarageSceneBuilder.cs`, `SceneCaptureTool.cs` or `GarageSelfTest.cs`. Nothing was viewed in Unity or in a browser. `Garage.unity` is still the old 8-box scene; rebuild it on the PC with **Breachline > Build Garage Scene**, or run `GarageSelfTest.Run` (it calls the builder first).
+- Handoff bundle (conversation record, data, generator sources, configurator code, link list): [handoff/2026-12-29/](https://github.com/teretzdev/sable-wake/tree/main/handoff/2026-12-29). Zip: [sable-wake-handoff-2026-12-29.zip](https://github.com/teretzdev/sable-wake/raw/main/handoff/sable-wake-handoff-2026-12-29.zip).
+- Next: item 2 (rigged Moveen `2 leg robot` in the configurator + 460 attack loops), then the Union Crawler hub, then the Ironhold ring level.
+
 ## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
 
 - Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.
@@ -22,7 +32,9 @@ Start here. This file tells the next person or agent where the work is and how t
 - Repo: https://github.com/teretzdev/sable-wake
 - Main: https://github.com/teretzdev/sable-wake/tree/main — `origin/main` at `9eac211` (28 Dec 2026); Junkyard fix on `main`
 - Chat id: `653e47ef-87a6-422e-a5ee-21c323a37863`
+- Chat id (Ironhold Garage pass, 29 Dec 2026): `bcb045b224925db0a336b4ea`
 - Session note: `.session/sessions/s-20261226-1422-b7e4.md`
+- Session note (Ironhold Garage pass): `.session/sessions/s-20261229-2030-ironhold.md`
 - Unity: 6000.3.22f1, Built-in pipeline, Unity CLI 1.4.0
 
 ## This conversation (26 Dec 2026)

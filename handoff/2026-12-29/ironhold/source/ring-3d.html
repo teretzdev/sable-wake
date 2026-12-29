@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IRONHOLD MECHA DEPOT - Ring Level 3D</title>
+</head>
+<body>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import cfg from './ring-viewer.config.mjs';
+import { startLevelViewer } from './level-viewer.mjs';
+startLevelViewer(cfg);
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+// Builds the Garage scene (Assets/Scenes/Garage.unity) from code.
+// The bay shows an Ironhold roster mech (IronholdMechView, built at run time from the 374-part kit);
+// GarageUI builds the uGUI screen at runtime with the 46-mech roster picker (decision row 82).
+// The bay set (hull walls, beams, lamps, bay plate, crates) dresses the 3D view. Look values come
+// from SableLookBuilder and SablePalette. Do not edit Garage.unity by hand; change this script and rebuild.
+//
+// Run headless:
+//   NODE_OPTIONS= unity run . -- -nographics \
+//     -executeMethod Breachline.EditorTools.GarageSceneBuilder.Build -logFile Temp/garage-build.log
+
+using System.IO;
+using Breachline.Garage;
+using Breachline.UI;
+using Breachline.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Breachline.EditorTools
+{
+    public static class GarageSceneBuilder
+    {
+        public const string ScenePath = "Assets/Scenes/Garage.unity";
+        private const string MaterialDir = "Assets/Materials";
+
+        [MenuItem("Breachline/Build Garage Scene")]
+        public static void Build()
+        {
+            Directory.CreateDirectory("Assets/Scenes");
+            Directory.CreateDirectory(MaterialDir);
+            AssetDatabase.Refresh();
+
+            // Look: painted plates, grime, warm key sun and cool fill (SablePalette).
+            var keyEuler = new Vector3(44f, -34f, 0f);
+            Material floorMat = SableLookBuilder.Surface("GarageFloorMat.mat", SablePalette.DeckFloor, 0.30f, 0.34f, 3f, 0.60f, 0.14f, 0.50f);
+            Material hullMat = SableLookBuilder.Surface("GarageHullMat.mat", SablePalette.HullPlate, 0.35f, 0.34f, 2f, 0.55f, 0.14f, 0.45f);
+            Material frameMat = SableLookBuilder.Surface("GarageFrameMat.mat", SablePalette.HullDark, 0.45f, 0.40f, 2.5f, 0.50f, 0.14f, 0.40f);
+            Material crateMat = SableLookBuilder.Surface("GarageCrateMat.mat", SablePalette.Rust, 0.30f, 0.28f, 1.2f, 0.55f, 0.18f, 0.60f);
+            Material lampMat = SableLookBuilder.Surface("GarageLampMat.mat", SablePalette.SignalAmber, 0.10f, 0.35f, 1f, 0.20f, 0.05f, 0.10f, SablePalette.LampGlow);
+            Material hazardMat = SableLookBuilder.Hazard("GarageHazardMat.mat", SablePalette.SignalOrange, new Color(0.06f, 0.065f, 0.07f), SablePalette.HazardGlow * 2.0f, 1.4f);
+            Material ribMat = SableLookBuilder.Surface("GarageRibMat.mat", SablePalette.HullDeep, 0.50f, 0.42f, 2f, 0.50f, 0.10f, 0.35f);
+            Material pipeMat = SableLookBuilder.Surface("GaragePipeMat.mat", SablePalette.Rust, 0.55f, 0.38f, 1.2f, 0.45f, 0.14f, 0.55f);
+            Material screenMat = SableLookBuilder.Surface("GarageScreenMat.mat", new Color(0.05f, 0.14f, 0.16f), 0.10f, 0.60f, 1f, 0.15f, 0.05f, 0.10f, SablePalette.TealGlow);
+            Material beaconMat = SableLookBuilder.Surface("GarageBeaconMat.mat", SablePalette.SignalRed, 0.10f, 0.45f, 1f, 0.15f, 0.05f, 0.10f, new Color(0.75f, 0.16f, 0.08f));
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            SableLookBuilder.ApplyEnvironment(SableLookBuilder.Sky(keyEuler), 0.012f);
+            SableLookBuilder.KeyLight(keyEuler, 1.35f);
+            SableLookBuilder.FillLight(new Vector3(28f, 150f, 0f), 0.26f);
+            SableLookBuilder.RimLight(new Vector3(16f, 205f, 0f), 0.28f);
+            // Practical lamps over the bay and along the back wall.
+            SableLookBuilder.PointLight(null, "Bay Lamp Light A", new Vector3(0f, 5.2f, -0.6f), SablePalette.PracticalWarm, 2.4f, 14f);
+            SableLookBuilder.PointLight(null, "Bay Lamp Light B", new Vector3(0f, 5.2f, 3.6f), SablePalette.PracticalWarm, 2.1f, 14f);
+            SableLookBuilder.PointLight(null, "Monitor Glow", new Vector3(-4.5f, 3.3f, 6.6f), SablePalette.PracticalCool, 1.1f, 8f);
+            SableLookBuilder.SpotLight(null, "Bay Spot", new Vector3(0f, 5.45f, 0.9f), new Vector3(0f, 2.2f, 0f), SablePalette.SignalAmber, 3.6f, 13f, 64f);
+
+            // Floor and bay shell (hull walls, ceiling beams, lamp bars).
+            WorldBuild.Box(null, "Garage Floor", new Vector3(0f, -0.1f, 0f), new Vector3(24f, 0.2f, 24f), 0f,
+                floorMat, Layers.Ground);
+            WorldBuild.Box(null, "Garage Back Wall", new Vector3(0f, 3f, 8f), new Vector3(24f, 6f, 0.6f), 0f, hullMat, Layers.Wall);
+            WorldBuild.Box(null, "Garage Wall West", new Vector3(-11.7f, 3f, 0f), new Vector3(0.6f, 6f, 24f), 0f, hullMat, Layers.Wall);
+            WorldBuild.Box(null, "Garage Wall East", new Vector3(11.7f, 3f, 0f), new Vector3(0.6f, 6f, 24f), 0f, hullMat, Layers.Wall);
+            for (int i = 0; i < 3; i++)
+            {
+                WorldBuild.Box(null, "Garage Beam " + i, new Vector3(0f, 5.85f, -4f + i * 4.5f),
+                    new Vector3(23.4f, 0.35f, 0.45f), 0f, frameMat, Layers.Wall);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                WorldBuild.Box(null, "Garage Lamp " + i, new Vector3(0f, 5.55f, -0.6f + i * 4.2f),
+                    new Vector3(5.5f, 0.12f, 0.55f), 0f, lampMat, Layers.Wall);
+            }
+
+            // Mech bay plate with a hazard border.
+            WorldBuild.Box(null, "Bay Plate", new Vector3(0f, 0.02f, 0f), new Vector3(7f, 0.04f, 7f), 0f, frameMat, Layers.Ground);
+            WorldBuild.Box(null, "Bay Line N", new Vector3(0f, 0.02f, 3.8f), new Vector3(7.4f, 0.04f, 0.22f), 0f, hazardMat, Layers.Interact, true, true);
+            WorldBuild.Box(null, "Bay Line S", new Vector3(0f, 0.02f, -3.8f), new Vector3(7.4f, 0.04f, 0.22f), 0f, hazardMat, Layers.Interact, true, true);
+            WorldBuild.Box(null, "Bay Line W", new Vector3(-3.8f, 0.02f, 0f), new Vector3(0.22f, 0.04f, 7.4f), 0f, hazardMat, Layers.Interact, true, true);
+            WorldBuild.Box(null, "Bay Line E", new Vector3(3.8f, 0.02f, 0f), new Vector3(0.22f, 0.04f, 7.4f), 0f, hazardMat, Layers.Interact, true, true);
+
+            // Crates, locker and tool bench at the back of the bay.
+            WorldBuild.Box(null, "Crate A", new Vector3(-7.6f, 0.7f, 4.4f), new Vector3(1.4f, 1.4f, 1.4f), 8f, crateMat, Layers.Wall);
+            WorldBuild.Box(null, "Crate B", new Vector3(-9.2f, 0.6f, 3.1f), new Vector3(1.2f, 1.2f, 1.2f), -14f, crateMat, Layers.Wall);
+            WorldBuild.Box(null, "Crate C", new Vector3(-7.9f, 1.85f, 4.5f), new Vector3(0.9f, 0.9f, 0.9f), 22f, crateMat, Layers.Wall);
+            WorldBuild.Box(null, "Locker", new Vector3(8.9f, 1.6f, 4.8f), new Vector3(1.8f, 3.2f, 1.0f), -4f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Tool Bench", new Vector3(6.4f, 0.95f, 4.9f), new Vector3(2.6f, 0.18f, 1.0f), 0f, hullMat, Layers.Wall);
+            WorldBuild.Box(null, "Tool Bench Leg L", new Vector3(5.3f, 0.45f, 4.9f), new Vector3(0.16f, 0.9f, 0.9f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Tool Bench Leg R", new Vector3(7.5f, 0.45f, 4.9f), new Vector3(0.16f, 0.9f, 0.9f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Crate D", new Vector3(9.4f, 0.55f, 1.4f), new Vector3(1.1f, 1.1f, 1.1f), 30f, crateMat, Layers.Wall);
+
+            // Back wall detail: vertical ribs, raised panels, catwalk with rail and pipes.
+            for (int i = 0; i < 7; i++)
+            {
+                float x = -9f + i * 3f;
+                WorldBuild.Box(null, "Wall Rib " + i, new Vector3(x, 3f, 7.64f), new Vector3(0.28f, 6f, 0.24f), 0f, ribMat, Layers.Wall);
+            }
+            WorldBuild.Box(null, "Wall Kick Plate", new Vector3(0f, 0.45f, 7.62f), new Vector3(23.4f, 0.9f, 0.28f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Wall Upper Beam", new Vector3(0f, 4.95f, 7.62f), new Vector3(23.4f, 0.32f, 0.30f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Catwalk Deck", new Vector3(0f, 4.20f, 6.85f), new Vector3(23.4f, 0.16f, 1.35f), 0f, frameMat, Layers.Wall);
+            for (int i = 0; i < 9; i++)
+            {
+                WorldBuild.Box(null, "Catwalk Post " + i, new Vector3(-11f + i * 2.75f, 4.70f, 6.28f), new Vector3(0.12f, 1.0f, 0.12f), 0f, ribMat, Layers.Wall);
+            }
+            WorldBuild.Box(null, "Catwalk Rail", new Vector3(0f, 5.18f, 6.28f), new Vector3(23.4f, 0.10f, 0.10f), 0f, hazardMat, Layers.Wall);
+            WorldBuild.Box(null, "Catwalk Mid Rail", new Vector3(0f, 4.68f, 6.28f), new Vector3(23.4f, 0.06f, 0.06f), 0f, ribMat, Layers.Wall);
+            // Pipes along both side walls.
+            for (int i = 0; i < 3; i++)
+            {
+                float y = 4.55f - i * 0.34f;
+                Material pm = i == 0 ? pipeMat : ribMat;
+                WorldBuild.Box(null, "Pipe W " + i, new Vector3(-11.15f, y, 0f), new Vector3(0.22f, 0.22f, 22f), 0f, pm, Layers.Wall);
+                WorldBuild.Box(null, "Pipe E " + i, new Vector3(11.15f, y, 0f), new Vector3(0.22f, 0.22f, 22f), 0f, pm, Layers.Wall);
+            }
+            // Wall monitors with teal screens on the back wall.
+            for (int i = 0; i < 2; i++)
+            {
+                float sx = i == 0 ? -4.5f : 4.5f;
+                WorldBuild.Box(null, "Monitor Frame " + i, new Vector3(sx, 3.25f, 7.60f), new Vector3(2.5f, 1.55f, 0.16f), 0f, ribMat, Layers.Wall);
+                WorldBuild.Box(null, "Monitor Screen " + i, new Vector3(sx, 3.25f, 7.50f), new Vector3(2.15f, 1.20f, 0.06f), 0f, screenMat, Layers.Wall);
+            }
+            // Overhead gantry truss over the mech bay.
+            for (int i = 0; i < 2; i++)
+            {
+                WorldBuild.Box(null, "Gantry Girder " + i, new Vector3(-4.6f + i * 9.2f, 5.35f, 0f), new Vector3(0.30f, 0.55f, 15f), 0f, frameMat, Layers.Wall);
+            }
+            WorldBuild.Box(null, "Gantry Cross A", new Vector3(0f, 5.35f, -6.2f), new Vector3(9.4f, 0.38f, 0.30f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Gantry Cross B", new Vector3(0f, 5.35f, 6.2f), new Vector3(9.4f, 0.38f, 0.30f), 0f, frameMat, Layers.Wall);
+            WorldBuild.Box(null, "Gantry Chain", new Vector3(0f, 4.55f, 1.4f), new Vector3(0.10f, 1.1f, 0.10f), 0f, ribMat, Layers.Wall);
+            WorldBuild.Box(null, "Gantry Hook", new Vector3(0f, 4.02f, 1.4f), new Vector3(0.34f, 0.34f, 0.34f), 45f, hazardMat, Layers.Wall);
+            // Warning beacons at the bay corners.
+            for (int i = 0; i < 4; i++)
+            {
+                float bx = (i % 2 == 0) ? -4.4f : 4.4f;
+                float bz = (i < 2) ? 4.0f : -4.0f;
+                WorldBuild.Box(null, "Bay Beacon " + i, new Vector3(bx, 0.18f, bz), new Vector3(0.22f, 0.22f, 0.22f), 0f, beaconMat, Layers.Interact, true, true);
+            }
+            // Oil drums and a parts cart on the east side, stacked pallets on the west.
+            WorldBuild.Cyl(null, "Drum A", new Vector3(10.3f, 0.45f, -2.2f), 0.40f, 0.90f, 0f, pipeMat, Layers.Wall);
+            WorldBuild.Cyl(null, "Drum B", new Vector3(10.3f, 0.45f, -3.2f), 0.40f, 0.90f, 0f, ribMat, Layers.Wall);
+            WorldBuild.Cyl(null, "Drum C", new Vector3(9.4f, 0.45f, -2.6f), 0.40f, 0.90f, 0f, hazardMat, Layers.Wall);
+            WorldBuild.Box(null, "Parts Cart", new Vector3(-9.6f, 0.55f, -1.6f), new Vector3(1.7f, 0.85f, 1.1f), 12f, ribMat, Layers.Wall);
+            WorldBuild.Box(null, "Parts Cart Top", new Vector3(-9.6f, 1.02f, -1.6f), new Vector3(1.9f, 0.12f, 1.25f), 12f, hullMat, Layers.Wall);
+            WorldBuild.Box(null, "Pallet A", new Vector3(-9.8f, 0.14f, 1.4f), new Vector3(1.8f, 0.28f, 1.3f), -6f, crateMat, Layers.Wall);
+            WorldBuild.Box(null, "Pallet B", new Vector3(-9.7f, 0.42f, 1.5f), new Vector3(1.5f, 0.28f, 1.1f), 10f, crateMat, Layers.Wall);
+
+            // Camera in front of the mech; Sable/Grade adds contrast, split tone and vignette.
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.backgroundColor = new Color(0.05f, 0.06f, 0.08f);
+            camGo.AddComponent<AudioListener>();
+            camGo.transform.position = new Vector3(0f, 3.0f, -8.4f);
+            camGo.transform.LookAt(new Vector3(0f, 1.95f, 0f));
+            SableLookBuilder.AddGrade(cam, SableLookBuilder.Grade());
+
+            var root = new GameObject("GarageRoot");
+            IronholdKit kit = IronholdKit.EnsureLoaded();
+            var mechGo = new GameObject("Ironhold Mech");
+            mechGo.transform.SetParent(root.transform, false);
+            mechGo.transform.localPosition = new Vector3(0f, 0.04f, 0f);   // feet on the bay plate
+            mechGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // face the camera
+            var view = mechGo.AddComponent<IronholdMechView>();
+            view.baseScale = 0.85f;
+            view.referenceHeight = 3.6f;
+            view.shownIndex = 0;
+
+            var ui = root.AddComponent<GarageUI>();
+            ui.mechView = view;
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("[Breachline] GARAGE SCENE BUILT " + ScenePath
+                + " roster=" + (kit != null ? kit.Roster.Count : 0)
+                + " kitParts=" + (kit != null ? kit.Parts.Count : 0)
+                + (IronholdKit.Loaded ? "" : " kitLoadError=" + (kit != null ? kit.LoadError : "null")));
+        }
+    }
+}

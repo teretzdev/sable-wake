@@ -1,7 +1,8 @@
-// Headless check for the Garage screen, box mech and GarageModel (T11).
+// Headless check for the Garage screen, Ironhold roster configurator and GarageModel (T11).
 // Covers the Garage.md test checklist: starter state, equip, league gates 0/18/28/40, bench
-// 200/250/500, repair 60 scrap or 1 kit, New Game reset, tier tint grey/green/blue/purple,
-// and the uGUI screen built from code in Assets/Scenes/Garage.unity.
+// 200/250/500, repair 60 scrap or 1 kit, New Game reset, the Ironhold mech kit (374 parts),
+// the 46 roster mech choices (picker, mesh build) and the uGUI screen built from code in
+// Assets/Scenes/Garage.unity.
 // Run: NODE_OPTIONS= unity run . -- -nographics \
 //        -executeMethod Breachline.EditorTools.GarageSelfTest.Run -logFile Temp/garage-selftest.log
 // Prints GARAGE ALL PASS and exits 0 when every check passes. Exits 1 on a failure.
@@ -361,14 +362,19 @@ namespace Breachline.EditorTools
             Check("scene: Garage.unity opened with a root object", scene.IsValid() && scene.rootCount > 0);
 
             GameObject root = GameObject.Find("GarageRoot");
-            Check("scene: GarageRoot has GarageUI and a BoxMechView child", root != null
+            Check("scene: GarageRoot has GarageUI and an IronholdMechView child (no BoxMechView)", root != null
                 && root.GetComponent<GarageUI>() != null
-                && root.GetComponentInChildren<BoxMechView>() != null);
+                && root.GetComponentInChildren<IronholdMechView>() != null
+                && root.GetComponentInChildren<BoxMechView>() == null);
             if (root == null) return;
 
             var ui = root.GetComponent<GarageUI>();
-            var view = root.GetComponentInChildren<BoxMechView>();
-            Check("scene: GarageUI.mechView points at the box mech view", ui.mechView == view);
+            var view = root.GetComponentInChildren<IronholdMechView>();
+            Check("scene: GarageUI.mechView points at the Ironhold mech view", ui.mechView == view);
+            Check("scene: the Ironhold Mech object sits at the bay plate",
+                view != null && Near(view.transform.localPosition.y, 0.04f)
+                && Near(view.transform.localPosition.x, 0f) && Near(view.transform.localPosition.z, 0f));
+            IronholdKit kit = IronholdKit.EnsureLoaded();
 
             GameObject cam = GameObject.FindGameObjectWithTag("MainCamera");
             Check("scene: camera, light and Ground floor exist",
@@ -378,49 +384,103 @@ namespace Breachline.EditorTools
                 && GameObject.Find("Garage Floor").layer == Breachline.World.Layers.Ground
                 && GameObject.Find("Garage Floor").GetComponent<BoxCollider>() != null);
 
-            // Saved starter box mech: 8 boxes, doc sizes, all Common grey (child objects in the scene).
-            Color commonGrey = BoxMechView.ColorForTier(PartTier.Common);
-            var expectedSizes = new Dictionary<string, Vector3>
-            {
-                { "Chassis", new Vector3(2f, 1.5f, 1.5f) },
-                { "Leg L", new Vector3(0.4f, 1.5f, 0.4f) }, { "Leg R", new Vector3(0.4f, 1.5f, 0.4f) },
-                { "Arm L", new Vector3(0.4f, 0.8f, 0.4f) }, { "Arm R", new Vector3(0.4f, 0.8f, 0.4f) },
-                { "Core", new Vector3(0.6f, 0.6f, 0.6f) },
-                { "WeaponL", new Vector3(0.3f, 0.3f, 1.5f) }, { "WeaponR", new Vector3(0.3f, 0.3f, 1.5f) },
-            };
-            Check("box mech: 8 boxes saved in the scene under Box Mech",
-                BoxMechView.BoxCount == 8 && view.transform.childCount == BoxMechView.BoxCount);
-            bool savedBoxesOk = view.transform.childCount == BoxMechView.BoxCount;
-            int matchedNames = 0;
-            for (int i = 0; i < view.transform.childCount; i++)
-            {
-                Transform t = view.transform.GetChild(i);
-                if (!expectedSizes.ContainsKey(t.name) || t.localScale != expectedSizes[t.name]) savedBoxesOk = false;
-                else matchedNames++;
-                if (t.gameObject.layer != Breachline.World.Layers.Mech) savedBoxesOk = false;
-                if (t.GetComponent<BoxCollider>() == null) savedBoxesOk = false;
-                MeshRenderer r = t.GetComponent<MeshRenderer>();
-                if (r == null || r.sharedMaterial == null || !NearColor(r.sharedMaterial.color, commonGrey)) savedBoxesOk = false;
-            }
-            Check("box mech: saved boxes match Garage.md sizes, Mech layer, Common grey material",
-                savedBoxesOk && matchedNames == 8, "matched=" + matchedNames);
-
-            // Tier colours: grey / green / blue / purple.
-            Color grey = BoxMechView.ColorForTier(PartTier.Common);
-            Color green = BoxMechView.ColorForTier(PartTier.Uncommon);
-            Color blue = BoxMechView.ColorForTier(PartTier.Rare);
-            Color purple = BoxMechView.ColorForTier(PartTier.Epic);
-            Check("tint: Common grey (r=g=b)", Near(grey.r, grey.g) && Near(grey.g, grey.b));
-            Check("tint: Uncommon green (g highest)", green.g > green.r && green.g > green.b);
-            Check("tint: Rare blue (b highest)", blue.b > blue.r && blue.b > blue.g);
-            Check("tint: Epic purple (r and b above g)", purple.r > purple.g && purple.b > purple.g);
+            // Ironhold kit data: 374 parts, 9 groups, 46 roster mechs, 460 attack loops.
+            Check("ironhold: kit has 374 parts, 9 groups, 14 samples, 8 classes, 17 roster specs, 6 runners",
+                IronholdKit.Loaded && kit != null && kit.Parts.Count == 374 && kit.GroupCount == 9
+                && kit.Samples.Count == 14 && kit.Classes.Count == 8 && kit.RosterSpecs.Count == 17
+                && kit.RunnerSpecs.Count == 6 && kit.MatColors.Count == 12 && kit.EmissiveColors.Count == 2);
+            Check("ironhold: roster has 46 mechs with 10 attacks each (460 loops) and all 46 map to a kit spec",
+                kit.Roster.Count == 46 && kit.AttackCount == 460 && kit.MappedSpecCount == 46);
+            Check("ironhold: all 9 part groups are present, humanoid arms and runner legs included",
+                kit.Groups.Count == 9 && kit.Groups[0].Id == "legs" && kit.Groups[8].Id == "extra"
+                && kit.Parts.ContainsKey("legs_scout") && kit.Parts.ContainsKey("body_vanguard")
+                && kit.Parts.ContainsKey("hu_arm_01") && kit.Parts.ContainsKey("hu_weaponarm_03")
+                && kit.Parts.ContainsKey("hw_gatling") && kit.Parts.ContainsKey("gl_buzzsaw_03")
+                && kit.Parts.ContainsKey("legs_runner_both"));
+            bool partsResolve = true;
+            foreach (KitSpec s in kit.Showcase)
+                for (int i = 0; i < s.PartIds.Count; i++)
+                    if (!kit.Parts.ContainsKey(s.PartIds[i])) partsResolve = false;
+            foreach (KitSpec s in kit.RunnerSpecs)
+                for (int i = 0; i < s.PartIds.Count; i++)
+                    if (!kit.Parts.ContainsKey(s.PartIds[i])) partsResolve = false;
+            Check("ironhold: every part id in the 39 showcase specs and 6 runner specs exists in the kit", partsResolve);
 
             // Build the UI in edit mode with a fresh model (Awake does not run in edit mode).
             ui.model = new GarageModel();
             ui.BuildUi();
             ui.Refresh();
-            Check("box mech: Refresh replaces the saved boxes (8 boxes, no duplicates)",
-                view.Boxes.Count == BoxMechView.BoxCount && view.transform.childCount == BoxMechView.BoxCount);
+
+            // Roster picker: 46 Ironhold roster mechs, first one shown on load.
+            Check("roster ui: name KNUCKLEBOX, counter ROSTER 01 / 46, role, detail and design lines",
+                ui.rosterNameText.text == "KNUCKLEBOX" && ui.rosterCounterText.text == "ROSTER 01 / 46"
+                && ui.rosterRoleText.text == "Boxing brawler · biped · 3.4 m tall · mass 6 · speed 9 · armor 24"
+                && ui.rosterDetailText.text == "AI loop brawler · 10 attacks · weapons: piston fists, reinforced forearms"
+                && ui.rosterDesignText.text == "Light ring fighter with oversized hydraulic fists and a low boxer stance.");
+            MeshFilter mf = view.Model != null ? view.Model.GetComponent<MeshFilter>() : null;
+            MeshRenderer mr = view.Model != null ? view.Model.GetComponent<MeshRenderer>() : null;
+            Check("roster view: builds roster mech 1 (Knucklebox) at the bay as one child object on the Mech layer",
+                view.Model != null && view.ShownIndex == 0 && view.ShownMechId == "knucklebox"
+                && view.ShownSpec != null && view.ShownSpec.Name == "hammermill"
+                && view.transform.childCount == 1 && view.Model.layer == Breachline.World.Layers.Mech);
+            Check("roster view: mesh has vertices, one submesh per kit material and Ironhold materials",
+                mf != null && mf.sharedMesh != null && mf.sharedMesh.vertexCount > 1000 && mf.sharedMesh.subMeshCount >= 3
+                && mf.sharedMesh.name == "Ironhold_hammermill"
+                && mr != null && mr.sharedMaterials.Length == mf.sharedMesh.subMeshCount
+                && mr.sharedMaterials[0] != null && mr.sharedMaterials[0].name.StartsWith("Ironhold_"));
+            Check("roster view: geometry scale follows roster height (0.85 * 3.4 / 3.6)",
+                view.Model != null && Near(view.ShownScale, 0.85f * 3.4f / 3.6f));
+
+            bool allBuild = true, allParts = true;
+            string badMechs = "";
+            for (int i = 0; i < kit.Roster.Count; i++)
+            {
+                KitSpec spec = kit.SpecForRoster(i);
+                bool resolved = spec != null && spec.PartIds.Count > 0;
+                if (resolved)
+                    for (int p = 0; p < spec.PartIds.Count; p++)
+                        if (!kit.Parts.ContainsKey(spec.PartIds[p])) { resolved = false; break; }
+                if (!resolved) allParts = false;
+                GameObject go = spec != null ? kit.Build(spec, 0.5f, null, "RosterCheck_" + i) : null;
+                MeshFilter f = go != null ? go.GetComponent<MeshFilter>() : null;
+                MeshRenderer r = go != null ? go.GetComponent<MeshRenderer>() : null;
+                if (go == null || f == null || f.sharedMesh == null || f.sharedMesh.vertexCount == 0
+                    || r == null || r.sharedMaterials.Length != f.sharedMesh.subMeshCount)
+                {
+                    allBuild = false;
+                    badMechs += kit.Roster[i].Id + " ";
+                }
+                if (go != null)
+                {
+                    Mesh m = f != null ? f.sharedMesh : null;
+                    UnityEngine.Object.DestroyImmediate(go);
+                    if (m != null) UnityEngine.Object.DestroyImmediate(m);
+                }
+            }
+            Check("roster: all 46 roster mechs resolve to kit parts and build a mesh", allParts && allBuild, badMechs);
+
+            ui.rosterNextButton.onClick.Invoke();
+            Check("roster next: index 2 TAKEDOWN, counter 02 / 46, the view rebuilds one child",
+                ui.RosterIndex == 1 && ui.rosterNameText.text == "TAKEDOWN" && ui.rosterCounterText.text == "ROSTER 02 / 46"
+                && view.ShownIndex == 1 && view.ShownMechId == "takedown" && view.ShownSpec.Name == "Ripper"
+                && view.Model != null && view.transform.childCount == 1);
+            ui.rosterPrevButton.onClick.Invoke();
+            ui.rosterPrevButton.onClick.Invoke();
+            Check("roster prev: wraps from the first mech to the last (46 / 46 BLINKSTEP, runner kit)",
+                ui.RosterIndex == 45 && ui.rosterNameText.text == "BLINKSTEP" && ui.rosterCounterText.text == "ROSTER 46 / 46"
+                && view.ShownIndex == 45 && view.ShownMechId == "blinkstep" && view.ShownSpec.Name == "blinkstep"
+                && view.Model != null && view.transform.childCount == 1);
+            ui.SelectRoster(4);
+            Check("roster select: index 5 PEACOCK with its role and weapons; spec uses the kit buckler",
+                ui.RosterIndex == 4 && ui.rosterNameText.text == "PEACOCK"
+                && ui.rosterRoleText.text.StartsWith("Showman duelist") && ui.rosterDetailText.text.Contains("parade sabre")
+                && view.ShownMechId == "peacock" && view.ShownSpec.Name == "specter");
+            ui.SelectRoster(-1);
+            Check("roster select: negative index wraps to the last mech",
+                ui.RosterIndex == 45 && ui.rosterNameText.text == "BLINKSTEP");
+            ui.SelectRoster(0);
+            Check("roster: keyboard menu lists the Prev and Next buttons",
+                Array.IndexOf(ui.menu.buttons, ui.rosterPrevButton) >= 0 && Array.IndexOf(ui.menu.buttons, ui.rosterNextButton) >= 0);
 
             Check("ui: top bar shows RATING 12 / SCRAP 0 / FUEL 2 / KITS 0",
                 ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
@@ -480,13 +540,9 @@ namespace Breachline.EditorTools
             Check("ui equip: rating 13 and stash holds the old chassis:common",
                 ui.model.Rating == 13 && ui.ratingText.text == "RATING 13" && ui.stashList.childCount == 1
                 && ui.model.State.stash.parts.Contains("chassis:common") && ui.messageText.text.Contains("Equipped"));
-            BoxPart chassis = view.FindBox(PartSlot.Chassis);
-            Check("ui equip: chassis box turns green",
-                chassis != null && chassis.tier == PartTier.Uncommon && chassis.renderer != null
-                && NearColor(chassis.renderer.sharedMaterial.color, green));
-            BoxPart legsBox = view.FindBox(PartSlot.Legs);
-            Check("ui equip: legs box stays Common grey",
-                legsBox != null && NearColor(legsBox.renderer.sharedMaterial.color, grey));
+            Check("ui equip: the roster mech stays on screen and the picker keeps its choice",
+                view.Model != null && view.ShownMechId == "knucklebox" && view.transform.childCount == 1
+                && ui.RosterIndex == 0 && ui.rosterNameText.text == "KNUCKLEBOX");
 
             // F2 x2 -> 200 scrap -> bench enabled -> open bench -> craft Uncommon chassis.
             ui.AddTestScrap();
@@ -522,9 +578,8 @@ namespace Breachline.EditorTools
                 && ui.fuelText.text == "FUEL 2" && ui.kitsText.text == "KITS 0"
                 && ui.stashList.childCount == 0 && ui.stashEmptyText.gameObject.activeSelf
                 && !ui.benchPanel.activeSelf && ui.messageText.text == "New game");
-            chassis = view.FindBox(PartSlot.Chassis);
-            Check("ui New Game: chassis box grey again",
-                chassis != null && NearColor(chassis.renderer.sharedMaterial.color, grey));
+            Check("ui New Game: the roster mech is still shown from the kit",
+                view.Model != null && view.ShownMechId == "knucklebox" && view.transform.childCount == 1);
 
             // F3 fuel cell button update.
             ui.AddTestFuel();
@@ -613,24 +668,24 @@ namespace Breachline.EditorTools
                 && ui.leagueTexts[1].text == "Circuit (1 fuel)"
                 && !ui.leagueButtons[2].interactable && ui.leagueTexts[2].text == "Prime Circuit LOCKED (28+)"
                 && !ui.leagueButtons[3].interactable);
-            Check("all Uncommon box mech: boxes green",
-                view.Boxes.Count == 8 && AllBoxesTint(view, green));
+            Check("ui refresh at rating 18: the roster mech is rebuilt once on the bay",
+                view.Model != null && view.ShownIndex == 0 && view.transform.childCount == 1);
 
             ui.model.State.equipped = TierIds(PartTier.Rare);
             ui.Refresh();
             Check("ui leagues at 30: Prime Circuit opens, Championship locked",
                 ui.ratingText.text == "RATING 30" && ui.leagueButtons[2].interactable
                 && ui.leagueTexts[2].text == "Prime Circuit (1 fuel)" && !ui.leagueButtons[3].interactable);
-            Check("all Rare box mech: boxes blue, sizes from Garage.md", AllBoxesTint(view, blue));
-            CheckBoxSizes(view, PartTier.Rare, "all Rare");
+            Check("ui refresh at rating 30: the roster mech is rebuilt once on the bay",
+                view.Model != null && view.transform.childCount == 1);
 
             ui.model.State.equipped = TierIds(PartTier.Epic);
             ui.Refresh();
             Check("ui leagues at 48: Championship opens",
                 ui.ratingText.text == "RATING 48" && ui.leagueButtons[3].interactable
                 && ui.leagueTexts[3].text == "Championship (1 fuel)");
-            Check("all Epic box mech: boxes purple, sizes from Garage.md", AllBoxesTint(view, purple));
-            CheckBoxSizes(view, PartTier.Epic, "all Epic");
+            Check("ui refresh at rating 48: the roster mech is rebuilt once on the bay",
+                view.Model != null && view.transform.childCount == 1);
 
             // Repair on screen: 60 scrap or 1 kit, buttons blocked while wrecked.
             ui.newGameButton.onClick.Invoke();
@@ -666,45 +721,5 @@ namespace Breachline.EditorTools
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
-        static bool AllBoxesTint(BoxMechView view, Color color)
-        {
-            if (view.Boxes.Count != BoxMechView.BoxCount) return false;
-            for (int i = 0; i < view.Boxes.Count; i++)
-            {
-                BoxPart b = view.Boxes[i];
-                if (b.renderer == null || !NearColor(b.renderer.sharedMaterial.color, color)) return false;
-            }
-            return true;
-        }
-
-        static void CheckBoxSizes(BoxMechView view, PartTier tier, string tag)
-        {
-            Vector3 chassis = new Vector3(2f, 1.5f, 1.5f);
-            Vector3 leg = new Vector3(0.4f, 1.5f, 0.4f);
-            Vector3 arm = new Vector3(0.4f, 0.8f, 0.4f);
-            Vector3 core = new Vector3(0.6f, 0.6f, 0.6f);
-            Vector3 weapon = new Vector3(0.3f, 0.3f, 1.5f);
-            int chassisN = 0, legN = 0, armN = 0, coreN = 0, weaponN = 0;
-            bool ok = view.Boxes.Count == BoxMechView.BoxCount;
-            for (int i = 0; i < view.Boxes.Count; i++)
-            {
-                BoxPart b = view.Boxes[i];
-                if (b.tier != tier || b.go == null) ok = false;
-                if (b.go != null)
-                {
-                    if (b.localPosition != b.go.transform.localPosition) ok = false;
-                    if (b.go.layer != Breachline.World.Layers.Mech) ok = false;
-                    if (b.go.GetComponent<BoxCollider>() == null) ok = false;
-                }
-                if (b.slot == PartSlot.Chassis) { chassisN++; if (b.size != chassis) ok = false; }
-                else if (b.slot == PartSlot.Legs) { legN++; if (b.size != leg) ok = false; }
-                else if (b.slot == PartSlot.Arms) { armN++; if (b.size != arm) ok = false; }
-                else if (b.slot == PartSlot.Core) { coreN++; if (b.size != core) ok = false; }
-                else if (b.slot == PartSlot.WeaponL || b.slot == PartSlot.WeaponR) { weaponN++; if (b.size != weapon) ok = false; }
-            }
-            ok = ok && chassisN == 1 && legN == 2 && armN == 2 && coreN == 1 && weaponN == 2;
-            Check("box mech: sizes and counts match Garage.md (" + tag + ")", ok,
-                "chassis=" + chassisN + " legs=" + legN + " arms=" + armN + " core=" + coreN + " weapons=" + weaponN);
-        }
     }
 }
