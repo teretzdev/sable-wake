@@ -39,8 +39,20 @@ namespace Breachline.Ai
         /// <summary>True when the Emerald AI faction extension is on the Player faction (index 2).</summary>
         public bool HasPlayerFaction { get { Resolve(); return factionExtension != null && ReadInt(factionExtension, "CurrentFaction") == 2; } }
 
-        /// <summary>True when the companion has a follow target set on its Emerald AI system.</summary>
-        public bool FollowsLeader { get { Resolve(); if (emeraldSystem == null) return false; var t = ReadMember(emeraldSystem, "TargetToFollow") as Transform; return t != null && t == (leader != null ? leader : FindPlayer()); } }
+        /// <summary>True when the companion has a follow target set on its Emerald AI system or behaviors.</summary>
+        public bool FollowsLeader
+        {
+            get
+            {
+                Resolve();
+                if (emeraldSystem == null) return false;
+                var want = leader != null ? leader : FindPlayer();
+                if (want == null) return false;
+                var a = ReadMember(emeraldSystem, "TargetToFollow") as Transform;
+                var b = emeraldBehaviors != null ? ReadMember(emeraldBehaviors, "TargetToFollow") as Transform : null;
+                return a == want || b == want;
+            }
+        }
 
         /// <summary>The current Emerald AI combat target, or null.</summary>
         public Transform CombatTarget { get { Resolve(); if (emeraldSystem == null) return null; return ReadMember(emeraldSystem, "CombatTarget") as Transform; } }
@@ -70,6 +82,14 @@ namespace Breachline.Ai
         void Start()
         {
             Resolve();
+            if (role != UnitRole.Player)
+            {
+                // The robot body is 6 m tall and its root box is 2.6 m wide. Do not let that box
+                // push the player's CharacterController around (it would push the player off the floor).
+                var box = GetComponent<Collider>();
+                var playerCol = FindPlayer()?.GetComponent<Collider>();
+                if (box != null && playerCol != null) Physics.IgnoreCollision(box, playerCol, true);
+            }
             if (role == UnitRole.Companion) StartCoroutine(ApplyCompanionRoutine());
         }
 
