@@ -17,7 +17,7 @@ namespace Breachline.UI
 {
     public static class SableUi
     {
-        public static readonly Vector2 RefResolution = new Vector2(1920f, 1080f);
+        public static readonly Vector2 RefResolution = new Vector2(1280f, 720f);
 
         public static Canvas MakeCanvas(Transform parent, string name)
         {
@@ -59,22 +59,12 @@ namespace Breachline.UI
             return Rect(go, parent, topLeft, size);
         }
 
-        /// <summary>Pins a top-left anchored rect to the top-right corner of its parent, keeping its y.</summary>
-        public static void PinRight(RectTransform rt, float rightMargin)
-        {
-            rt.anchorMin = new Vector2(1f, 1f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(-rightMargin, rt.anchoredPosition.y);
-        }
-
         /// <summary>Flat panel. A non-null accent colour adds a 3 px line across the top edge.</summary>
         public static GameObject Panel(Transform parent, string name, Vector2 topLeft, Vector2 size, Color color, Color? accent = null)
         {
             var go = new GameObject(name, typeof(Image));
             Rect(go, parent, topLeft, size);
             Image img = go.GetComponent<Image>();
-            color.a *= accent.HasValue ? 0.55f : 0.8f; // floating: low-alpha panels
             img.color = color;
             img.raycastTarget = false;
             if (accent.HasValue)

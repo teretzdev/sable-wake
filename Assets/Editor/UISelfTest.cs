@@ -192,9 +192,9 @@ namespace Breachline.EditorTools
             EventSystem menuEs = SableUi.ActiveEventSystem();
             Check("menu: MainMenuUI created the EventSystem with StandaloneInputModule", menuEs != null
                 && menuEs.GetComponent<StandaloneInputModule>() != null);
-            Check("menu: SableUi canvas is a 1920 x 1080 scaled overlay",
+            Check("menu: SableUi canvas is a 1280 x 720 scaled overlay",
                 ui.transform.Find("Main Menu Canvas") != null && ui.transform.Find("Main Menu Canvas").GetComponent<Canvas>() != null
-                && SableUi.RefResolution.x == 1920f && SableUi.RefResolution.y == 1080f);
+                && SableUi.RefResolution.x == 1280f && SableUi.RefResolution.y == 720f);
 
             Check("menu: title is SABLE-WAKE", ui.titleText != null && ui.titleText.text == MainMenuUI.Title && ui.titleText.fontStyle == FontStyle.Bold);
             Check("menu: subtitle and hints are set",
@@ -203,7 +203,7 @@ namespace Breachline.EditorTools
             GameObject panel = ui.garageButton != null ? ui.garageButton.transform.parent.gameObject : null;
             Text pauseHint = panel != null ? FindText(panel.transform, "PauseHint") : null;
             Check("menu: panel has the amber accent line, steel body and PauseHint", panel != null && panel.name == "MenuPanel"
-                && Same(panel.GetComponent<Image>().color, SablePalette.UiPanel)
+                && Same(panel.GetComponent<Image>().color, SablePalette.UiPanelFloating)
                 && panel.transform.Find("Accent") != null && Same(panel.transform.Find("Accent").GetComponent<Image>().color, SablePalette.SignalAmber)
                 && pauseHint != null && pauseHint.text.Contains("Esc"));
             Check("menu: three buttons in order: Garage, Junkyard run, Quit",
@@ -307,7 +307,7 @@ namespace Breachline.EditorTools
             Check("pause: dim backdrop blocks clicks to the HUD behind it",
                 pm.canvas != null && pm.canvas.transform.Find("Dim") != null && pm.canvas.transform.Find("Dim").GetComponent<Image>().raycastTarget);
             Check("pause: panel has the SableUi steel body and amber accent line", panel != null
-                && Same(panel.GetComponent<Image>().color, SablePalette.UiPanel)
+                && Same(panel.GetComponent<Image>().color, SablePalette.UiPanelFloating)
                 && panel.Find("Accent") != null && Same(panel.Find("Accent").GetComponent<Image>().color, SablePalette.SignalAmber));
             Check("pause: title and hint text", pm.titleText != null && pm.titleText.text == "PAUSED"
                 && pm.hintText != null && pm.hintText.text.Contains("Esc") && pm.hintText.text.Contains("Enter") && pm.hintText.text.Contains("Tab"));
@@ -446,10 +446,10 @@ namespace Breachline.EditorTools
                 Transform topBar = garage.transform.Find("Garage Canvas/TopBar");
                 Transform left = garage.transform.Find("Garage Canvas/LeftPanel");
                 Check("hud style: Garage top bar uses the steel bar and amber line",
-                    topBar != null && Same(topBar.GetComponent<Image>().color, SablePalette.UiBar)
+                    topBar != null && Same(topBar.GetComponent<Image>().color, SablePalette.UiBarFloating)
                     && topBar.Find("Line") != null && Same(topBar.Find("Line").GetComponent<Image>().color, SablePalette.SignalAmber));
                 Check("hud style: Garage left panel uses the steel panel, amber accent and SableUi buttons",
-                    left != null && Same(left.GetComponent<Image>().color, SablePalette.UiPanel)
+                    left != null && Same(left.GetComponent<Image>().color, SablePalette.UiPanelFloating)
                     && left.Find("Accent") != null && Same(left.Find("Accent").GetComponent<Image>().color, SablePalette.SignalAmber)
                     && StyledButton(garage.junkyardButton, SablePalette.UiButtonPrimary)
                     && StyledButton(garage.benchButton, SablePalette.UiButton));
@@ -502,7 +502,7 @@ namespace Breachline.EditorTools
                 && SableNav.BarHeight == 40f && nav.canvas.transform.Find("NavBar") != null
                 && nav.canvas.transform.Find("NavBar").GetComponent<RectTransform>().anchoredPosition == Vector2.zero
                 && nav.canvas.transform.Find("NavBar").GetComponent<RectTransform>().sizeDelta.y == SableNav.BarHeight
-                && Same(nav.canvas.transform.Find("NavBar").GetComponent<Image>().color, SablePalette.UiBar));
+                && Same(nav.canvas.transform.Find("NavBar").GetComponent<Image>().color, SablePalette.UiBarFloating));
             Text navTitle = FindText(nav.canvas.transform.Find("NavBar"), "NavTitle");
             Check("nav: bar shows in the Junkyard with the title and Tab hint",
                 nav.canvas.gameObject.activeSelf && navTitle != null && navTitle.text == SableNav.Title

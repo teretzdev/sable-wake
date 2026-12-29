@@ -107,18 +107,18 @@ namespace Breachline.UI
             canvas.sortingOrder = CanvasSortingOrder;
             Transform root = canvas.transform;
 
-            GameObject bar = SableUi.Panel(root, "NavBar", Vector2.zero, new Vector2(1920f, BarHeight), SablePalette.UiBar);
-            SableUi.Panel(bar.transform, "Line", new Vector2(0f, -(BarHeight - 2f)), new Vector2(1920f, 2f), SablePalette.SignalAmber);
+            GameObject bar = SableUi.Panel(root, "NavBar", Vector2.zero, new Vector2(1280f, BarHeight), SablePalette.UiBarFloating);
+            SableUi.Panel(bar.transform, "Line", new Vector2(0f, -(BarHeight - 2f)), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             SableUi.Label(bar.transform, "NavTitle", Title, 16, TextAnchor.MiddleLeft,
                 new Vector2(16f, -2f), new Vector2(220f, 36f), SablePalette.SignalAmber, true);
             hintText = SableUi.Label(bar.transform, "NavHint", HintText, 14, TextAnchor.MiddleRight,
                 new Vector2(520f, -2f), new Vector2(320f, 36f), SablePalette.UiTextDim);
 
-            menuButton = SableUi.Button(bar.transform, "NavMainMenu", MenuLabel, new Vector2(1506f, -6f), new Vector2(130f, 28f),
+            menuButton = SableUi.Button(bar.transform, "NavMainMenu", MenuLabel, new Vector2(866f, -6f), new Vector2(130f, 28f),
                 OnMainMenu, out Text menuText);
-            garageButton = SableUi.Button(bar.transform, "NavGarage", GarageLabel, new Vector2(1642f, -6f), new Vector2(130f, 28f),
+            garageButton = SableUi.Button(bar.transform, "NavGarage", GarageLabel, new Vector2(1002f, -6f), new Vector2(130f, 28f),
                 OnGarage, out Text garageText);
-            junkyardButton = SableUi.Button(bar.transform, "NavJunkyard", JunkyardLabel, new Vector2(1778f, -6f), new Vector2(130f, 28f),
+            junkyardButton = SableUi.Button(bar.transform, "NavJunkyard", JunkyardLabel, new Vector2(1138f, -6f), new Vector2(130f, 28f),
                 OnJunkyard, out Text junkyardText);
             menuText.fontSize = 15;
             garageText.fontSize = 15;

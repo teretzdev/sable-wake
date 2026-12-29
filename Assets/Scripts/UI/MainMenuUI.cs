@@ -46,7 +46,7 @@ namespace Breachline.UI
 
             // Small floating panel in the top-left corner; the rest of the screen shows the sky.
             GameObject panel = SableUi.Panel(root, "MenuPanel", new Vector2(40f, -40f), new Vector2(380f, 320f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             Transform p = panel.transform;
 
             titleText = SableUi.Label(p, "Title", Title, 36, TextAnchor.MiddleLeft,

@@ -53,6 +53,9 @@ namespace Breachline.World
         // UI (T41 style): dark steel panels, off-white text, amber signal accents.
         public static readonly Color UiPanel = new Color(0.055f, 0.070f, 0.090f, 0.93f);
         public static readonly Color UiBar = new Color(0.045f, 0.055f, 0.070f, 0.86f);
+        // Floating HUD chips: compact corner panels and bars with low alpha.
+        public static readonly Color UiPanelFloating = new Color(0.055f, 0.070f, 0.090f, 0.51f);
+        public static readonly Color UiBarFloating = new Color(0.045f, 0.055f, 0.070f, 0.69f);
         public static readonly Color UiLine = Hex(0x3A4654);
         public static readonly Color UiText = Hex(0xEDE7D9);
         public static readonly Color UiTextDim = Hex(0x94A1AF);

@@ -67,7 +67,7 @@ namespace Breachline.UI
 
             // Top bar: clock, bag, scrap, speed and exfil status.
             // Floating status chip row in the top-left corner (no full-width bar).
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(560f, 30f), SablePalette.UiBar);
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(560f, 30f), SablePalette.UiBarFloating);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(560f, 1f), SablePalette.SignalAmber);
             clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 16, TextAnchor.MiddleLeft,
                 new Vector2(10f, -2f), new Vector2(92f, 26f), SablePalette.UiText, true);
@@ -89,7 +89,7 @@ namespace Breachline.UI
                 new Vector2(320f, -600f), new Vector2(640f, 24f), SablePalette.SignalAmber, true);
 
             // Hold bar near the bottom centre.
-            progressRoot = SableUi.Panel(root, "Progress", new Vector2(560f, -640f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
+            progressRoot = SableUi.Panel(root, "Progress", new Vector2(560f, -640f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanelFloating);
             progressFill = SableUi.Block(progressRoot.transform, "Fill", Vector2.zero, new Vector2(0f, BarHeight), SablePalette.UiGood);
             progressText = SableUi.Label(progressRoot.transform, "ProgressText", "", 13, TextAnchor.MiddleCenter, Vector2.zero,
                 new Vector2(BarWidth, BarHeight), SablePalette.UiText, true);
@@ -97,7 +97,7 @@ namespace Breachline.UI
 
             // Small floating briefing panel (lists room types only, clock waits at 18:00).
             briefingPanel = SableUi.Panel(root, "BriefingPanel", new Vector2(540f, -110f), new Vector2(360f, 250f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             briefingTitle = SableUi.Label(briefingPanel.transform, "BriefingTitle", "RAID BRIEFING // MECHA DEPOT", 15, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(328f, 24f), SablePalette.UiText, true);
             briefingText = SableUi.Label(briefingPanel.transform, "BriefingText", "", 12, TextAnchor.UpperLeft,
@@ -107,7 +107,7 @@ namespace Breachline.UI
 
             // Small floating container panel (loot list, scrap, close).
             containerPanel = SableUi.Panel(root, "ContainerPanel", new Vector2(540f, -130f), new Vector2(360f, 250f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             containerTitle = SableUi.Label(containerPanel.transform, "ContainerTitle", "CONTAINER", 15, TextAnchor.MiddleLeft,
                 new Vector2(16f, -10f), new Vector2(328f, 22f), SablePalette.UiText, true);
             containerList = SableUi.Rect("ContainerList", containerPanel.transform, new Vector2(16f, -38f), new Vector2(328f, 150f));
@@ -121,7 +121,7 @@ namespace Breachline.UI
 
             // Map overlay (M).
             mapPanel = SableUi.Panel(root, "MapPanel", new Vector2(920f, -(top + 70f)), new Vector2(340f, 420f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             SableUi.Label(mapPanel.transform, "MapTitle", "MAP // MECHA DEPOT", 20, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(308f, 32f), SablePalette.UiText, true);
             mapText = SableUi.Label(mapPanel.transform, "MapText", "", 17, TextAnchor.UpperLeft,
@@ -130,7 +130,7 @@ namespace Breachline.UI
 
             // Result panel (exfil saved or haul lost).
             resultPanel = SableUi.Panel(root, "ResultPanel", new Vector2(390f, -160f), new Vector2(500f, 360f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             resultTitleText = SableUi.Label(resultPanel.transform, "ResultTitle", "", 34, TextAnchor.MiddleLeft,
                 new Vector2(24f, -20f), new Vector2(452f, 48f), SablePalette.SignalAmber, true);
             resultBodyText = SableUi.Label(resultPanel.transform, "ResultBody", "", 19, TextAnchor.UpperLeft,

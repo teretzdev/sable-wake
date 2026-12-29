@@ -120,7 +120,7 @@ namespace Breachline.UI
 
             // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
             // Floating status chip in the top-left corner (no wide bar).
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(SableNav.BarHeight + 12f)), new Vector2(620f, 30f), SablePalette.UiBar);
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(SableNav.BarHeight + 12f)), new Vector2(620f, 30f), SablePalette.UiBarFloating);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(620f, 1f), SablePalette.SignalAmber);
             ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 16, TextAnchor.MiddleLeft,
                 new Vector2(10f, -2f), new Vector2(72f, 26f), SablePalette.SignalAmber, true);
@@ -135,7 +135,7 @@ namespace Breachline.UI
 
             // Left column: run, raid, leagues, loadout, bench, craft, repair, New Game.
             GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f - SableNav.BarHeight), new Vector2(324f, 524f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             Transform col = left.transform;
             junkyardButton = SableUi.Button(col, "JunkyardRun", "Junkyard run", new Vector2(12f, -10f), new Vector2(300f, 40f),
                 OnJunkyardRun, out Text junkyardLabel, true);
@@ -171,8 +171,7 @@ namespace Breachline.UI
 
             // Right column: stash.
             GameObject stash = SableUi.Panel(root, "StashPanel", new Vector2(936f, -72f - SableNav.BarHeight), new Vector2(332f, 470f),
-                SablePalette.UiPanel, SablePalette.UiLine);
-            SableUi.PinRight((RectTransform)stash.transform, 12f); // stays on the right edge at the 1920 canvas width
+                SablePalette.UiPanelFloating, SablePalette.UiLine);
             SableUi.Label(stash.transform, "StashTitle", "STASH", 20, TextAnchor.MiddleLeft,
                 new Vector2(16f, -12f), new Vector2(300f, 32f), SablePalette.UiText, true);
             stashEmptyText = SableUi.Label(stash.transform, "StashEmpty", "No spare parts", 18, TextAnchor.MiddleLeft,
@@ -180,13 +179,13 @@ namespace Breachline.UI
             stashList = SableUi.Rect("StashList", stash.transform, new Vector2(16f, -50f), new Vector2(300f, 400f));
 
             // Bottom message line.
-            GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1888f, 42f), SablePalette.UiBar);
+            GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1248f, 42f), SablePalette.UiBarFloating);
             messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
-                new Vector2(14f, -4f), new Vector2(1860f, 34f), SablePalette.UiText);
+                new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
 
             // Bench panel (on top, hidden until the Part bench button is pressed).
             benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f - SableNav.BarHeight), new Vector2(520f, 400f),
-                SablePalette.UiPanel, SablePalette.SignalAmber);
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
             benchPanelText = SableUi.Label(benchPanel.transform, "BenchTitle", "PART BENCH", 24, TextAnchor.MiddleLeft,
                 new Vector2(22f, -14f), new Vector2(320f, 34f), SablePalette.UiText, true);
             SableUi.Label(benchPanel.transform, "BenchStatusText", "", 18, TextAnchor.MiddleLeft,
