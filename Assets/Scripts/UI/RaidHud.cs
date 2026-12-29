@@ -84,7 +84,7 @@ namespace Breachline.UI
             bannerText = SableUi.Label(root, "Banner", "", 18, TextAnchor.MiddleCenter,
                 new Vector2(240f, -(top + 52f)), new Vector2(800f, 30f), SablePalette.SignalOrange, true);
             messageText = SableUi.Label(root, "Message", "", 13, TextAnchor.MiddleLeft,
-                new Vector2(16f, -(top + 54f)), new Vector2(520f, 22f), SablePalette.UiText);
+                new Vector2(16f, -(top + 86f)), new Vector2(520f, 22f), SablePalette.UiText);
             promptText = SableUi.Label(root, "Prompt", "", 15, TextAnchor.MiddleCenter,
                 new Vector2(320f, -600f), new Vector2(640f, 24f), SablePalette.SignalAmber, true);
 
