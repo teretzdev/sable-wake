@@ -761,7 +761,7 @@ namespace Breachline.Raid
 
             Loadout loadout = LoadoutModel.LoadFrom(save);
 
-            PersonalWeaponDef weapon = loadout.Weapon;
+            Breachline.Data.PersonalWeaponDef weapon = loadout.Weapon;
             if (weapon == null || !HasKey(save, weapon.key)) weapon = null;
             GearDef attachment = loadout.Attachment;
             if (attachment == null || attachment.slot != GearSlot.Attachment || !HasKey(save, attachment.key)) attachment = null;
