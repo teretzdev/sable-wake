@@ -62,8 +62,8 @@ namespace Breachline.UI
                 SablePalette.UiOrbitalCyan, 14f, 2f);
             titleText = SableUi.Label(p, "Title", Title, 40, TextAnchor.MiddleLeft,
                 new Vector2(30f, -22f), new Vector2(410f, 46f), SablePalette.UiOrbitalText, true);
-            subtitleText = SableUi.Label(p, "Subtitle", Subtitle, 13, TextAnchor.MiddleLeft,
-                new Vector2(30f, -84f), new Vector2(412f, 20f), SablePalette.UiOrbitalCyan);
+            subtitleText = SableUi.Label(p, "Subtitle", Subtitle, 14, TextAnchor.MiddleLeft,
+                new Vector2(30f, -84f), new Vector2(412f, 22f), SablePalette.UiOrbitalCyan, true);
             SableUi.Block(p, "TitleLine", new Vector2(24f, -112f), new Vector2(422f, 1f), SablePalette.UiOrbitalLine);
 
             garageButton = SableUi.Button(p, "GarageButton", "GARAGE", new Vector2(24f, -124f), new Vector2(422f, 42f),
@@ -77,10 +77,10 @@ namespace Breachline.UI
             SableUi.StyleOrbital(quitButton, false);
 
             SableUi.Block(p, "FooterLine", new Vector2(24f, -280f), new Vector2(422f, 1f), SablePalette.UiOrbitalLine);
-            SableUi.Label(p, "PauseHint", PauseHintText, 11, TextAnchor.MiddleLeft,
-                new Vector2(24f, -288f), new Vector2(422f, 16f), SablePalette.UiOrbitalTextDim);
-            hintText = SableUi.Label(p, "Hint", HintText, 11, TextAnchor.MiddleLeft,
-                new Vector2(24f, -304f), new Vector2(422f, 16f), SablePalette.UiOrbitalTextDim);
+            SableUi.Label(p, "PauseHint", PauseHintText, 12, TextAnchor.MiddleLeft,
+                new Vector2(24f, -286f), new Vector2(422f, 18f), SablePalette.UiOrbitalTextDim);
+            hintText = SableUi.Label(p, "Hint", HintText, 12, TextAnchor.MiddleLeft,
+                new Vector2(24f, -303f), new Vector2(422f, 18f), SablePalette.UiOrbitalTextDim);
 
             menu = SableMenu.Wire(panel, new[] { garageButton, junkyardButton, quitButton }, garageButton);
         }

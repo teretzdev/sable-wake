@@ -191,6 +191,8 @@ namespace Breachline.UI
             {
                 label.alignment = TextAnchor.MiddleLeft;
                 label.color = SablePalette.UiOrbitalText;
+                label.fontSize = 20;
+                label.fontStyle = FontStyle.Bold;
                 label.rectTransform.offsetMin = new Vector2(22f, 0f);
             }
         }
