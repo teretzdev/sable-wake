@@ -108,6 +108,7 @@ namespace Breachline.Raid
         public readonly Bag bag = new Bag();
         public readonly List<CarriedItem> items = new List<CarriedItem>();
         public int scrap;
+        public RaidKit kit;
 
         public int HeavyCount
         {
@@ -706,10 +707,12 @@ namespace Breachline.Raid
             return haul;
         }
 
-        /// <summary>Exfil: carried items, cards and scrap go to the stash; blueprints unlock; fuel is not refunded.</summary>
+        /// <summary>Exfil: carried items, cards and scrap go to the stash; blueprints unlock; fuel is not refunded.
+        /// Worn and fitted loadout gear returns with the haul.</summary>
         public static void CommitExfil(SaveData save, RaidInventory inv)
         {
             Haul haul = BuildHaul(inv);
+            if (inv != null) RaidLoadoutRules.AddKitToHaul(inv.kit, haul);
             GarageRules.ApplyRaidExfil(save, haul, inv != null ? inv.bag : null);
             if (inv != null) inv.Clear();
         }
@@ -719,6 +722,144 @@ namespace Breachline.Raid
         {
             GarageRules.AbandonHaul(inv != null ? inv.bag : null);
             if (inv != null) inv.Clear();
+        }
+    }
+
+    /// <summary>Loadout taken into a raid: worn and fitted gear that left the stash, plus start values.</summary>
+    public class RaidKit
+    {
+        public Loadout loadout;
+        public string weaponKey = "";
+        public string attachmentKey = "";
+        public string armorKey = "";
+        public string rigKey = "";
+        public int maxHp = GearCatalog.BaseHp;
+        public int bagCapacity = GearCatalog.BaseBag;
+        public int reserveMagazines = PersonalWeapons.ReserveMagazines;
+        public bool shieldBelt;
+    }
+
+    /// <summary>Step 14 raid loadout rules: gear leaves the stash at raid start and returns on exfil.</summary>
+    public static class RaidLoadoutRules
+    {
+        public const string PickWeaponMessage = "Pick a weapon";
+
+        /// <summary>
+        /// Take the saved Garage loadout into a raid. Worn and fitted gear leaves the stash; brought
+        /// consumables go into the bag. Bag capacity comes from the rig, max HP from the armor,
+        /// reserve magazines from base plus Ammo C, and the shield belt flag from a brought belt.
+        /// Returns false with a message when the kit cannot be taken (no weapon, or bag too small);
+        /// the save and the bag are then not changed.
+        /// </summary>
+        public static bool Prepare(SaveData save, RaidInventory inv, out string message)
+        {
+            message = "";
+            if (save == null || inv == null) { message = "No save"; return false; }
+            if (save.stash == null) save.stash = new StashData();
+            if (save.stash.gear == null) save.stash.gear = new List<string>();
+            if (save.stash.cards == null) save.stash.cards = new List<string>();
+
+            Loadout loadout = LoadoutModel.LoadFrom(save);
+
+            PersonalWeaponDef weapon = loadout.Weapon;
+            if (weapon == null || !HasKey(save, weapon.key)) weapon = null;
+            GearDef attachment = loadout.Attachment;
+            if (attachment == null || attachment.slot != GearSlot.Attachment || !HasKey(save, attachment.key)) attachment = null;
+            GearDef armor = loadout.Armor;
+            if (armor == null || armor.slot != GearSlot.Armor || !HasKey(save, armor.key)) armor = null;
+            GearDef rig = loadout.Rig;
+            if (rig == null || rig.slot != GearSlot.Rig || !HasKey(save, rig.key)) rig = null;
+
+            if (weapon == null) { message = PickWeaponMessage; return false; }
+
+            // Cards that RaidBringIn.BringLoadoutCards will bring (owned picks, up to 2).
+            int plannedCards = 0;
+            for (int i = 0; i < loadout.cards.Count && plannedCards < RaidRules.MaxBringInCards; i++)
+            {
+                if (RaidRules.TryParseCard(loadout.cards[i], out CardType type)
+                    && save.stash.cards.Contains(RaidRules.CardKey(type)))
+                    plannedCards++;
+            }
+
+            // Brought consumables: each needs its own copy in the stash gear list.
+            var bring = new List<GearDef>();
+            var claimed = new List<string>();
+            for (int i = 0; i < loadout.bring.Count; i++)
+            {
+                GearDef g = GearCatalog.Find(loadout.bring[i]);
+                if (g == null || g.slot != GearSlot.Consumable) continue;
+                int already = 0;
+                for (int j = 0; j < claimed.Count; j++) if (claimed[j] == g.key) already++;
+                if (already >= CountOf(save, g.key)) continue;
+                claimed.Add(g.key);
+                bring.Add(g);
+            }
+
+            int capacity = GearCatalog.BaseBag + (rig != null ? rig.rigSlots : 0);
+            if (inv.bag.used + plannedCards + bring.Count > capacity)
+            {
+                message = RaidInventory.BagFullMessage;
+                return false;
+            }
+
+            // All checks passed: take the gear out of the stash.
+            var kit = new RaidKit
+            {
+                loadout = loadout,
+                bagCapacity = capacity,
+                maxHp = armor != null && armor.armorHp > 0 ? armor.armorHp : GearCatalog.BaseHp,
+            };
+            kit.weaponKey = weapon.key;
+            RemoveOne(save, weapon.key);
+            if (attachment != null) { kit.attachmentKey = attachment.key; RemoveOne(save, attachment.key); }
+            if (armor != null) { kit.armorKey = armor.key; RemoveOne(save, armor.key); }
+            if (rig != null) { kit.rigKey = rig.key; RemoveOne(save, rig.key); }
+
+            inv.bag.capacity = capacity;
+            for (int i = 0; i < bring.Count; i++)
+            {
+                RemoveOne(save, bring[i].key);
+                inv.TryAdd(CarriedItem.Gear(bring[i].key, bring[i].name), out _);
+                kit.reserveMagazines += bring[i].ammoMagazines;
+                if (bring[i].shieldHp > 0) kit.shieldBelt = true;
+            }
+            inv.kit = kit;
+            message = "";
+            return true;
+        }
+
+        /// <summary>
+        /// Exfil: worn and fitted gear goes back into the haul, so it returns to the stash.
+        /// Brought consumables are already in the bag and come back with the haul.
+        /// On loss nothing is added, so the kit is lost with the bag.
+        /// </summary>
+        public static void AddKitToHaul(RaidKit kit, Haul haul)
+        {
+            if (kit == null || haul == null) return;
+            if (haul.gear == null) haul.gear = new List<string>();
+            if (!string.IsNullOrEmpty(kit.weaponKey)) haul.gear.Add(kit.weaponKey);
+            if (!string.IsNullOrEmpty(kit.attachmentKey)) haul.gear.Add(kit.attachmentKey);
+            if (!string.IsNullOrEmpty(kit.armorKey)) haul.gear.Add(kit.armorKey);
+            if (!string.IsNullOrEmpty(kit.rigKey)) haul.gear.Add(kit.rigKey);
+        }
+
+        static bool HasKey(SaveData save, string key)
+        {
+            return save.stash.gear != null && save.stash.gear.Contains(key);
+        }
+
+        static int CountOf(SaveData save, string key)
+        {
+            int n = 0;
+            if (save.stash.gear == null) return 0;
+            for (int i = 0; i < save.stash.gear.Count; i++) if (save.stash.gear[i] == key) n++;
+            return n;
+        }
+
+        static void RemoveOne(SaveData save, string key)
+        {
+            int at = save.stash.gear.IndexOf(key);
+            if (at >= 0) save.stash.gear.RemoveAt(at);
         }
     }
 }

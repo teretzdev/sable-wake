@@ -159,6 +159,12 @@ namespace Breachline.Raid
             }
             if (autoBringCardsOnStart)
             {
+                // Loadout first: gear leaves the stash, rig sets the bag size, brought items fill the bag.
+                string kitMessage;
+                if (!RaidLoadoutRules.Prepare(save, inventory, out kitMessage))
+                {
+                    Debug.LogWarning("[RaidMission] loadout not taken: " + kitMessage);
+                }
                 // Cards picked in the Garage loadout come first; with no pick, bring the first cards in the stash.
                 int picked = RaidBringIn.BringLoadoutCards(save, inventory);
                 if (picked == 0) RaidBringIn.AutoBringCards(save, inventory);

@@ -50,6 +50,7 @@ namespace Breachline.EditorTools
                 BagChecks();
                 BringInChecks();
                 SaveTransitionChecks();
+                LoadoutChecks();
             }
             catch (Exception e)
             {
@@ -537,6 +538,97 @@ namespace Breachline.EditorTools
             Check("loss: scrap and parts are lost, the stash is not touched, bag cleared",
                 keep.scrap == 40 && keep.stash.parts.Count == 1 && keep.stash.parts[0] == "core:common"
                 && keep.stash.cards.Count == 0 && lost.items.Count == 0 && lost.bag.used == 0);
+        }
+
+        // ----- Step 14: raid loadout (gear leaves the stash, rig bag slots, armor HP, Ammo C, exfil/loss) -----
+
+        static void LoadoutChecks()
+        {
+            // Starter save: default loadout Pistol C + Armor Plate C.
+            SaveData starter = SaveRules.NewGame();
+            var starterInv = new RaidInventory();
+            bool starterOk = RaidLoadoutRules.Prepare(starter, starterInv, out string starterMsg);
+            Check("loadout: starter kit takes Pistol C + Armor Plate C",
+                starterOk && starterInv.kit != null && starterInv.kit.weaponKey == "pistol"
+                && starterInv.kit.armorKey == "armor-plate-c" && starterMsg.Length == 0);
+            Check("loadout: Armor Plate C gives HP 125, bag 8, reserve 3",
+                starterInv.kit != null && starterInv.kit.maxHp == 125 && starterInv.bag.capacity == 8
+                && starterInv.kit.reserveMagazines == PersonalWeapons.ReserveMagazines);
+            Check("loadout: worn gear leaves the stash", starter.stash.gear.Count == 0);
+
+            // Design doc test 1: SMG, Grip U, Armor Plate U, Rig C, 2 cards, Medkit C, Ammo C.
+            SaveData save = SaveRules.NewGame();
+            save.stash.gear.Clear();
+            string[] gear = { "smg", "grip-u", "armor-plate-u", "backpack-rig-c", "medkit-c", "ammo-c" };
+            for (int i = 0; i < gear.Length; i++) save.stash.gear.Add(gear[i]);
+            save.stash.cards.Add(RaidRules.CardKey(CardType.Armory));
+            save.stash.cards.Add(RaidRules.CardKey(CardType.SecondaryVault));
+            save.stash.loadout = "weapon=smg;attachment=grip-u;armor=armor-plate-u;rig=backpack-rig-c"
+                + ";cards=" + RaidRules.CardKey(CardType.Armory) + "," + RaidRules.CardKey(CardType.SecondaryVault)
+                + ";bring=medkit-c,ammo-c";
+            var inv = new RaidInventory();
+            bool ok = RaidLoadoutRules.Prepare(save, inv, out string kitMsg);
+            Check("loadout: kit takes SMG, Grip U, Armor U, Rig C and 2 brought items",
+                ok && inv.kit.weaponKey == "smg" && inv.kit.attachmentKey == "grip-u" && inv.kit.armorKey == "armor-plate-u"
+                && inv.kit.rigKey == "backpack-rig-c" && inv.bag.used == 2, kitMsg);
+            Check("loadout: Armor Plate U gives HP 150", inv.kit.maxHp == 150);
+            Check("loadout: Backpack Rig C gives bag 10", inv.bag.capacity == 10);
+            Check("loadout: Ammo C adds 2 reserve magazines (3 -> 5)", inv.kit.reserveMagazines == 5);
+            Check("loadout: all picked gear left the stash", save.stash.gear.Count == 0);
+            int picked = RaidBringIn.BringLoadoutCards(save, inv);
+            Check("loadout: 2 cards + 2 brought = 4 of 10 slots used, 6 free",
+                picked == 2 && inv.bag.used == 4 && inv.bag.Free == 6);
+
+            // Exfil returns the whole kit.
+            inv.TryAdd(CarriedItem.Part(new PartDef(PartSlot.Core, PartTier.Common)), out _);
+            RaidBringIn.CommitExfil(save, inv);
+            bool returned = true;
+            for (int i = 0; i < gear.Length; i++) if (!save.stash.gear.Contains(gear[i])) returned = false;
+            Check("loadout: exfil returns weapon, attachment, armor, rig and brought items to the stash",
+                returned && save.stash.gear.Count == gear.Length);
+            Check("loadout: exfil returns the 2 cards and keeps the found part",
+                save.stash.cards.Count == 2 && save.stash.parts.Count == 1);
+
+            // Death loses the kit; the rest of the stash stays.
+            SaveData dieSave = SaveRules.NewGame();
+            dieSave.stash.gear.Clear();
+            for (int i = 0; i < gear.Length; i++) dieSave.stash.gear.Add(gear[i]);
+            dieSave.stash.cards.Add(RaidRules.CardKey(CardType.Armory));
+            dieSave.scrap = 40;
+            dieSave.stash.loadout = "weapon=smg;armor=armor-plate-u;rig=backpack-rig-c;cards="
+                + RaidRules.CardKey(CardType.Armory) + ";bring=medkit-c";
+            var dieInv = new RaidInventory();
+            RaidLoadoutRules.Prepare(dieSave, dieInv, out _);
+            RaidBringIn.BringLoadoutCards(dieSave, dieInv);
+            RaidBringIn.CommitLoss(dieSave, dieInv);
+            Check("loadout: death loses the kit and brought items; scrap and rest of stash stay",
+                !dieSave.stash.gear.Contains("smg") && !dieSave.stash.gear.Contains("armor-plate-u")
+                && !dieSave.stash.gear.Contains("backpack-rig-c") && !dieSave.stash.gear.Contains("medkit-c")
+                && dieSave.stash.gear.Contains("grip-u") && dieSave.stash.gear.Contains("ammo-c")
+                && dieSave.stash.gear.Count == 2 && dieSave.stash.cards.Count == 0 && dieSave.scrap == 40
+                && dieInv.bag.used == 0);
+
+            // No weapon blocks the raid and changes nothing.
+            SaveData noWeapon = SaveRules.NewGame();
+            noWeapon.stash.gear.Remove("pistol");
+            noWeapon.stash.loadout = "armor=armor-plate-c";
+            var noWeaponInv = new RaidInventory();
+            bool blocked = RaidLoadoutRules.Prepare(noWeapon, noWeaponInv, out string blockMsg);
+            Check("loadout: no weapon blocks with 'Pick a weapon' and the stash is not changed",
+                !blocked && blockMsg == RaidLoadoutRules.PickWeaponMessage && noWeaponInv.kit == null
+                && noWeapon.stash.gear.Count == 1 && noWeapon.stash.gear[0] == "armor-plate-c");
+
+            // Unowned armor is ignored (base HP 100); a brought shield belt sets the shield flag.
+            SaveData own = SaveRules.NewGame();
+            own.stash.gear.Clear();
+            own.stash.gear.Add("pistol");
+            own.stash.gear.Add("shield-belt-r");
+            own.stash.loadout = "weapon=pistol;armor=armor-plate-u;bring=shield-belt-r";
+            var ownInv = new RaidInventory();
+            bool ownOk = RaidLoadoutRules.Prepare(own, ownInv, out _);
+            Check("loadout: unowned armor is ignored (HP 100) and a brought Shield Belt R sets the shield flag",
+                ownOk && ownInv.kit.armorKey.Length == 0 && ownInv.kit.maxHp == GearCatalog.BaseHp && ownInv.kit.shieldBelt
+                && ownInv.kit.reserveMagazines == PersonalWeapons.ReserveMagazines && ownInv.bag.used == 1);
         }
     }
 }
