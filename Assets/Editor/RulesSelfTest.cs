@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using Breachline.Rules;
+using Breachline.Junkyard;
 using UnityEditor;
 using UnityEngine;
 
@@ -178,13 +179,13 @@ namespace Breachline.EditorTools
                 "\"equipped\":[\"chassis:rare\",\"core:common\",\"legs:common\",\"arms:common\",\"weaponL:machine-gun\",\"weaponR:scatter-cannon\"]," +
                 "\"stash\":{\"parts\":[],\"cards\":[],\"blueprints\":[],\"gear\":[],\"loadout\":null}," +
                 "\"championshipWon\":false,\"savedAt\":\"\"," +
-                "\"aiSlotCount\":2,\"aiSlotTypes\":[\"Small\",\"Medium\"],\"aiModuleIds\":[\"ai_combat_02\",null],\"aiModuleActive\":[true,false],\"aiPowerBudgetWatts\":100f}";
+                "\"aiSlotCount\":2,\"aiSlotTypes\":[\"Small\",\"Medium\"],\"aiModuleIds\":[\"ai_combat_02\",\"\"],\"aiModuleActive\":[true,false],\"aiPowerBudgetWatts\":100}";
             var v2 = SaveRules.Parse(v2Json);
             Check("migration: v2 save parses", v2 != null);
             Check("migration: v2 saveVersion stays 2", v2.saveVersion == 2);
             Check("migration: v2 AI fields preserved", v2.aiSlotCount == 2 && v2.aiSlotTypes.Length == 2
                 && v2.aiSlotTypes[0] == "Small" && v2.aiSlotTypes[1] == "Medium"
-                && v2.aiModuleIds.Length == 2 && v2.aiModuleIds[0] == "ai_combat_02" && v2.aiModuleIds[1] == null
+                && v2.aiModuleIds.Length == 2 && v2.aiModuleIds[0] == "ai_combat_02" && string.IsNullOrEmpty(v2.aiModuleIds[1])
                 && v2.aiModuleActive.Length == 2 && v2.aiModuleActive[0] == true && v2.aiModuleActive[1] == false
                 && Near(v2.aiPowerBudgetWatts, 100f));
 
@@ -586,6 +587,7 @@ namespace Breachline.EditorTools
         {
             // Save with combat AI equipped (Small, 30W, Combat, Brawler)
             var saveCombat = SaveRules.NewGame();
+            GarageRules.AddAiModule(saveCombat, "ai_combat_02");
             Check("ai-junkyard: starter save has 2 AI slots", saveCombat.aiSlotCount == 2);
             Check("ai-junkyard: equip combat AI to slot 0",
                 GarageRules.TryAssignAiModule(saveCombat, 0, "ai_combat_02"));
@@ -595,8 +597,9 @@ namespace Breachline.EditorTools
             var modelCombat = new JunkyardModel(saveCombat, 42);
             Check("ai-junkyard: model builds with combat AI", modelCombat != null);
 
-            // Save with nav AI equipped (Small, 20W, Nav)
+            // Save with nav AI equipped (Medium, 40W, Nav)
             var saveNav = SaveRules.NewGame();
+            GarageRules.AddAiModule(saveNav, "ai_nav_01");
             Check("ai-junkyard: equip nav AI to slot 0",
                 GarageRules.TryAssignAiModule(saveNav, 0, "ai_nav_01"));
             var modelNav = new JunkyardModel(saveNav, 42);
@@ -616,8 +619,9 @@ namespace Breachline.EditorTools
             Check("ai-junkyard: combat AI does not change move speed",
                 Near(combatSpeed, baseSpeed));
 
-            // Save with support AI equipped (Small, 20W, Support)
+            // Save with support AI equipped (Small, 25W, Support)
             var saveSupport = SaveRules.NewGame();
+            GarageRules.AddAiModule(saveSupport, "ai_support_01");
             Check("ai-junkyard: equip support AI to slot 0",
                 GarageRules.TryAssignAiModule(saveSupport, 0, "ai_support_01"));
             var modelSupport = new JunkyardModel(saveSupport, 42);
@@ -632,6 +636,7 @@ namespace Breachline.EditorTools
 
             // Two combat AIs: power budget check
             var saveTwoCombat = SaveRules.NewGame();
+            GarageRules.AddAiModule(saveTwoCombat, "ai_combat_02");
             Check("ai-junkyard: equip second combat AI",
                 GarageRules.TryAssignAiModule(saveTwoCombat, 1, "ai_combat_02"));
             var modelTwo = new JunkyardModel(saveTwoCombat, 42);
@@ -1007,10 +1012,10 @@ namespace Breachline.EditorTools
 
         static void SaveChecks()
         {
-            Check("save: version is 1", SaveRules.SaveVersion == 1);
+            Check("save: version is 2", SaveRules.SaveVersion == 2);
             var ng = SaveRules.NewGame();
             Check("save: starter save has 6 Common parts, rating 12, 2 fuel, 0 scrap, 0 kits, not wrecked",
-                ng.saveVersion == 1 && ng.fuelCells == 2 && ng.scrap == 0 && ng.repairKits == 0 && !ng.wrecked
+                ng.saveVersion == 2 && ng.fuelCells == 2 && ng.scrap == 0 && ng.repairKits == 0 && !ng.wrecked
                 && ng.wreckedLeague == -1 && !ng.championshipWon && SaveRules.BuildMech(ng).Rating == 12 && ng.equipped.Length == 6);
             Check("save: starter equipped ids match the save sample",
                 ng.equipped[0] == "chassis:common" && ng.equipped[1] == "core:common" && ng.equipped[2] == "legs:common"
@@ -1029,7 +1034,7 @@ namespace Breachline.EditorTools
             st.stash.blueprints.Add("rare:legs");
             st.stash.gear.Add("armor-c");
             string json = SaveRules.Create(st, "2026-12-26T00:00:00.000Z");
-            Check("save: JSON text has saveVersion 1", json != null && json.Contains("\"saveVersion\": 1"));
+            Check("save: JSON text has saveVersion 2", json != null && json.Contains("\"saveVersion\": 2"));
             var read = SaveRules.Parse(json);
             Check("save: roundtrip keeps every field",
                 read != null && read.scrap == 123 && read.fuelCells == 4 && read.repairKits == 2 && read.wrecked
@@ -1039,7 +1044,7 @@ namespace Breachline.EditorTools
                 && read.stash.gear.Contains("armor-c"));
             Check("save: bad JSON or wrong version gives null",
                 SaveRules.Parse("{bad") == null && SaveRules.Parse("") == null && SaveRules.Parse(null) == null
-                && SaveRules.Parse("{\"saveVersion\":2}") == null && SaveRules.Parse("{\"version\":1}") == null);
+                && SaveRules.Parse("{\"saveVersion\":3}") == null && SaveRules.Parse("{\"version\":1}") == null);
             var nw = SaveRules.LoadOrNew("{bad");
             Check("save: a bad file starts a new save",
                 nw != null && nw.fuelCells == 2 && SaveRules.BuildMech(nw).Rating == 12 && nw.stash.parts.Count == 0);

@@ -287,7 +287,7 @@ namespace Breachline.Rules
         {
             new AIModuleDef("ai_combat_01", "Vanguard Combat AI", AIModuleType.Combat, AISlotSize.Medium, 45, "Aggressive", "target_priority_high_value"),
             new AIModuleDef("ai_combat_02", "Brawler Combat AI", AIModuleType.Combat, AISlotSize.Small, 30, "Aggressive", "target_priority_nearest"),
-            new AIModuleDef("ai_nav_01", "Pathfinder Nav AI", AIModuleType.Nav, AISlotSize.Medium, 40, "Cautious", "obstacle_avoidance"),
+            new AIModuleDef("ai_nav_01", "Pathfinder Nav AI", AIModuleType.Nav, AISlotSize.Small, 40, "Cautious", "obstacle_avoidance"),
             new AIModuleDef("ai_support_01", "Scout Support AI", AIModuleType.Support, AISlotSize.Small, 25, "Curious", "recon_sweep"),
         };
 

@@ -647,36 +647,6 @@ namespace LLMController.Junkyard
             }
         }
 
-        static void AddBoxVerts(...) // overload used above
-        {
-            // (same implementation as the one above - unified)
-            int b = verts.Count;
-            Vector3[] corners = {
-                new Vector3(cx - sx/2, cy - sy/2, cz - sz/2),
-                new Vector3(cx + sx/2, cy - sy/2, cz - sz/2),
-                new Vector3(cx + sx/2, cy - sy/2, cz + sz/2),
-                new Vector3(cx - sx/2, cy - sy/2, cz + sz/2),
-                new Vector3(cx - sx/2, cy + sy/2, cz - sz/2),
-                new Vector3(cx + sx/2, cy + sy/2, cz - sz/2),
-                new Vector3(cx + sx/2, cy + sy/2, cz + sz/2),
-                new Vector3(cx - sx/2, cy + sy/2, cz + sz/2),
-            };
-            int[,] faces = {
-                {0, 3, 7, 4}, {1, 5, 6, 2}, {0, 1, 5, 4}, {3, 7, 6, 2}, {0, 4, 5, 1}, {3, 2, 6, 7}
-            };
-            Vector3[] faceNormals = { Vector3.down, Vector3.up, Vector3.left, Vector3.right, Vector3.back, Vector3.forward };
-            for (int f = 0; f < 6; f++)
-            {
-                for (int c = 0; c < 4; c++)
-                {
-                    verts.Add(corners[faces[f, c]]);
-                    normals.Add(faceNormals[f]);
-                    uvs.Add(Vector2.zero);
-                }
-                tris.Add(b); tris.Add(b + 1); tris.Add(b + 2);
-                tris.Add(b); tris.Add(b + 2); tris.Add(b + 3);
-            }
-        }
 
         static void AddRock(List<Vector3> verts, List<Vector3> normals, List<Vector2> uvs, List<int> tris, float cx, float cy, float cz, float size)
         {

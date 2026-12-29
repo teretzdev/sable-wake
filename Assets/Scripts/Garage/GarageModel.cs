@@ -244,6 +244,8 @@ namespace Breachline.Garage
         public float TotalAiPowerDraw => Mech.TotalAIPowerDraw;
         public bool AiOverBudget => Mech.AIOverBudget;
 
+        public AIModule[] aiModules => Mech.aiModules;
+
         public List<AiStashEntry> AiStashEntries()
         {
             var list = new List<AiStashEntry>();
