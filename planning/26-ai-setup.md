@@ -142,3 +142,55 @@ The key and the chat database live only in the VM home, not in the repo.
   and returns empty content.
 - OhMyGame chat `4cca9540` ran fix batch 8 (room guards) in one turn: edits, `tsc`, `build` and its own esbuild
   check all passed.
+
+## Checked on Dec 29, 2026 — OhMyGame publish and Freebuff provider
+
+The user asked to push the project to OhMyGame and to use Freebuff as the OhMyGame model
+provider. The official Freebuff API key (`https://api.freebuff.page/v1`, freebuff.com/account/api)
+is not free: it spends paid plan hours. The free lane is the Freebuff account login through the
+MIT third-party bridge `fb9r` (github.com/Godde3s/freebuff-9router-provider v1.2.0), run on this
+computer only.
+
+### Freebuff provider (local bridge, not in the repo)
+
+```bash
+# 1. Bridge source and login (once). Login is the official freebuff.com browser code flow.
+git clone --depth 1 https://github.com/Godde3s/freebuff-9router-provider.git \
+  ~/.local/share/freebuff-9router-provider
+cd ~/.local/share/freebuff-9router-provider && node bin/fb9r.js login
+# Login is kept in ~/.config/freebuff-9router/credentials.json (0600), account stldeveloper@gmail.com.
+
+# 2. Start it. The old default host codebuff.com now answers HTTP 405 on the API paths;
+#    www.codebuff.com answers. Helper script: ~/.local/bin/freebuff-provider
+FB9R_API_BASE=https://www.codebuff.com setsid node bin/fb9r.js serve > /tmp/fb9r-serve.log 2>&1 < /dev/null &
+
+# 3. OhMyGame provider "freebuff" -> http://127.0.0.1:8787/v1, no local key; default model
+#    freebuff/z-ai/glm-5.3-flash. Old p9router (9Router on 127.0.0.1:20128, not running) disabled.
+omg provider add freebuff http://127.0.0.1:8787/v1 z-ai/glm-5.3-flash deepseek/deepseek-v4-flash \
+  mimo/mimo-v2.5 upstage/solar-mini4 upstage/solar-pro4 minimax/minimax-m3 openai/gpt-6-luna \
+  stealth/space-bunny-alpha google/gemini-3.8-flash --api openai-completions --auth none
+omg provider enable p9router --no-enabled
+```
+
+- pi 1.12.0 reinstalled and linked as on Dec 27 (`omg chat models --agent pi` lists the 9
+  `freebuff/...` models, `freebuff/z-ai/glm-5.3-flash` is default).
+- **Live test Dec 29:** `omg chat start --agent pi --model freebuff/z-ai/glm-5.3-flash --mode ask`
+  then `omg chat send` reached Freebuff and got HTTP 429 `rate_limited` (pool Freebucks, limit 20,
+  recentCount 125, period pacific_day, resetAt 2026-12-30T06:00:00Z). The path works, but no
+  reply came back in this session. Retry after the reset.
+- Processes and home installs do not survive an archive restore: repeat the clone, login, start
+  and provider-add steps above.
+
+### Published to OhMyGame
+
+```bash
+omg account login teretz@gmail.com            # emails a 6-digit code; then --code <code>
+omg share publish --yes --title "Sable-Wake" \
+  --description "Scavenge the junkyard, build a mech in the garage, take the arena, and run the raid for rare parts. Browser build."
+```
+
+- Account: Jason James (teretz@gmail.com). Share id `71864bec-4e15-4f6d-a183-66324ebee76c`,
+  link https://ohmygame.ai/g/y9phbg (HTTP 200). Listing title `Sable-Wake`.
+- Shared from the web project in the repo root (`package.json` -> `npm run build` -> `dist/`,
+  the Three.js browser game, 5 files, 1.5 MB). This is **not** the Unity build.
+  Republish with the same command after changes. `.ohmygame/share.json` holds the link (untracked).
