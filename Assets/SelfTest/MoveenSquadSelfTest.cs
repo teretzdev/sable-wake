@@ -125,28 +125,30 @@ public class MoveenSquadSelfTest : MonoBehaviour
         // ----- 3. Enemy attacks the player (Emerald AI damage on the player bridge) -----
         var hpStart = playerUnit.BridgeStartingHealth;
         var hp0 = playerUnit.BridgeHealth;
-        companionUnit.Warp(new Vector3(-26f, 0.1f, -26f), 0f); // keep the companion away so the enemy picks the player
+        companionUnit.Warp(new Vector3(-26f, 0.1f, -26f), 0f); // far away, so the enemy picks the player first
         var ePos = enemyGo.transform.position;
         var inFront = ePos + enemyGo.transform.forward * 5.5f;
         inFront.y = 0.1f;
-        controller.Teleport(inFront, 0f);
-        yield return WaitFor(() => playerUnit.BridgeHealth < hp0 - 0.5f, 25f);
+        controller.Teleport(inFront, 180f);
+        yield return WaitFor(() => playerUnit.BridgeHealth < hp0 - 0.5f, 20f);
         Report("enemy detects, chases and attacks the player (Emerald AI bridge damage)", waitOk,
             "health " + hp0.ToString("0") + "/" + hpStart.ToString("0") + " -> " + playerUnit.BridgeHealth.ToString("0") + "/" + hpStart.ToString("0"));
 
         // ----- 4. Companion follows the player and steps its Moveen legs -----
-        controller.Teleport(new Vector3(-18f, 0.1f, -18f), 0f);
+        // Open ground far from the enemy: player at (-10, -12), companion 16 m north of the player.
+        controller.Teleport(new Vector3(-10f, 0.1f, -12f), 0f);
+        companionUnit.Warp(new Vector3(-10f, 0.1f, 4f), 180f);
         yield return null;
         var c0 = companionGo.transform.position;
         var startDist = Vector3.Distance(c0, playerGo.transform.position);
         var foot0 = companionFeet.Length == 2 ? companionFeet[0].position : Vector3.zero;
         var foot1 = companionFeet.Length == 2 ? companionFeet[1].position : Vector3.zero;
         yield return WaitFor(() => Vector3.Distance(companionGo.transform.position, c0) > 1.5f
-            && Vector3.Distance(companionGo.transform.position, playerGo.transform.position) < startDist - 1.5f, 12f);
+            && Vector3.Distance(companionGo.transform.position, playerGo.transform.position) < startDist - 1.5f, 15f);
         var moved = Vector3.Distance(companionGo.transform.position, c0);
         var endDist = Vector3.Distance(companionGo.transform.position, playerGo.transform.position);
-        Report("companion follows the player", waitOk && companionUnit.FollowsLeader,
-            "moved " + moved.ToString("0.0") + " m, distance " + startDist.ToString("0.0") + " -> " + endDist.ToString("0.0") + " m");
+        Report("companion walks to the player", waitOk && companionUnit.FollowsLeader,
+            "moved " + moved.ToString("0.0") + " m, distance " + startDist.ToString("0.0") + " -> " + endDist.ToString("0.0") + " m, followTarget=" + companionUnit.FollowsLeader);
         var footMove = companionFeet.Length == 2
             ? Mathf.Max(Vector3.Distance(foot0, companionFeet[0].position), Vector3.Distance(foot1, companionFeet[1].position))
             : 0f;
@@ -154,15 +156,14 @@ public class MoveenSquadSelfTest : MonoBehaviour
             companionFeet.Length == 2 ? "foot target moved " + footMove.ToString("0.00") + " m" : "no IK targets found");
 
         // ----- 5. Companion fights the enemy -----
-        // Put the companion 5 m in front of the enemy, facing it, and the player 8 m behind the companion.
+        // Companion 5 m in front of the enemy, facing it; player 12 m behind the enemy (out of its view).
         ePos = enemyGo.transform.position;
-        var compPos = ePos + enemyGo.transform.forward * 5f;
+        var enemyFwd = enemyGo.transform.forward;
+        var compPos = ePos + enemyFwd * 5f;
         compPos.y = 0.1f;
-        var toEnemy = new Vector3(ePos.x - compPos.x, 0f, ePos.z - compPos.z);
-        var compYaw = Quaternion.LookRotation(toEnemy).eulerAngles.y;
+        var compYaw = Quaternion.LookRotation(new Vector3(ePos.x - compPos.x, 0f, ePos.z - compPos.z)).eulerAngles.y;
         companionUnit.Warp(compPos, compYaw);
-        var away = -toEnemy.normalized;
-        var playerPos2 = compPos + away * 8f;
+        var playerPos2 = ePos - enemyFwd * 12f;
         playerPos2.y = 0.1f;
         controller.Teleport(playerPos2, 0f);
         yield return WaitFor(() => companionUnit.CombatTarget != null || enemyUnit.Health < enemyUnit.StartingHealth - 0.5f, 20f);

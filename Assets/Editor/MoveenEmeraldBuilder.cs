@@ -123,24 +123,21 @@ namespace Breachline.EditorTools
                 box.center = new Vector3(0f, RobotHeight * 0.5f, 0f);
                 box.size = new Vector3(RobotRadius * 2f, RobotHeight, RobotRadius * 2f);
             }
+            // The attack range stays at the guard values (attack 1.8 m, stop 1.5 m): the guard's
+            // GuardMeleeAbility only damages targets within 2 m.
             var agent = go.GetComponent<NavMeshAgent>();
             if (agent != null)
             {
                 agent.radius = RobotRadius;
                 agent.height = RobotHeight;
-                agent.stoppingDistance = 3f;
+                agent.stoppingDistance = 1.5f;
             }
 
             TuneEmerald(go, "EmeraldMovement", so =>
             {
                 SetProp(so, "WalkSpeed", 2.2f);
                 SetProp(so, "RunSpeed", 4.0f);
-                SetProp(so, "StoppingDistance", 3f);
-            });
-            TuneEmerald(go, "EmeraldCombat", so =>
-            {
-                SetProp(so, "AttackDistance", 3.5f);
-                SetProp(so, "TooCloseDistance", 1.8f);
+                SetProp(so, "StoppingDistance", 1.5f);
             });
             TuneEmerald(go, "EmeraldDetection", so =>
             {
