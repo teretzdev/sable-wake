@@ -17,7 +17,7 @@ namespace Breachline.UI
 {
     public static class SableUi
     {
-        public static readonly Vector2 RefResolution = new Vector2(1280f, 720f);
+        public static readonly Vector2 RefResolution = new Vector2(1920f, 1080f);
 
         public static Canvas MakeCanvas(Transform parent, string name)
         {
@@ -65,6 +65,7 @@ namespace Breachline.UI
             var go = new GameObject(name, typeof(Image));
             Rect(go, parent, topLeft, size);
             Image img = go.GetComponent<Image>();
+            color.a *= accent.HasValue ? 0.55f : 0.8f; // floating: low-alpha panels
             img.color = color;
             img.raycastTarget = false;
             if (accent.HasValue)

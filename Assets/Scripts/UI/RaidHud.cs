@@ -66,56 +66,57 @@ namespace Breachline.UI
             const float top = SableNav.BarHeight;
 
             // Top bar: clock, bag, scrap, speed and exfil status.
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -top), new Vector2(1280f, 56f), SablePalette.UiBar);
-            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
-            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 28, TextAnchor.MiddleLeft,
-                new Vector2(24f, -6f), new Vector2(220f, 42f), SablePalette.UiText, true);
-            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 22, TextAnchor.MiddleLeft,
-                new Vector2(254f, -8f), new Vector2(150f, 38f), SablePalette.UiText);
-            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft,
-                new Vector2(414f, -8f), new Vector2(170f, 38f), SablePalette.UiText);
-            speedText = SableUi.Label(topBar.transform, "Speed", "SPEED 5.0 m/s", 22, TextAnchor.MiddleLeft,
-                new Vector2(594f, -8f), new Vector2(230f, 38f), SablePalette.UiText);
-            exfilText = SableUi.Label(topBar.transform, "Exfil", "EXFIL", 18, TextAnchor.MiddleRight,
-                new Vector2(830f, -8f), new Vector2(426f, 38f), SablePalette.SignalAmber, true);
+            // Floating status chip row in the top-left corner (no full-width bar).
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(top + 12f)), new Vector2(560f, 30f), SablePalette.UiBar);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(560f, 1f), SablePalette.SignalAmber);
+            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 16, TextAnchor.MiddleLeft,
+                new Vector2(10f, -2f), new Vector2(92f, 26f), SablePalette.UiText, true);
+            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 14, TextAnchor.MiddleLeft,
+                new Vector2(110f, -4f), new Vector2(74f, 24f), SablePalette.UiText);
+            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 14, TextAnchor.MiddleLeft,
+                new Vector2(188f, -4f), new Vector2(86f, 24f), SablePalette.UiText);
+            speedText = SableUi.Label(topBar.transform, "Speed", "SPEED 5.0 m/s", 14, TextAnchor.MiddleLeft,
+                new Vector2(278f, -4f), new Vector2(110f, 24f), SablePalette.UiText);
+            exfilText = SableUi.Label(topBar.transform, "Exfil", "EXFIL", 12, TextAnchor.MiddleRight,
+                new Vector2(392f, -4f), new Vector2(158f, 24f), SablePalette.SignalAmber, true);
 
             // Alarm banner (top centre, shown for 4 s) and message line.
-            bannerText = SableUi.Label(root, "Banner", "", 26, TextAnchor.MiddleCenter,
-                new Vector2(140f, -(top + 64f)), new Vector2(1000f, 44f), SablePalette.SignalOrange, true);
-            messageText = SableUi.Label(root, "Message", "", 20, TextAnchor.MiddleLeft,
-                new Vector2(24f, -(top + 112f)), new Vector2(900f, 32f), SablePalette.UiText);
-            promptText = SableUi.Label(root, "Prompt", "", 22, TextAnchor.MiddleCenter,
-                new Vector2(240f, -540f), new Vector2(800f, 34f), SablePalette.SignalAmber, true);
+            bannerText = SableUi.Label(root, "Banner", "", 18, TextAnchor.MiddleCenter,
+                new Vector2(240f, -(top + 52f)), new Vector2(800f, 30f), SablePalette.SignalOrange, true);
+            messageText = SableUi.Label(root, "Message", "", 13, TextAnchor.MiddleLeft,
+                new Vector2(16f, -(top + 54f)), new Vector2(520f, 22f), SablePalette.UiText);
+            promptText = SableUi.Label(root, "Prompt", "", 15, TextAnchor.MiddleCenter,
+                new Vector2(320f, -600f), new Vector2(640f, 24f), SablePalette.SignalAmber, true);
 
             // Hold bar near the bottom centre.
-            progressRoot = SableUi.Panel(root, "Progress", new Vector2(390f, -620f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
+            progressRoot = SableUi.Panel(root, "Progress", new Vector2(560f, -640f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
             progressFill = SableUi.Block(progressRoot.transform, "Fill", Vector2.zero, new Vector2(0f, BarHeight), SablePalette.UiGood);
-            progressText = SableUi.Label(progressRoot.transform, "ProgressText", "", 18, TextAnchor.MiddleCenter, Vector2.zero,
+            progressText = SableUi.Label(progressRoot.transform, "ProgressText", "", 13, TextAnchor.MiddleCenter, Vector2.zero,
                 new Vector2(BarWidth, BarHeight), SablePalette.UiText, true);
             progressRoot.SetActive(false);
 
-            // Briefing panel (lists room types only, clock waits at 18:00).
-            briefingPanel = SableUi.Panel(root, "BriefingPanel", new Vector2(360f, -110f), new Vector2(560f, 400f),
+            // Small floating briefing panel (lists room types only, clock waits at 18:00).
+            briefingPanel = SableUi.Panel(root, "BriefingPanel", new Vector2(540f, -110f), new Vector2(360f, 250f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
-            briefingTitle = SableUi.Label(briefingPanel.transform, "BriefingTitle", "RAID BRIEFING // MECHA DEPOT", 24, TextAnchor.MiddleLeft,
-                new Vector2(24f, -18f), new Vector2(512f, 36f), SablePalette.UiText, true);
-            briefingText = SableUi.Label(briefingPanel.transform, "BriefingText", "", 18, TextAnchor.UpperLeft,
-                new Vector2(24f, -64f), new Vector2(512f, 250f), SablePalette.UiText, false, true);
-            continueButton = SableUi.Button(briefingPanel.transform, "Continue", "Continue", new Vector2(24f, -340f),
-                new Vector2(512f, 44f), null, out _, true);
+            briefingTitle = SableUi.Label(briefingPanel.transform, "BriefingTitle", "RAID BRIEFING // MECHA DEPOT", 15, TextAnchor.MiddleLeft,
+                new Vector2(16f, -12f), new Vector2(328f, 24f), SablePalette.UiText, true);
+            briefingText = SableUi.Label(briefingPanel.transform, "BriefingText", "", 12, TextAnchor.UpperLeft,
+                new Vector2(16f, -42f), new Vector2(328f, 140f), SablePalette.UiText, false, true);
+            continueButton = SableUi.Button(briefingPanel.transform, "Continue", "Continue", new Vector2(16f, -204f),
+                new Vector2(328f, 30f), null, out _, true);
 
-            // Container panel (loot list, scrap, close).
-            containerPanel = SableUi.Panel(root, "ContainerPanel", new Vector2(360f, -150f), new Vector2(560f, 430f),
+            // Small floating container panel (loot list, scrap, close).
+            containerPanel = SableUi.Panel(root, "ContainerPanel", new Vector2(540f, -130f), new Vector2(360f, 250f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
-            containerTitle = SableUi.Label(containerPanel.transform, "ContainerTitle", "CONTAINER", 24, TextAnchor.MiddleLeft,
-                new Vector2(24f, -16f), new Vector2(512f, 34f), SablePalette.UiText, true);
-            containerList = SableUi.Rect("ContainerList", containerPanel.transform, new Vector2(24f, -60f), new Vector2(512f, 290f));
-            containerScrapText = SableUi.Label(containerPanel.transform, "ContainerScrap", "", 18, TextAnchor.MiddleLeft,
-                new Vector2(24f, -352f), new Vector2(150f, 32f), SablePalette.UiText);
-            containerTakeScrapButton = SableUi.Button(containerPanel.transform, "TakeScrap", "Take scrap", new Vector2(180f, -352f),
-                new Vector2(170f, 36f), null, out _);
-            containerCloseButton = SableUi.Button(containerPanel.transform, "Close", "Close", new Vector2(364f, -352f),
-                new Vector2(172f, 36f), null, out _);
+            containerTitle = SableUi.Label(containerPanel.transform, "ContainerTitle", "CONTAINER", 15, TextAnchor.MiddleLeft,
+                new Vector2(16f, -10f), new Vector2(328f, 22f), SablePalette.UiText, true);
+            containerList = SableUi.Rect("ContainerList", containerPanel.transform, new Vector2(16f, -38f), new Vector2(328f, 150f));
+            containerScrapText = SableUi.Label(containerPanel.transform, "ContainerScrap", "", 12, TextAnchor.MiddleLeft,
+                new Vector2(16f, -206f), new Vector2(90f, 24f), SablePalette.UiText);
+            containerTakeScrapButton = SableUi.Button(containerPanel.transform, "TakeScrap", "Take scrap", new Vector2(110f, -206f),
+                new Vector2(104f, 26f), null, out _);
+            containerCloseButton = SableUi.Button(containerPanel.transform, "Close", "Close", new Vector2(222f, -206f),
+                new Vector2(122f, 26f), null, out _);
             containerPanel.SetActive(false);
 
             // Map overlay (M).
