@@ -104,11 +104,10 @@ body[data-zone='raid'] {
   --line: #3f4348;
 }
 
-/* Raid HUD: hide town-only rows (party, purse, evil plans, health, heat, warrant). */
+/* Raid HUD: hide town-only rows (party, purse, evil plans, heat, warrant). Health stays: guards hurt. */
 body[data-zone='raid'] #partySec,
 body[data-zone='raid'] #purseSec,
 body[data-zone='raid'] #labSec,
-body[data-zone='raid'] #healthRow,
 body[data-zone='raid'] #heatRow,
 body[data-zone='raid'] #warrantLine {
   display: none;
@@ -1453,4 +1452,63 @@ body[data-zone='raid'] .bag-row .slot.empty {
   #campOverlay .camp-goal-grid {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
+}
+
+/* Camp button only in a raid. */
+body:not([data-zone='raid']) #campBtn {
+  display: none;
+}
+
+/* Crawler camp card (step 4) */
+.camp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.camp-cell {
+  background: var(--slot);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.camp-num {
+  font-size: 20px;
+  font-weight: 700;
+}
+.camp-lab {
+  font-size: 11px;
+  color: var(--muted);
+}
+.camp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.camp-chip.active {
+  outline: 2px solid var(--accent);
+}
+.camp-chip {
+  background: var(--slot);
+  color: var(--text);
+}
+.camp-chip.active {
+  background: var(--accent);
+  color: var(--btn-text);
+  outline: none;
+}
+
+/* Step 5: room code input in the camp card */
+.camp-input {
+  background: var(--slot);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  width: 92px;
+  padding: 8px 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }

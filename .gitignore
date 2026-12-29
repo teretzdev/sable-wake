@@ -42,3 +42,6 @@ TestResults/
 *.VC.db
 sysinfo.txt
 Assets/AssetStoreTools*
+/freebuff-sites-build/
+
+*.local

@@ -15,6 +15,8 @@ Start here. This file tells the next person or agent where the work is and how t
 - Merged into `main` on 29 Dec 2026 (`a95a568`), together with the town guard paths, puddles and Junkyard fixes on `main`. Decision rows renumbered 62-70.
 - Follow-up (29 Dec 2026): raid loadout enters the raid (decision row 71). New `RaidLoadoutRules.Prepare` / `AddKitToHaul` in `RaidActions.cs`; `RaidMission` calls `Prepare` at start and `CommitExfil` now returns worn and fitted gear. Harness: 14 `LoadoutChecks` PASS (`RAID LOOP LOADOUT ALL PASS`). Not compiled or run in Unity; HP, weapon-in-hand, medkit, grenade and shield effects are still not wired into the raid view.
 
+- Merge (29 Dec 2026): `freebuff/unity-desktop` (`09e73dd`) merged into `main`. Unity side: the desktop raid slice moved to namespace `Breachline.Depot` (`DepotBootstrap`, `DepotRaidAi`, `RaidRules`, `RaidData`), plus `Depot.unity` / `RaidSelfTest`, the raid kit model, streaming data, `Breachline.Runtime.asmdef` and the web-build package. Web side: main web game kept; the desktop net/camp TS files are parked in `reference/unity-desktop-web/`. `npm run build` passes. Unity compile and tests are not run yet on the merged tree.
+
 ## Links and ids
 
 - Repo: https://github.com/teretzdev/sable-wake

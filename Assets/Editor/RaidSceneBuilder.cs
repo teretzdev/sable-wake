@@ -16,6 +16,7 @@
 //     -executeMethod Breachline.EditorTools.RaidSceneBuilder.Build -logFile Temp/raid-build.log
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Breachline.Data;
 using Breachline.Raid;
@@ -493,5 +494,46 @@ namespace Breachline.EditorTools
                 loot = Surf("Raid" + prefix + "LootMat.mat", Dim(c, 0.80f), 0.30f, 0.45f, 0.8f, 0.55f, 0.14f, 0.25f, Dim(c, 0.70f)),
             };
         }
+
+        // Builds Assets/Scenes/Depot.unity (the runtime greybox depot from the desktop raid slice) and
+        // adds it to the build list. Run with -executeMethod Breachline.EditorTools.RaidSceneBuilder.CreateDepotScene.
+        public static void CreateDepotScene()
+        {
+            // A real material asset in Resources: it pulls the Standard shader into the build so the greybox
+            // blocks get colours in WebGL too (Shader.Find alone returns null in a build).
+            if (!Directory.Exists("Assets/Resources")) Directory.CreateDirectory("Assets/Resources");
+            var matPath = "Assets/Resources/GreyboxMat.mat";
+            var greyboxShader = Shader.Find("Standard");
+            if (greyboxShader == null) Debug.LogError("[Breachline] Standard shader not found");
+            else
+            {
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                if (mat == null)
+                {
+                    mat = new Material(greyboxShader) { name = "GreyboxMat" };
+                    AssetDatabase.CreateAsset(mat, matPath);
+                }
+                else
+                {
+                    mat.shader = greyboxShader;
+                    EditorUtility.SetDirty(mat);
+                }
+            }
+            AssetDatabase.SaveAssets();
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var go = new GameObject("Depot");
+            go.AddComponent<Breachline.Depot.DepotBootstrap>();
+            var dir = "Assets/Scenes";
+            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+            var path = dir + "/Depot.unity";
+            EditorSceneManager.SaveScene(scene, path);
+            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            if (!scenes.Exists(x => x.path == path)) scenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Breachline] Saved " + path);
+        }
+
     }
 }
