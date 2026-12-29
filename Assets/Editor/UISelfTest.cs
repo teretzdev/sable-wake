@@ -192,8 +192,9 @@ namespace Breachline.EditorTools
             EventSystem menuEs = SableUi.ActiveEventSystem();
             Check("menu: MainMenuUI created the EventSystem with StandaloneInputModule", menuEs != null
                 && menuEs.GetComponent<StandaloneInputModule>() != null);
-            Check("menu: SableUi canvas is a 1280 x 720 scaled overlay",
-                ui.transform.Find("Main Menu Canvas") != null && ui.transform.Find("Main Menu Canvas").GetComponent<Canvas>() != null);
+            Check("menu: SableUi canvas is a 1920 x 1080 scaled overlay",
+                ui.transform.Find("Main Menu Canvas") != null && ui.transform.Find("Main Menu Canvas").GetComponent<Canvas>() != null
+                && SableUi.RefResolution.x == 1920f && SableUi.RefResolution.y == 1080f);
 
             Check("menu: title is SABLE-WAKE", ui.titleText != null && ui.titleText.text == MainMenuUI.Title && ui.titleText.fontStyle == FontStyle.Bold);
             Check("menu: subtitle and hints are set",
