@@ -119,18 +119,19 @@ namespace Breachline.UI
             garageCanvas = root.GetComponent<Canvas>();
 
             // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
-            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1920f, 58f), SablePalette.UiBar);
-            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -56f), new Vector2(1920f, 2f), SablePalette.SignalAmber);
-            ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 26, TextAnchor.MiddleLeft,
-                new Vector2(28f, -8f), new Vector2(240f, 42f), SablePalette.SignalAmber, true);
-            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft,
-                new Vector2(284f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
-            fuelText = SableUi.Label(topBar.transform, "Fuel", "FUEL 2", 22, TextAnchor.MiddleLeft,
-                new Vector2(488f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
-            kitsText = SableUi.Label(topBar.transform, "Kits", "KITS 0", 22, TextAnchor.MiddleLeft,
-                new Vector2(692f, -8f), new Vector2(190f, 42f), SablePalette.UiText);
-            SableUi.Label(topBar.transform, "ScreenTitle", "GARAGE BAY // SABLE-WAKE", 16, TextAnchor.MiddleRight,
-                new Vector2(950f, -8f), new Vector2(304f, 42f), SablePalette.UiTextDim);
+            // Floating status chip in the top-left corner (no wide bar).
+            GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(16f, -(SableNav.BarHeight + 12f)), new Vector2(620f, 30f), SablePalette.UiBar);
+            SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -28f), new Vector2(620f, 1f), SablePalette.SignalAmber);
+            ratingText = SableUi.Label(topBar.transform, "Rating", "RATING 12", 16, TextAnchor.MiddleLeft,
+                new Vector2(10f, -2f), new Vector2(72f, 26f), SablePalette.SignalAmber, true);
+            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 13, TextAnchor.MiddleLeft,
+                new Vector2(86f, -4f), new Vector2(72f, 24f), SablePalette.UiText);
+            fuelText = SableUi.Label(topBar.transform, "Fuel", "FUEL 2", 13, TextAnchor.MiddleLeft,
+                new Vector2(162f, -4f), new Vector2(62f, 24f), SablePalette.UiText);
+            kitsText = SableUi.Label(topBar.transform, "Kits", "KITS 0", 13, TextAnchor.MiddleLeft,
+                new Vector2(228f, -4f), new Vector2(62f, 24f), SablePalette.UiText);
+            SableUi.Label(topBar.transform, "ScreenTitle", "GARAGE BAY // SABLE-WAKE", 11, TextAnchor.MiddleRight,
+                new Vector2(300f, -4f), new Vector2(310f, 24f), SablePalette.UiTextDim);
 
             // Left column: run, raid, leagues, loadout, bench, craft, repair, New Game.
             GameObject left = SableUi.Panel(root, "LeftPanel", new Vector2(16f, -72f - SableNav.BarHeight), new Vector2(324f, 524f),
