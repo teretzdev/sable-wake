@@ -1,7 +1,9 @@
 // Garage screen (planning/Garage.md). The whole uGUI screen is built from code at runtime.
-// Scene objects: a GarageUI component and an IronholdMechView reference (set by GarageSceneBuilder).
-// The 3D bay shows one of the 46 Ironhold roster mechs, built from the 374-part kit; a picker panel
-// at the bottom centre steps through them with Prev / Next buttons (decision row 82).
+// Scene objects: a GarageUI component and a MoveenAttackRig reference (set by GarageSceneBuilder).
+// The 3D bay shows the rigged Moveen "2 leg robot" for the picked Ironhold roster mech; the roster
+// panel at the bottom centre steps through the 46 mechs with Prev / Next (decision row 82), and the
+// attack panel above it steps through the shown mech's 10 looping attacks and plays or stops the
+// loop on the robot rig (decision row 88; 46 x 10 = 460 attack loops).
 // Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
 // Esc opens the pause menu (PauseMenu, T41). Keyboard: arrows / Tab move through the usable
 // controls (nav bar shortcuts, Junkyard run, Raid, open leagues, Loadout, bench, Craft, Repair,
@@ -13,6 +15,7 @@
 // a confirm or the nav bar owns the keyboard.
 
 using System.Collections.Generic;
+using System.Globalization;
 using Breachline.Arena;
 using Breachline.Garage;
 using Breachline.Rules;
@@ -32,7 +35,7 @@ namespace Breachline.UI
         public const string RaidSceneName = "Raid";
 
         public GarageModel model;
-        public IronholdMechView mechView;
+        public MoveenAttackRig robotRig;
 
         // UI references (public for the editor self-test).
         public Text ratingText;
@@ -75,6 +78,17 @@ namespace Breachline.UI
         public Text rosterDesignText;
         public int rosterIndex;
 
+        // Attack loop panel: the 10 attack loops of the shown roster mech (460 loops in all).
+        public GameObject attackPanel;
+        public Button attackPrevButton;
+        public Button attackNextButton;
+        public Button attackPlayButton;
+        public Text attackPlayLabel;
+        public Text attackNameText;
+        public Text attackCounterText;
+        public Text attackInfoText;
+        public int attackIndex;
+
         Canvas garageCanvas;
         GameObject overlayGo;        // the open content screen, or null
         Button overlayReturn;        // Garage button that gets the focus back when the screen closes
@@ -85,7 +99,7 @@ namespace Breachline.UI
         void Awake()
         {
             if (model == null) model = new GarageModel(SaveStore.Load());
-            if (mechView == null) mechView = Object.FindFirstObjectByType<IronholdMechView>();
+            if (robotRig == null) robotRig = Object.FindFirstObjectByType<MoveenAttackRig>();
             BuildUi();
             Refresh();
         }
@@ -116,6 +130,7 @@ namespace Breachline.UI
         {
             // The kit can finish loading after the screen is built (WebGL loads it with UnityWebRequest).
             if (rosterPanel != null && !rosterReady && IronholdKit.Loaded) RefreshRoster();
+            if (robotRig != null && robotRig.IsPlaying) RefreshAttackInfo();
             if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused || overlayGo != null) return; // a menu or screen owns the keyboard
             if (!PhaseATestKeys) return;
             if (Input.GetKeyDown(KeyCode.F1)) AddTestUncommonPart();
@@ -199,6 +214,23 @@ namespace Breachline.UI
             GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -652f), new Vector2(1248f, 42f), SablePalette.UiBarFloating);
             messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
                 new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
+
+            // Attack loop panel just above the roster picker: steps through the 10 loops of the shown mech.
+            attackPanel = SableUi.Panel(root, "AttackPanel", new Vector2(356f, -486f), new Vector2(560f, 58f),
+                SablePalette.UiPanelFloating, SablePalette.SignalOrange);
+            attackPrevButton = SableUi.Button(attackPanel.transform, "AttackPrev", "<", new Vector2(8f, -4f), new Vector2(36f, 30f),
+                OnAttackPrev, out _);
+            attackNextButton = SableUi.Button(attackPanel.transform, "AttackNext", ">", new Vector2(48f, -4f), new Vector2(36f, 30f),
+                OnAttackNext, out _);
+            attackNameText = SableUi.Label(attackPanel.transform, "AttackName", "ATTACK", 15, TextAnchor.MiddleLeft,
+                new Vector2(92f, -4f), new Vector2(240f, 30f), SablePalette.SignalAmber, true);
+            attackCounterText = SableUi.Label(attackPanel.transform, "AttackCounter", "ATTACK 01 / 10", 12, TextAnchor.MiddleRight,
+                new Vector2(332f, -8f), new Vector2(118f, 24f), SablePalette.UiTextDim);
+            attackPlayButton = SableUi.Button(attackPanel.transform, "AttackPlay", "PLAY LOOP", new Vector2(456f, -4f), new Vector2(96f, 30f),
+                OnAttackPlay, out attackPlayLabel);
+            attackInfoText = SableUi.Label(attackPanel.transform, "AttackInfo", "", 11, TextAnchor.MiddleLeft,
+                new Vector2(12f, -35f), new Vector2(536f, 20f), SablePalette.UiTextDim);
+            FitLine(attackInfoText, 9, 11);
 
             // Roster picker at the bottom centre: steps through the 46 Ironhold roster mechs.
             rosterPanel = SableUi.Panel(root, "RosterPanel", new Vector2(356f, -544f), new Vector2(560f, 96f),
@@ -324,9 +356,9 @@ namespace Breachline.UI
         void RefreshRoster()
         {
             if (rosterPanel == null) return;
-            // In the Editor and desktop builds this loads the kit at once; on WebGL the view starts
-            // the UnityWebRequest fetch and Update fills the panel when it finishes.
-            if (!IronholdKit.Loaded && mechView != null) mechView.ShowRoster(rosterIndex);
+            // In the Editor and desktop builds this loads the kit at once; on WebGL Update fills the
+            // panel when the kit load finishes.
+            if (!IronholdKit.Loaded && robotRig != null) robotRig.ShowRoster(rosterIndex);
             RosterCatalog r = Roster;
             if (r == null || !r.Ready)
             {
@@ -338,6 +370,7 @@ namespace Breachline.UI
                 rosterDesignText.text = "";
                 rosterPrevButton.interactable = false;
                 rosterNextButton.interactable = false;
+                RefreshAttack();
                 return;
             }
             rosterReady = true;
@@ -349,7 +382,137 @@ namespace Breachline.UI
             rosterDesignText.text = r.DesignLine;
             rosterPrevButton.interactable = r.Count > 1;
             rosterNextButton.interactable = r.Count > 1;
-            if (mechView != null) mechView.ShowRoster(r.Index);
+            if (robotRig != null)
+            {
+                // Show the robot for this roster mech only when the index changed: a plain Refresh
+                // (F1/F2, equip, repair) keeps the running attack loop and the robot scale untouched.
+                if (robotRig.ShownMech == null || robotRig.ShownIndex != r.Index)
+                {
+                    robotRig.ShowRoster(r.Index);
+                    attackIndex = 0;
+                }
+            }
+            RefreshAttack();
+        }
+
+        // ----- Attack loop panel (10 attacks per mech, 460 loops in all) -----
+
+        /// <summary>Number of attack loops on the shown roster mech (0 until the kit loads).</summary>
+        public int AttackOptions
+        {
+            get
+            {
+                RosterCatalog r = Roster;
+                return r != null && r.Ready && r.Current != null ? r.Current.Attacks.Count : 0;
+            }
+        }
+
+        int SafeAttackIndex
+        {
+            get
+            {
+                int n = AttackOptions;
+                if (n <= 0) return 0;
+                return ((attackIndex % n) + n) % n;
+            }
+        }
+
+        /// <summary>The attack loop picked on the attack panel.</summary>
+        public RosterAttack CurrentAttack
+        {
+            get
+            {
+                RosterCatalog r = Roster;
+                if (r == null || !r.Ready || r.Current == null || r.Current.Attacks.Count == 0) return null;
+                return r.Current.Attacks[SafeAttackIndex];
+            }
+        }
+
+        /// <summary>Attack loop index on screen (0-based; wraps through the 10 loops of the mech).</summary>
+        public int AttackIndex => SafeAttackIndex;
+
+        /// <summary>Refresh the attack panel from the shown mech and the robot rig state.</summary>
+        public void RefreshAttack()
+        {
+            if (attackPanel == null) return;
+            int count = AttackOptions;
+            attackIndex = SafeAttackIndex;
+            bool ready = count > 0;
+            attackPrevButton.interactable = ready && count > 1;
+            attackNextButton.interactable = ready && count > 1;
+            attackPlayButton.interactable = ready && robotRig != null;
+            if (!ready)
+            {
+                attackNameText.text = "ATTACK";
+                attackCounterText.text = "0 / 10";
+                attackInfoText.text = "";
+                if (attackPlayLabel != null) attackPlayLabel.text = "PLAY LOOP";
+                return;
+            }
+            RosterAttack a = CurrentAttack;
+            attackNameText.text = a != null ? a.Name.ToUpperInvariant() : "";
+            attackCounterText.text = "ATTACK " + (attackIndex + 1).ToString("00", CultureInfo.InvariantCulture)
+                + " / " + count.ToString("00", CultureInfo.InvariantCulture);
+            RefreshAttackInfo();
+        }
+
+        void RefreshAttackInfo()
+        {
+            if (attackInfoText == null) return;
+            RosterAttack a = CurrentAttack;
+            if (a == null)
+            {
+                attackInfoText.text = "";
+                return;
+            }
+            bool playing = robotRig != null && robotRig.IsPlaying;
+            string line = a.Target + " · " + a.AbilityCategory + " · "
+                + a.Damage.ToString("0.#", CultureInfo.InvariantCulture) + " dmg · reach "
+                + a.Reach.ToString("0.#", CultureInfo.InvariantCulture) + " m · windup " + a.Windup
+                + " / active " + a.Active + " / recover " + a.Recover + " f";
+            if (playing)
+                line = robotRig.PhaseName + " · HIT " + robotRig.HitCount + " · " + line;
+            attackInfoText.text = line;
+            if (attackPlayLabel != null) attackPlayLabel.text = playing ? "STOP" : "PLAY LOOP";
+        }
+
+        void StepAttack(int step)
+        {
+            int n = AttackOptions;
+            if (n <= 0) return;
+            bool wasPlaying = robotRig != null && robotRig.IsPlaying;
+            attackIndex = (((attackIndex + step) % n) + n) % n;
+            if (robotRig != null)
+            {
+                if (wasPlaying) robotRig.PlayAttack(attackIndex);
+                else robotRig.SelectAttack(attackIndex);
+            }
+            RefreshAttack();
+        }
+
+        public void OnAttackPrev()
+        {
+            StepAttack(-1);
+        }
+
+        public void OnAttackNext()
+        {
+            StepAttack(1);
+        }
+
+        /// <summary>Start or stop the attack loop on the robot rig.</summary>
+        public void OnAttackPlay()
+        {
+            if (AttackOptions <= 0) return;
+            if (robotRig == null)
+            {
+                RefreshAttack();
+                return;
+            }
+            attackIndex = SafeAttackIndex;
+            if (robotRig.IsPlaying) robotRig.StopAttack();
+            else robotRig.PlayAttack(attackIndex);
+            RefreshAttack();
         }
 
         /// <summary>Show roster mech by index; wraps through all 46.</summary>
@@ -388,8 +551,9 @@ namespace Breachline.UI
 
         /// <summary>
         /// Lists the controls a keyboard player can use right now: the nav bar shortcuts on screen,
-        /// Junkyard run, Raid, open leagues, Loadout, Part bench, Craft, roster Prev / Next, Repair,
-        /// New Game and the stash Equip buttons; while the bench panel is open, its slot buttons and
+        /// Junkyard run, Raid, open leagues, Loadout, Part bench, Craft, roster Prev / Next, attack
+        /// Prev / Next / Play, Repair, New Game and the stash Equip buttons; while the bench panel is
+        /// open, its slot buttons and
         /// the Part bench button (to close it). Nothing is listed while a content screen is open. The
         /// selected control keeps the focus when it is still in the list.
         /// </summary>
@@ -421,6 +585,9 @@ namespace Breachline.UI
                 if (craftButton != null) list.Add(craftButton);
                 if (rosterPrevButton != null && rosterPrevButton.interactable) list.Add(rosterPrevButton);
                 if (rosterNextButton != null && rosterNextButton.interactable) list.Add(rosterNextButton);
+                if (attackPrevButton != null && attackPrevButton.interactable) list.Add(attackPrevButton);
+                if (attackNextButton != null && attackNextButton.interactable) list.Add(attackNextButton);
+                if (attackPlayButton != null && attackPlayButton.interactable) list.Add(attackPlayButton);
                 if (repairButton != null && repairButton.gameObject.activeSelf && repairButton.interactable) list.Add(repairButton);
                 if (newGameButton != null && newGameButton.gameObject.activeSelf && newGameButton.interactable) list.Add(newGameButton);
                 for (int i = 0; i < stashEquipButtons.Count; i++)

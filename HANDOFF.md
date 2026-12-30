@@ -2,6 +2,32 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Moveen 2 leg robot rig and 460 attack loops in the Garage (30 Dec 2026)
+
+- Item 2 of the Ironhold handoff is done on the PC. The Garage bay now shows the rigged Moveen
+  `2 leg robot` prefab in place of `IronholdMechView`. The roster picker still picks the 46 mechs and a new
+  attack panel (above the roster panel) cycles the 10 attacks of the chosen mech and plays or stops the loop.
+- New `Assets/Scripts/Garage/MoveenAttackRig.cs` builds the upper-body rig at runtime from cubes
+  (`TorsoPivot` at armature y 4.75, two shoulder pads, shoulder -> elbow -> hand chains). Attack targets map
+  to ArmL/ArmR/LegL/LegR/Body (`EffectorFor`). Leg attacks move the two Moveen IK targets in `LateUpdate`;
+  the hit event (`CreateAbility`) fires at `hitAt`, counts hits, sets `LastEvent` and shows an amber flash.
+  Loops repeat until Stop. The robot root scale is `0.8 * mech.Height / 3.6` on the bay plate.
+- `IronholdKit.RosterAttack` now parses `event`, `ability`, `timing`, `hitbox`, `fps` and `loop` for all 460
+  attack rows. `GarageSceneBuilder` adds `Moveen Mech Rig` with the `Moveen Robot` prefab child, assigns
+  `GarageRobotMat`, `GarageRobotArmorMat` and `GarageAttackFxMat`, sets the Mech layer and Ground layerMask.
+  `GarageUI` adds the attack panel. `GarageSelfTest` has a new menu `Breachline > Run Garage Self Test`
+  (runs the checks without closing the editor).
+- Checks run on the PC editor: script compile 0 errors; `Breachline > Build Garage Scene` rebuilt
+  `Assets/Scenes/Garage.unity` (rig present, robot scale 0.756 for Knucklebox, Standard material);
+  self-test menu: `GARAGE ALL PASS 149/149`, 0 failures, all 460 loops fire their hit event
+  (arm 310, leg 72, body 78). Play mode: rig built, Knucklebox with 10 loops, HUD read
+  `PISTON JAB / ATTACK 01 / 10`; Piston Jab went WINDUP -> ACTIVE -> hit 1 (`CreateAbility`, frame 7,
+  0.23 s), right arm raised and punched forward, hit flash shown; stopped clean and back to IDLE.
+- Viewed: Game view screenshots of the idle robot and the Piston Jab active pose (`Temp/garage-rig-*.png`).
+  Not viewed: the attack panel at full width, the leg IK kick in a screenshot, the other 45 mechs and the
+  remaining attacks in motion; no `GarageSelfTest.Run` batch run (it calls `EditorApplication.Exit`).
+- Still open from the Ironhold handoff: Union Crawler hub, T51 licence.
+
 ## Ironhold ring level built (30 Dec 2026)
 
 - New scene `Assets/Scenes/IronholdRing.unity`, built by `Breachline > Build Ironhold Ring Scene`
@@ -36,8 +62,8 @@ Start here. This file tells the next person or agent where the work is and how t
   not run because it calls `EditorApplication.Exit`.
 - Not viewed: the Garage was not looked at in Play mode or in a screenshot. Open the Garage scene in
   Play mode once to check the Ironhold mech and the roster picker.
-- Still open from the Ironhold handoff: item 2 (rigged Moveen `2 leg robot` + 460 attack loops), Union
-  Crawler hub, T51 licence. The Ironhold ring level is built (see the section above).
+- Still open from the Ironhold handoff: Union Crawler hub, T51 licence. Item 2 is done (see the section
+  above).
 
 ## MoveenSquad fixes: arms, knockback, facing, ladder climb (30 Dec 2026)
 
@@ -146,7 +172,7 @@ Start here. This file tells the next person or agent where the work is and how t
 - Checks run: `node scripts/export-unity-mech-kit.mjs` (10 export checks OK); dotnet 8 stub harness in `Temp/ironhold-check/` (not committed): 33 checks PASS, `IRONHOLD ALL PASS`, all 46 mechs build (1,296 to 6,760 vertices, 7 to 12 submeshes); `dotnet build -p:DefineConstants=UNITY_WEBGL` on the harness: 0 errors.
 - NOT checked: there is no Unity Editor in the VM and the PC Unity MCP was offline. Unity did not compile `GarageUI.cs`, `IronholdKit.cs`, `IronholdMechView.cs`, `RosterCatalog.cs`, `GarageSceneBuilder.cs`, `SceneCaptureTool.cs` or `GarageSelfTest.cs`. Nothing was viewed in Unity or in a browser. `Garage.unity` is still the old 8-box scene; rebuild it on the PC with **Breachline > Build Garage Scene**, or run `GarageSelfTest.Run` (it calls the builder first).
 - Handoff bundle (conversation record, data, generator sources, configurator code, link list): [handoff/2026-12-29/](https://github.com/teretzdev/sable-wake/tree/main/handoff/2026-12-29). Zip: [sable-wake-handoff-2026-12-29.zip](https://github.com/teretzdev/sable-wake/raw/main/handoff/sable-wake-handoff-2026-12-29.zip).
-- Next: item 2 (rigged Moveen `2 leg robot` in the configurator + 460 attack loops), then the Union Crawler hub, then the Ironhold ring level.
+- Next: the Union Crawler hub. Item 2 (Moveen `2 leg robot` rig + 460 attack loops) is done (section at the top); the Ironhold ring level is built.
 
 ## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
 

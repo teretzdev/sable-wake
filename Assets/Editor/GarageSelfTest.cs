@@ -1,14 +1,17 @@
 // Headless check for the Garage screen, Ironhold roster configurator and GarageModel (T11).
 // Covers the Garage.md test checklist: starter state, equip, league gates 0/18/28/40, bench
 // 200/250/500, repair 60 scrap or 1 kit, New Game reset, the Ironhold mech kit (374 parts),
-// the 46 roster mech choices (picker, mesh build) and the uGUI screen built from code in
-// Assets/Scenes/Garage.unity.
+// the 46 roster mech choices (picker, kit mesh build), the rigged Moveen "2 leg robot" with all
+// 460 attack loops (item 2: timing phases, hit event, target effectors, idle, loop wrap, attack
+// panel) and the uGUI screen built from code in Assets/Scenes/Garage.unity.
 // Run: NODE_OPTIONS= unity run . -- -nographics \
 //        -executeMethod Breachline.EditorTools.GarageSelfTest.Run -logFile Temp/garage-selftest.log
 // Prints GARAGE ALL PASS and exits 0 when every check passes. Exits 1 on a failure.
+// In an open editor use the menu Breachline/Run Garage Self Test (it does not exit).
 
 using System;
 using System.Collections.Generic;
+using System.Text;
 using Breachline.Arena;
 using Breachline.Garage;
 using Breachline.Rules;
@@ -23,11 +26,25 @@ namespace Breachline.EditorTools
     public static class GarageSelfTest
     {
         static int failed;
+        static int passed;
+        public static string LastSummary = "";
+        public static string LastLog = "";
+        static readonly StringBuilder checkLog = new StringBuilder();
 
         static void Check(string name, bool cond, string extra = "")
         {
-            if (cond) Debug.Log("PASS " + name + (extra.Length > 0 ? " " + extra : ""));
-            else { failed++; Debug.LogError("FAIL " + name + (extra.Length > 0 ? " " + extra : "")); }
+            string line = (cond ? "PASS " : "FAIL ") + name + (extra.Length > 0 ? " (" + extra + ")" : "");
+            checkLog.AppendLine(line);
+            if (cond)
+            {
+                passed++;
+                Debug.Log(line);
+            }
+            else
+            {
+                failed++;
+                Debug.LogError(line);
+            }
         }
 
         static bool Near(float a, float b) => Math.Abs(a - b) < 0.01f;
@@ -51,9 +68,24 @@ namespace Breachline.EditorTools
             return ids;
         }
 
+        [MenuItem("Breachline/Run Garage Self Test")]
+        public static void RunMenu()
+        {
+            RunChecks();
+        }
+
         public static void Run()
         {
+            int failedChecks = RunChecks();
+            EditorApplication.Exit(failedChecks == 0 ? 0 : 1);
+        }
+
+        /// <summary>Run every Garage check and return the failure count (does not exit the editor).</summary>
+        public static int RunChecks()
+        {
             failed = 0;
+            passed = 0;
+            checkLog.Length = 0;
             try
             {
                 ModelChecks();
@@ -65,10 +97,15 @@ namespace Breachline.EditorTools
             catch (Exception e)
             {
                 failed++;
+                checkLog.AppendLine("FAIL exception: " + e);
                 Debug.LogError("FAIL exception: " + e);
             }
-            Debug.Log(failed == 0 ? "GARAGE ALL PASS" : failed + " GARAGE FAILED");
-            EditorApplication.Exit(failed == 0 ? 0 : 1);
+            LastLog = checkLog.ToString();
+            LastSummary = failed == 0
+                ? "GARAGE ALL PASS " + passed + "/" + (passed + failed)
+                : failed + " GARAGE FAILED (" + passed + " pass, " + failed + " fail)";
+            Debug.Log(LastSummary);
+            return failed;
         }
 
         // ----- GarageModel: starter state, equip, league gates -----
@@ -362,18 +399,30 @@ namespace Breachline.EditorTools
             Check("scene: Garage.unity opened with a root object", scene.IsValid() && scene.rootCount > 0);
 
             GameObject root = GameObject.Find("GarageRoot");
-            Check("scene: GarageRoot has GarageUI and an IronholdMechView child (no BoxMechView)", root != null
+            Check("scene: GarageRoot has GarageUI and a MoveenAttackRig child (no BoxMechView)", root != null
                 && root.GetComponent<GarageUI>() != null
-                && root.GetComponentInChildren<IronholdMechView>() != null
+                && root.GetComponentInChildren<MoveenAttackRig>() != null
                 && root.GetComponentInChildren<BoxMechView>() == null);
             if (root == null) return;
 
             var ui = root.GetComponent<GarageUI>();
-            var view = root.GetComponentInChildren<IronholdMechView>();
-            Check("scene: GarageUI.mechView points at the Ironhold mech view", ui.mechView == view);
-            Check("scene: the Ironhold Mech object sits at the bay plate",
-                view != null && Near(view.transform.localPosition.y, 0.04f)
-                && Near(view.transform.localPosition.x, 0f) && Near(view.transform.localPosition.z, 0f));
+            var rig = root.GetComponentInChildren<MoveenAttackRig>();
+            Check("scene: GarageUI.robotRig points at the Moveen attack rig", rig != null && ui.robotRig == rig);
+            Check("scene: the Moveen Mech Rig sits at the bay plate with the 2 leg robot prefab child facing the camera",
+                rig != null && Near(rig.transform.localPosition.y, 0.04f)
+                && Near(rig.transform.localPosition.x, 0f) && Near(rig.transform.localPosition.z, 0f)
+                && rig.robot != null && rig.robot.name == "Moveen Robot"
+                && Quaternion.Angle(rig.robot.localRotation, Quaternion.Euler(0f, 180f, 0f)) < 0.01f);
+            Check("scene: the robot prefab has the Moveen Armature and IK foot targets plus Standard materials on the Mech layer",
+                rig != null && rig.robot != null && rig.robot.gameObject.layer == Breachline.World.Layers.Mech
+                && rig.robot.GetComponentInChildren<MeshRenderer>(true) != null
+                && rig.robot.GetComponentInChildren<MeshRenderer>(true).sharedMaterials.Length > 0
+                && rig.robot.GetComponentInChildren<MeshRenderer>(true).sharedMaterials[0] != null
+                && rig.robot.GetComponentInChildren<MeshRenderer>(true).sharedMaterials[0].shader.name == "Standard"
+                && rig.robot.GetComponentInChildren<Transform>(true) != null
+                && System.Array.Exists(rig.robot.GetComponentsInChildren<Transform>(true), t => t.name == "Armature")
+                && System.Array.Exists(rig.robot.GetComponentsInChildren<Transform>(true), t => t.name == "IK_target")
+                && System.Array.Exists(rig.robot.GetComponentsInChildren<Transform>(true), t => t.name == "IK (1)_target"));
             IronholdKit kit = IronholdKit.EnsureLoaded();
 
             GameObject cam = GameObject.FindGameObjectWithTag("MainCamera");
@@ -417,19 +466,129 @@ namespace Breachline.EditorTools
                 && ui.rosterRoleText.text == "Boxing brawler · biped · 3.4 m tall · mass 6 · speed 9 · armor 24"
                 && ui.rosterDetailText.text == "AI loop brawler · 10 attacks · weapons: piston fists, reinforced forearms"
                 && ui.rosterDesignText.text == "Light ring fighter with oversized hydraulic fists and a low boxer stance.");
-            MeshFilter mf = view.Model != null ? view.Model.GetComponent<MeshFilter>() : null;
-            MeshRenderer mr = view.Model != null ? view.Model.GetComponent<MeshRenderer>() : null;
-            Check("roster view: builds roster mech 1 (Knucklebox) at the bay as one child object on the Mech layer",
-                view.Model != null && view.ShownIndex == 0 && view.ShownMechId == "knucklebox"
-                && view.ShownSpec != null && view.ShownSpec.Name == "hammermill"
-                && view.transform.childCount == 1 && view.Model.layer == Breachline.World.Layers.Mech);
-            Check("roster view: mesh has vertices, one submesh per kit material and Ironhold materials",
-                mf != null && mf.sharedMesh != null && mf.sharedMesh.vertexCount > 1000 && mf.sharedMesh.subMeshCount >= 3
-                && mf.sharedMesh.name == "Ironhold_hammermill"
-                && mr != null && mr.sharedMaterials.Length == mf.sharedMesh.subMeshCount
-                && mr.sharedMaterials[0] != null && mr.sharedMaterials[0].name.StartsWith("Ironhold_"));
-            Check("roster view: geometry scale follows roster height (0.85 * 3.4 / 3.6)",
-                view.Model != null && Near(view.ShownScale, 0.85f * 3.4f / 3.6f));
+
+            // Moveen attack rig: upper-body rig, roster scale, all 460 loops, phases, hits, effectors.
+            Check("rig: Moveen 2 leg robot has the upper-body rig (torso pivot, 2 shoulder pads, 2 shoulders, elbows, hands)",
+                rig != null && rig.RigBuilt && rig.TorsoPivot != null && rig.ShoulderL != null && rig.ShoulderR != null
+                && rig.ElbowL != null && rig.ElbowR != null && rig.HandL != null && rig.HandR != null
+                && rig.TorsoPivot.childCount >= 4);
+            Check("roster rig: shows roster mech 1 Knucklebox with 10 attack loops at scale 0.8 * 3.4 / 3.6",
+                rig != null && rig.ShownIndex == 0 && rig.ShownMechId == "knucklebox"
+                && Near(rig.DisplayScale, 0.8f * 3.4f / 3.6f)
+                && rig.AttackCount == 10 && rig.CurrentAttack != null && rig.CurrentAttack.Key == "piston-jab"
+                && Near(rig.robot.localScale.x, rig.DisplayScale)
+                && Near(rig.robot.localPosition.y, MoveenAttackRig.RobotFootLift * rig.DisplayScale));
+
+            int attackRowsOk = 0, loopFlags = 0, missingTargets = 0, badFrames = 0;
+            foreach (RosterMech rm in kit.Roster)
+                foreach (RosterAttack at in rm.Attacks)
+                {
+                    if (!string.IsNullOrEmpty(at.Target) && !string.IsNullOrEmpty(at.AbilityCategory) && at.EventType == "CreateAbility") attackRowsOk++;
+                    if (at.Loop) loopFlags++;
+                    if (string.IsNullOrEmpty(at.Target)) missingTargets++;
+                    if (at.Windup + at.Active + at.Recover <= 0 || at.Duration <= 0f || at.HitAt <= 0f || at.Fps != 30) badFrames++;
+                }
+            Check("rig data: all 460 attacks have an event target, ability category, timing frames, hit time and loop flag",
+                attackRowsOk == 460 && loopFlags == 460 && missingTargets == 0 && badFrames == 0,
+                "rows=" + attackRowsOk + " loops=" + loopFlags + " missing=" + missingTargets + " badFrames=" + badFrames);
+            Check("rig: target mapping sends handR/handL to arms, footL/footR to legs, shoulder to body, muzzle to the right arm",
+                MoveenAttackRig.EffectorFor("handR") == MoveenAttackRig.Effector.ArmR
+                && MoveenAttackRig.EffectorFor("handL") == MoveenAttackRig.Effector.ArmL
+                && MoveenAttackRig.EffectorFor("footR") == MoveenAttackRig.Effector.LegR
+                && MoveenAttackRig.EffectorFor("footL") == MoveenAttackRig.Effector.LegL
+                && MoveenAttackRig.EffectorFor("shoulder") == MoveenAttackRig.Effector.Body
+                && MoveenAttackRig.EffectorFor("muzzle") == MoveenAttackRig.Effector.ArmR
+                && MoveenAttackRig.EffectorFor("shield") == MoveenAttackRig.Effector.Body);
+
+            // Piston Jab (Knucklebox 1): windup -> active (hit at 0.23 s) -> recover -> loop wrap -> stop.
+            rig.ShowRoster(0);
+            Quaternion armRest = rig.ShoulderR.localRotation;
+            rig.PlayAttack(0);
+            rig.Tick(0.05f);
+            Check("rig: Piston Jab after 0.05 s is in WINDUP, hit not fired yet, right arm moved from rest",
+                rig.Phase == MoveenAttackRig.AttackPhase.Windup && rig.PhaseName == "WINDUP" && rig.HitCount == 0
+                && Quaternion.Angle(armRest, rig.ShoulderR.localRotation) > 0.5f);
+            rig.Tick(0.16f);
+            Check("rig: Piston Jab at 0.21 s is still WINDUP with 0 hits",
+                rig.LoopTime < rig.HitAt && rig.Phase == MoveenAttackRig.AttackPhase.Windup && rig.HitCount == 0);
+            rig.Tick(0.03f);
+            Check("rig: Piston Jab at 0.24 s is ACTIVE, hit 1 fired with CreateAbility on handR (Piston Jab)",
+                rig.Phase == MoveenAttackRig.AttackPhase.Active && rig.HitCount == 1 && rig.HitAt > 0f
+                && rig.LastEvent.Contains("CreateAbility") && rig.LastEvent.Contains("handR") && rig.LastEvent.Contains("Piston Jab"));
+            rig.Tick(0.20f);
+            Check("rig: Piston Jab at 0.44 s is RECOVER and the right arm returns toward rest",
+                rig.Phase == MoveenAttackRig.AttackPhase.Recover
+                && Quaternion.Angle(armRest, rig.ShoulderR.localRotation) < 90f);
+            rig.Tick(0.30f);
+            Check("rig: Piston Jab past 0.67 s wraps and loops from WINDUP again (hit flag reset)",
+                rig.IsPlaying && rig.LoopTime < 0.1f && rig.Phase == MoveenAttackRig.AttackPhase.Windup);
+            rig.Tick(0.20f);
+            Check("rig: second loop fires hit 2 at the same hit frame",
+                rig.HitCount == 2 && rig.Phase == MoveenAttackRig.AttackPhase.Active);
+            rig.StopAttack();
+            Check("rig: StopAttack ends the loop, returns the arm to rest and clears the phase",
+                !rig.IsPlaying && rig.Phase == MoveenAttackRig.AttackPhase.Idle
+                && Quaternion.Angle(armRest, rig.ShoulderR.localRotation) < 0.01f);
+
+            // Leg loop: Takedown Boot Stomp (footR) moves the right IK foot target while active.
+            int legMech = 1, legAttack = -1;
+            for (int i = 0; i < kit.Roster[legMech].Attacks.Count; i++)
+                if (MoveenAttackRig.EffectorFor(kit.Roster[legMech].Attacks[i].Target) == MoveenAttackRig.Effector.LegR)
+                { legAttack = i; break; }
+            rig.ShowRoster(legMech);
+            bool legOk = legAttack >= 0 && rig.PlayAttack(legAttack);
+            Vector3 legRest = rig.IkRestR, legStart = rig.IkTargetR.localPosition;
+            float legGuard = 0f;
+            if (legOk)
+                while (rig.Phase != MoveenAttackRig.AttackPhase.Active && legGuard < 3f) { rig.Tick(0.01f); legGuard += 0.01f; }
+            Check("rig: a footR attack (Takedown loop " + (legAttack + 1) + ") kicks the right Moveen IK foot target in ACTIVE",
+                legOk && rig.Phase == MoveenAttackRig.AttackPhase.Active
+                && Vector3.Distance(rig.IkTargetR.localPosition, legRest) > 0.2f,
+                "legMoved=" + Vector3.Distance(rig.IkTargetR.localPosition, legRest).ToString("0.00") + " m");
+            rig.StopAttack();
+            Check("rig: stopping the leg loop puts the right IK foot target back at rest",
+                Vector3.Distance(rig.IkTargetR.localPosition, legRest) < 0.001f && Vector3.Distance(legStart, legRest) < 0.001f);
+            rig.ShowRoster(0);
+
+            // All 460 attack loops: show each roster mech, play each attack, tick to its hit, wrap once.
+            int loopsPlayed = 0, hitsFired = 0, armLoops = 0, legLoops = 0, bodyLoops = 0;
+            string badAttack = "";
+            for (int mi = 0; mi < kit.Roster.Count; mi++)
+            {
+                rig.ShowRoster(mi);
+                RosterMech rm = kit.Roster[mi];
+                if (rig.ShownMechId != rm.Id || rig.AttackCount != rm.Attacks.Count)
+                {
+                    badAttack += rm.Id + ":show ";
+                    continue;
+                }
+                for (int ai = 0; ai < rm.Attacks.Count; ai++)
+                {
+                    RosterAttack at = rm.Attacks[ai];
+                    if (!rig.PlayAttack(ai)) { badAttack += rm.Id + "/" + ai + ":play "; continue; }
+                    loopsPlayed++;
+                    MoveenAttackRig.Effector ef = MoveenAttackRig.EffectorFor(at.Target);
+                    if (ef == MoveenAttackRig.Effector.LegL || ef == MoveenAttackRig.Effector.LegR) legLoops++;
+                    else if (ef == MoveenAttackRig.Effector.ArmL || ef == MoveenAttackRig.Effector.ArmR) armLoops++;
+                    else bodyLoops++;
+                    float guard = 0f;
+                    while (rig.HitCount == 0 && guard < 6f) { rig.Tick(0.01f); guard += 0.01f; }
+                    if (rig.HitCount < 1 || string.IsNullOrEmpty(rig.LastEvent) || !rig.LastEvent.Contains(at.Target))
+                        badAttack += rm.Id + "/" + ai + ":hit ";
+                    else hitsFired++;
+                    rig.Tick(at.Duration);
+                    if (!rig.IsPlaying) badAttack += rm.Id + "/" + ai + ":stop ";
+                    rig.StopAttack();
+                }
+            }
+            Check("rig: all 46 roster mechs select on the rig with 10 attack loops each (460 loops played)",
+                loopsPlayed == 460, "loops=" + loopsPlayed + " bad=" + badAttack);
+            Check("rig: every loop fires its hit event at hitAt, sets LastEvent and keeps looping",
+                hitsFired == 460 && badAttack.Length == 0, "hits=" + hitsFired + " bad=" + badAttack);
+            Check("rig: effectors cover arms, legs and body",
+                armLoops > 0 && legLoops > 0 && bodyLoops > 0,
+                "arms=" + armLoops + " legs=" + legLoops + " body=" + bodyLoops);
+            rig.ShowRoster(0);
 
             bool allBuild = true, allParts = true;
             string badMechs = "";
@@ -460,27 +619,70 @@ namespace Breachline.EditorTools
             Check("roster: all 46 roster mechs resolve to kit parts and build a mesh", allParts && allBuild, badMechs);
 
             ui.rosterNextButton.onClick.Invoke();
-            Check("roster next: index 2 TAKEDOWN, counter 02 / 46, the view rebuilds one child",
+            Check("roster next: index 2 TAKEDOWN, counter 02 / 46, the rig shows Takedown with its 10 loops",
                 ui.RosterIndex == 1 && ui.rosterNameText.text == "TAKEDOWN" && ui.rosterCounterText.text == "ROSTER 02 / 46"
-                && view.ShownIndex == 1 && view.ShownMechId == "takedown" && view.ShownSpec.Name == "Ripper"
-                && view.Model != null && view.transform.childCount == 1);
+                && rig.ShownIndex == 1 && rig.ShownMechId == "takedown" && rig.AttackCount == 10
+                && rig.AttackIndex == 0 && ui.AttackIndex == 0 && !rig.IsPlaying);
             ui.rosterPrevButton.onClick.Invoke();
             ui.rosterPrevButton.onClick.Invoke();
-            Check("roster prev: wraps from the first mech to the last (46 / 46 BLINKSTEP, runner kit)",
+            Check("roster prev: wraps from the first mech to the last (46 / 46 BLINKSTEP, 10 loops on the rig)",
                 ui.RosterIndex == 45 && ui.rosterNameText.text == "BLINKSTEP" && ui.rosterCounterText.text == "ROSTER 46 / 46"
-                && view.ShownIndex == 45 && view.ShownMechId == "blinkstep" && view.ShownSpec.Name == "blinkstep"
-                && view.Model != null && view.transform.childCount == 1);
+                && rig.ShownIndex == 45 && rig.ShownMechId == "blinkstep" && rig.AttackCount == 10);
             ui.SelectRoster(4);
-            Check("roster select: index 5 PEACOCK with its role and weapons; spec uses the kit buckler",
+            Check("roster select: index 5 PEACOCK with its role and weapons; rig shows peacock",
                 ui.RosterIndex == 4 && ui.rosterNameText.text == "PEACOCK"
                 && ui.rosterRoleText.text.StartsWith("Showman duelist") && ui.rosterDetailText.text.Contains("parade sabre")
-                && view.ShownMechId == "peacock" && view.ShownSpec.Name == "specter");
+                && rig.ShownMechId == "peacock" && kit.SpecForRoster(4).Name == "specter");
             ui.SelectRoster(-1);
             Check("roster select: negative index wraps to the last mech",
-                ui.RosterIndex == 45 && ui.rosterNameText.text == "BLINKSTEP");
+                ui.RosterIndex == 45 && ui.rosterNameText.text == "BLINKSTEP" && rig.ShownMechId == "blinkstep");
             ui.SelectRoster(0);
-            Check("roster: keyboard menu lists the Prev and Next buttons",
-                Array.IndexOf(ui.menu.buttons, ui.rosterPrevButton) >= 0 && Array.IndexOf(ui.menu.buttons, ui.rosterNextButton) >= 0);
+            Check("roster: keyboard menu lists the roster Prev and Next buttons and the attack Prev / Next / Play buttons",
+                Array.IndexOf(ui.menu.buttons, ui.rosterPrevButton) >= 0 && Array.IndexOf(ui.menu.buttons, ui.rosterNextButton) >= 0
+                && Array.IndexOf(ui.menu.buttons, ui.attackPrevButton) >= 0 && Array.IndexOf(ui.menu.buttons, ui.attackNextButton) >= 0
+                && Array.IndexOf(ui.menu.buttons, ui.attackPlayButton) >= 0);
+
+            // Attack panel: 10 attack loops of the shown mech, play / stop drives the robot rig.
+            Check("attack ui: Knucklebox PISTON JAB, ATTACK 01 / 10, info line with target, ability and frames, PLAY LOOP",
+                ui.attackNameText.text == "PISTON JAB" && ui.attackCounterText.text == "ATTACK 01 / 10"
+                && ui.attackInfoText.text.Contains("handR") && ui.attackInfoText.text.Contains("Melee Damage")
+                && ui.attackInfoText.text.Contains("windup 7") && ui.attackInfoText.text.Contains("active 4")
+                && ui.attackInfoText.text.Contains("recover 9") && Label(ui.attackPlayButton) == "PLAY LOOP"
+                && ui.attackPlayButton.interactable);
+            ui.attackNextButton.onClick.Invoke();
+            Check("attack ui: Next picks CROSS COUNTER 02 / 10 on the rig (not playing)",
+                ui.AttackIndex == 1 && ui.attackNameText.text == "CROSS COUNTER" && ui.attackCounterText.text == "ATTACK 02 / 10"
+                && rig.AttackIndex == 1 && rig.CurrentAttack.Key == "cross-counter" && !rig.IsPlaying);
+            ui.attackPrevButton.onClick.Invoke();
+            ui.attackPrevButton.onClick.Invoke();
+            Check("attack ui: Prev wraps to ATTACK 10 / 10 (PISTON BARRAGE)",
+                ui.AttackIndex == 9 && ui.attackCounterText.text == "ATTACK 10 / 10"
+                && rig.AttackIndex == 9 && rig.CurrentAttack.Key == kit.Roster[0].Attacks[9].Key);
+            ui.attackPlayButton.onClick.Invoke();
+            Check("attack ui: PLAY LOOP starts the loop on the rig and the button reads STOP",
+                rig.IsPlaying && Label(ui.attackPlayButton) == "STOP" && rig.CurrentAttack.Key == kit.Roster[0].Attacks[9].Key);
+            rig.Tick(0.01f);
+            ui.RefreshAttack();
+            Check("attack ui: while playing the info line shows the phase and hit count",
+                ui.attackInfoText.text.StartsWith("WINDUP") && ui.attackInfoText.text.Contains("HIT 0"));
+            Check("attack ui: RefreshAttack keeps the running loop and the roster choice",
+                rig.IsPlaying && ui.RosterIndex == 0 && rig.ShownIndex == 0 && ui.AttackIndex == 9);
+            ui.attackNextButton.onClick.Invoke();
+            Check("attack ui: Next while playing switches to attack 01 and keeps playing",
+                rig.IsPlaying && rig.AttackIndex == 0 && ui.AttackIndex == 0
+                && ui.attackNameText.text == "PISTON JAB" && Label(ui.attackPlayButton) == "STOP");
+            ui.attackPlayButton.onClick.Invoke();
+            Check("attack ui: STOP ends the loop and the button reads PLAY LOOP",
+                !rig.IsPlaying && rig.Phase == MoveenAttackRig.AttackPhase.Idle && Label(ui.attackPlayButton) == "PLAY LOOP");
+            ui.attackPlayButton.onClick.Invoke();
+            ui.rosterNextButton.onClick.Invoke();
+            Check("roster next while playing stops the loop and resets the attack panel to 01 / 10 for Takedown",
+                !rig.IsPlaying && rig.ShownMechId == "takedown" && rig.AttackIndex == 0 && ui.AttackIndex == 0
+                && ui.attackCounterText.text == "ATTACK 01 / 10"
+                && ui.attackNameText.text == kit.Roster[1].Attacks[0].Name.ToUpperInvariant()
+                && Label(ui.attackPlayButton) == "PLAY LOOP");
+            ui.SelectRoster(0);
+            ui.RefreshAttack();
 
             Check("ui: top bar shows RATING 12 / SCRAP 0 / FUEL 2 / KITS 0",
                 ui.ratingText.text == "RATING 12" && ui.scrapText.text == "SCRAP 0"
@@ -540,8 +742,8 @@ namespace Breachline.EditorTools
             Check("ui equip: rating 13 and stash holds the old chassis:common",
                 ui.model.Rating == 13 && ui.ratingText.text == "RATING 13" && ui.stashList.childCount == 1
                 && ui.model.State.stash.parts.Contains("chassis:common") && ui.messageText.text.Contains("Equipped"));
-            Check("ui equip: the roster mech stays on screen and the picker keeps its choice",
-                view.Model != null && view.ShownMechId == "knucklebox" && view.transform.childCount == 1
+            Check("ui equip: the robot rig stays on Knucklebox and the picker keeps its choice",
+                rig.ShownMechId == "knucklebox" && rig.AttackCount == 10
                 && ui.RosterIndex == 0 && ui.rosterNameText.text == "KNUCKLEBOX");
 
             // F2 x2 -> 200 scrap -> bench enabled -> open bench -> craft Uncommon chassis.
@@ -578,8 +780,8 @@ namespace Breachline.EditorTools
                 && ui.fuelText.text == "FUEL 2" && ui.kitsText.text == "KITS 0"
                 && ui.stashList.childCount == 0 && ui.stashEmptyText.gameObject.activeSelf
                 && !ui.benchPanel.activeSelf && ui.messageText.text == "New game");
-            Check("ui New Game: the roster mech is still shown from the kit",
-                view.Model != null && view.ShownMechId == "knucklebox" && view.transform.childCount == 1);
+            Check("ui New Game: the robot rig is still on Knucklebox with its 10 loops",
+                rig.ShownMechId == "knucklebox" && rig.AttackCount == 10 && rig.CurrentAttack != null);
 
             // F3 fuel cell button update.
             ui.AddTestFuel();
@@ -668,24 +870,24 @@ namespace Breachline.EditorTools
                 && ui.leagueTexts[1].text == "Circuit (1 fuel)"
                 && !ui.leagueButtons[2].interactable && ui.leagueTexts[2].text == "Prime Circuit LOCKED (28+)"
                 && !ui.leagueButtons[3].interactable);
-            Check("ui refresh at rating 18: the roster mech is rebuilt once on the bay",
-                view.Model != null && view.ShownIndex == 0 && view.transform.childCount == 1);
+            Check("ui refresh at rating 18: the robot rig stays on Knucklebox with its rig intact",
+                rig.ShownIndex == 0 && rig.ShownMechId == "knucklebox" && rig.TorsoPivot != null && rig.AttackCount == 10);
 
             ui.model.State.equipped = TierIds(PartTier.Rare);
             ui.Refresh();
             Check("ui leagues at 30: Prime Circuit opens, Championship locked",
                 ui.ratingText.text == "RATING 30" && ui.leagueButtons[2].interactable
                 && ui.leagueTexts[2].text == "Prime Circuit (1 fuel)" && !ui.leagueButtons[3].interactable);
-            Check("ui refresh at rating 30: the roster mech is rebuilt once on the bay",
-                view.Model != null && view.transform.childCount == 1);
+            Check("ui refresh at rating 30: the robot rig stays on Knucklebox with its rig intact",
+                rig.ShownIndex == 0 && rig.ShownMechId == "knucklebox" && rig.TorsoPivot != null && rig.AttackCount == 10);
 
             ui.model.State.equipped = TierIds(PartTier.Epic);
             ui.Refresh();
             Check("ui leagues at 48: Championship opens",
                 ui.ratingText.text == "RATING 48" && ui.leagueButtons[3].interactable
                 && ui.leagueTexts[3].text == "Championship (1 fuel)");
-            Check("ui refresh at rating 48: the roster mech is rebuilt once on the bay",
-                view.Model != null && view.transform.childCount == 1);
+            Check("ui refresh at rating 48: the robot rig stays on Knucklebox with its rig intact",
+                rig.ShownIndex == 0 && rig.ShownMechId == "knucklebox" && rig.TorsoPivot != null && rig.AttackCount == 10);
 
             // Repair on screen: 60 scrap or 1 kit, buttons blocked while wrecked.
             ui.newGameButton.onClick.Invoke();
@@ -718,6 +920,7 @@ namespace Breachline.EditorTools
                 && !ui.repairButton.gameObject.activeSelf);
 
             // Leave no dirty scene behind.
+            if (rig != null) rig.StopAttack();
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 

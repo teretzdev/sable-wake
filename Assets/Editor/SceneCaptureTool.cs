@@ -39,7 +39,7 @@ namespace Breachline.EditorTools
                 if (ui != null)
                 {
                     ui.model = new Breachline.Garage.GarageModel();
-                    ui.mechView = Object.FindFirstObjectByType<Breachline.Garage.IronholdMechView>();
+                    ui.robotRig = Object.FindFirstObjectByType<Breachline.Garage.MoveenAttackRig>();
                     ui.BuildUi();
                     ui.Refresh();
                     // Overlay canvases do not render to a RenderTexture; put the canvas in world space.

@@ -2,8 +2,8 @@
 // attack loops (mech-roster.json), converted from docs/reference/ironhold-3d-ring by
 // scripts/export-unity-mech-kit.mjs. Ported from unity/Breachline/Assets/Scripts/Unity/MechKit.cs.
 // Loads from StreamingAssets/data and builds a mech as one mesh with one submesh per kit material
-// (boxes and cylinders only; no downloaded art). Data and mesh code only; the Garage view is
-// IronholdMechView.
+// (boxes and cylinders only; no downloaded art). Data and mesh code only; the Garage bay shows
+// the rigged Moveen robot (MoveenAttackRig) and plays the roster attack loops.
 
 using System;
 using System.Collections;
@@ -66,6 +66,14 @@ namespace Breachline.Garage
     {
         public string Key, Name, Kind, Band;
         public float Damage, Reach, Cooldown, Duration, HitAt, Arc;
+        // Attack loop data for the Moveen attack rig (item 2): timing frames and the hit event.
+        public string Target, EventType, AbilityName, AbilityCategory, RootMotion;
+        public int Fps, Windup, Active, Recover, EventFrame, HitboxEnableFrame, HitboxDisableFrame;
+        public float EventTime;
+        public bool Loop;
+
+        /// <summary>Total loop length in frames (windup + active + recover).</summary>
+        public int TotalFrames => Windup + Active + Recover;
     }
 
     public sealed class RosterMech
@@ -352,11 +360,22 @@ namespace Breachline.Garage
                 foreach (object ao in d.GetArr("attacks"))
                 {
                     Dictionary<string, object> a = J.Obj(ao);
+                    Dictionary<string, object> ev = a.GetObj("event");
+                    Dictionary<string, object> ab = a.GetObj("ability");
+                    Dictionary<string, object> tm = a.GetObj("timing");
+                    Dictionary<string, object> hb = a.GetObj("hitbox");
                     m.Attacks.Add(new RosterAttack
                     {
                         Key = a.GetStr("key"), Name = a.GetStr("name"), Kind = a.GetStr("kind"), Band = a.GetStr("band"),
                         Damage = (float)a.GetNum("damage"), Reach = (float)a.GetNum("reach"), Cooldown = (float)a.GetNum("cooldown"),
                         Duration = (float)a.GetNum("duration"), HitAt = (float)a.GetNum("hitAt"), Arc = (float)a.GetNum("arc"),
+                        Target = ev.GetStr("target"), EventType = ev.GetStr("type"),
+                        AbilityName = ab.GetStr("name"), AbilityCategory = ab.GetStr("category"),
+                        RootMotion = a.GetStr("rootMotion"),
+                        Fps = a.GetInt("fps", 30), Windup = tm.GetInt("windup"), Active = tm.GetInt("active"), Recover = tm.GetInt("recover"),
+                        EventFrame = ev.GetInt("frame"), EventTime = (float)ev.GetNum("time"),
+                        HitboxEnableFrame = hb.GetInt("enableFrame"), HitboxDisableFrame = hb.GetInt("disableFrame"),
+                        Loop = a.GetBool("loop", true),
                     });
                 }
                 Roster.Add(m);

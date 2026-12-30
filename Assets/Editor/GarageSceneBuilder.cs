@@ -1,6 +1,8 @@
 // Builds the Garage scene (Assets/Scenes/Garage.unity) from code.
-// The bay shows an Ironhold roster mech (IronholdMechView, built at run time from the 374-part kit);
-// GarageUI builds the uGUI screen at runtime with the 46-mech roster picker (decision row 82).
+// The bay shows the rigged Moveen "2 leg robot" (MoveenAttackRig: procedural arms plus the 460
+// Ironhold roster attack loops) with the 46-mech roster picker and attack panel in GarageUI
+// (decisions 82 and 88). The robot prefab is the tracked Moveen asset at
+// Assets/Procedural Walk Animation/Prefabs/robots prefabs/2 leg robot.prefab.
 // The bay set (hull walls, beams, lamps, bay plate, crates) dresses the 3D view. Look values come
 // from SableLookBuilder and SablePalette. Do not edit Garage.unity by hand; change this script and rebuild.
 //
@@ -9,6 +11,7 @@
 //     -executeMethod Breachline.EditorTools.GarageSceneBuilder.Build -logFile Temp/garage-build.log
 
 using System.IO;
+using System.Reflection;
 using Breachline.Garage;
 using Breachline.UI;
 using Breachline.World;
@@ -156,17 +159,42 @@ namespace Breachline.EditorTools
 
             var root = new GameObject("GarageRoot");
             IronholdKit kit = IronholdKit.EnsureLoaded();
-            var mechGo = new GameObject("Ironhold Mech");
+
+            // Rigged Moveen "2 leg robot": the prefab legs/body plus the attack rig (MoveenAttackRig
+            // adds the procedural arms at run time and plays the roster attack loops).
+            Material robotMat = RobotMaterial();
+            Material armorMat = RobotArmorMaterial();
+            Material fxMat = SableLookBuilder.Surface("GarageAttackFxMat.mat", new Color(1f, 0.55f, 0.15f), 0.15f, 0.60f, 1f, 0.20f, 0.05f, 0.10f, new Color(1f, 0.55f, 0.15f) * 1.8f);
+            var mechGo = new GameObject("Moveen Mech Rig");
             mechGo.transform.SetParent(root.transform, false);
-            mechGo.transform.localPosition = new Vector3(0f, 0.04f, 0f);   // feet on the bay plate
-            mechGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // face the camera
-            var view = mechGo.AddComponent<IronholdMechView>();
-            view.baseScale = 0.85f;
-            view.referenceHeight = 3.6f;
-            view.shownIndex = 0;
+            mechGo.transform.localPosition = new Vector3(0f, 0.04f, 0f); // feet on the bay plate
+            var rig = mechGo.AddComponent<MoveenAttackRig>();
+            rig.baseScale = 0.8f;
+            rig.referenceHeight = 3.6f;
+            rig.robotMaterial = robotMat;
+            rig.armorMaterial = armorMat;
+            rig.fxMaterial = fxMat;
+
+            GameObject robotPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(RobotPrefabPath);
+            if (robotPrefab != null)
+            {
+                GameObject robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab);
+                robot.name = "Moveen Robot";
+                robot.transform.SetParent(mechGo.transform, false);
+                robot.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // face the camera
+                float initScale = 0.8f * 3.4f / 3.6f; // roster mech 1 (Knucklebox, 3.4 m)
+                robot.transform.localScale = Vector3.one * initScale;
+                robot.transform.localPosition = new Vector3(0f, MoveenAttackRig.RobotFootLift * initScale, 0f);
+                ConfigureRobot(robot, robotMat);
+                rig.robot = robot.transform;
+            }
+            else
+            {
+                Debug.LogError("[Breachline] Garage robot prefab not found: " + RobotPrefabPath);
+            }
 
             var ui = root.AddComponent<GarageUI>();
-            ui.mechView = view;
+            ui.robotRig = rig;
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -174,7 +202,91 @@ namespace Breachline.EditorTools
             Debug.Log("[Breachline] GARAGE SCENE BUILT " + ScenePath
                 + " roster=" + (kit != null ? kit.Roster.Count : 0)
                 + " kitParts=" + (kit != null ? kit.Parts.Count : 0)
+                + " robot=" + (robotPrefab != null ? RobotPrefabPath : "missing")
+                + " attacks=" + (kit != null ? kit.AttackCount : 0)
                 + (IronholdKit.Loaded ? "" : " kitLoadError=" + (kit != null ? kit.LoadError : "null")));
+        }
+
+        // ----- Rigged Moveen "2 leg robot" -----
+
+        public const string RobotPrefabPath = "Assets/Procedural Walk Animation/Prefabs/robots prefabs/2 leg robot.prefab";
+        const string RobotSourceMatPath = "Assets/Procedural Walk Animation/Materials/RobotsMaterials/2LegRobot.mat";
+        const string RobotMatPath = "Assets/Materials/GarageRobotMat.mat";
+        const string RobotArmorMatPath = "Assets/Materials/GarageRobotArmorMat.mat";
+
+        /// <summary>Built-in Standard material with the robot texture (the prefab material is URP and shows magenta).</summary>
+        static Material RobotMaterial()
+        {
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(RobotMatPath);
+            if (mat == null)
+            {
+                Shader shader = Shader.Find("Standard");
+                if (shader == null) shader = Shader.Find("Sprites/Default");
+                if (shader == null) return null;
+                mat = new Material(shader) { name = "GarageRobotMat" };
+                AssetDatabase.CreateAsset(mat, RobotMatPath);
+            }
+            Material source = AssetDatabase.LoadAssetAtPath<Material>(RobotSourceMatPath);
+            Texture tex = source != null ? source.mainTexture : null;
+            if (tex == null)
+                tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Procedural Walk Animation/Materials/texturies/2 leg robot/robot2n_DefaultMaterial_BaseColor.png");
+            if (tex != null) mat.mainTexture = tex;
+            mat.color = Color.white;
+            if (mat.HasProperty("_Glossiness")) mat.SetFloat("_Glossiness", 0.4f);
+            if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", 0.1f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        /// <summary>Dark steel Standard material for the rig shoulder pads, arms and knuckles.</summary>
+        static Material RobotArmorMaterial()
+        {
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(RobotArmorMatPath);
+            if (mat == null)
+            {
+                Shader shader = Shader.Find("Standard");
+                if (shader == null) shader = Shader.Find("Sprites/Default");
+                if (shader == null) return null;
+                mat = new Material(shader) { name = "GarageRobotArmorMat" };
+                AssetDatabase.CreateAsset(mat, RobotArmorMatPath);
+            }
+            mat.color = new Color(0.17f, 0.19f, 0.22f);
+            if (mat.HasProperty("_Glossiness")) mat.SetFloat("_Glossiness", 0.52f);
+            if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", 0.35f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        /// <summary>Standard robot material on every renderer, Mech layer, and Moveen foot raycasts on the Ground layer.</summary>
+        static void ConfigureRobot(GameObject robot, Material mat)
+        {
+            foreach (Transform t in robot.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = Layers.Mech;
+            foreach (Renderer r in robot.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null) continue;
+                r.gameObject.layer = Layers.Mech;
+                if (mat == null) continue;
+                Material[] mats = r.sharedMaterials;
+                if (mats.Length == 0) mats = new[] { mat };
+                else for (int i = 0; i < mats.Length; i++) mats[i] = mat;
+                r.sharedMaterials = mats;
+            }
+            int ground = 1 << Layers.Ground;
+            foreach (MonoBehaviour mb in robot.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (mb == null) continue;
+                string tn = mb.GetType().Name;
+                if (tn == "proceduralAnimation" || tn == "GroundAlliment")
+                {
+                    FieldInfo f = mb.GetType().GetField("layerMask", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+                    if (f != null && f.FieldType == typeof(LayerMask)) f.SetValue(mb, (LayerMask)ground);
+                }
+                if (tn == "proceduralAnimation")
+                {
+                    FieldInfo g = mb.GetType().GetField("showGizmoz", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (g != null && g.FieldType == typeof(bool)) g.SetValue(mb, false);
+                }
+            }
         }
     }
 }
