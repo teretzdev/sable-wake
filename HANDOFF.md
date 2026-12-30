@@ -2,6 +2,85 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## MoveenSquad: all mechs boardable, NavMesh in the level (30 Dec 2026)
+
+- Every mech in `MoveenSquad.unity` is a parkable mech: the companion (`Mech_Lvl2`) and enemy (`Mech_Lvl3`) unit
+  roots now carry `MechPilotable` + a disabled `CharacterController` (`MoveenEmeraldBuilder.ConfigureEmeraldUnit`).
+  All three mechs start parked (crouched, cockpit open, ladder out); the bot starts out of boarding range
+  (5.5 / 5.7 / 20.0 m) and must walk to one.
+- The companion and enemy Emerald AI is suspended while its mech is parked or piloted (`MoveenUnit.SuspendAi`:
+  NavMeshAgent off + every `Emerald*` component off) and resumes on dismount (`MoveenUnit.ResumeAi`). The pause
+  is 0.25 s after scene start (`MechPilotable.SuspendAiSoon`) so the Emerald `Start` and 0.1 s setup calls run
+  first. When the pilot dismounts, the mech parks while the bot climbs down, then `MechPilotable.WakeAiOwner`
+  stands it up and hands it back to the AI (state `Active`).
+- Dismount: the bot is never hidden. It steps out onto the ladder top, rides it down as the mech crouches and
+  the ladder slides out, then climbs to the foot and steps clear (`PilotController.DismountRoutine`). Self-test
+  checks that no bot renderer is off and the height goes down; stills `Screenshots/dismount-1..5-*.png`.
+- NavMesh in the level: the scene has a `Nav Mesh` object with `NavMeshSurface` (AI Navigation package) that
+  loads `Assets/Scenes/MoveenSquad_NavMesh.asset` (baked by the builder over Ground/Wall/Cover/Door, 76
+  vertices, 60 x 20 x 60 bounds). The bake uses the new `Mech` NavMesh agent type (radius 1.0, height 5.5,
+  climb 0.5, slope 45; added to `ProjectSettings/NavMeshAreas.asset` on first build) and the companion/enemy
+  `NavMeshAgent`s use that type (`agentTypeID`). `MoveenNavMesh` stays only as a runtime fallback.
+- `MoveenPlayerController.cs` (and its .meta) is deleted: nothing used it since the bot became the player.
+- Check: `MoveenSquadSelfTest` 28/28 ALL PASS, zero console warnings or errors (result in
+  `Temp/moveen-squad-result.txt`). Self-test object off: play runs with zero errors and the dismount stills were
+  taken there.
+
+## MoveenSquad NavMesh bootstrap (29 Dec 2026)
+
+- The scene builds its NavMesh at start: `Assets/Scripts/Ai/MoveenNavMesh.cs` on the `Nav Mesh Bootstrap` scene
+  object (`[DefaultExecutionOrder(-1000)]`, builds in `Awake`; bounds 60 x 20 x 60, radius 1.0, height 5.5).
+  `MoveenSquadSelfTest` no longer builds it; `Ensure()` is only a fallback. The scene works with the self-test off.
+- `Moveen_Player.prefab` (the parked mech) is now on the Mech layer (13), not Default (0): Emerald AI's detection
+  mask is Default | Character, and on layer 0 the mech was taken for a target without health, which threw
+  `NullReferenceException` in `EmeraldDetection.LineOfSightTargetsDistanceCheck` every frame and stopped AI
+  detection. The mech still collides with the bot and the units on layer 13.
+- Dismount landing point moved to 0.8 m in front of the ladder foot (clears the parked box); self-test margin is
+  `outDist > 1.3 m`.
+- Check: self-test on -> 19/19 ALL PASS, zero console warnings or errors. Self-test object off -> `NavMesh built:
+  sources=3`, 76 vertices, companion and enemy `isOnNavMesh=True`, companion follows the bot, enemy patrols, zero
+  errors; `Screenshots/nav-no-selftest.png`; decision row 82.
+- Note: `Editor.log` grew very large today from the error spam before this fix; it can be deleted when Unity is closed.
+
+## Basic bot pilots the mech (29 Dec 2026)
+
+- The player now controls the Sci-Fi Robots Bundle basic bot `Engie` on foot: `Assets/Prefabs/Player_Bot.prefab`
+  (CharacterController, `PilotController`, `BasicBotIdle` idle sway + walk swing, Emerald AI player bridge,
+  Player faction, `MoveenUnit` role Player). WASD walks, Space jumps, E boards a parked mech at its ladder.
+- `Assets/Prefabs/Moveen_Player.prefab` is the parkable Lvl1 mech (`MechPilotable`): **Parked** = crouched
+  (`MechPose`), cockpit lid open (`Cockpit_CTRL`), boarding ladder out (`MechLadder`, built in code);
+  **Piloted** = stands, lid closed, ladder in, driven by the bot with WASD; E dismounts and parks it again.
+  The bot climbs the ladder, hops into the cockpit, hides and docks (parented to the mech), then climbs down.
+- Base mechs now use lidded pack cockpits: Lvl1 `Cockpit_Shuttle`, Lvl2 `Cockpit_Rhino`, Lvl3 `Cockpit_Roadhog`
+  (the `Cockpit_Humanoid_*` heads have no lid; the open/close clips drive `Cockpit_Base/Cockpit_Lid`).
+  Yard bots are now Catherine, Paperman and Robert.
+- New scripts: `Assets/Scripts/Ai/MechPose.cs`, `MechLadder.cs`, `MechPilotable.cs`, `PilotController.cs`;
+  changed: `MechBody.cs` (`StopAnimation`), `BasicBotIdle.cs` (walk swing), `MoveenEmeraldBuilder.cs`,
+  `MoveenSquadSelfTest.cs`. `MoveenPlayerController.cs` was removed (unused).
+- Check: `MoveenSquadSelfTest` in play mode -> 19/19 ALL PASS (`Temp/moveen-squad-result.txt`): parked state,
+  board / climb / dock, stand up (lid closed, ladder in, crouch cleared), drive (Run state), dismount and park
+  again, plus the earlier Emerald AI, patrol, attack, follow and fight checks. Stills: `Screenshots/play-1-parked.png`,
+  `play-3-cockpit.png`, `play-5-climbing.png`, `play-6-piloted-front.png`, `play-8-dismounting.png`,
+  `play-9-after-dismount.png`, `play-10-parked-again.png`; decision row 81.
+- Not checked: real keyboard/mouse play by hand (the self-test drives `PilotController` with `Teleport`,
+  `TryBoard`, `TryDismount` and `externalMove`); the companion and enemy mechs are not boardable yet; a docked
+  pilot is out of melee reach (the cockpit sits above the enemy's 2 m melee range).
+
+## Moveen squad mech pass (29 Dec 2026)
+
+- `MoveenSquad.unity` robot bodies are now Mech Constructor Humanoids instead of the 2 leg Moveen robot:
+  base prefabs `Assets/Prefabs/Mechs/Mech_Lvl1/2/3.prefab` (body + mounted cockpit + backpack; Lvl3 has the
+  minigun on its right forearm), humanoid controller `Assets/Ai/MechHumanoid.controller` (Idle/Walk/Run/Attack
+  from the pack walker clips), role materials `MechPlayerMat` (yellow), `MechCompanionMat` (blue),
+  `MechEnemyMat` (red), driver `Assets/Scripts/Ai/MechBody.cs`. Player = Lvl1, companion = Lvl2, enemy = Lvl3.
+- The four Sci-Fi Robots Bundle bots (Catherine, Engie, Paperman, Robert) stand on the right side as
+  `Yard Bots` with `BasicBotIdle` (the bundle has no clips).
+- Rebuild: menu `Breachline/Build Moveen Squad Scene` in the open Editor (or `MoveenEmeraldBuilder.BuildAll`).
+- Check: `MoveenSquadSelfTest` in play mode -> 12/12 ALL PASS (`Temp/moveen-squad-result.txt`), including
+  the companion walk state and foot-bone movement. Stills: `Screenshots/moven-*.png`; decision rows 79-80.
+- Not checked: player and enemy combat animation in motion beyond the state machine (Attack trigger is wired
+  to the Emerald AI combat target); the Yard Bots are decorative only.
+
 ## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
 
 - Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.

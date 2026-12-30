@@ -95,11 +95,8 @@ namespace Breachline.World
             if (cylMesh != null) return cylMesh;
             const int sides = 16;
             var ring = sides + 1;
-            // Side: 2 * ring vertices. Each cap: 1 centre + ring rim vertices.
-            var capCount = ring + 1;
-            var total = ring * 2 + capCount * 2;
-            var v = new Vector3[total];
-            var n = new Vector3[total];
+            var v = new Vector3[ring * 4];
+            var n = new Vector3[ring * 4];
             var t = new int[sides * 12];
             var ti = 0;
             for (var i = 0; i < ring; i++)
@@ -124,23 +121,23 @@ namespace Breachline.World
                 t[ti++] = b + 3;
             }
             var topBase = ring * 2;
-            var botBase = topBase + capCount;
+            var botBase = topBase + ring;
             v[topBase] = new Vector3(0f, 0.5f, 0f); n[topBase] = Vector3.up;
             v[botBase] = new Vector3(0f, -0.5f, 0f); n[botBase] = Vector3.down;
-            for (var i = 0; i < ring; i++)
-            {
-                var a = (i / (float)sides) * Mathf.PI * 2f;
-                v[topBase + 1 + i] = new Vector3(Mathf.Cos(a) * 0.5f, 0.5f, Mathf.Sin(a) * 0.5f); n[topBase + 1 + i] = Vector3.up;
-                v[botBase + 1 + i] = new Vector3(Mathf.Cos(a) * 0.5f, -0.5f, Mathf.Sin(a) * 0.5f); n[botBase + 1 + i] = Vector3.down;
-            }
             for (var i = 0; i < sides; i++)
             {
+                var a = (i / (float)sides) * Mathf.PI * 2f;
+                var b1 = (i + 1) / (float)sides * Mathf.PI * 2f;
+                v[topBase + 1 + i] = new Vector3(Mathf.Cos(a) * 0.5f, 0.5f, Mathf.Sin(a) * 0.5f); n[topBase + 1 + i] = Vector3.up;
+                v[topBase + 1 + sides + i] = new Vector3(Mathf.Cos(b1) * 0.5f, 0.5f, Mathf.Sin(b1) * 0.5f); n[topBase + 1 + sides + i] = Vector3.up;
+                v[botBase + 1 + i] = new Vector3(Mathf.Cos(a) * 0.5f, -0.5f, Mathf.Sin(a) * 0.5f); n[botBase + 1 + i] = Vector3.down;
+                v[botBase + 1 + sides + i] = new Vector3(Mathf.Cos(b1) * 0.5f, -0.5f, Mathf.Sin(b1) * 0.5f); n[botBase + 1 + sides + i] = Vector3.down;
                 t[ti++] = topBase;
-                t[ti++] = topBase + 1 + i + 1;
                 t[ti++] = topBase + 1 + i;
+                t[ti++] = topBase + 1 + sides + i;
                 t[ti++] = botBase;
+                t[ti++] = botBase + 1 + sides + i;
                 t[ti++] = botBase + 1 + i;
-                t[ti++] = botBase + 1 + i + 1;
             }
             var m = new Mesh { name = "WB_Cyl" };
             m.vertices = v;
