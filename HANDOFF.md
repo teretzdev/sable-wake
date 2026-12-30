@@ -2,6 +2,29 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Ironhold ring level built (30 Dec 2026)
+
+- New scene `Assets/Scenes/IronholdRing.unity`, built by `Breachline > Build Ironhold Ring Scene`
+  (open it from `Assets/Scenes`; it is not in Build Settings). Data: `Assets/StreamingAssets/data/ironhold-ring.json`
+  (10 rooms, 10 connections, 18 mechs, 10 zone lights, 12 camera presets, spawn at (0, 0, 12) yaw 180).
+- Layout: The Pit, Bay Ring & Belt (round hall, radius 22.5 m), Arena Doors, Gallery & Mech Display,
+  Construction, Maintenance, Staging Hall, Practice Lane, Armory Workshop, Warehouse. 8 door corridors,
+  1 hall and the entrance stairs (5 steps down to the exterior yard at y -0.55). Walls 6 m high, 0.45 m
+  thick, door headers at 5.3 m. Round hall walls are 72 arc segments with gaps at doors 1, 5 and 6.
+- Mechs: 18 Ironhold kit mechs at the reference positions and target heights, with own material assets
+  (`IronholdRingMechMat_*.mat`). The 4 gallery mechs stand in glass display cases on plinths.
+- Walk controller `Assets/Scripts/Ironhold/IronholdRingWalk.cs` on `Ring Walk`: WASD, Shift run (8 m/s),
+  hold right mouse and drag to look, `C` toggles the preset camera, `[` and `]` cycle the 12 cameras, and
+  an OnGUI HUD shows the area name. `inputEnabled` and `externalMove` drive the walk in checks.
+- Rebuild: menu `Breachline > Build Ironhold Ring Scene` (log `[IronholdRing] IRONHOLD RING SCENE BUILT ...`).
+  Check: menu `Breachline > Run Ironhold Ring Self Test` (log `[IronholdRingTest] IRONHOLD RING ALL PASS 52/52`).
+- Checks run: build log objects=1164, 18/18 mechs; self-test 52/52 PASS, 0 console errors. Play mode:
+  spawn grounded in THE PIT, walked forward 31 m to the south wall, preset camera on/off and cycling
+  (Top-down, Overview, Warehouse wrap) work, then walked through door 1 into BAY RING & BELT and stopped
+  at the round wall (z -69.63). No console errors after stop.
+- Not viewed: no screenshot or visual review of the scene; the look, sign sizes and prop placement are
+  unseen. The stairs and the other 8 doors were checked by ray casts in the self-test, not walked by hand.
+
 ## Garage scene rebuilt with the Ironhold kit (30 Dec 2026)
 
 - Item 1 of the Ironhold handoff is finished on the PC: ran `Breachline > Build Garage Scene` in the open
@@ -14,7 +37,7 @@ Start here. This file tells the next person or agent where the work is and how t
 - Not viewed: the Garage was not looked at in Play mode or in a screenshot. Open the Garage scene in
   Play mode once to check the Ironhold mech and the roster picker.
 - Still open from the Ironhold handoff: item 2 (rigged Moveen `2 leg robot` + 460 attack loops), Union
-  Crawler hub, Ironhold ring level.
+  Crawler hub, T51 licence. The Ironhold ring level is built (see the section above).
 
 ## MoveenSquad fixes: arms, knockback, facing, ladder climb (30 Dec 2026)
 

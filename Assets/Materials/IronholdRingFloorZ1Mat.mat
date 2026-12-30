@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: IronholdRingFloorZ1Mat
+  m_Shader: {fileID: 4800000, guid: 168f5226e495f434b900ae1c334b1369, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Bump: 0
+    - _Glossiness: 0.36
+    - _Grime: 0.5
+    - _Metallic: 0.3
+    - _PanelLine: 0.58
+    - _PanelScale: 2.2
+    - _PanelTone: 0.14
+    - _Pulse: 0.12
+    - _RimPower: 3.2
+    - _Rivet: 0.3
+    - _Scratch: 0.25
+    m_Colors:
+    - _Color: {r: 0.30564705, g: 0.2442353, b: 0.15568627, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GrimeColor: {r: 0.06666667, g: 0.05882353, b: 0.050980393, a: 1}
+    - _RimColor: {r: 0.2, g: 0.28, b: 0.38, a: 1}
+    - _WearColor: {r: 0.6117647, g: 0.6392157, b: 0.65882355, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
