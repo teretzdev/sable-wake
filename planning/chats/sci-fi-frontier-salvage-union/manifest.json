@@ -1,0 +1,93 @@
+{
+  "chat": "Sci-Fi Frontier Catalog + Salvage Union Mechs",
+  "thread": "5b82d81f78d2af66d231e644",
+  "status": "reference",
+  "reply": "reply.md",
+  "conversation": "conversation.md",
+  "collected": "2026-12-30",
+  "links": [
+    {
+      "kind": "github",
+      "url": "https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff",
+      "ref": "main",
+      "note": "Handoff repo. Partial: large files are not committed. Cloned 2026-12-30."
+    },
+    {
+      "kind": "zip",
+      "url": "https://salvage-union-mechs-41c7cb-preview.freebuff.site/files/salvage-union-mechs-handoff.zip",
+      "note": "12,538,332 bytes. Full 51-chassis Salvage Union viewer, art and handoff."
+    },
+    {
+      "kind": "site",
+      "url": "https://salvage-union-mechs-41c7cb-preview.freebuff.site/",
+      "note": "Old preview deploy; serves the 51-chassis viewer and the art."
+    },
+    {
+      "kind": "site",
+      "url": "https://sbi6upvfe2-3000.agent37.app",
+      "note": "Sci-Fi catalog preview. Owner-only; not reachable from here."
+    }
+  ],
+  "licence": "Salvage Union SRD text is under the Salvage Union Open Game Licence 1.0b (keep the Leyline Press attribution). The 51 illustrations are official art (c) Leyline Press; they were removed from the repo on 2026-12-30 (decision row 90) and stay as links only until Leyline Press agrees. Ask Leyline Press before publishing the art; do not put it in the game. Sci-Fi Frontier catalog is an unofficial fan reference; original art belongs to Synty Studios. Reference only.",
+  "files": [
+    {
+      "name": "Handoff reply, pasted by the user",
+      "source": "chat reply",
+      "licence": "project",
+      "dest": "planning/chats/sci-fi-frontier-salvage-union/reply.md"
+    },
+    {
+      "name": "Catalog conversation log (CONVERSATION.md, 2,008 bytes)",
+      "source": "github teretzdev/sci-fi-frontier-and-salvage-union-handoff @ main, CONVERSATION.md",
+      "licence": "project; reference only",
+      "dest": "planning/chats/sci-fi-frontier-salvage-union/conversation.md"
+    },
+    {
+      "name": "Salvage Union 51-chassis viewer code and docs: site/ (5 files), HANDOFF.md, build_data.py",
+      "source": "salvage-union-mechs-handoff.zip",
+      "licence": "project code; SRD text OGL 1.0b; reference only",
+      "dest": "docs/reference/sci-fi-frontier-salvage-union/salvage-union-mechs/"
+    },
+    {
+      "name": "Sci-Fi catalog README (as UPSTREAM-README.md) and scripts/build_catalog.mjs",
+      "source": "github teretzdev/sci-fi-frontier-and-salvage-union-handoff @ main",
+      "licence": "unknown; fan reference; reference only",
+      "dest": "docs/reference/sci-fi-frontier-salvage-union/sci-fi-frontier-catalog/"
+    },
+    {
+      "name": "GitHub handoff repo snapshot: HANDOFF.md, CONVERSATION.md, .gitignore, salvage-union-mechs/site/ (53-chassis partial: app.js base64, data.js stub, no mech.js)",
+      "source": "github teretzdev/sci-fi-frontier-and-salvage-union-handoff @ main",
+      "licence": "project code; reference only; not runnable",
+      "dest": "docs/reference/sci-fi-frontier-salvage-union/github-handoff-repo/"
+    }
+  ],
+  "assets": [],
+  "linked_only": [
+    {
+      "name": "Salvage Union official illustrations: 51 webp (art/<slug>.webp) and 5 contact sheets (art/sheets/sheet1-5.png)",
+      "source": "salvage-union-mechs-handoff.zip; served at https://salvage-union-mechs-41c7cb-preview.freebuff.site/art/<slug>.webp and /art/sheets/sheet1.png to sheet5.png",
+      "reason": "Official art (c) Leyline Press, used with credit. Removed from the public repo on 2026-12-30 until Leyline Press agrees (decision row 90). Links are in docs/reference/sci-fi-frontier-salvage-union/README.md. Do not ship in the game."
+    },
+    {
+      "name": "Sci-Fi Frontier catalog viewer, data and ZIP: index.html, app.js, styles.css, CATALOG.md, data/catalog.json, data/catalog.js, data/parts/*.json (45), assets/images/P01..P33.jpg, dist/sci-fi-frontier-catalog.zip (87 files, 14.9 MB)",
+      "source": "chat workspace /workspace/chats/5b82d81f78d2af66d231e644/",
+      "reason": "Not committed to GitHub; preview site is owner-only (403); workspace is not on this PC."
+    },
+    {
+      "name": "Salvage Union 53-chassis code: full data.js, mech.js (with Strider, Raptor and gunpod) and full app.js",
+      "source": "chat workspace /workspace/chats/5b82d81f78d2af66d231e644/salvage-union-mechs/site/",
+      "reason": "Not committed to GitHub; the GitHub snapshot has a base64 app.js, a stub data.js and no mech.js; workspace is not on this PC."
+    },
+    {
+      "name": "Review screenshots (shots/)",
+      "source": "chat folder 62b283d4aa459d893f12f156",
+      "reason": "Local only in the other chat folder; not in the ZIP."
+    }
+  ],
+  "not_copied": [
+    "The other chat workspace /workspace/chats/5b82d81f78d2af66d231e644/ is not present on this Windows PC.",
+    "The Salvage Union prod site https://salvage-union-g5m0ei.freebuff.site now serves the play table, not the chassis viewer.",
+    "Leyline Press illustrations were removed from the repo on 2026-12-30 (decision row 90); links only."
+  ],
+  "copy_limit": "about 25 MB per chat (raised from 2 MB on Dec 23, 2026; decision row 18)"
+}

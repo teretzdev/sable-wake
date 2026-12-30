@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvage Union — Chassis 3D</title>
+<meta name="description" content="Every Salvage Union mech chassis as an interactive 3D model, generated from its own profile.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="rail">
+    <header>
+      <div class="kicker">Leyline Press · Salvage Union</div>
+      <h1>Chassis <span>3D</span></h1>
+      <p class="sub">All 51 chassis, modelled from their official illustrations. Click one to inspect it or save the model.</p>
+      <button id="dlAll" class="dlall">Download all as .zip</button>
+    </header>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+      <input id="search" type="search" placeholder="Search name, maker, ability…" autocomplete="off">
+    </label>
+
+    <div class="filters" id="filters"></div>
+
+    <ol id="list"></ol>
+
+    <footer>
+      Fan-made 3D viewer. Chassis stats, text and official illustrations from the
+      <a href="https://salvageunion.io/chassis/" target="_blank" rel="noopener">Salvage Union SRD</a>,
+      © Leyline Press. Written content used under the Salvage Union Open Game Licence 1.0b;
+      illustrations © Leyline Press and used here with credit.
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="crumb" class="hidden"></div>
+    <div id="hint">Drag to orbit · scroll to zoom</div>
+    <div id="tooltip" class="hidden"></div>
+    <section id="info" class="hidden" aria-live="polite"></section>
+    <button id="railToggle" aria-label="Toggle chassis list">☰</button>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

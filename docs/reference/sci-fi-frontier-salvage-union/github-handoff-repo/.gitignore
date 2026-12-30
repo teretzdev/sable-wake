@@ -1,0 +1,10 @@
+node_modules/
+dist/
+assets/
+research/
+data/catalog.json
+data/catalog.js
+CATALOG.md
+salvage-union-mechs/art/
+*.log
+*.pid

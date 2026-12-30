@@ -2,6 +2,45 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Reference intake: Sci-Fi Frontier catalog + Salvage Union chassis 3D viewer (30 Dec 2026)
+
+- Conversation: chat `Sci-Fi Frontier Catalog + Salvage Union Mechs`, thread
+  `5b82d81f78d2af66d231e644` (no `WS - ` or `1 - ` prefix; reference only). The user pasted its
+  handoff summary and asked to pull all of it into the project.
+- Task list: pull every reachable file of the handoff into the repo as reference. Done for the
+  files below. Blocked for the rest: the chat workspace `/workspace/chats/5b82d81f78d2af66d231e644/`
+  is not on this PC, the Sci-Fi catalog preview is owner-only, and the GitHub repo has no large
+  files. Follow-up (30 Dec 2026): the 51 official Leyline Press illustrations and 5 contact sheets
+  were removed from the repo on user request; the reference README keeps links only (decision row 90).
+- Repo link: https://github.com/teretzdev/sable-wake (`main`, commit for this pass follows the
+  Moveen rig commit `c8abd65`).
+- Resources added in the repo (17 files including the README, about 0.3 MB):
+  - `docs/reference/sci-fi-frontier-salvage-union/README.md` — source, contents, rights, gaps.
+  - `docs/reference/sci-fi-frontier-salvage-union/salvage-union-mechs/` — full 51-chassis viewer
+    from `salvage-union-mechs-handoff.zip`: `site/` (`index.html`, `app.js`, `data.js`, `mech.js`,
+    `style.css`), `HANDOFF.md`, `build_data.py`. The illustrations and contact sheets are not in
+    the repo; the README links them on the preview site.
+  - `docs/reference/sci-fi-frontier-salvage-union/sci-fi-frontier-catalog/` — `UPSTREAM-README.md`
+    and `scripts/build_catalog.mjs` from the GitHub repo.
+  - `docs/reference/sci-fi-frontier-salvage-union/github-handoff-repo/` — GitHub repo snapshot
+    (`HANDOFF.md` with the 53-chassis state, `CONVERSATION.md`, `.gitignore`, partial
+    `salvage-union-mechs/site/`; not runnable).
+  - `planning/chats/sci-fi-frontier-salvage-union/` — `reply.md`, `conversation.md`,
+    `manifest.json`; row added to `planning/chats/README.md`; decision row 89; T51 note.
+- Not pulled (not reachable from here): Sci-Fi catalog viewer (`index.html`, `app.js`,
+  `styles.css`), `CATALOG.md`, `data/catalog.json`, `data/catalog.js`, 45 `data/parts/*.json`,
+  33 plate JPGs and `dist/sci-fi-frontier-catalog.zip`; Salvage Union 53-chassis `data.js`,
+  `mech.js` and `app.js` with Strider, Raptor and the gunpod gear. Also the prod URL
+  https://salvage-union-g5m0ei.freebuff.site now serves the play table, not the chassis viewer.
+- Checks: copied files counted (17 files, about 0.3 MB after the art removal); `node --input-type=module --check` on
+  `mech.js`, `app.js`, `data.js` passes; `node --check` on `build_catalog.mjs` passes. Not run in a
+  browser from this copy. Nothing was added to `Assets/`, `src/` or `public/`, so the Unity build
+  does not change.
+- Rights: the 51 illustrations are official art, (c) Leyline Press. They are not in the repo;
+  only preview-site links remain in the reference README. Ask Leyline Press before you add them
+  back or put them in the game. Salvage Union SRD text is under OGL 1.0b. The catalog is a fan
+  reference; Synty Studios owns the original art.
+
 ## Moveen 2 leg robot rig and 460 attack loops in the Garage (30 Dec 2026)
 
 - Item 2 of the Ironhold handoff is done on the PC. The Garage bay now shows the rigged Moveen
