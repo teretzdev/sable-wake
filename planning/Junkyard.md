@@ -26,8 +26,8 @@ The Junkyard is the starter location. It is always open, costs nothing, and has 
   - 5% chance: +50 scrap (card slot)
 - **Deep nodes (sections 4-5)**:
   - 45% chance: 200–350 scrap
-  - 25% chance: Uncommon part
-  - 20% chance: 2 fuel cells
+  - 20% chance: Uncommon part
+  - 25% chance: 1 fuel cell
   - 5% chance: repair kit
   - 5% chance: +50 scrap (card slot)
 - **Wreck node (section 6)**:
@@ -75,8 +75,8 @@ The Junkyard is the starter location. It is always open, costs nothing, and has 
 | | 20% | 1 fuel cell |
 | | 5% | +50 scrap (card slot) |
 | Deep (4-5) | 45% | 200–350 scrap |
-| | 25% | Uncommon part |
-| | 20% | 2 fuel cells |
+| | 20% | Uncommon part |
+| | 25% | 1 fuel cell |
 | | 5% | repair kit |
 | | 5% | +50 scrap (card slot) |
 | Wreck (6) | 37% | 300–500 scrap |
@@ -113,5 +113,5 @@ The Junkyard is the starter location. It is always open, costs nothing, and has 
 6. Stand next to scavenger → 10 HP/s damage ✓
 7. Step out at 3 s of truck hold → progress resets ✓
 8. Clock 8 s test → gate closes at 10:00 ✓
-9. Economy check: 4 common nodes → ~340 scrap, ~0.8 fuel cells ✓
+9. Economy check: 4 common nodes → ~340 scrap, ~0.8 fuel cells ✓; 4 deep nodes → ~505 scrap, ~1.0 fuel cell (target 0.8–1.2) ✓
 10. No cheat keys → full junkyard run works ✓

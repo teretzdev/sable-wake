@@ -809,9 +809,9 @@ namespace Breachline.EditorTools
             Check("economy: common node EV 85 scrap, 0.2 fuel, 0.2 Common part",
                 Near(EvScrap(common), 85) && Near(EvKind(common, NodeRewardKind.FuelCell), 0.2)
                 && Near(EvPart(common, PartTier.Common), 0.2));
-            Check("economy: deep node EV 126.25 scrap, 0.4 fuel, 0.25 Uncommon part, 0.05 kit",
-                Near(EvScrap(deep), 126.25) && Near(EvKind(deep, NodeRewardKind.FuelCell), 0.4)
-                && Near(EvPart(deep, PartTier.Uncommon), 0.25) && Near(EvKind(deep, NodeRewardKind.RepairKit), 0.05));
+            Check("economy: deep node EV 126.25 scrap, 0.25 fuel, 0.20 Uncommon part, 0.05 kit",
+                Near(EvScrap(deep), 126.25) && Near(EvKind(deep, NodeRewardKind.FuelCell), 0.25)
+                && Near(EvPart(deep, PartTier.Uncommon), 0.20) && Near(EvKind(deep, NodeRewardKind.RepairKit), 0.05));
             Check("economy: wreck node EV 148 scrap, 0.4 fuel, 0.35 Uncommon + 0.08 Rare part",
                 Near(EvScrap(wreck), 148) && Near(EvKind(wreck, NodeRewardKind.FuelCell), 0.4)
                 && Near(EvPart(wreck, PartTier.Uncommon), 0.35) && Near(EvPart(wreck, PartTier.Rare), 0.08));
@@ -836,6 +836,26 @@ namespace Breachline.EditorTools
             Check("checklist 9: economy check 4 common nodes over 4000 runs -> ~340 scrap, ~0.8 fuel",
                 valid && Near(avgScrap, 340, 20) && Near(avgFuel, 0.8, 0.1),
                 "avgScrap=" + avgScrap.ToString("0.0") + " avgFuel=" + avgFuel.ToString("0.000"));
+
+            // Deep runs: 4 deep nodes -> ~505 scrap, ~1.0 fuel cells, inside the 0.8-1.2 target.
+            var deepRng = new Rng(20261226);
+            long deepScrapTotal = 0, deepFuelTotal = 0;
+            bool deepValid = true;
+            for (int b = 0; b < blocks; b++)
+            {
+                for (int k = 0; k < 4; k++)
+                {
+                    NodeReward r = JunkyardRules.RollNode(JunkyardSectionType.Deep, deepRng);
+                    if (r == null) { deepValid = false; continue; }
+                    deepScrapTotal += r.scrap;
+                    deepFuelTotal += r.fuelCells;
+                }
+            }
+            double avgDeepScrap = deepScrapTotal / (double)blocks;
+            double avgDeepFuel = deepFuelTotal / (double)blocks;
+            Check("checklist 9: economy check 4 deep nodes over 4000 runs -> ~505 scrap, ~1.0 fuel, inside the 0.8-1.2 fuel target",
+                deepValid && Near(avgDeepScrap, 505, 25) && avgDeepFuel >= 0.8 && avgDeepFuel <= 1.2,
+                "avgScrap=" + avgDeepScrap.ToString("0.0") + " avgFuel=" + avgDeepFuel.ToString("0.000"));
         }
 
         // ----- Checklist 10: no cheat keys, full run works -----

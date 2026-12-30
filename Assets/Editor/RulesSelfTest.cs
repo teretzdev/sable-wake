@@ -365,10 +365,10 @@ namespace Breachline.EditorTools
                 && c[2].kind == NodeRewardKind.FuelCell && Near(c[2].chance, 0.20) && c[2].fuelCells == 1
                 && c[3].kind == NodeRewardKind.Scrap && Near(c[3].chance, 0.05) && c[3].scrapMin == 50 && c[3].scrapMax == 50);
             var d = JunkyardRules.DeepTable;
-            Check("junkyard: deep table 45% 200-350 scrap, 25% uncommon part, 20% 2 fuel, 5% kit, 5% 50 scrap",
+            Check("junkyard: deep table 45% 200-350 scrap, 20% uncommon part, 25% 1 fuel, 5% kit, 5% 50 scrap",
                 d.Length == 5 && d[0].kind == NodeRewardKind.Scrap && Near(d[0].chance, 0.45) && d[0].scrapMin == 200 && d[0].scrapMax == 350
-                && d[1].kind == NodeRewardKind.Part && Near(d[1].chance, 0.25) && d[1].partTier == PartTier.Uncommon
-                && d[2].kind == NodeRewardKind.FuelCell && Near(d[2].chance, 0.20) && d[2].fuelCells == 2
+                && d[1].kind == NodeRewardKind.Part && Near(d[1].chance, 0.20) && d[1].partTier == PartTier.Uncommon
+                && d[2].kind == NodeRewardKind.FuelCell && Near(d[2].chance, 0.25) && d[2].fuelCells == 1
                 && d[3].kind == NodeRewardKind.RepairKit && Near(d[3].chance, 0.05) && d[3].repairKits == 1
                 && d[4].kind == NodeRewardKind.Scrap && Near(d[4].chance, 0.05) && d[4].scrapMin == 50 && d[4].scrapMax == 50);
             var w = JunkyardRules.WreckTable;
@@ -393,7 +393,7 @@ namespace Breachline.EditorTools
                 if (dr == null) rollsOk = false;
                 else if (dr.kind == NodeRewardKind.Scrap) { if (!((dr.scrap >= 200 && dr.scrap <= 350) || dr.scrap == 50)) rollsOk = false; }
                 else if (dr.kind == NodeRewardKind.Part) { if (dr.partTier != PartTier.Uncommon) rollsOk = false; }
-                else if (dr.kind == NodeRewardKind.FuelCell) { if (dr.fuelCells != 2) rollsOk = false; }
+                else if (dr.kind == NodeRewardKind.FuelCell) { if (dr.fuelCells != 1) rollsOk = false; }
                 else if (dr.kind == NodeRewardKind.RepairKit) { if (dr.repairKits != 1) rollsOk = false; deepKit = true; }
                 else rollsOk = false;
 

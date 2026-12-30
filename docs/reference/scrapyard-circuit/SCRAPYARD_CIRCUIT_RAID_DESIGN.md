@@ -789,7 +789,7 @@ Build it in four steps. Use placeholder boxes only. Do not start the next step u
 | Node | Rolls |
 |---|---|
 | Common (sections 1–3) | 100–200 scrap 55%, Common part 20%, 1 fuel cell 20%, +50 scrap 5% (card slot) |
-| Deep (sections 4–5) | 200–350 scrap 45%, Uncommon part 25%, 2 fuel cells 20%, repair kit 5%, +50 scrap 5% (card slot) |
+| Deep (sections 4–5) | 200–350 scrap 45%, Uncommon part 20%, 1 fuel cell 25%, repair kit 5%, +50 scrap 5% (card slot) |
 | Wreck (section 6) | 300–500 scrap 37%, Uncommon part 35%, Rare part 8%, 2 fuel cells 20% |
 
 - Slots: 8. Common and deep node: 2 slots. Wreck node: 4 slots.
@@ -806,7 +806,7 @@ Build it in four steps. Use placeholder boxes only. Do not start the next step u
 5. Scavenger. Stand still next to one: 10 HP per second. Kill one with 3 pistol shots. Let HP reach 0: haul lost, Garage loads.
 6. Truck. Step out at 3 s of the hold: the progress bar resets. Hold 5 s: payout.
 7. Clock. Press F6 (clock 8 s). Check: the 60 s warning shows, then the gate closes and the haul is lost.
-8. Economy check. A run with 4 common nodes fills 8 slots and gives about 340 scrap on average (up to 800) and about 0.8 fuel cells on average. One run must cover a 60 scrap repair and still make progress.
+8. Economy check. A run with 4 common nodes fills 8 slots and gives about 340 scrap on average (up to 800) and about 0.8 fuel cells on average. A run with 4 deep nodes gives about 505 scrap and 1.0 fuel cell on average (target 0.8–1.2 fuel cells). One run must cover a 60 scrap repair and still make progress.
 
 ---
 

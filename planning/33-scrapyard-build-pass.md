@@ -33,7 +33,7 @@ Eight small edits, applied to the part files and rebuilt with `assemble-design-d
 - `ArenaSelfTest`: 64 PASS, `ARENA ALL PASS` (entry, tier ratings, 34-shot MG lock, 3 s lock, Scatter 90 at 5 m / 0 at 20 m, jump/dash numbers, punch, clock/draw/win, prize, wager, repair, rival roster and skills).
 - `RaidLoopSelfTest`: 58 PASS (`RAID LOOP ALL PASS`) in the agent's scratch run.
 - `RaidMapSelfTest` + `ContentSelfTest`: pass in the agents' scratch runs (7 maps, 100-roll checks, 13 rivals, trader, craft, loadout).
-- Economy (200,000 simulated junkyard runs): 4 common nodes = 339.8 scrap + 0.80 fuel (doc target ~340 scrap, ~0.8 fuel); 4 deep nodes = 505.5 scrap + 1.59 fuel; wreck node avg 147.9 scrap. Deep runs give more than the 0.8–1.2 fuel target — tuning note only, no rule changed.
+- Economy (200,000 simulated junkyard runs): 4 common nodes = 339.6 scrap + 0.80 fuel (expected 340 scrap, 0.80 fuel); 4 deep nodes = 504.1 scrap + 1.00 fuel (expected 505 scrap, 1.00 fuel; target 0.8–1.2); wreck node avg 147.6 scrap. The deep fuel roll was cut on 28 Dec — see the tuning note at the end of this file.
 
 ## Not verified / open
 
@@ -71,3 +71,11 @@ Eight small edits, applied to the part files and rebuilt with `assemble-design-d
 - **Garage layout.** The left panel is taller (524) with 40 px rows: Junkyard run, Raid, 4 leagues, Loadout, Part bench, bench message, Craft (blueprints), Repair, New Game. While a content screen is open, the Garage menu is off and its buttons lose arrow navigation; the first usable screen button gets the focus. Closing the screen restores the menu, the opener button focus and the model state.
 - **Checks (dotnet 8 harness, no Unity Editor here).** `RulesSelfTest` 179 PASS (`RULES ALL PASS`), `ArenaSelfTest` 74 PASS, plus 12 `GarageModel` / loadout / bring-in checks in the harness: raid gate (starter, wrecked, no fuel, no weapon), New Game gear, default loadout, `BringLoadoutCards` with and without a pick. All 73 C# files parse with Roslyn (syntax only).
 - **Not verified in Unity.** `GarageUI.cs`, `LeagueUI.cs`, `CraftUI.cs`, `LoadoutUI.cs`, `RaidMission.cs` (view part), `ArenaMatch.cs` and the edited `GarageSelfTest` / `UISelfTest` / `ContentSelfTest` / `DataSelfTest` were not compiled or run in Unity. Check in play mode: the new Garage buttons and layout, the league screen open/enter/back path, loadout pick and raid card bring-in, craft from a blueprint, and the raid button block messages.
+
+## Economy tuning: deep node fuel (28 Dec 2026)
+
+- Deep table: Uncommon part 25% -> 20%, 2 fuel cells at 20% -> 1 fuel cell at 25%. 200-350 scrap 45%, repair kit 5% and +50 scrap 5% are unchanged; the wreck table is unchanged.
+- 200,000 simulated runs (seed 20261228): 4 deep nodes = 504.1 scrap + 1.001 fuel, 0.801 Uncommon part, 0.201 kit (expected 505.0 scrap + 1.000 fuel). 4 common nodes = 339.6 scrap + 0.803 fuel. 1 wreck node = 147.6 scrap + 0.401 fuel. Before the change: 4 deep nodes = 505.5 scrap + 1.59 fuel.
+- `JunkyardSelfTest` economy checks (4000 runs, seed 20261226): common 335.9 scrap + 0.826 fuel; deep 499.4 scrap + 1.005 fuel (inside the 0.8-1.2 target). Node EV: deep 126.25 scrap, 0.25 fuel, 0.20 Uncommon part, 0.05 kit. `RulesSelfTest` deep table and deep roll checks updated; `DataSelfTest` table match still holds because `junkyard.json` matches `JunkyardRules.DeepTable`.
+- Files: `Assets/Scripts/Rules/JunkyardRules.cs`, `Assets/StreamingAssets/data/junkyard.json`, `Assets/Editor/RulesSelfTest.cs`, `Assets/Editor/JunkyardSelfTest.cs`, design doc part4 + assembled, `planning/Junkyard.md`.
+- Not run in Unity: `RulesSelfTest` and `JunkyardSelfTest` were edited but not run here. The simulation ran in a dotnet 8 console harness against the real `JunkyardRules.cs` and `Rng.cs`.

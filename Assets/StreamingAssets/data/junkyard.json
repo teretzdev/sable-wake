@@ -17,8 +17,8 @@
       "sections": "4-5",
       "outcomes": [
         { "chance": 0.45, "kind": "scrap", "scrapMin": 200, "scrapMax": 350, "fuelCells": 0, "repairKits": 0, "partTier": "" },
-        { "chance": 0.25, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "uncommon" },
-        { "chance": 0.20, "kind": "fuelCell", "scrapMin": 0, "scrapMax": 0, "fuelCells": 2, "repairKits": 0, "partTier": "" },
+        { "chance": 0.20, "kind": "part", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 0, "partTier": "uncommon" },
+        { "chance": 0.25, "kind": "fuelCell", "scrapMin": 0, "scrapMax": 0, "fuelCells": 1, "repairKits": 0, "partTier": "" },
         { "chance": 0.05, "kind": "repairKit", "scrapMin": 0, "scrapMax": 0, "fuelCells": 0, "repairKits": 1, "partTier": "" },
         { "chance": 0.05, "kind": "scrap", "scrapMin": 50, "scrapMax": 50, "fuelCells": 0, "repairKits": 0, "partTier": "" }
       ]

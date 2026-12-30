@@ -86,8 +86,8 @@ namespace Breachline.Rules
         public static readonly JunkyardOutcome[] DeepTable =
         {
             new JunkyardOutcome { kind = NodeRewardKind.Scrap, chance = 0.45, scrapMin = 200, scrapMax = 350 },
-            new JunkyardOutcome { kind = NodeRewardKind.Part, chance = 0.25, partTier = PartTier.Uncommon },
-            new JunkyardOutcome { kind = NodeRewardKind.FuelCell, chance = 0.20, fuelCells = 2 },
+            new JunkyardOutcome { kind = NodeRewardKind.Part, chance = 0.20, partTier = PartTier.Uncommon },
+            new JunkyardOutcome { kind = NodeRewardKind.FuelCell, chance = 0.25, fuelCells = 1 },
             new JunkyardOutcome { kind = NodeRewardKind.RepairKit, chance = 0.05, repairKits = 1 },
             new JunkyardOutcome { kind = NodeRewardKind.Scrap, chance = 0.05, scrapMin = 50, scrapMax = 50 },
         };
