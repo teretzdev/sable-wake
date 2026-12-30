@@ -1,0 +1,477 @@
+[
+  {
+    "id": "VH-27",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "SYNCOMM Cargo Box Truck",
+    "tagline": "A burnt-orange cab hauling a tall cream cargo box with teal stripes.",
+    "summary": "A two-axle box truck with a rounded orange cab, dark windscreen, tall cream cargo box, teal and orange side stripes and a rear roll-up door.",
+    "prompt": "Low-poly 3D game vehicle of a frontier cargo box truck, three-quarter front view, isolated on a pale sand studio floor. Rounded burnt-orange cab with a cream roof cap, dark teal-tinted windscreen, grey bull bar, round headlamps and twin exhaust stacks; tall cream cargo box with teal and orange side stripes, roof vents, grey corner guards and a rear roll-up door with an orange latch bar. Four chunky charcoal wheels with cream hubs. Chunky toy-like proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Rounded burnt-orange cab with cream roof cap",
+      "Tall cream cargo box with teal and orange stripes",
+      "Grey bull bar, round headlamps and twin exhaust stacks",
+      "Rear roll-up door with an orange latch bar"
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#2E6470", "#262A30", "#F4B83F"],
+    "avoid": ["modern semi truck", "photoreal chrome", "cargo spill", "driver"],
+    "tags": ["vehicle", "box truck", "cargo", "SYNCOMM", "orange", "cream", "hauler"]
+  },
+  {
+    "id": "VH-28",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Cream Fuel Tanker Truck",
+    "tagline": "A teal-cab tanker with a cream cylinder tank and orange hazard bands.",
+    "summary": "A long fuel tanker truck with a slate-teal cab, cream cylindrical tank, orange hazard bands, rear ladder and side hose reel.",
+    "prompt": "Low-poly 3D game vehicle of a frontier fuel tanker truck, three-quarter front view, isolated on a pale sand studio floor. Slate-teal cab with a cream roof, dark grille, round amber headlamps and a short exhaust stack; long cream cylindrical tank strapped to a grey frame with orange hazard bands, dark filler caps, a rear ladder and a side hose reel with a lime valve wheel. Three chunky charcoal wheels per side with cream hubs. Heavy utility proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Slate-teal cab with cream roof and amber headlamps",
+      "Long cream cylinder tank on a grey frame",
+      "Orange hazard bands and dark filler caps",
+      "Rear ladder and side hose reel with lime valve"
+    ],
+    "palette": ["#2E6470", "#F1E1C3", "#E87524", "#262A30", "#A7D23C"],
+    "avoid": ["photoreal tanker", "leaking fuel", "modern aero cab", "driver"],
+    "tags": ["vehicle", "tanker", "fuel", "truck", "cream", "teal", "hazard"]
+  },
+  {
+    "id": "VH-29",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Teal Utility Rover",
+    "tagline": "An open-top teal rover with a roll cage, light bar and spare tire.",
+    "summary": "A compact all-terrain rover with a slate-teal open body, cream roll cage, roof light bar, orange jerrycans and four big off-road tires.",
+    "prompt": "Low-poly 3D game vehicle of a compact open-top utility rover, three-quarter front view, isolated on a pale sand studio floor. Boxy slate-teal body with cream side panels, dark open cabin with two simple bench seats, a cream tubular roll cage, roof light bar with four amber lamps and a spare wheel on the back. Orange jerrycans, grey tow hooks and a short snorkel sit on the sides, and four chunky knobby charcoal tires with teal hubs carry it high. Matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Boxy slate-teal open body with cream side panels",
+      "Cream tubular roll cage and roof light bar",
+      "Spare wheel, orange jerrycans and grey tow hooks",
+      "Four knobby charcoal tires with teal hubs"
+    ],
+    "palette": ["#2E6470", "#F1E1C3", "#E87524", "#262A30", "#F4B83F"],
+    "avoid": ["enclosed luxury SUV", "glossy sports car", "driver", "photoreal interior"],
+    "tags": ["vehicle", "rover", "teal", "open top", "roll cage", "off road", "utility"]
+  },
+  {
+    "id": "VH-30",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Sand Dune Buggy",
+    "tagline": "A skeletal rust-red buggy with huge rear tires and an exposed engine.",
+    "summary": "A low dune buggy built on an exposed charcoal tube frame with rust-red panels, big rear paddles, cream bucket seats and a rear engine block.",
+    "prompt": "Low-poly 3D game vehicle of a skeletal dune buggy, three-quarter front view, isolated on a pale sand studio floor. Exposed charcoal tube frame with bolt-on rust-red body panels, a small cream nose plate, two cream bucket seats, a stubby steering wheel and an exposed grey rear engine block with twin stacks. Front tires are slim and mid-sized, while the rear tires are huge and wide with paddles and gold hubs. Low aggressive stance, matte painted metal and rubber, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Exposed charcoal tube frame with rust-red panels",
+      "Small cream nose plate and two cream bucket seats",
+      "Exposed grey rear engine block with twin stacks",
+      "Slim front tires and huge rear paddle tires with gold hubs"
+    ],
+    "palette": ["#B63C2A", "#262A30", "#F1E1C3", "#F4B83F", "#8A8E94"],
+    "avoid": ["road car body", "roof", "driver", "photoreal tires"],
+    "tags": ["vehicle", "buggy", "dune", "rust red", "skeletal", "off road", "racing"]
+  },
+  {
+    "id": "VH-31",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P04",
+    "name": "Combine Support Cart",
+    "tagline": "A small towed grain cart with a side auger, crates and gold sacks.",
+    "summary": "A compact farm support cart towed behind a harvester: cream hopper body, angled orange auger pipe, stacked grain sacks and teal crates.",
+    "prompt": "Low-poly 3D game vehicle of a small combine support cart, three-quarter front view, isolated on a pale sand studio floor. Short two-wheel trailer with a cream trapezoid hopper, orange trim and rim, a long angled orange auger pipe with a grey spout, and a flat front tray holding stacked gold grain sacks and two teal crates. Grey hitch bar, chunky charcoal wheels with cream hubs and small hazard stripes on the corners. Farm utility look, matte painted metal and canvas, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no tractor, no readable text.",
+    "details": [
+      "Cream trapezoid hopper on a short two-wheel trailer",
+      "Long angled orange auger pipe with grey spout",
+      "Stacked gold grain sacks and two teal crates",
+      "Grey hitch bar and hazard-striped corners"
+    ],
+    "palette": ["#F1E1C3", "#E87524", "#F4B83F", "#2E6470", "#262A30"],
+    "avoid": ["complete harvester", "photoreal grain", "large silo", "driver"],
+    "tags": ["vehicle", "cart", "harvester support", "grain", "farm", "towed", "orange"]
+  },
+  {
+    "id": "VH-32",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "SYNCOMM Tipper Dump Truck",
+    "tagline": "An orange cab with a high-tipping ribbed dump bed in worn grey.",
+    "summary": "A heavy dump truck with a burnt-orange cab, tall ribbed orange-and-grey tipper bed, hydraulic ram and thick mudguards over six chunky wheels.",
+    "prompt": "Low-poly 3D game vehicle of a heavy tipper dump truck, three-quarter front view, isolated on a pale sand studio floor. Burnt-orange cab with a cream roof, dark windscreen, grey grille guard and orange roof beacon; tall ribbed dump bed in worn orange and grey with a raised steel lip, visible hydraulic ram underneath and cream block marks on the side. Thick charcoal mudguards cover three chunky wheels per side with gold hubs. Heavy duty stance, matte scuffed metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Burnt-orange cab with cream roof and roof beacon",
+      "Tall ribbed dump bed in worn orange and grey",
+      "Visible hydraulic ram under the bed",
+      "Thick mudguards over three chunky wheels per side"
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#262A30", "#F4B83F", "#B63C2A"],
+    "avoid": ["modern dump truck", "rubble load", "photoreal hydraulics", "driver"],
+    "tags": ["vehicle", "dump truck", "tipper", "SYNCOMM", "heavy", "workhorse", "orange"]
+  },
+  {
+    "id": "VH-33",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P05",
+    "name": "GRUB HUB Delivery Van",
+    "tagline": "A cream-and-red panel van with a roof sign and a side serving window.",
+    "summary": "A rounded delivery van in cream and rust red with a small roof sign box, orange bumper, side serving hatch and a rack of food crates on the roof.",
+    "prompt": "Low-poly 3D game vehicle of a rounded delivery van, three-quarter front view, isolated on a pale sand studio floor. Cream body with rust-red lower panels and a red stripe, big dark windscreen, round headlamps, orange bumper and a small blank sign box on the roof. The side has an open serving hatch with a striped orange awning, a narrow counter, and a roof rack holding two grey food crates. Four chunky charcoal wheels with cream hubs. Friendly toy-like proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Cream body with rust-red lower panels and stripe",
+      "Small blank roof sign box and orange bumper",
+      "Open side hatch with striped orange awning",
+      "Roof rack with two grey food crates"
+    ],
+    "palette": ["#F1E1C3", "#B63C2A", "#E87524", "#262A30", "#F4B83F"],
+    "avoid": ["readable brand text", "modern cargo sprinter", "photoreal panel gaps", "driver"],
+    "tags": ["vehicle", "delivery van", "GRUB HUB", "food", "serving hatch", "cream", "red"]
+  },
+  {
+    "id": "VH-34",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Armored Security Truck",
+    "tagline": "A charcoal armored van with sloped plates, an orange stripe and roof hatch.",
+    "summary": "A slab-sided armored transport truck in charcoal with sloped cream-trimmed plates, narrow slit windows, a roof cupola and rust-red hazard corners.",
+    "prompt": "Low-poly 3D game vehicle of an armored security truck, three-quarter front view, isolated on a pale sand studio floor. Tall charcoal slab-sided body with sloped armor plates, narrow slit windows, a low roof cupola with a ring hatch, heavy front ram bar, small amber headlamps and a bold orange stripe with rust-red hazard corners. Six chunky charcoal wheels with grey hubs and thick side skirts cover the wheel wells. Solid blocky protector look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no weapons, no driver, no readable text.",
+    "details": [
+      "Tall charcoal body with sloped armor plates",
+      "Narrow slit windows and low roof cupola",
+      "Heavy front ram bar and amber headlamps",
+      "Bold orange stripe with rust-red hazard corners"
+    ],
+    "palette": ["#262A30", "#E87524", "#B63C2A", "#8A8E94", "#F4B83F"],
+    "avoid": ["military tank", "visible weapons", "police livery", "driver"],
+    "tags": ["vehicle", "armored truck", "security", "charcoal", "sloped plates", "heavy", "six wheel"]
+  },
+  {
+    "id": "VH-35",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P11",
+    "name": "Rust-Red Fire Rescue Truck",
+    "tagline": "A short fire engine with a roof ladder, water cannon and crew steps.",
+    "summary": "A compact fire rescue truck in rust red and cream with a roof ladder, twin water tanks, a small cannon and equipment lockers on both sides.",
+    "prompt": "Low-poly 3D game vehicle of a compact fire rescue truck, three-quarter front view, isolated on a pale sand studio floor. Squared rust-red cab with a cream roof, wide windscreen, round headlamps, grey bumper and a solar amber light bar on top. The back carries cream equipment lockers, coiled grey hoses, two teal water tanks, a small roof ladder and a stubby water cannon with a gold nozzle. Chunky charcoal wheels with cream hubs. Crisp hero proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Squared rust-red cab with cream roof and amber light bar",
+      "Cream side equipment lockers and coiled grey hoses",
+      "Two teal water tanks and a small roof ladder",
+      "Stubby water cannon with gold nozzle"
+    ],
+    "palette": ["#B63C2A", "#F1E1C3", "#2E6470", "#F4B83F", "#262A30"],
+    "avoid": ["long modern ladder truck", "photoreal hoses", "flames", "driver"],
+    "tags": ["vehicle", "fire truck", "rescue", "rust red", "water cannon", "ladder", "emergency"]
+  },
+  {
+    "id": "VH-36",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P20",
+    "name": "Cream Field Ambulance Van",
+    "tagline": "A boxy ambulance van in cream with orange stripes and a red cross.",
+    "summary": "A tall boxy ambulance van with a cream body, orange side stripes, red cross plates, teal roof lights and a rear step with double doors.",
+    "prompt": "Low-poly 3D game vehicle of a field ambulance van, three-quarter front view, isolated on a pale sand studio floor. Tall boxy cream body with rounded corners, burnt-orange side stripes, a red cross plate on the side and roof, big dark windscreen, round headlamps and a grey push bumper. A teal light bar sits on the roof, with a side step, double rear doors and a folded grey stretcher rack at the back. Four chunky charcoal wheels with cream hubs. Friendly sturdy look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Tall boxy cream body with rounded corners",
+      "Burnt-orange side stripes and red cross plates",
+      "Teal roof light bar and dark windscreen",
+      "Rear step, double doors and folded stretcher rack"
+    ],
+    "palette": ["#F1E1C3", "#E87524", "#B63C2A", "#2E6470", "#262A30"],
+    "avoid": ["realistic medical van", "readable lettering", "blood", "driver"],
+    "tags": ["vehicle", "ambulance", "medical", "cream", "red cross", "van", "field"]
+  },
+  {
+    "id": "VH-37",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P06",
+    "name": "Mobile Workshop Van",
+    "tagline": "A slate-teal service van with open side doors full of tools and a fold-out awning.",
+    "summary": "A mechanic service van in slate teal and cream with open sliding doors, lit tool shelves, a fold-out orange awning and a roof pipe rack.",
+    "prompt": "Low-poly 3D game vehicle of a mobile workshop van, three-quarter front view, isolated on a pale sand studio floor. Boxy slate-teal van with cream upper panels and orange stripe, opened side doors showing glowing interior shelves of chunky tools, grey drawers and small crates, and a fold-out orange awning on thin poles. The roof rack carries grey pipes, a ladder and a spare tire; the front has round headlamps and a grey bumper. Four chunky charcoal wheels with teal hubs. Practical frontier look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Boxy slate-teal van with cream upper panels",
+      "Open side doors with lit shelves of tools and drawers",
+      "Fold-out orange awning on thin poles",
+      "Roof rack with grey pipes, ladder and spare tire"
+    ],
+    "palette": ["#2E6470", "#F1E1C3", "#E87524", "#262A30", "#8A8E94"],
+    "avoid": ["modern camper van", "photoreal interior clutter", "driver", "readable labels"],
+    "tags": ["vehicle", "workshop van", "mechanic", "teal", "service", "tools", "awning"]
+  },
+  {
+    "id": "VH-38",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P15",
+    "name": "Roadside Food Truck",
+    "tagline": "An orange food truck with a striped awning, serving hatch and roof grill vents.",
+    "summary": "A cheerful food truck in burnt orange and cream with a wide serving hatch, striped teal-and-cream awning, blank menu board and a roof rack of pots and crates.",
+    "prompt": "Low-poly 3D game vehicle of a roadside food truck, three-quarter front view, isolated on a pale sand studio floor. Rounded burnt-orange body with cream roof and lower panel, big dark windscreen, round headlamps and an orange bumper. The side has a wide open serving hatch with a striped teal-and-cream awning, a narrow counter, a blank dark menu board and two hanging lanterns. A roof rack holds grey pots, a small vent chimney and cream crates. Four chunky charcoal wheels with gold hubs. Jolly chunky proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Rounded burnt-orange body with cream roof and lower panel",
+      "Wide serving hatch with teal-and-cream striped awning",
+      "Blank dark menu board and two hanging lanterns",
+      "Roof rack with grey pots, vent chimney and cream crates"
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#2E6470", "#F4B83F", "#262A30"],
+    "avoid": ["modern futuristic diner", "readable menu text", "photoreal food", "driver"],
+    "tags": ["vehicle", "food truck", "street food", "serving hatch", "awning", "orange", "market"]
+  },
+  {
+    "id": "VH-39",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P15",
+    "name": "Settlement Shuttle Bus",
+    "tagline": "A long cream-and-teal bus with tall windows and a roof luggage rack.",
+    "summary": "A boxy frontier shuttle bus with a cream body, slate-teal zigzag stripe, tall windows, a rounded nose and a roof rack stacked with bags.",
+    "prompt": "Low-poly 3D game vehicle of a boxy settlement shuttle bus, three-quarter front view, isolated on a pale sand studio floor. Long cream body with a bold slate-teal zigzag stripe and burnt-orange skirt, rounded nose with a split windscreen, round headlamps and a small blank destination plate. A row of tall dark windows runs down the side with one open folding door, and a roof rack carries teal and orange bags and a rolled tarp. Four chunky charcoal wheels with cream hubs. Friendly toy-like proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Long cream body with slate-teal zigzag stripe",
+      "Rounded nose with split windscreen and blank destination plate",
+      "Row of tall dark windows and one open folding door",
+      "Roof rack stacked with teal and orange bags"
+    ],
+    "palette": ["#F1E1C3", "#2E6470", "#E87524", "#262A30", "#F4B83F"],
+    "avoid": ["modern city bus", "photoreal passengers", "readable route sign", "driver"],
+    "tags": ["vehicle", "bus", "shuttle", "passenger", "cream", "teal", "settlement"]
+  },
+  {
+    "id": "VH-40",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Frontier Crawler Transporter",
+    "tagline": "A huge tracked crawler hull with a sloped nose, ramps and exhaust stacks.",
+    "summary": "A heavy tracked crawler carrier with a sloped rust-and-cream hull, small slit windows, side ramps, four exhaust stacks and long dark track units.",
+    "prompt": "Low-poly 3D game vehicle of a heavy tracked crawler transporter, three-quarter front view, isolated on a pale sand studio floor. Big wedge-shaped hull in rust orange and cream with sloped armor plates, small dark slit windows, a stubby lower ramp door and grey tow hooks. Two long charcoal track units run along the sides with cream hubs showing through, while four tall exhaust stacks, roof vents and a small antenna mast rise from the top deck. Chunky industrial scale, matte weathered paint, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Wedge-shaped rust-orange and cream hull",
+      "Small dark slit windows and lower ramp door",
+      "Two long charcoal track units with cream hubs",
+      "Four tall exhaust stacks and a short antenna mast"
+    ],
+    "palette": ["#B63C2A", "#E87524", "#F1E1C3", "#262A30", "#8A8E94"],
+    "avoid": ["small car", "photoreal dirt", "sci-fi spaceship", "driver"],
+    "tags": ["vehicle", "crawler", "tracked", "transporter", "heavy", "hauler", "rust"]
+  },
+  {
+    "id": "VH-41",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P22",
+    "name": "Multi-Wheel Heavy Transporter",
+    "tagline": "A long low flatbed carrier with five axles, ramps and a ribbed deck.",
+    "summary": "An extra-long heavy equipment transporter with a low grey ribbed deck, ten wheels, a short teal tractor nose and fold-out ramps at the rear.",
+    "prompt": "Low-poly 3D game vehicle of a long multi-wheel heavy transporter, three-quarter front view, isolated on a pale sand studio floor. Very long low grey flatbed with a ribbed deck, orange edge rails, tie-down rings and two fold-out ramps at the rear, pulled by a short slate-teal tractor nose with a cream stripe, dark windscreen and roof beacon. Five chunky charcoal wheels line each side under cream mudguards. Empty cargo deck. Heavy patient hauler stance, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no cargo, no driver, no readable text.",
+    "details": [
+      "Very long low grey ribbed flatbed deck",
+      "Orange edge rails and tie-down rings",
+      "Two fold-out ramps at the rear",
+      "Short slate-teal tractor nose with cream stripe and beacon"
+    ],
+    "palette": ["#8A8E94", "#2E6470", "#E87524", "#F1E1C3", "#262A30"],
+    "avoid": ["loaded cargo", "modern car carrier", "photoreal trailer", "driver"],
+    "tags": ["vehicle", "transporter", "flatbed", "heavy", "multi axle", "ramps", "teal"]
+  },
+  {
+    "id": "VH-42",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P15",
+    "name": "Cargo Tricycle",
+    "tagline": "A three-wheeled pedal trike with an orange box and a small teal canopy.",
+    "summary": "A sturdy cargo tricycle with a teal frame, orange box body in front, cream parcels, a small teal canopy and chunky little wheels.",
+    "prompt": "Low-poly 3D game vehicle of a cargo tricycle, three-quarter front view, isolated on a pale sand studio floor. Two small front wheels carry a boxy burnt-orange cargo bin with cream corner straps and a little teal canopy on thin poles; a single larger rear wheel sits behind a simple dark saddle, with handlebars, a teal frame and a chain guard. A few cream parcels peek from the open bin. Compact friendly proportions, matte painted metal and canvas, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no rider, no readable text.",
+    "details": [
+      "Two small front wheels under an orange cargo bin",
+      "Small teal canopy on thin poles",
+      "Single larger rear wheel with saddle and handlebars",
+      "Cream parcels peeking from the open bin"
+    ],
+    "palette": ["#E87524", "#2E6470", "#F1E1C3", "#262A30", "#F4B83F"],
+    "avoid": ["motorcycle", "delivery van", "photoreal bicycle chain", "rider"],
+    "tags": ["vehicle", "tricycle", "cargo", "pedal", "market", "compact", "orange"]
+  },
+  {
+    "id": "VH-43",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Frontier Motorcycle",
+    "tagline": "A chunky teal-and-cream motorcycle with a round headlamp and saddlebags.",
+    "summary": "A retro-style frontier motorcycle with a slate-teal tank and fenders, cream side panels, a round gold headlamp, high handlebars and twin saddlebags.",
+    "prompt": "Low-poly 3D game vehicle of a chunky frontier motorcycle, three-quarter front view, isolated on a pale sand studio floor. Rounded slate-teal fuel tank and fenders with cream side panels, a dark stepped seat, a round gold headlamp, high curved handlebars, a stubby exhaust pipe and orange saddlebags on a rear rack. Exposed grey engine block with cooling fins and two chunky charcoal wheels with cream hubs. Sturdy toy-like proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no rider, no readable text.",
+    "details": [
+      "Rounded slate-teal fuel tank and fenders",
+      "Round gold headlamp and high curved handlebars",
+      "Orange saddlebags on a rear rack",
+      "Exposed grey engine block with cooling fins"
+    ],
+    "palette": ["#2E6470", "#F1E1C3", "#F4B83F", "#E87524", "#262A30"],
+    "avoid": ["modern sport bike", "chrome chopper", "rider", "photoreal spokes"],
+    "tags": ["vehicle", "motorcycle", "retro", "teal", "saddlebags", "two wheel", "frontier"]
+  },
+  {
+    "id": "VH-44",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P13",
+    "name": "Red Quad ATV",
+    "tagline": "A four-wheeled red farm ATV with knobby tires, racks and a spare can.",
+    "summary": "A chunky quad bike in rust red and cream with knobby tires, front and rear cargo racks, an orange jerrycan and a small whip antenna.",
+    "prompt": "Low-poly 3D game vehicle of a farm quad ATV, three-quarter front view, isolated on a pale sand studio floor. Rounded rust-red body with cream fenders, dark seat, wide handlebars with mirrors, twin round headlamps and a grey bumper guard. Flat grey cargo racks sit front and back; the rear rack holds a cream crate and an orange jerrycan, with a small antenna and flag on a pole. Four fat knobby charcoal tires with red hubs. Toy-like rugged proportions, matte painted plastic and metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no rider, no readable text.",
+    "details": [
+      "Rounded rust-red body with cream fenders",
+      "Twin round headlamps and grey bumper guard",
+      "Flat grey front and rear cargo racks",
+      "Rear rack with cream crate, orange jerrycan and flag antenna"
+    ],
+    "palette": ["#B63C2A", "#F1E1C3", "#E87524", "#262A30", "#F4B83F"],
+    "avoid": ["six-wheel ATV", "tractor", "rider", "photoreal mud"],
+    "tags": ["vehicle", "quad", "atv", "farm", "red", "knobby tires", "utility"]
+  },
+  {
+    "id": "VH-45",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P13",
+    "name": "Compact Tracked Bulldozer",
+    "tagline": "A small orange dozer with a wide front blade, blade arms and a roof guard.",
+    "summary": "A compact tracked bulldozer in burnt orange with a wide worn-grey blade, roll cage cab, ripper claw at the back and dark treads.",
+    "prompt": "Low-poly 3D game vehicle of a compact tracked bulldozer, three-quarter front view, isolated on a pale sand studio floor. Squat burnt-orange body with a cream roof, open roll-cage cab, dark seat, grey engine hood and a short exhaust stack. A wide grey blade with worn orange edge bands sits on two thick arms up front, and a single ripper claw hangs at the back. Two chunky charcoal track units with cream hubs. Bold stubby proportions, matte scuffed paint, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Squat burnt-orange body with cream roof",
+      "Open roll-cage cab with dark seat",
+      "Wide grey blade with worn orange edge bands",
+      "Two charcoal track units with cream hubs and rear ripper claw"
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#262A30", "#8A8E94", "#F4B83F"],
+    "avoid": ["giant mining dozer", "photoreal dirt", "excavator arm", "driver"],
+    "tags": ["vehicle", "bulldozer", "tracked", "construction", "orange", "blade", "compact"]
+  },
+  {
+    "id": "VH-46",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Warehouse Forklift",
+    "tagline": "A harvest-gold forklift with a tall mast, two grey forks and a pallet load.",
+    "summary": "A chunky warehouse forklift in harvest gold and charcoal with a tall two-stage mast, grey forks, overhead guard and a wrapped pallet box.",
+    "prompt": "Low-poly 3D game vehicle of a warehouse forklift, three-quarter front view, isolated on a pale sand studio floor. Boxed harvest-gold body with a charcoal counterweight, dark seat, small steering wheel, overhead guard cage and four chunky wheels. A tall grey two-stage mast rises at the front with lift chains and two long forks carrying a wrapped cream pallet box with an orange band. Small amber beacon on top and ribbed side panels. Compact industrial proportions, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Boxed harvest-gold body with charcoal counterweight",
+      "Tall grey two-stage mast with lift chains",
+      "Two long forks carrying a wrapped cream pallet box",
+      "Overhead guard cage, amber beacon and ribbed side panels"
+    ],
+    "palette": ["#F4B83F", "#262A30", "#F1E1C3", "#8A8E94", "#E87524"],
+    "avoid": ["modern sleek forklift", "photoreal warehouse", "readable pallet text", "driver"],
+    "tags": ["vehicle", "forklift", "warehouse", "gold", "pallet", "industrial", "mast"]
+  },
+  {
+    "id": "VH-47",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Orange Tow Truck",
+    "tagline": "A tow truck with a raised boom crane, hook, winch and warning lights.",
+    "summary": "A short orange tow truck with a cream cab roof, sloped boom crane at the back, hanging hook, winch cable and twin amber beacons.",
+    "prompt": "Low-poly 3D game vehicle of a tow truck, three-quarter front view, isolated on a pale sand studio floor. Short burnt-orange cab with a cream roof, dark windscreen, grey bull bar and round headlamps, with twin amber beacons on top. The rear carries a grey steel boom crane with hydraulic arms, a dangling hook on a short cable, a winch drum and a rack of grey tow straps. Four chunky charcoal wheels with orange hubs. Sturdy helpful workhorse look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Short burnt-orange cab with cream roof",
+      "Twin amber beacons and grey bull bar",
+      "Grey steel boom crane with hydraulic arms",
+      "Dangling hook on a cable and winch drum"
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#262A30", "#8A8E94", "#F4B83F"],
+    "avoid": ["modern flatbed wrecker", "photoreal chains", "towed car", "driver"],
+    "tags": ["vehicle", "tow truck", "crane", "hook", "recovery", "orange", "utility"]
+  },
+  {
+    "id": "VH-48",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P02",
+    "name": "Canvas-Hooped Wagon Trailer",
+    "tagline": "A homestead wagon with a cream canvas hoop cover, orange frame and big wheels.",
+    "summary": "A wagon-style trailer with a bent-pole frame, cream canvas cover, orange wooden-look bed, tailgate step and four large rimmed wheels.",
+    "prompt": "Low-poly 3D game vehicle of a frontier canvas wagon trailer, three-quarter front view, isolated on a pale sand studio floor. Long orange-brown bed with cream side boards, grey metal bracing and a short hitch pole up front. Bent grey hoops hold a cream canvas cover with soft faceted folds, orange tie straps and a rolled flap at the back; a small step and a hanging lantern sit at the tail. Four large charcoal wheels with pale wooden-look spokes and orange rims. Rustic chunky charm, matte canvas and painted wood, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no draft animals, no readable text.",
+    "details": [
+      "Long orange-brown bed with cream side boards",
+      "Bent grey hoops holding a cream canvas cover",
+      "Orange tie straps and rolled rear flap",
+      "Four large charcoal wheels with pale spokes and orange rims"
+    ],
+    "palette": ["#F1E1C3", "#E87524", "#8A8E94", "#F4B83F", "#262A30"],
+    "avoid": ["motorhome", "photoreal canvas", "draft animals", "driver"],
+    "tags": ["vehicle", "wagon", "canvas cover", "trailer", "homestead", "frontier", "four wheels"]
+  },
+  {
+    "id": "VH-49",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P15",
+    "name": "Harvest-Gold Road Roller",
+    "tagline": "A chunky compaction roller with a huge front drum and a gold engine hood.",
+    "summary": "A compact road roller in harvest gold with a broad grey front drum, cream canopy, orange beacon and a single pair of rear tires.",
+    "prompt": "Low-poly 3D game vehicle of a compact road roller, three-quarter front view, isolated on a pale sand studio floor. A big wide grey front drum with orange side plates carries a squat harvest-gold engine hood with cream panels, grey grille, round headlamps and a short exhaust stack. An open driver platform with a dark seat sits under a flat cream canopy roof with one amber beacon, and two chunky charcoal rear tires finish the back. Thick toy-like proportions, matte scuffed metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no driver, no readable text.",
+    "details": [
+      "Big wide grey front drum with orange side plates",
+      "Squat harvest-gold engine hood with cream panels",
+      "Flat cream canopy roof with an amber beacon",
+      "Two chunky charcoal rear tires"
+    ],
+    "palette": ["#F4B83F", "#8A8E94", "#F1E1C3", "#E87524", "#262A30"],
+    "avoid": ["steamroller with funnel stack", "photoreal asphalt", "giant machine", "driver"],
+    "tags": ["vehicle", "road roller", "compactor", "gold", "drum", "construction", "compact"]
+  },
+  {
+    "id": "VH-50",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P14",
+    "name": "Rail Ore Cart",
+    "tagline": "A small rust-red mine cart on four flanged wheels, loaded with gold ore.",
+    "summary": "A boxy mine cart in rust red with steel corner plates, a sloped front lip, two flanged wheels on a short rail piece and a heap of gold ore.",
+    "prompt": "Low-poly 3D game vehicle of a mine ore cart on a short piece of rail, three-quarter front view, isolated on a pale sand studio floor. Boxy rust-red tub with grey steel corner plates, riveted bands, a sloped front lip and an orange stripe on the side; two pairs of flanged charcoal wheels rest on a short grey rail and sleeper base. The tub holds a chunky heap of gold ore chunks with a few teal crystal glints. Small sturdy battered look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no long track, no text.",
+    "details": [
+      "Boxy rust-red tub with grey steel corner plates",
+      "Sloped front lip and orange side stripe",
+      "Flanged charcoal wheels on a short rail and sleeper base",
+      "Heap of gold ore chunks with teal crystal glints"
+    ],
+    "palette": ["#B63C2A", "#F4B83F", "#262A30", "#8A8E94", "#4CE3E8"],
+    "avoid": ["wooden toy cart", "long railway", "photoreal rust", "driver"],
+    "tags": ["vehicle", "mine cart", "ore", "rail", "rust red", "mining", "gold"]
+  },
+  {
+    "id": "VH-51",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P13",
+    "name": "Field Water Bowser Cart",
+    "tagline": "A two-wheeled water trailer with a teal tank, tap and hose reel.",
+    "summary": "A small farm water bowser: slate-teal cylindrical tank on a grey two-wheel frame with gold bands, a top hatch, a rear tap and a coiled hose.",
+    "prompt": "Low-poly 3D game vehicle of a small field water bowser trailer, three-quarter front view, isolated on a pale sand studio floor. Rounded slate-teal cylindrical tank strapped to a grey two-wheel frame with harvest-gold bands, a cream filler hatch on top, a small lime level gauge and an orange hand tap with a short spout at the back. A coiled grey hose hangs on a side reel, and a long grey hitch bar reaches forward. Two chunky charcoal wheels with cream hubs. Practical farm look, matte painted metal, faceted geometry, warm studio key with soft teal rim, soft contact shadow, no tractor, no text.",
+    "details": [
+      "Rounded slate-teal cylindrical tank with gold bands",
+      "Cream filler hatch and small lime level gauge",
+      "Orange hand tap with spout at the back",
+      "Coiled grey hose on a side reel and long hitch bar"
+    ],
+    "palette": ["#2E6470", "#F4B83F", "#F1E1C3", "#E87524", "#262A30"],
+    "avoid": ["tanker truck", "photoreal water", "leaking water", "tractor"],
+    "tags": ["vehicle", "water trailer", "bowser", "tank", "farm", "teal", "towed"]
+  }
+]

@@ -12,34 +12,43 @@ Start here. This file tells the next person or agent where the work is and how t
   is not on this PC, the Sci-Fi catalog preview is owner-only, and the GitHub repo has no large
   files. Follow-up (30 Dec 2026): the 51 official Leyline Press illustrations and 5 contact sheets
   were removed from the repo on user request; the reference README keeps links only (decision row 90).
+  Follow-up 2 (30 Dec 2026): the user published the Sci-Fi Frontier catalog and its ZIP; the full
+  87-file catalog is now in `sci-fi-frontier-catalog/` (decision row 91). Only the 53-chassis
+  Salvage Union code (Strider, Raptor, gunpod) is still missing.
 - Repo link: https://github.com/teretzdev/sable-wake (`main`, commit for this pass follows the
   Moveen rig commit `c8abd65`).
-- Resources added in the repo (17 files including the README, about 0.3 MB):
+- Resources added in the repo (102 files including the README, about 18 MB):
   - `docs/reference/sci-fi-frontier-salvage-union/README.md` — source, contents, rights, gaps.
   - `docs/reference/sci-fi-frontier-salvage-union/salvage-union-mechs/` — full 51-chassis viewer
     from `salvage-union-mechs-handoff.zip`: `site/` (`index.html`, `app.js`, `data.js`, `mech.js`,
     `style.css`), `HANDOFF.md`, `build_data.py`. The illustrations and contact sheets are not in
     the repo; the README links them on the preview site.
-  - `docs/reference/sci-fi-frontier-salvage-union/sci-fi-frontier-catalog/` — `UPSTREAM-README.md`
-    and `scripts/build_catalog.mjs` from the GitHub repo.
+  - `docs/reference/sci-fi-frontier-salvage-union/sci-fi-frontier-catalog/` — full Sci-Fi Frontier
+    catalog from the public ZIP (87 files): viewer (`index.html` from the live site with the ZIP
+    button, `styles.css`, `app.js`), `README.md`, `CATALOG.md`, `CONVERSATION.md`, `data/catalog.json`
+    and `data/catalog.js` (660 entries), 45 `data/parts/*.json`, 33 `assets/images/P01..P33.jpg`,
+    `scripts/build_catalog.mjs`. Public links: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site
+    and https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site/files/sci-fi-frontier-catalog.zip.
   - `docs/reference/sci-fi-frontier-salvage-union/github-handoff-repo/` — GitHub repo snapshot
     (`HANDOFF.md` with the 53-chassis state, `CONVERSATION.md`, `.gitignore`, partial
     `salvage-union-mechs/site/`; not runnable).
   - `planning/chats/sci-fi-frontier-salvage-union/` — `reply.md`, `conversation.md`,
     `manifest.json`; row added to `planning/chats/README.md`; decision row 89; T51 note.
-- Not pulled (not reachable from here): Sci-Fi catalog viewer (`index.html`, `app.js`,
-  `styles.css`), `CATALOG.md`, `data/catalog.json`, `data/catalog.js`, 45 `data/parts/*.json`,
-  33 plate JPGs and `dist/sci-fi-frontier-catalog.zip`; Salvage Union 53-chassis `data.js`,
-  `mech.js` and `app.js` with Strider, Raptor and the gunpod gear. Also the prod URL
+- Not pulled (not reachable from here): Salvage Union 53-chassis `data.js`, `mech.js` and
+  `app.js` with Strider, Raptor and the gunpod gear. The public
+  https://salvage-union-mechs-41c7cb-preview.freebuff.site/files/salvage-union-mechs-handoff.zip
+  (checked 200, 12,538,332 bytes) serves the 51-chassis state. Also the prod URL
   https://salvage-union-g5m0ei.freebuff.site now serves the play table, not the chassis viewer.
-- Checks: copied files counted (17 files, about 0.3 MB after the art removal); `node --input-type=module --check` on
-  `mech.js`, `app.js`, `data.js` passes; `node --check` on `build_catalog.mjs` passes. Not run in a
-  browser from this copy. Nothing was added to `Assets/`, `src/` or `public/`, so the Unity build
-  does not change.
+- Checks: catalog ZIP downloaded 14,888,325 bytes, SHA-256 matches (`b015d2e0...`), 87 files,
+  660 entries; reference copy counted (102 files, about 18 MB); `node --input-type=module --check` on
+  `mech.js`, `app.js`, `data.js` passes; `node --check` on the catalog `app.js` and
+  `build_catalog.mjs` passes. Not run in a browser from this copy. Nothing was added to `Assets/`,
+  `src/` or `public/`, so the Unity build does not change.
 - Rights: the 51 illustrations are official art, (c) Leyline Press. They are not in the repo;
   only preview-site links remain in the reference README. Ask Leyline Press before you add them
   back or put them in the game. Salvage Union SRD text is under OGL 1.0b. The catalog is a fan
-  reference; Synty Studios owns the original art.
+  reference; Synty Studios owns the original art. The 33 plate JPGs are reference only; do not
+  ship them in the game.
 
 ## Moveen 2 leg robot rig and 460 attack loops in the Garage (30 Dec 2026)
 

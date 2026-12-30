@@ -1,0 +1,477 @@
+[
+  {
+    "id": "WP-52",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Machete & Canvas Sheath",
+    "tagline": "A broad orange-spined machete beside its cream canvas sheath and belt loop.",
+    "summary": "A wide curved field machete with a grey blade, burnt-orange spine, teal-wrapped grip and a matching cream canvas sheath with orange stitching.",
+    "prompt": "Low-poly 3D game prop sheet of a frontier machete and its sheath, diagonal layout on a pale sand studio surface with soft shadows. Wide curved grey blade with a thick burnt-orange spine, rounded tip and three chunky notches along the back; dark grip with teal cloth wrap and an orange pommel ring. Beside it lies a cream canvas sheath with orange stitching, grey rivet plate and short belt loop. Chunky blade planes, matte painted metal and worn canvas, even studio light, no hands, no text.",
+    "details": [
+      "Wide curved grey blade with orange spine",
+      "Three chunky notches along the blade back",
+      "Dark grip with teal cloth wrap and orange ring",
+      "Cream canvas sheath with orange stitching"
+    ],
+    "palette": ["#8A8E94", "#E87524", "#2E8C90", "#EADFC8", "#3B4250"],
+    "avoid": ["thin kitchen knife", "long katana", "blood stains", "hands"],
+    "tags": ["weapon", "machete", "blade", "sheath", "melee", "frontier", "set"]
+  },
+  {
+    "id": "WP-53",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Serrated Survival Knife",
+    "tagline": "A thick clip-point camp knife with a saw back and cream cord-wrapped handle.",
+    "summary": "A stout survival knife with a grey saw-toothed spine, orange choil block, cream cord-wrapped handle and a small fire-steel rod beside it.",
+    "prompt": "Low-poly 3D game prop sheet of a sturdy survival knife and fire-steel rod, three-quarter view on a pale sand studio surface with soft shadow. Thick grey clip-point blade with bold saw teeth along the spine, a burnt-orange choil block and flat grey guard, cream cord wrapped around a brown handle with an orange lanyard loop. The rod is dark grey with a cream grip. Chunky toy-like proportions, matte painted metal and cord, faceted planes, even studio light, no hands, no text.",
+    "details": [
+      "Thick grey clip-point blade with saw-tooth spine",
+      "Burnt-orange choil block and flat guard",
+      "Cream cord-wrapped brown handle",
+      "Orange lanyard and short fire-steel rod"
+    ],
+    "palette": ["#7D858D", "#E87524", "#EADFC8", "#7A4B2A", "#F4B83F"],
+    "avoid": ["tactical black knife", "tiny thin blade", "blood", "hands"],
+    "tags": ["weapon", "knife", "survival", "saw back", "melee", "field gear", "set"]
+  },
+  {
+    "id": "WP-54",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Spiked Salvage Club",
+    "tagline": "A teal drum club studded with orange spikes and heavy bolt heads.",
+    "summary": "A brutal scrap club made from a teal pipe cylinder packed with hex bolts and orange conical spikes, mounted on a ribbed cream handle.",
+    "prompt": "Low-poly 3D game weapon of a spiked salvage club, diagonal layout on a pale sand studio surface with soft shadow. Thick teal cylinder head banded with dark grey rings and studded with chunky orange conical spikes and large hex bolts; a short orange collar joins it to a ribbed cream handle with a grey wrapped grip and small lanyard ring. Heavy, blunt, scrap-built silhouette, oversized by a third. Matte painted metal and rubber, faceted planes, even studio light, no hands, no text.",
+    "details": [
+      "Thick teal cylinder head with grey bands",
+      "Chunky orange conical spikes",
+      "Large hex bolts studding the head",
+      "Ribbed cream handle with grey wrap"
+    ],
+    "palette": ["#2E8C90", "#E87524", "#EADFC8", "#3B4250", "#B63C2A"],
+    "avoid": ["medieval morning star", "chain flail", "polished chrome", "hands"],
+    "tags": ["weapon", "club", "spiked", "salvage", "teal", "melee", "scrap"]
+  },
+  {
+    "id": "WP-55",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Pipe-Head Battle Axe",
+    "tagline": "A frontier axe with a welded pipe-blade head and a long orange handle.",
+    "summary": "A tall two-hand axe with a wide grey blade cut from a pipe housing, red-orange socket rings and a scarred cream-orange shaft.",
+    "prompt": "Low-poly 3D game weapon of a frontier battle axe, diagonal layout on a pale sand studio surface with soft shadow. Wide asymmetric grey blade with a squared cutting edge and a pipe-collar socket, bolted to a long burnt-orange shaft with cream wraps and a dark grey grip. A small teal pipe valve wheel decorates the back of the head. Welded, industrial, slightly crooked character, chunky thickness. Matte painted metal and worn wood, faceted planes, even studio light, no hands, no blood, no text.",
+    "details": [
+      "Wide asymmetric grey pipe-collar blade",
+      "Long burnt-orange shaft with cream wraps",
+      "Teal valve wheel on the back of the head",
+      "Dark grey grip near the base"
+    ],
+    "palette": ["#7D858D", "#E87524", "#EADFC8", "#2E8C90", "#3B4250"],
+    "avoid": ["viking axe", "double-bladed fantasy axe", "ornate engravings", "hands"],
+    "tags": ["weapon", "axe", "battle axe", "pipe", "industrial", "melee", "frontier"]
+  },
+  {
+    "id": "WP-56",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Linebreaker Sledgehammer",
+    "tagline": "A huge grey sledgehammer with cream hazard bands and a wrapped orange haft.",
+    "summary": "An oversized two-hand sledgehammer with a massive double-faced grey head, orange warning collar and a long tan haft with a pommel hook.",
+    "prompt": "Low-poly 3D game weapon of an oversized two-hand sledgehammer, diagonal layout on a pale sand studio surface with soft shadow. Massive blocky grey head with two flat striking faces, chamfered corners, a thick burnt-orange collar and a cream band near one end. Long tan haft with dark grip wrap, teal tape bands and a small hook-shaped pommel. Heavy, top-balanced, heroic scale. Matte painted steel and rubber, faceted planes, even studio light, no hands, no debris, no text.",
+    "details": [
+      "Massive blocky grey double-faced head",
+      "Burnt-orange collar and cream band",
+      "Long tan haft with dark grip wrap",
+      "Teal tape bands and hook pommel"
+    ],
+    "palette": ["#7D858D", "#E87524", "#EADFC8", "#3B4250", "#2E8C90"],
+    "avoid": ["small hammer", "wooden mallet", "glowing runes", "hands"],
+    "tags": ["weapon", "sledgehammer", "hammer", "heavy", "melee", "industrial", "oversized"]
+  },
+  {
+    "id": "WP-57",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Plasma Cutter Torch",
+    "tagline": "A stubby orange cutting torch with a teal tank and a bright cyan jet nozzle.",
+    "summary": "A handheld industrial plasma cutter with a fat grey nozzle ring emitting a short cyan flame, orange body, teal fuel tank and cream heat plates.",
+    "prompt": "Low-poly 3D game prop of a plasma cutter torch, three-quarter side view, isolated on a pale sand studio floor. Thick orange pistol body with a dark grip, grey trigger guard, teal fuel tank under the frame, orange hose loop and a fat grey ring nozzle with a short cyan flame jet. Cream heat plates and a lime indicator dot. Industrial tool with chunky faceted forms, matte painted metal, cyan emissive glow, warm studio key with cool rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Fat grey ring nozzle with cyan flame jet",
+      "Thick orange body and dark grip",
+      "Teal under-slung fuel tank",
+      "Cream heat shield plates and lime dot"
+    ],
+    "palette": ["#E87524", "#2E8C90", "#4CE3E8", "#3B4250", "#EADFC8"],
+    "avoid": ["real welding torch", "long flamethrower", "sparks everywhere", "hands"],
+    "tags": ["tool", "plasma cutter", "torch", "cyan flame", "industrial", "handheld", "weapon"]
+  },
+  {
+    "id": "WP-58",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Arc-Welder Cutlass",
+    "tagline": "A curved orange cutlass with a cage guard and a crackling lime arc along the edge.",
+    "summary": "A heavy curved cutlass with a burnt-orange blade, grey knuckle cage, teal grip and a thin lime electric arc running along the cutting edge.",
+    "prompt": "Low-poly 3D game weapon of an arc-welder cutlass, diagonal layout on a pale sand studio surface with soft shadow. Broad curved burnt-orange blade with a thick grey spine, a three-bar grey knuckle cage and a small welder nozzle bolted at the blade base. Short teal-wrapped grip with an orange pommel, and a thin lime-green electric arc hugging the cutting edge. Chunky heavy saber proportions. Matte painted metal, faceted planes, lime emissive arc, even studio light, no hands, no sparks, no text.",
+    "details": [
+      "Broad curved burnt-orange blade",
+      "Three-bar grey knuckle cage guard",
+      "Welder nozzle bolted at the blade base",
+      "Thin lime electric arc on the cutting edge"
+    ],
+    "palette": ["#E87524", "#7D858D", "#A7D23C", "#2E8C90", "#3B4250"],
+    "avoid": ["pirate sabre", "thin rapier", "ornate hilt", "hands"],
+    "tags": ["weapon", "cutlass", "sword", "arc welder", "lime", "melee", "energy"]
+  },
+  {
+    "id": "WP-59",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Alien Bone Cleaver",
+    "tagline": "A massive pale bone cleaver with a purple glowing marrow groove and teal binding.",
+    "summary": "A heavy cleaver carved from one curved alien bone, with a serrated tip, violet glowing groove, teal strap wrap and orange pommel bead.",
+    "prompt": "Low-poly 3D game weapon of an alien bone cleaver, diagonal layout on a pale sand studio surface with soft shadow. Huge curved cream-bone blade, thick along the back and widening to a broad chipped chopping edge, with three teeth near the tip. A violet glowing marrow groove runs along the back; the short dark handle has teal straps and an orange bead pommel. Chunky heavy butcher shape. Matte carved bone and leather, faceted planes, violet emissive glow, studio light, no hands, no blood, no text.",
+    "details": [
+      "Huge curved cream-bone blade",
+      "Three teeth near the blade tip",
+      "Violet glowing marrow groove",
+      "Teal strap wrap and orange bead pommel"
+    ],
+    "palette": ["#EADFC8", "#7A4C9E", "#2E8C90", "#E87524", "#3B4250"],
+    "avoid": ["steel cleaver", "blood and gore", "skin and fur", "hands"],
+    "tags": ["weapon", "cleaver", "bone blade", "alien", "violet", "melee", "trophy"]
+  },
+  {
+    "id": "WP-60",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Crystal-Tip Spear",
+    "tagline": "A long teal spear tipped with a jagged violet-pink crystal and orange wraps.",
+    "summary": "A frontier spear with a teal shaft, glowing magenta crystal head held in a grey cage, cream bindings and a grey butt spike.",
+    "prompt": "Low-poly 3D game weapon of a crystal-tip spear, diagonal layout on a pale sand studio surface with soft shadow. Very long teal shaft with alternating cream and orange grip wraps and a grey butt spike. The head is a chunky faceted violet-magenta crystal wrapped in a grey three-claw socket, glowing softly at the core. Balanced, readable silhouette with an exaggerated thick shaft and oversized crystal tip. Matte painted wood, crystal and metal, faceted planes, gentle pink glow, even studio light, no hands, no text.",
+    "details": [
+      "Long teal shaft with cream and orange wraps",
+      "Faceted violet-magenta crystal head",
+      "Grey three-claw socket holding the crystal",
+      "Grey butt spike and small orange weight"
+    ],
+    "palette": ["#2E8C90", "#D946A8", "#7A4C9E", "#EADFC8", "#E87524"],
+    "avoid": ["medieval lance", "slim needle spear", "fiery effects", "hands"],
+    "tags": ["weapon", "spear", "crystal", "magenta", "violet", "melee", "frontier"]
+  },
+  {
+    "id": "WP-61",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Twin-Handle Riot Shield",
+    "tagline": "A slab riot shield in teal and cream with an orange stripe and a narrow viewport.",
+    "summary": "A tall curved riot shield made of teal panels with a cream rim, wide burnt-orange stripe, grey-framed viewport slit and two rear grip handles.",
+    "prompt": "Low-poly 3D game prop of a frontier riot shield, front three-quarter view, standing on a pale sand studio floor. Tall curved rectangle of teal panels with a thick cream rim, grey corner bumpers, a wide burnt-orange stripe across the middle and a narrow dark viewport slit with a grey frame. Two grey grip handles show at the rear edge, plus a small lime corner light. Matte painted polymer and metal, faceted planes, even studio light, no hands, no characters, no text.",
+    "details": [
+      "Tall curved teal panel shield with cream rim",
+      "Wide burnt-orange stripe across the middle",
+      "Narrow dark viewport slit with grey frame",
+      "Rear grey grip handles and lime corner light"
+    ],
+    "palette": ["#2E8C90", "#EADFC8", "#E87524", "#3B4250", "#A7D23C"],
+    "avoid": ["transparent glass shield", "medieval kite shield", "police badge text", "hands"],
+    "tags": ["weapon", "shield", "riot shield", "teal", "defense", "gear", "frontier"]
+  },
+  {
+    "id": "WP-62",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Salvage Buckler",
+    "tagline": "A round buckler built from a teal hatch cover with orange rim bolts and a dented hub.",
+    "summary": "A small round shield bolted from a teal hull hatch, ringed with orange bolts, grey brackets, a cream diagonal stripe and a central lamp.",
+    "prompt": "Low-poly 3D game prop of a round salvage buckler shield, three-quarter view, isolated on a pale sand studio floor. Small shield cut from a teal hull hatch with a thick grey rim, orange rim bolts, four grey bracket plates overlapping the edge and a cream diagonal stripe. A dented orange hub cap with a small lime lamp sits at the centre, with a brown leather arm strap behind. Scrap-built and worn. Matte painted metal and leather, faceted planes, even studio light, no hands, no text.",
+    "details": [
+      "Small round teal hull hatch shield",
+      "Thick grey rim with orange bolts",
+      "Four grey bracket plates on the edge",
+      "Orange hub cap and lime centre lamp"
+    ],
+    "palette": ["#2E8C90", "#E87524", "#7D858D", "#EADFC8", "#A7D23C"],
+    "avoid": ["medieval heraldic shield", "gold trim", "large tower shield", "hands"],
+    "tags": ["weapon", "shield", "buckler", "salvage", "round", "defense", "scrap"]
+  },
+  {
+    "id": "WP-63",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Bubble Barrier Emitter",
+    "tagline": "A cream field emitter with three top arms and a glowing cyan energy bubble.",
+    "summary": "A chunky generator block with an orange core, three curved grey arms and a translucent cyan faceted dome projected above it.",
+    "prompt": "Low-poly 3D game prop of a portable energy barrier emitter, three-quarter view, isolated on a pale sand studio floor. Squat cream-and-grey generator block on three stubby legs, with a glowing orange core cylinder, teal vents, lime status bars and three curved grey arms holding a shimmering cyan dome. The dome is translucent with a faceted hexagonal pattern and soft glow. Chunky proportions, matte painted metal, faceted geometry, cyan emissive light, warm key with cool rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Squat cream-and-grey generator on three legs",
+      "Glowing orange core cylinder",
+      "Three curved grey arms holding the dome",
+      "Translucent cyan faceted energy dome"
+    ],
+    "palette": ["#EADFC8", "#4CE3E8", "#E87524", "#7D858D", "#2E8C90"],
+    "avoid": ["spaceship force field", "large shield wall", "thin glass bubble", "hands"],
+    "tags": ["weapon", "shield emitter", "barrier", "energy dome", "cyan", "gadget", "device"]
+  },
+  {
+    "id": "WP-64",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Plasma Caster Cannon",
+    "tagline": "A heavy shoulder cannon with twin orange coils, grey frame and glowing teal chamber.",
+    "summary": "A bulky two-hand plasma caster with a fat grey barrel ringed in orange coils, glowing teal core chamber, cream tanks and a braced rear stock.",
+    "prompt": "Low-poly 3D game weapon of a heavy plasma caster cannon, three-quarter view, isolated on a pale sand studio floor. Thick grey barrel with three orange cooling coils and a squared muzzle, a glowing teal chamber under a cream shroud, two cream fuel tanks at the rear, a dark carry handle and braced shoulder stock. Orange and lime detail blocks, small hazard stripes, chunky hardware. Matte painted metal, polymer, faceted geometry, cyan-teal emissive glow, warm key with cool rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Thick grey barrel with three orange cooling coils",
+      "Wide squared muzzle opening",
+      "Glowing teal core chamber under cream shroud",
+      "Two cream rear tanks and braced stock"
+    ],
+    "palette": ["#7D858D", "#E87524", "#4CE3E8", "#EADFC8", "#3B4250"],
+    "avoid": ["minigun", "modern rocket launcher", "thin barrel", "hands"],
+    "tags": ["weapon", "cannon", "plasma", "heavy", "teal", "energy", "shoulder"]
+  },
+  {
+    "id": "WP-65",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Cryo Spray Emitter",
+    "tagline": "A white-and-cyan frost projector with twin cream tanks and an iced nozzle.",
+    "summary": "A compact cryo sprayer with a white body, twin pale-blue coolant tanks, cyan hose and a wide frosted nozzle with ice chunks on the rim.",
+    "prompt": "Low-poly 3D game weapon of a handheld cryo spray emitter, three-quarter view, isolated on a pale sand studio floor. Chunky white-and-grey body with a pistol grip, twin pale-blue coolant tanks underneath, a cyan hose loop, an orange pressure knob and a flared nozzle crusted with faceted white-blue ice. Small lime gauge and cream braces on top. Toy-like cold gun, matte painted metal, frosty plastic, faceted geometry, cool cyan nozzle glow, warm key with cool rim, soft contact shadow, no hands, no mist, no text.",
+    "details": [
+      "Chunky white body with pistol grip",
+      "Twin pale-blue coolant tanks underneath",
+      "Wide flared nozzle crusted with ice",
+      "Cyan hose and orange pressure knob"
+    ],
+    "palette": ["#EADFC8", "#4CB7CF", "#7D858D", "#E87524", "#A7D23C"],
+    "avoid": ["flamethrower", "fire", "photoreal ice", "hands"],
+    "tags": ["weapon", "cryo", "freeze ray", "sprayer", "ice", "cyan", "gadget"]
+  },
+  {
+    "id": "WP-66",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Tesla Ribbon Rod",
+    "tagline": "A slim cream rod ringed with grey coils and topped by a glowing lime orb.",
+    "summary": "A short tesla rod with a cream handle, stacked grey coil rings, orange insulator collars and a lime-green glowing sphere held between two prongs.",
+    "prompt": "Low-poly 3D game weapon of a compact tesla rod, diagonal layout on a pale sand studio surface with soft shadow. Thick cream handle with an orange pommel cap, a dark grey grip wrap and three stacked grey coil rings between burnt-orange insulator collars. The head is a glowing lime-green sphere cupped between two short curved grey prongs, with a thin teal ring floating around it. Chunky wand-like gadget. Matte painted metal and polymer, faceted planes, lime emissive glow, even studio light, no hands, no text.",
+    "details": [
+      "Cream handle with orange pommel cap",
+      "Three stacked grey coil rings",
+      "Burnt-orange insulator collars",
+      "Glowing lime sphere between two prongs"
+    ],
+    "palette": ["#EADFC8", "#A7D23C", "#7D858D", "#E87524", "#2E8C90"],
+    "avoid": ["long wizard staff", "lightning storm", "photoreal copper coils", "hands"],
+    "tags": ["weapon", "tesla rod", "coil", "lime orb", "energy", "gadget", "melee"]
+  },
+  {
+    "id": "WP-67",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Alien Pulse Orb",
+    "tagline": "A violet-pink orb locked in a three-claw grey cradle with glowing orange seams.",
+    "summary": "A floating alien focus orb: a faceted magenta-violet sphere held in three curved grey claws, with orange seams and a teal base ring.",
+    "prompt": "Low-poly 3D game prop of an alien pulse orb in a claw cradle, three-quarter view, isolated on a pale sand studio floor. Faceted magenta-violet sphere with pink-orange seams and a glowing core, gripped by three curved grey claws joined to a short teal base ring. It floats above the ring and casts a soft violet glow; lime nodes sit on each claw. Alien-tech focus, chunky shapes, matte painted metal with crystal glass facets, warm key with cool rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Faceted magenta-violet sphere with glowing seams",
+      "Three curved grey claws gripping the orb",
+      "Short teal base ring floating below",
+      "Small lime nodes on each claw"
+    ],
+    "palette": ["#D946A8", "#7A4C9E", "#7D858D", "#2E8C90", "#A7D23C"],
+    "avoid": ["magic crystal ball", "gold ornament", "human hands", "readable text"],
+    "tags": ["weapon", "orb", "alien", "pulse", "violet", "gadget", "focus"]
+  },
+  {
+    "id": "WP-68",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "EMP Disc Grenade",
+    "tagline": "A flat orange-grey disc grenade with a glowing cyan ring and top fuse cap.",
+    "summary": "A chunky flat cylindrical EMP grenade with alternating orange and grey shell segments, a cyan glowing rim band and a small top arming cap.",
+    "prompt": "Low-poly 3D game prop of a flat EMP disc grenade, three-quarter view, isolated on a pale sand studio surface with soft shadow. Squat thick disc with alternating orange and grey shell segments, a glowing cyan band recessed around the rim, a dark grey top plate with a small T-shaped arming cap and a lime status dot. Short cream pull tab at the side. Chunky toy-like casing. Matte painted metal and polymer, faceted planes, cyan emissive band, even studio light, no explosion, no hands, no text.",
+    "details": [
+      "Squat thick orange-and-grey disc body",
+      "Glowing cyan band around the rim",
+      "Dark top plate with T-shaped arming cap",
+      "Cream pull tab and lime status dot"
+    ],
+    "palette": ["#E87524", "#7D858D", "#4CE3E8", "#3B4250", "#EADFC8"],
+    "avoid": ["real military grenade", "fragmentation sleeve", "explosion", "hands"],
+    "tags": ["weapon", "grenade", "EMP", "disc", "cyan", "throwable", "gadget"]
+  },
+  {
+    "id": "WP-69",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Faceted Fragmentation Grenade",
+    "tagline": "A chunky gold-olive pineapple grenade with a cream fuse lever and orange band.",
+    "summary": "A classic segmented grenade made chunky and toy-like, with a gold-olive faceted body, orange center band, grey fuse stack and cream pull lever.",
+    "prompt": "Low-poly 3D game prop of a chunky fragmentation grenade, three-quarter view, isolated on a pale sand studio surface with soft shadow. Egg-shaped gold-olive body cut into large faceted blocks, a burnt-orange horizontal band around the middle, grey fuse stack on top, a cream spoon lever down the side and a thin teal pull ring. Bold toy-like proportions, heavy and smooth. Matte painted metal with soft worn edges, faceted planes, even studio light, no explosion, no smoke, no hands, no text.",
+    "details": [
+      "Egg-shaped gold-olive faceted body",
+      "Burnt-orange band around the middle",
+      "Grey fuse stack and cream spoon lever",
+      "Thin teal pull ring"
+    ],
+    "palette": ["#B9A23C", "#E87524", "#7D858D", "#EADFC8", "#2E8C90"],
+    "avoid": ["photoreal military grenade", "explosion", "fire", "hands"],
+    "tags": ["weapon", "grenade", "frag", "throwable", "olive", "gold", "classic"]
+  },
+  {
+    "id": "WP-70",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Smoke Canister",
+    "tagline": "A tall teal smoke canister with an orange hazard lid and a cream pull pin.",
+    "summary": "A slim cylindrical smoke grenade with a teal body, cream label band, orange vented top cap, grey base ring and a pale pull ring.",
+    "prompt": "Low-poly 3D game prop of a smoke canister grenade, three-quarter view, isolated on a pale sand studio surface with soft shadow. Tall thick teal cylinder with a wide cream middle band marked by dark abstract glyph blocks, an orange top cap with vent slots, a dark grey base ring and a pale pull ring on a grey pin. Lime dot and orange stripe near the top. Chunky field-canister look, matte painted metal, faceted planes, even studio light, no smoke plume, no hands, no readable text.",
+    "details": [
+      "Tall thick teal cylinder body",
+      "Wide cream band with dark glyph blocks",
+      "Orange vented top cap and grey base ring",
+      "Pale pull ring on a grey pin"
+    ],
+    "palette": ["#2E8C90", "#EADFC8", "#E87524", "#7D858D", "#A7D23C"],
+    "avoid": ["aerosol spray can", "smoke cloud", "photoreal label", "hands"],
+    "tags": ["weapon", "grenade", "smoke", "canister", "teal", "throwable", "tactical"]
+  },
+  {
+    "id": "WP-71",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Sticky Plasma Mine",
+    "tagline": "A dome-topped mine with orange adhesive pads, a lime blinking core and grey pegs.",
+    "summary": "A round disc mine with a violet-grey dome, three orange sticky pads underneath, a glowing lime core lens, teal ring and four grey anchor pegs.",
+    "prompt": "Low-poly 3D game prop of a sticky plasma mine, three-quarter view, isolated on a pale sand studio surface with soft shadow. Squat violet-grey dome on a wide grey rim, a glowing lime core lens in the centre ringed in teal, three orange adhesive pads under the edge and four short grey anchor pegs. Orange warning stripes and a red-tip antenna stub sit on top. Chunky toy-like hardware, matte painted metal and rubber, faceted planes, lime emissive glow, studio light, no explosion, no hands, no text.",
+    "details": [
+      "Squat violet-grey dome on a wide grey rim",
+      "Glowing lime core lens ringed in teal",
+      "Three thick orange adhesive pads underneath",
+      "Four grey anchor pegs and red-tip antenna"
+    ],
+    "palette": ["#5B4A78", "#A7D23C", "#E87524", "#7D858D", "#2E8C90"],
+    "avoid": ["naval mine with horns", "explosion", "photoreal circuit", "hands"],
+    "tags": ["weapon", "mine", "plasma", "sticky", "lime", "device", "trap"]
+  },
+  {
+    "id": "WP-72",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Firebomb Flask",
+    "tagline": "A squat cream jug of glowing orange liquid with a teal rag wick and wire cage.",
+    "summary": "A moonshine-style firebomb: a thick cream clay jug with glowing orange liquid, an orange cloth wick, teal wire cage and cork stopper on a cord.",
+    "prompt": "Low-poly 3D game prop of a firebomb flask, three-quarter view, isolated on a pale sand studio surface with soft shadow. Squat thick cream clay jug with a narrow neck, filled with glowing orange liquid in a belly band, wrapped in a teal wire cage and a cream cloth strap. An orange rag wick sticks from the neck, with a dark cork on a cord. Chunky throwable, matte ceramic and cloth, faceted planes, warm orange inner glow, studio light, no flame, no hands, no text.",
+    "details": [
+      "Squat thick cream clay jug",
+      "Glowing orange liquid in the belly band",
+      "Teal wire cage and cloth strap",
+      "Orange rag wick and cork on a cord"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#2E8C90", "#F4B83F", "#7A4B2A"],
+    "avoid": ["thin glass bottle", "burning flame", "photoreal alcohol label", "hands"],
+    "tags": ["weapon", "firebomb", "flask", "jug", "throwable", "orange", "frontier"]
+  },
+  {
+    "id": "WP-73",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Grappling Hook Launcher",
+    "tagline": "A compact teal-and-orange launcher with a folded claw hook and coiled cream cable.",
+    "summary": "A handheld grappling launcher with a stubby teal barrel, orange body, side cable spool and a three-prong folded grey hook clipped at the muzzle.",
+    "prompt": "Low-poly 3D game prop of a grappling hook launcher, three-quarter view, isolated on a pale sand studio floor. Compact teal-and-orange gun body with a thick dark grip, a short wide grey muzzle, a side-mounted cream cable spool with teal wraps, a lime ready light and a folded three-prong grey hook clipped under the barrel. A short cable loop hangs from the rear. Chunky field gadget, faceted painted metal and polymer, warm studio key, soft contact shadow, no hands, no rope trail, no readable text.",
+    "details": [
+      "Compact teal-and-orange launcher body",
+      "Short wide grey muzzle",
+      "Side-mounted cream cable spool",
+      "Folded three-prong grey claw hook"
+    ],
+    "palette": ["#2E8C90", "#E87524", "#EADFC8", "#7D858D", "#A7D23C"],
+    "avoid": ["crossbow", "long rifle", "thin web rope", "hands"],
+    "tags": ["weapon", "grappling hook", "launcher", "cable", "gadget", "climbing", "tool"]
+  },
+  {
+    "id": "WP-74",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Net Trap Launcher",
+    "tagline": "A boxy orange net-thrower with four stubby barrels and a tightly folded lime net.",
+    "summary": "A bulky four-barrel net launcher in orange and grey with a side drum, cream grip and a folded lime net packed into a clear front cartridge.",
+    "prompt": "Low-poly 3D game weapon of a net trap launcher, three-quarter view, isolated on a pale sand studio floor. Boxy orange body with four stubby grey barrels in a square cluster, clear front cartridge with folded lime-green net and orange cord weights, cream rear grip, dark trigger guard, grey side drum with teal bands. Lime ready light and short carry handle on top. Chunky toy-like harpoon gun, matte painted metal, plastic, faceted geometry, warm key, soft contact shadow, no hands, no spread net, no text.",
+    "details": [
+      "Boxy orange body with four stubby grey barrels",
+      "Clear cartridge with folded lime net",
+      "Orange cord weights on the net",
+      "Cream rear grip and grey side drum"
+    ],
+    "palette": ["#E87524", "#A7D23C", "#7D858D", "#EADFC8", "#2E8C90"],
+    "avoid": ["real shotgun", "loose messy net", "web strands", "hands"],
+    "tags": ["weapon", "net launcher", "trap", "capture", "orange", "gadget", "hunting"]
+  },
+  {
+    "id": "WP-75",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Bait Lure & Snare Kit",
+    "tagline": "A glowing orange lure canister, coiled wire snares and three chunky grey stakes.",
+    "summary": "A trapper kit: a glass canister with a glowing orange lure ball, a coiled grey wire snare with an orange lock, three stakes and a cream drawstring pouch.",
+    "prompt": "Low-poly 3D game prop sheet of a frontier trapping kit, flat-lay on pale sand with soft shadows. Main item: a short glass canister holding a glowing orange lure ball, grey cap and teal band. Around it: coiled grey wire snare with an orange lock loop, three chunky grey pegs with cream cord, and small cream canvas pouch tied with orange string. Chunky readable pieces, matte painted metal, glass and cloth, faceted planes, warm glow from the lure, studio light, no animals, no hands, no text.",
+    "details": [
+      "Short glass canister with glowing orange lure ball",
+      "Coiled grey wire snare with orange lock",
+      "Three chunky grey stakes with cream cord",
+      "Cream drawstring pouch with orange string"
+    ],
+    "palette": ["#E87524", "#7D858D", "#EADFC8", "#2E8C90", "#F4B83F"],
+    "avoid": ["real animal traps", "visible creature", "blood", "hands"],
+    "tags": ["tool", "trap", "snare", "lure", "kit", "hunting", "set"]
+  },
+  {
+    "id": "WP-76",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Survey Ping Buoy",
+    "tagline": "A little teal dome buoy on a cream float ring with an orange antenna and cyan lens.",
+    "summary": "A small spherical survey buoy with a teal dome, cyan camera lens, cream float ring, orange antenna fin and a small lime beacon light.",
+    "prompt": "Low-poly 3D game prop of a small survey ping buoy, three-quarter view, isolated on a pale sand studio surface with soft shadow. Round teal dome with a big glowing cyan lens, a cream ring float around the middle, three grey landing prongs, an orange antenna fin on top and a lime beacon light. Cream band with a dark glyph block. Compact floating-sensor look, matte painted metal and buoy plastic, faceted planes, cyan and lime emissive accents, studio light, no water, no hands, no readable text.",
+    "details": [
+      "Round teal dome with big cyan lens",
+      "Cream float ring around the middle",
+      "Orange antenna fin on top",
+      "Three grey landing prongs and lime beacon"
+    ],
+    "palette": ["#2E8C90", "#EADFC8", "#4CE3E8", "#E87524", "#A7D23C"],
+    "avoid": ["nautical ship buoy", "large satellite", "ocean waves", "hands"],
+    "tags": ["tool", "buoy", "scanner", "beacon", "ping", "probe", "device"]
+  }
+]

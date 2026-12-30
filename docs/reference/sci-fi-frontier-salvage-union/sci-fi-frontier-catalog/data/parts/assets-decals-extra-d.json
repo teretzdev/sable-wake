@@ -1,0 +1,952 @@
+[
+  {
+    "id": "DX-78",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P20",
+    "name": "Energy Shield Bubble",
+    "tagline": "A faceted cyan dome of hex panels that wraps a figure or vehicle.",
+    "summary": "A protective energy bubble: translucent cyan faceted dome, bright rim hexes, soft shimmer bands and small flicker sparks around the base.",
+    "prompt": "Low-poly game visual effects sheet of a protective energy shield bubble on a dark navy-teal test background. Include one large translucent faceted dome made of hexagonal cyan panels with a bright white-cyan rim, a smaller side view of the same dome, two soft shimmer bands across the surface, a faint circular base ring and a few tiny flicker sparks. Crisp geometry, strong emissive edges, gentle bloom, no soldier, no vehicle, no text.",
+    "details": [
+      "Large translucent hex-panel dome",
+      "Bright white-cyan rim edge",
+      "Soft shimmer bands across the surface",
+      "Faint base ring and tiny flicker sparks"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#B8FFFF",
+      "#1D8E9A",
+      "#0E3340",
+      "#7BF0B8"
+    ],
+    "avoid": [
+      "solid metal shield",
+      "photoreal glass",
+      "purple force field",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "shield",
+      "bubble",
+      "energy",
+      "dome",
+      "cyan"
+    ]
+  },
+  {
+    "id": "DX-79",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P12",
+    "name": "Shield Impact Ripple",
+    "tagline": "A bright hex-grid ripple where a hit lands on an energy shield.",
+    "summary": "An impact FX: a bright starburst spot on a shield surface, concentric angular ripple rings, flying cyan shards and a short fade halo.",
+    "prompt": "Low-poly game visual effects sheet of a shield hit on a dark navy-teal test background. Include a bright white-cyan starburst impact spot, three expanding angular hex-grid ripple rings fading outward, six small flying cyan shard slivers, a soft oval shock halo and two thin curved crack lines radiating from the center. Strong emissive core, clean faceted shapes, light bloom, no characters, no weapon, no text.",
+    "details": [
+      "Bright white-cyan starburst impact spot",
+      "Three expanding hex-grid ripple rings",
+      "Six flying cyan shard slivers",
+      "Soft oval shock halo and thin radial crack lines"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#FFFFFF",
+      "#3D68B8",
+      "#1D8E9A",
+      "#0E3340"
+    ],
+    "avoid": [
+      "glass window shatter",
+      "red fire burst",
+      "photoreal sparks",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "shield",
+      "impact",
+      "ripple",
+      "energy",
+      "hit"
+    ]
+  },
+  {
+    "id": "DX-80",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P22",
+    "name": "Teleport Beam Column",
+    "tagline": "A vertical cyan light column with spiral rings for teleport arrival.",
+    "summary": "A teleport beam effect: bright vertical column, two nested spiral rings rising around it, a glowing ground disc and rising spark dots.",
+    "prompt": "Low-poly game visual effects sheet of a teleport beam on a dark violet-slate test background. Include one tall vertical cyan-white light column with a hot white core and feathered edges, two nested spiral rings climbing around it, a bright flat ground disc at the base, rising spark dots and a soft top flare. Clean stylized energy, layered transparency, gentle bloom, no machine, no target, no text.",
+    "details": [
+      "Tall cyan-white vertical light column",
+      "Two nested spiral rings climbing the column",
+      "Bright flat ground disc at the base",
+      "Rising spark dots and soft top flare"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#FFFFFF",
+      "#7A4C9E",
+      "#3D68B8",
+      "#2B2A3A"
+    ],
+    "avoid": [
+      "green sci-fi beam",
+      "photoreal lightning",
+      "solid pillar",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "teleport",
+      "beam",
+      "column",
+      "spiral",
+      "glow"
+    ]
+  },
+  {
+    "id": "DX-81",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P20",
+    "name": "Scan Pulse Ring",
+    "tagline": "Expanding radar rings and dashed arcs that sweep across the ground.",
+    "summary": "A scan pulse FX: three flat cyan rings expanding on the ground, a dashed outer arc, a center ping dot and faint tick marks.",
+    "prompt": "Low-poly game visual effects sheet of a ground scan pulse on a dark navy-teal test background. Show three flat concentric cyan rings expanding outward at different sizes, a bright center ping dot with a small halo, one dashed outer arc with tick marks, and a faint wedge sweep like a radar hand. Thin crisp lines, layered transparency, soft glow, clean top-down view, no device, no text.",
+    "details": [
+      "Three flat concentric expanding cyan rings",
+      "Bright center ping dot with halo",
+      "Dashed outer arc with tick marks",
+      "Faint radar-hand wedge sweep"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#B8FFFF",
+      "#1D8E9A",
+      "#0E3340",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "photoreal radar screen",
+      "green sonar",
+      "thick smoke ring",
+      "readable numbers"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "scan",
+      "pulse",
+      "ring",
+      "radar",
+      "ground"
+    ]
+  },
+  {
+    "id": "DX-82",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P18",
+    "name": "Stun Burst Stars",
+    "tagline": "A cartoon ring of yellow stars and zig-zag bolts for stunned targets.",
+    "summary": "A stun FX: a flat ring of five chunky yellow stars, two zig-zag bolts, small spiral lines and a soft yellow halo.",
+    "prompt": "Low-poly game visual effects sheet of a cartoon stun burst on a dark plum-slate test background. Include a flat ring of five chunky yellow stars with orange outlines, two short zig-zag cream bolts, a few small spiral lines for dizziness, and a soft round yellow halo behind the ring. Bold readable shapes, bright flat colors with gentle glow, playful style, no character head, no text.",
+    "details": [
+      "Ring of five chunky yellow stars",
+      "Two short zig-zag cream bolts",
+      "Small dizziness spiral lines",
+      "Soft round yellow halo behind the ring"
+    ],
+    "palette": [
+      "#FFE14A",
+      "#F4B83F",
+      "#FFFFFF",
+      "#E87524",
+      "#3B2B5A"
+    ],
+    "avoid": [
+      "photoreal explosion",
+      "red anger marks",
+      "character face",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "stun",
+      "stars",
+      "dizzy",
+      "cartoon",
+      "burst"
+    ]
+  },
+  {
+    "id": "DX-83",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P21",
+    "name": "Heal Glow Aura",
+    "tagline": "Soft lime-and-mint light rings and rising plus-shaped motes.",
+    "summary": "A healing FX: a soft green ground ring, rising mint motes, three chunky plus symbols and a gentle column of pale light.",
+    "prompt": "Low-poly game visual effects sheet of a healing aura on a dark teal test background. Include a soft lime-green ring on the ground with a bright rim, a gentle column of pale mint light rising from it, eight floating mint-white motes, three chunky cream plus symbols drifting upward and a faint leafy swirl line. Clean stylized shapes, soft transparency, warm gentle glow, no character, no text.",
+    "details": [
+      "Soft lime ground ring with bright rim",
+      "Gentle column of pale mint light",
+      "Floating mint-white motes",
+      "Three chunky cream plus symbols drifting upward"
+    ],
+    "palette": [
+      "#A7D23C",
+      "#D9F7A8",
+      "#EADFC8",
+      "#4CB7CF",
+      "#123A4A"
+    ],
+    "avoid": [
+      "red health cross",
+      "photoreal sparkles",
+      "church imagery",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "heal",
+      "aura",
+      "glow",
+      "motes",
+      "green"
+    ]
+  },
+  {
+    "id": "DX-84",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P12",
+    "name": "Loot Sparkle Burst",
+    "tagline": "A quick pop of gold stars, diamond glints and curling ribbon sparks.",
+    "summary": "A pickup FX: a central gold burst, small four-point glints, confetti diamonds, a thin rising ring and short curl ribbons.",
+    "prompt": "Low-poly game visual effects sheet of a loot pickup sparkle on a dark warm slate test background. Include a central gold star burst with a cream core, six small four-point glints, a scatter of orange and teal diamond confetti, a thin rising gold ring and two short curly ribbon sparks. Crisp faceted shapes, bright warm glow, playful motion, no chest, no coin, no text.",
+    "details": [
+      "Central gold star burst with cream core",
+      "Six small four-point glints",
+      "Orange and teal diamond confetti",
+      "Thin rising gold ring and curly ribbon sparks"
+    ],
+    "palette": [
+      "#FFE08A",
+      "#F4B83F",
+      "#E87524",
+      "#4CE3E8",
+      "#3B2F2C"
+    ],
+    "avoid": [
+      "photoreal coins",
+      "casino imagery",
+      "dull muddy colors",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "loot",
+      "sparkle",
+      "pickup",
+      "gold",
+      "burst"
+    ]
+  },
+  {
+    "id": "DX-85",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P22",
+    "name": "Portal Swirl",
+    "tagline": "A flat violet-and-cyan spiral disc with a bright eye and orbiting shards.",
+    "summary": "A portal FX: swirling spiral disc of violet and cyan bands, bright white center, ring of orbiting shards and thin curling energy arms.",
+    "prompt": "Low-poly game visual effects sheet of a swirling portal on a dark plum test background. Include a tall oval portal made of curved violet, magenta and cyan spiral bands around a bright white-cyan center, a ring of small orbiting crystal shards, four thin curling energy arms and soft glowing sparks around the rim. Faceted flat shapes, layered transparency, strong glow, no frame, no characters, no text.",
+    "details": [
+      "Oval portal of violet, magenta and cyan spiral bands",
+      "Bright white-cyan center",
+      "Ring of small orbiting crystal shards",
+      "Four thin curling energy arms"
+    ],
+    "palette": [
+      "#7A4C9E",
+      "#D946A8",
+      "#4CE3E8",
+      "#FFFFFF",
+      "#2B2A3A"
+    ],
+    "avoid": [
+      "photoreal space nebula",
+      "horror ghost face",
+      "orange fire portal",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "portal",
+      "swirl",
+      "vortex",
+      "violet",
+      "energy"
+    ]
+  },
+  {
+    "id": "DX-86",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P14",
+    "name": "Sand Devil Swirl",
+    "tagline": "A spinning cone of sand bands, dust wisps and pebble specks.",
+    "summary": "A dust devil FX: a tapered spinning funnel of warm sand bands, thin curling dust wisps, floating pebbles and a dusty base puff.",
+    "prompt": "Low-poly game visual effects sheet of a small sand devil on a warm tan test background. Include a tapered spinning funnel built from stacked curved sand-cream and orange bands, three thin curling dust wisps around it, a scatter of small brown pebble specks, a wide dusty base puff and a faint trailing tail. Faceted stylized shapes, semi-transparent edges, warm sunlit highlights, no desert floor, no text.",
+    "details": [
+      "Tapered funnel of stacked curved sand bands",
+      "Three thin curling dust wisps",
+      "Scatter of small brown pebble specks",
+      "Wide dusty base puff and faint trailing tail"
+    ],
+    "palette": [
+      "#E8C48A",
+      "#F4B83F",
+      "#E87524",
+      "#B07A4A",
+      "#F1E1C3"
+    ],
+    "avoid": [
+      "photoreal tornado photo",
+      "grey storm cloud",
+      "rain",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "sand devil",
+      "dust",
+      "whirlwind",
+      "desert",
+      "swirl"
+    ]
+  },
+  {
+    "id": "DX-87",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P11",
+    "name": "Dust Gust Streaks",
+    "tagline": "Curved cream streaks and floating grit that show a sudden rush of wind.",
+    "summary": "A wind gust FX: long curved cream streak lines, small grit dots, a torn dust ribbon and two spinning leaf-like scraps.",
+    "prompt": "Low-poly game visual effects sheet of a wind gust on a warm brown-grey test background. Include five long curved cream and pale-orange streak lines sweeping in the same direction, a scatter of small brown grit dots, one torn dust ribbon with feathered ends and two spinning dry leaf scraps. Thin dynamic shapes, semi-transparent dust layers, warm desert light, no tree, no character, no text.",
+    "details": [
+      "Five curved cream and pale-orange streak lines",
+      "Scatter of small brown grit dots",
+      "Torn dust ribbon with feathered ends",
+      "Two spinning dry leaf scraps"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#F4B83F",
+      "#E87524",
+      "#C49A6A",
+      "#5A4A3A"
+    ],
+    "avoid": [
+      "blue wind icon",
+      "photoreal storm",
+      "thick fog",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "wind",
+      "gust",
+      "dust",
+      "streaks",
+      "desert"
+    ]
+  },
+  {
+    "id": "DX-88",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P19",
+    "name": "Rain Streak Overlay",
+    "tagline": "Slanted pale-blue rain lines, splash rings and tiny roof spray.",
+    "summary": "A rain overlay set: slanted translucent rain streaks, small ground splash rings, a misty sheet and a few roof drip beads.",
+    "prompt": "Low-poly game visual effects sheet of stylized rain on a dark teal-grey test background. Include a sheet of slanted pale-blue rain streaks in different lengths and thicknesses, four small flat splash rings with tiny crown droplets, a faint diagonal misty wash, and five round drip beads. Semi-transparent clean shapes, cool highlights, calm motion, no clouds, no flooded ground, no text.",
+    "details": [
+      "Slanted pale-blue rain streaks of varied length",
+      "Four small flat splash rings with droplets",
+      "Faint diagonal misty wash",
+      "Five round drip beads"
+    ],
+    "palette": [
+      "#A9D8E8",
+      "#E8FBFF",
+      "#4CB7CF",
+      "#5C7A8A",
+      "#1E3340"
+    ],
+    "avoid": [
+      "photoreal rain photo",
+      "heavy hurricane",
+      "grey mud flood",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "rain",
+      "streaks",
+      "overlay",
+      "splash",
+      "weather"
+    ]
+  },
+  {
+    "id": "DX-89",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P21",
+    "name": "Toxic Gas Cloud",
+    "tagline": "Lumpy lime-green cloud puffs with darker cores and floating bubbles.",
+    "summary": "A toxic cloud FX: layered lumpy green puffs, yellow-green glow inside, small rising bubbles and wispy curling edges.",
+    "prompt": "Low-poly game visual effects sheet of a toxic gas cloud on a dark olive-slate test background. Include three overlapping lumpy lime and olive cloud puffs with darker hollow cores, a soft yellow-green inner glow, six small rising bubbles, two curling wisp tails and a faint flat ground stain ring. Faceted soft-edged blobs, semi-transparent layers, sickly green highlight, no skull icon, no character, no text.",
+    "details": [
+      "Three overlapping lumpy lime and olive puffs",
+      "Darker hollow cores with yellow-green glow",
+      "Six small rising bubbles",
+      "Two curling wisp tails and a faint ground stain ring"
+    ],
+    "palette": [
+      "#A7D23C",
+      "#6F8E2A",
+      "#D9F26A",
+      "#E8E3B0",
+      "#2E3A2A"
+    ],
+    "avoid": [
+      "photoreal smoke photo",
+      "skull and crossbones",
+      "purple poison",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "toxic",
+      "gas",
+      "cloud",
+      "green",
+      "hazard"
+    ]
+  },
+  {
+    "id": "DX-90",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P13",
+    "name": "Steam Vent Puff",
+    "tagline": "A short burst of white steam jets from a fissure or pipe.",
+    "summary": "A steam vent FX: upward white jet cones, rounded steam puffs, a warm ground ring and a few drifting wisps.",
+    "prompt": "Low-poly game visual effects sheet of a steam vent burst on a warm grey-brown test background. Include three upward white jet cones of different heights, five rounded steam puffs with light grey-blue undersides, a bright warm ring at the vent base, two thin drifting wisps and tiny water specks. Soft semi-transparent edges, faceted blobs, clean highlights, no pipe, no geyser rock, no text.",
+    "details": [
+      "Three upward white jet cones",
+      "Five rounded puffs with grey-blue undersides",
+      "Warm bright ring at the vent base",
+      "Two drifting wisps and tiny water specks"
+    ],
+    "palette": [
+      "#F6F2E8",
+      "#D9E3E2",
+      "#AFC4C7",
+      "#F4D9B0",
+      "#6A6A6A"
+    ],
+    "avoid": [
+      "black smoke",
+      "fire flames",
+      "photoreal steam",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "steam",
+      "vent",
+      "puff",
+      "white",
+      "burst"
+    ]
+  },
+  {
+    "id": "DX-91",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P06",
+    "name": "Exhaust Puff",
+    "tagline": "Grey-blue exhaust puffs and soot motes from a tailpipe or engine.",
+    "summary": "A vehicle exhaust FX: a chain of grey-blue puffs, a small dark soot burst at the source, heat wiggle lines and loose smoke rings.",
+    "prompt": "Low-poly game visual effects sheet of engine exhaust on a warm slate test background. Include a chain of grey-blue puffs growing larger as they drift away, a dark soot burst at the source, three small smoke rings, two heat wiggle lines and six tiny dark soot motes. Faceted soft blobs, semi-transparent edges, cool grey tones with a warm highlight, no car, no pipe, no text.",
+    "details": [
+      "Chain of grey-blue puffs growing with distance",
+      "Dark soot burst at the source",
+      "Three small smoke rings",
+      "Two heat wiggle lines and six soot motes"
+    ],
+    "palette": [
+      "#9AA4AC",
+      "#6A747C",
+      "#C9D0D4",
+      "#3B4250",
+      "#E8B070"
+    ],
+    "avoid": [
+      "thick black diesel cloud",
+      "fire",
+      "photoreal smoke",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "exhaust",
+      "smoke",
+      "puff",
+      "engine",
+      "vehicle"
+    ]
+  },
+  {
+    "id": "DX-92",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P17",
+    "name": "Thruster Jet Flame",
+    "tagline": "A hot blue-white jet flame with a bright core and fading shock rings.",
+    "summary": "A thruster FX: a long tapered blue-white flame cone, bright inner core, two shock rings and a spray of hot sparks.",
+    "prompt": "Low-poly game visual effects sheet of a thruster jet flame on a dark navy-teal test background. Include one long tapered jet flame with a white-hot inner core, layered cyan and deep-blue outer cones, orange-yellow flecks, two thin shock-diamond rings along the flame and a spray of hot sparks at the nozzle end. Crisp faceted cone shapes, strong emissive glow, light bloom, no spacecraft, no text.",
+    "details": [
+      "Long tapered flame with white-hot inner core",
+      "Layered cyan and deep-blue outer cones",
+      "Two thin shock-diamond rings",
+      "Spray of hot sparks at the nozzle end"
+    ],
+    "palette": [
+      "#8FE3F2",
+      "#FFFFFF",
+      "#3D68B8",
+      "#FFB43F",
+      "#0E3340"
+    ],
+    "avoid": [
+      "orange rocket fire",
+      "thick smoke trail",
+      "photoreal jet",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "thruster",
+      "jet",
+      "flame",
+      "blue",
+      "boost"
+    ]
+  },
+  {
+    "id": "DX-93",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P06",
+    "name": "Oil Spill Puddle",
+    "tagline": "A glossy dark puddle with rainbow sheen rings and fat drips.",
+    "summary": "An oil spill decal: an irregular dark puddle with a violet-teal sheen, small secondary drops, a bright highlight and a drip trail.",
+    "prompt": "Low-poly game visual effects sheet of an oil spill on a warm grey test background. Show one large irregular dark puddle with faceted edges, a soft violet-teal rainbow sheen curling across it, a bright cream highlight streak, four small round secondary drops and a short trailing drip smear. Slightly glossy flat shapes, clean readable edges, no barrel, no machine, no text.",
+    "details": [
+      "Large irregular dark puddle with faceted edges",
+      "Violet-teal rainbow sheen curl",
+      "Bright cream highlight streak",
+      "Four small round drops and a short drip smear"
+    ],
+    "palette": [
+      "#262A30",
+      "#5B3A7E",
+      "#2E8C90",
+      "#D946A8",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "photoreal motor oil",
+      "brown mud puddle",
+      "flowing river",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "oil",
+      "spill",
+      "puddle",
+      "sheen",
+      "leak"
+    ]
+  },
+  {
+    "id": "DX-94",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P21",
+    "name": "Acid Splat",
+    "tagline": "A bubbling lime splat with a sizzling ring and rising fizz drops.",
+    "summary": "An acid splat FX: a bright lime splat with rounded arms, a pale sizzle ring, bubbling dots and flying fizz droplets.",
+    "prompt": "Low-poly game visual effects sheet of an acid splat on a dark slate-green test background. Show one bright lime-green splat with rounded blob arms and a darker olive rim, a thin pale-yellow sizzle ring, six small white fizz bubbles, four flying droplets and two short rising vapor curls. Flat bold shapes, crisp glow rim, playful stylized look, no metal, no character, no text.",
+    "details": [
+      "Lime splat with rounded blob arms",
+      "Darker olive rim and thin pale-yellow sizzle ring",
+      "Six small white fizz bubbles",
+      "Four flying droplets and two rising vapor curls"
+    ],
+    "palette": [
+      "#A7D23C",
+      "#D9F26A",
+      "#6F8E2A",
+      "#E8FBFF",
+      "#26302A"
+    ],
+    "avoid": [
+      "photoreal chemical burn",
+      "red blood splatter",
+      "skull icon",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "acid",
+      "splat",
+      "bubbles",
+      "green",
+      "sizzle"
+    ]
+  },
+  {
+    "id": "DX-95",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P14",
+    "name": "Footprint Track Strip",
+    "tagline": "A repeating trail of boot and paw prints pressed into sand.",
+    "summary": "A trail decal: two alternating boot prints in sand, a line of three-claw paw prints, scuffed edges and small kicked-up sand specks.",
+    "prompt": "Low-poly game visual effects sheet of footprint trails on a warm sand test tile, seen from a high three-quarter view. Include six alternating boot prints with raised sand rims, four three-claw paw prints with deep pads, scuffed toe drags, and tiny kicked-up sand specks along the trail edge. Soft raised relief shapes, matte sandy colors with warm shadows, clean readable layout, no characters, no text.",
+    "details": [
+      "Six alternating boot prints with raised rims",
+      "Four three-claw paw prints with deep pads",
+      "Scuffed toe drags",
+      "Tiny kicked-up sand specks along the trail"
+    ],
+    "palette": [
+      "#E0C08A",
+      "#C49A6A",
+      "#8A6A4A",
+      "#F1E1C3",
+      "#5A4A3A"
+    ],
+    "avoid": [
+      "photoreal mud tracks",
+      "shoe brand logos",
+      "human characters",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "footprints",
+      "tracks",
+      "trail",
+      "sand",
+      "ground"
+    ]
+  },
+  {
+    "id": "DX-96",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P12",
+    "name": "Skid Mark Stripes",
+    "tagline": "Two dark curved tire skid marks with smoke wisps at the start.",
+    "summary": "A skid marks decal: two parallel curved dark scuff stripes, a lighter center wear line, broken end chunks and small smoke wisps.",
+    "prompt": "Low-poly game visual effects sheet of skid marks on a warm grey-tan test tile, seen from a high three-quarter view. Include two parallel curved charcoal scuff stripes with ragged edges, a lighter worn center line, small broken tread chunks at the ends, a faint orange edge highlight and two small pale smoke wisps at the start. Flat matte shapes with dust speckles, clean readable layout, no vehicle, no text.",
+    "details": [
+      "Two parallel curved charcoal scuff stripes",
+      "Lighter worn center line",
+      "Broken tread chunks at the ends",
+      "Faint orange edge highlight and two pale smoke wisps"
+    ],
+    "palette": [
+      "#262A30",
+      "#3B4250",
+      "#8A7A64",
+      "#EADFC8",
+      "#E87524"
+    ],
+    "avoid": [
+      "photoreal asphalt photo",
+      "long highway",
+      "race car",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "skid marks",
+      "tires",
+      "scuff",
+      "trail",
+      "road"
+    ]
+  },
+  {
+    "id": "DX-97",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P14",
+    "name": "Rock Debris Burst",
+    "tagline": "A fan of chunky stone shards, dust clouds and small impact flash.",
+    "summary": "A debris burst FX: a central cream flash, flying angular stone chunks, three dust clouds and tiny pebbles.",
+    "prompt": "Low-poly game visual effects sheet of a rock debris burst on a warm grey-brown test background. Include a small cream-yellow impact flash at the center, eight flying angular stone chunks in tan and brown, three rounded dust clouds in sand-cream, ten tiny pebbles and two thin motion streaks. Chunky faceted shapes, matte rock colors, soft dust transparency, clean action feel, no explosion fire, no text.",
+    "details": [
+      "Small cream-yellow impact flash",
+      "Eight flying angular stone chunks",
+      "Three rounded sand-cream dust clouds",
+      "Ten tiny pebbles and two thin motion streaks"
+    ],
+    "palette": [
+      "#C49A6A",
+      "#8A6A4A",
+      "#F1E1C3",
+      "#E87524",
+      "#5A4A3A"
+    ],
+    "avoid": [
+      "photoreal rubble photo",
+      "orange fire explosion",
+      "building collapse",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "rocks",
+      "debris",
+      "burst",
+      "impact",
+      "dust"
+    ]
+  },
+  {
+    "id": "DX-98",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P16",
+    "name": "Glass Crack Overlay",
+    "tagline": "A spider-web crack with chipped center and small glinting shards.",
+    "summary": "A glass crack overlay: radial web cracks, a shattered center with missing chunk, concentric fracture lines and tiny glinting shards.",
+    "prompt": "Low-poly game visual effects sheet of a glass crack overlay on a dark teal-grey test background. Include one round impact point with a missing chipped chunk, eight radial white fracture lines spreading outward, three concentric jagged fracture rings, several tiny glass shards and pale cyan edge glints. Thin crisp lines with bright highlights, flat overlay friendly, clean transparency, no window frame, no text.",
+    "details": [
+      "Round impact point with missing chipped chunk",
+      "Eight radial white fracture lines",
+      "Three concentric jagged fracture rings",
+      "Tiny glass shards and pale cyan edge glints"
+    ],
+    "palette": [
+      "#E8FBFF",
+      "#A9D8E8",
+      "#4CB7CF",
+      "#5C7A8A",
+      "#1E3340"
+    ],
+    "avoid": [
+      "bullet hole photo",
+      "blood stains",
+      "thick frosted crack",
+      "text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "glass",
+      "crack",
+      "overlay",
+      "shatter",
+      "impact"
+    ]
+  },
+  {
+    "id": "DX-99",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P15",
+    "name": "Hologram Grid Projection",
+    "tagline": "A cyan wire-grid volume with scan lines and corner anchor dots.",
+    "summary": "A hologram projection FX: a translucent cyan wire-grid box, layered scan lines, floating anchor dots and a soft projector cone below.",
+    "prompt": "Low-poly game visual effects sheet of a hologram grid projection on a dark plum-navy test background. Include a translucent cyan wire-grid cube with bright edge lines, three stacked glowing scan lines passing through it, eight small anchor dots at the corners, a soft blue cone rising from a tiny base ring and faint floating glyph ticks. Crisp vector-like lines, feather transparency, gentle bloom, no device, no text.",
+    "details": [
+      "Translucent cyan wire-grid cube",
+      "Three stacked glowing scan lines",
+      "Eight anchor dots at the corners",
+      "Soft blue cone rising from a tiny base ring"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#B8FFFF",
+      "#3D68B8",
+      "#3B2B5A",
+      "#7A4C9E"
+    ],
+    "avoid": [
+      "green Matrix rain",
+      "solid blue plastic box",
+      "photoreal projector",
+      "readable text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "hologram",
+      "grid",
+      "projection",
+      "cyan",
+      "wireframe"
+    ]
+  },
+  {
+    "id": "DX-100",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P20",
+    "name": "Target Lock Reticle",
+    "tagline": "A snapping orange-and-cyan lock bracket with range ticks and a pulse.",
+    "summary": "A target lock FX: four corner brackets closing on a center dot, a spinning tick ring, a lock diamond and a short pulse wave.",
+    "prompt": "Low-poly game visual effects sheet of a target lock reticle on a dark navy-teal test background. Include four thick orange corner brackets around a bright cyan center dot, a ring of short rotating tick marks, a small lock diamond at the top, a thin outer pulse circle and two small chevron arrows pointing inward. Crisp glowing vector shapes, clean contrast, light bloom, no target, no character, no readable numbers.",
+    "details": [
+      "Four orange corner brackets around a cyan dot",
+      "Ring of short rotating tick marks",
+      "Small lock diamond at the top",
+      "Thin outer pulse circle and two inward chevrons"
+    ],
+    "palette": [
+      "#E87524",
+      "#4CE3E8",
+      "#F4B83F",
+      "#FFFFFF",
+      "#0E3340"
+    ],
+    "avoid": [
+      "sniper crosshair photo",
+      "green scope",
+      "readable labels",
+      "dense HUD clutter"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "target",
+      "reticle",
+      "lock",
+      "brackets",
+      "HUD"
+    ]
+  },
+  {
+    "id": "DX-101",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P26",
+    "name": "Glitch Scan Bars",
+    "tagline": "Torn horizontal color bars, offset slices and static dots for signal faults.",
+    "summary": "A glitch FX: broken horizontal bars in cyan, magenta and cream, offset image slices, pixel noise dots and a thin scan flicker.",
+    "prompt": "Low-poly game visual effects sheet of a signal glitch on a dark slate test background. Include six torn horizontal bars in cyan, magenta, cream and lime with ragged ends, three offset rectangular slices shifted sideways, a scatter of small pixel noise dots, two thin flicker lines and one small static star. Flat graphic shapes, sharp hard edges, bright screen-like colors, light glow on the brightest bars, no text.",
+    "details": [
+      "Six torn horizontal bars in cyan, magenta, cream and lime",
+      "Three offset rectangular slices",
+      "Scatter of small pixel noise dots",
+      "Two thin flicker lines and one static star"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#D946A8",
+      "#EADFC8",
+      "#A7D23C",
+      "#262A30"
+    ],
+    "avoid": [
+      "photoreal broken TV",
+      "readable error text",
+      "horror imagery",
+      "photoreal static photo"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "glitch",
+      "bars",
+      "static",
+      "signal",
+      "overlay"
+    ]
+  },
+  {
+    "id": "DX-102",
+    "kind": "asset",
+    "category": "decals",
+    "ref": "P21",
+    "name": "Drone Scan Cone",
+    "tagline": "A soft cyan sensor fan with sweeping arcs and tiny data ticks.",
+    "summary": "A drone scan cone FX: a wide translucent cyan cone fan, bright rim edges, three sweeping arcs, dust sparkles and small tick marks.",
+    "prompt": "Low-poly game visual effects sheet of a drone scan cone on a dark teal-slate test background. Include one wide translucent cyan cone fan spreading downward with bright rim edges, three concentric sweeping arcs across the fan, a small bright emitter dot at the apex, pale dust sparkles near the wide end and a few short tick marks along the sides. Layered feather transparency, clean faceted shapes, gentle bloom, no drone, no ground, no text.",
+    "details": [
+      "Wide translucent cyan cone fan",
+      "Bright rim edges on the fan",
+      "Three concentric sweeping arcs",
+      "Small emitter dot, dust sparkles and short side ticks"
+    ],
+    "palette": [
+      "#4CE3E8",
+      "#B8FFFF",
+      "#1D8E9A",
+      "#A7D23C",
+      "#0E3340"
+    ],
+    "avoid": [
+      "solid laser beam",
+      "green radar screen",
+      "photoreal spotlight",
+      "readable text"
+    ],
+    "tags": [
+      "decal",
+      "fx",
+      "drone",
+      "scan",
+      "cone",
+      "sensor",
+      "cyan"
+    ]
+  }
+]

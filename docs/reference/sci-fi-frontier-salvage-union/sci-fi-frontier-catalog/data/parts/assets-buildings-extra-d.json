@@ -1,0 +1,477 @@
+[
+  {
+    "id": "BL-36",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P07",
+    "name": "Fuel Depot Canopy",
+    "tagline": "A covered fuel stop with an orange canopy, twin pumps and two cream storage tanks.",
+    "summary": "A roadside fuel depot: a wide flat orange-and-cream canopy on thick posts over two chunky dispensers, with a pair of horizontal cream tanks, hose reels and hazard posts behind.",
+    "prompt": "Low-poly 3D game building of a frontier fuel depot, three-quarter view, isolated on a pale sand studio floor. A wide flat canopy with a burnt-orange top, cream fascia and hazard-striped edge sits on four thick square posts. Under it stand two chunky grey fuel dispensers with orange nozzles, dark hoses and small teal screens. Behind, two horizontal cream fuel tanks rest on saddle cradles, linked by exposed pipes to a valve box. A low concrete island and bollards frame the lane. Matte weathered paint, faceted geometry, warm key light with soft teal rim, soft contact shadow, no readable text, no vehicles.",
+    "details": [
+      "Wide flat burnt-orange canopy with cream fascia",
+      "Two grey dispensers with orange nozzles and coiled hoses",
+      "Pair of horizontal cream tanks on saddle cradles",
+      "Concrete island, hazard bollards and exposed pipe run"
+    ],
+    "palette": ["#E87524", "#EADFC8", "#3B4250", "#2E8C90", "#F4B83F"],
+    "avoid": ["modern glass gas station", "photoreal pumps", "tall price sign", "readable numbers"],
+    "tags": ["building", "fuel depot", "canopy", "tanks", "pumps", "roadside", "utility"]
+  },
+  {
+    "id": "BL-37",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P13",
+    "name": "Rusty Water Pump Station",
+    "tagline": "A pump house with a big spoked wheel, fat pipes and a mossy blue-green tank.",
+    "summary": "A squat cream pump house with a rust-red roof, a large spoked hand wheel on its side, fat teal pipes and a rounded blue-green storage tank behind.",
+    "prompt": "Low-poly 3D game building of a small water pump station, three-quarter view, isolated on a pale sand studio floor. Squat cream pump house with a rust-red corrugated roof, orange trim and a dark open service bay showing gears and a big spoked hand wheel. Fat slate-teal pipes bend from the wall into a rounded blue-green pressure tank on stubby legs, with a rust-red valve wheel and a cream gauge dial. A short ladder, coiled hose and a small puddle base finish the scene. Chunky faceted shapes, matte painted metal with worn edges, warm key light with soft teal rim, soft contact shadow, no text, no characters.",
+    "details": [
+      "Squat cream pump house with rust-red roof",
+      "Big spoked hand wheel and dark open service bay",
+      "Fat teal pipes feeding a rounded blue-green tank",
+      "Rust valve wheel, cream gauge and short ladder"
+    ],
+    "palette": ["#EADFC8", "#B63C2A", "#2E8C90", "#E87524", "#3B4250"],
+    "avoid": ["modern steel waterworks", "photoreal dripping water", "tall windmill", "tiny clutter"],
+    "tags": ["building", "water pump", "pump house", "tank", "pipes", "utility", "station"]
+  },
+  {
+    "id": "BL-38",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P13",
+    "name": "Solar Panel Field Array",
+    "tagline": "Rows of tilted blue-grey solar panels on cream posts with a glowing junction box.",
+    "summary": "A small solar farm: three rows of tilted faceted panels in blue-grey and teal with orange frames, standing on cream posts around a compact orange junction box.",
+    "prompt": "Low-poly 3D game structure of a solar panel field, three-quarter view, isolated on a pale sand studio floor. Three neat rows of tilted rectangular panels with faceted slate-blue cells, cream grid lines and burnt-orange frames, each row raised on short cream posts. Between them sits a chunky orange junction box with a small lime status light, two thick grey cables and a battery cabinet. One panel is turned slightly, showing a bright cyan face catching the sun. Matte painted surfaces, crisp geometry, warm key light with soft teal rim, soft contact shadows, no readable text, no buildings.",
+    "details": [
+      "Three rows of tilted slate-blue panels",
+      "Cream grid lines and burnt-orange frames on cream posts",
+      "Orange junction box with lime status light",
+      "Thick grey cables and battery cabinet"
+    ],
+    "palette": ["#3E6E8E", "#EADFC8", "#E87524", "#4CE3E8", "#A7D23C"],
+    "avoid": ["photoreal solar farm", "rooftop panels", "tracking robot", "tiny thin supports"],
+    "tags": ["building", "solar array", "panels", "energy", "field", "utility", "tech"]
+  },
+  {
+    "id": "BL-39",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Generator House",
+    "tagline": "A squat concrete power shed with twin exhaust stacks and glowing lime vents.",
+    "summary": "A concrete generator shed with a ribbed sliding door, two stubby exhaust stacks, orange hazard trim, lime-lit vent slats and a fat cable running to a junction post.",
+    "prompt": "Low-poly 3D game building of a generator house, three-quarter view, isolated on a pale sand studio floor. Squat sand-cream concrete shed with a flat charcoal roof, chunky ribbed corners and a wide dark sliding door with orange hazard stripes. Two short exhaust stacks with rust-red caps rise from one side; lime-lit vent slats glow along the wall, and thick black cables run from a side port to a small cream junction post. A fuel drum and a tool hook sit by the door. Heavy faceted geometry, matte painted concrete and metal, warm key light with soft teal rim, soft contact shadow, no readable text.",
+    "details": [
+      "Squat sand-cream concrete shed with charcoal flat roof",
+      "Wide dark sliding door with orange hazard stripes",
+      "Two stubby exhaust stacks with rust-red caps",
+      "Lime-lit vent slats and thick black cables to a post"
+    ],
+    "palette": ["#E3D3B4", "#3B4250", "#E87524", "#A7D23C", "#B63C2A"],
+    "avoid": ["modern power plant", "photoreal generators", "tall smokestack", "readable labels"],
+    "tags": ["building", "generator", "power", "shed", "utility", "industrial", "outpost"]
+  },
+  {
+    "id": "BL-40",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Tall Radio Mast",
+    "tagline": "A slim orange-lattice mast with round dishes, guy wires and red beacon lights.",
+    "summary": "A tall tapered radio mast made of chunky orange lattice segments, carrying two cream dish antennas, small crossbars, sagging guy wires and red beacons at the top.",
+    "prompt": "Low-poly 3D game building of a tall frontier radio mast, three-quarter low-angle view, isolated on a pale sand studio floor. Slim tapering tower built from chunky burnt-orange lattice segments and cream joint plates, standing on a square concrete base with a small grey equipment box. Two round cream dish antennas and three short crossbars stick out at different heights, with small red beacon lights on top. Thin dark guy wires run to ground anchors and a ladder climbs the lower half. Crisp faceted geometry, matte painted metal, warm key light with soft teal rim, soft contact shadow, no readable text.",
+    "details": [
+      "Tapering burnt-orange lattice mast on concrete base",
+      "Two round cream dish antennas and short crossbars",
+      "Red beacon lights at the top",
+      "Guy wires to ground anchors and lower ladder"
+    ],
+    "palette": ["#E87524", "#EADFC8", "#B63C2A", "#3B4250", "#F4B83F"],
+    "avoid": ["thin realistic lattice", "modern cell tower", "very tall spire", "photoreal wires"],
+    "tags": ["building", "radio mast", "antenna", "tower", "comms", "utility", "tall"]
+  },
+  {
+    "id": "BL-41",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Radar Dish Tower",
+    "tagline": "A big cream radar dish on a teal pedestal tower with orange braces and cables.",
+    "summary": "A rotating radar station: a large shallow cream dish tipped upward on a chunky teal pedestal tower, with orange support braces, a ladder cage and a small control cabin at the base.",
+    "prompt": "Low-poly 3D game building of a radar dish tower, three-quarter view, isolated on a pale sand studio floor. Big shallow cream radar dish with a chunky orange feed horn at its center, tilted upward on a dark grey yoke and a stout slate-teal pedestal tower. Orange support braces, a caged ladder, cable bundles and a small cream control cabin at the base with a dark doorway and teal window. A rust-red stripe wraps the tower and a small lime light blinks on the yoke. Chunky faceted shapes, matte painted metal, warm key light with soft teal rim, soft contact shadow, no readable text.",
+    "details": [
+      "Big shallow cream dish with orange feed horn",
+      "Dark yoke on a stout teal pedestal tower",
+      "Caged ladder, orange braces and cable bundles",
+      "Small cream control cabin with teal window"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#3B4250", "#4CE3E8"],
+    "avoid": ["modern radar installation", "photoreal dish grid", "very thin mast", "big military base"],
+    "tags": ["building", "radar", "dish", "tower", "comms", "station", "utility"]
+  },
+  {
+    "id": "BL-42",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P11",
+    "name": "Weather Station Tower",
+    "tagline": "A cream instrument tower with wind cups, a white balloon and a small sensor hut.",
+    "summary": "A compact weather outpost: a cream mast with spinning wind cups, an anemometer arm, a small white balloon on a tether, orange sensor boxes and a round-roofed hut below.",
+    "prompt": "Low-poly 3D game building of a little weather station, three-quarter view, isolated on a pale sand studio floor. A cream lattice mast with orange joints holds spinning wind cups, a pinwheel vane, striped red-and-white thermometer poles and small sensor boxes. Beside it stands a squat cream hut with a rounded orange roof, dark louvered window and a teal door. A small white weather balloon floats on a short visible tether above the hut, with a tiny antenna and a lime status light. Faceted chunky shapes, matte painted surfaces, warm key light, soft teal rim, soft contact shadow, no text, no people.",
+    "details": [
+      "Cream mast with orange joints and spinning wind cups",
+      "Striped thermometer poles and pinwheel vane",
+      "Squat cream hut with rounded orange roof",
+      "White weather balloon on a short tether"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#B63C2A", "#2E8C90", "#F4B83F"],
+    "avoid": ["modern science station", "photoreal instruments", "tall white balloon", "readable numbers"],
+    "tags": ["building", "weather station", "tower", "balloon", "sensors", "outpost", "utility"]
+  },
+  {
+    "id": "BL-43",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Gas Tank Farm",
+    "tagline": "A cluster of round cream pressure tanks ringed by pipes and orange valve wheels.",
+    "summary": "A fuel storage farm: four round cream and teal pressure tanks of different sizes in a gravel pen, linked by fat pipes with orange valve wheels and a low safety wall.",
+    "prompt": "Low-poly 3D game structure of a small gas tank farm, three-quarter view, isolated on a pale sand studio floor. Four round pressure tanks, two tall cream ones with domed tops, one squat teal one and a small rust-red horizontal tank, stand in a low concrete pen. Fat orange and grey pipes join them at chest height, with chunky valve wheels, gauge dials and hazard-striped posts. A short stair platform crosses between the two tall tanks. Faceted chunky cylinders, matte weathered paint, warm key light with soft teal rim, soft contact shadows, no readable text, no flames, no people.",
+    "details": [
+      "Tall cream pressure tanks with domed tops",
+      "Squat teal tank and rust-red horizontal tank",
+      "Fat orange and grey connecting pipes",
+      "Orange valve wheels, gauge dials and hazard posts"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#B63C2A", "#3B4250"],
+    "avoid": ["oil refinery", "photoreal tanks", "giant spheres", "flames and smoke"],
+    "tags": ["building", "tank farm", "gas", "storage", "pipes", "industrial", "utility"]
+  },
+  {
+    "id": "BL-44",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Twin Cooling Towers",
+    "tagline": "Two faceted cream cooling towers with teal rims and soft white steam plumes.",
+    "summary": "A power-station landmark: two broad hyperboloid cooling towers side by side in cream concrete with teal water rims, orange ladders and light stylized steam clouds.",
+    "prompt": "Low-poly 3D game building of a pair of cooling towers, three-quarter view, isolated on a pale sand studio floor. Two tall faceted towers with pinched waists and wide bases, cream concrete with broad teal bands at the rims, orange maintenance ladders and catwalk rings. The open tops show dark teal water grates, and soft stylized white steam puffs rise above each tower. A small pipe bridge links the two bases with a grey valve station between them. Heavy simplified geometry, matte painted concrete, warm key light with soft teal rim, soft contact shadows, no smokestacks, no city, no text.",
+    "details": [
+      "Two faceted cream towers with pinched waists",
+      "Teal rim bands with orange ladders and catwalks",
+      "Open tops with dark teal water grates",
+      "Soft white stylized steam puffs and pipe bridge"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#F1F1F1", "#3B4250"],
+    "avoid": ["photoreal power plant", "nuclear plant", "dark pollution smoke", "many towers"],
+    "tags": ["building", "cooling tower", "power", "industrial", "steam", "utility", "landmark"]
+  },
+  {
+    "id": "BL-45",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P13",
+    "name": "Water Filter Plant",
+    "tagline": "A low cream treatment shed beside two round teal settling tanks and pipe runs.",
+    "summary": "A small water treatment works: a long low cream shed with an orange roof band, two round teal settling tanks with rotating rake arms, and fat pipes linking everything.",
+    "prompt": "Low-poly 3D game building of a compact water filter plant, three-quarter view, isolated on a pale sand studio floor. A long low cream shed with a flat orange roof band, dark open bays and louvered vents. In front stand two wide round slate-teal settling tanks with cream rims, simple rotating rake arms and dark water surfaces. Fat grey and orange pipes run between the tanks and shed, with valve wheels, a short ladder and a thin catwalk rail. Matte painted concrete and metal, chunky faceted cylinders, warm key light with soft teal rim, soft contact shadows, no readable text, no people.",
+    "details": [
+      "Long low cream shed with flat orange roof band",
+      "Two round teal settling tanks with rotating rake arms",
+      "Fat grey and orange pipes with valve wheels",
+      "Short ladder and thin catwalk rail"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#8A8E94", "#3B4250"],
+    "avoid": ["modern factory", "photoreal water surface", "tall towers", "bubbling foam"],
+    "tags": ["building", "water plant", "filter", "tanks", "utility", "industrial", "outpost"]
+  },
+  {
+    "id": "BL-46",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P14",
+    "name": "Pipe Bridge Crossing",
+    "tagline": "A raised pipeline crossing held on orange truss legs with a narrow catwalk.",
+    "summary": "An elevated pipeline span: three fat cream and grey pipes carried on orange truss legs across a gap, with a narrow catwalk, handrail, expansion joints and a hazard sign plate.",
+    "prompt": "Low-poly 3D game structure of an elevated pipeline bridge, three-quarter view, isolated on a pale sand studio floor. Three fat parallel pipes, two cream and one rust-red, run across a raised orange truss frame held by two pairs of splayed legs on concrete feet. A narrow grey catwalk with a cream handrail follows the pipes, with chunky flange collars, an expansion bend and a yellow-and-black hazard plate on the near leg. Bolted joint plates and a dangling chain add detail. Chunky faceted industrial forms, matte worn paint, warm key light with soft teal rim, soft contact shadow, no text, no characters.",
+    "details": [
+      "Three fat pipes in cream, grey and rust-red",
+      "Raised orange truss frame on splayed legs",
+      "Narrow grey catwalk with cream handrail",
+      "Flange collars, expansion bend and hazard plate"
+    ],
+    "palette": ["#E87524", "#EADFC8", "#B63C2A", "#8A8E94", "#F4B83F"],
+    "avoid": ["suspension bridge", "photoreal steel rivets", "river below", "traffic lanes"],
+    "tags": ["building", "pipe bridge", "pipeline", "truss", "crossing", "industrial", "utility"]
+  },
+  {
+    "id": "BL-47",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Conveyor Tower",
+    "tagline": "A slanted orange conveyor boom feeding from a tall hopper to a waiting ore pile.",
+    "summary": "An ore handling rig: a tall grey hopper tower with a slanted orange conveyor boom, chunky belt rollers, a motor house and a small pile of faceted ore beneath the chute.",
+    "prompt": "Low-poly 3D game building of a mining conveyor tower, three-quarter view, isolated on a pale sand studio floor. A tall square grey hopper tower with cream corner plates and an open dark top sits on braced legs. From it a slanted burnt-orange conveyor boom with chunky belt rollers and a cream rubber belt reaches down to a short chute over a small pile of faceted rust and gold ore chunks. A boxy motor house with a lime light, a staircase and orange handrails finish the rig. Matte painted steel, heavy faceted geometry, warm key light with soft teal rim, soft contact shadows, no readable text, no people.",
+    "details": [
+      "Tall grey hopper tower on braced legs",
+      "Slanted orange conveyor boom with chunky belt rollers",
+      "Short chute above a faceted ore pile",
+      "Boxy motor house, staircase and orange handrails"
+    ],
+    "palette": ["#8A8E94", "#E87524", "#EADFC8", "#B63C2A", "#F4B83F"],
+    "avoid": ["photoreal mine site", "giant factory", "tiny thin belt", "workers"],
+    "tags": ["building", "conveyor", "mining", "hoppers", "tower", "industrial", "utility"]
+  },
+  {
+    "id": "BL-48",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P07",
+    "name": "Gantry Crane Frame",
+    "tagline": "A wide orange gantry frame over a lane with a hanging hook block and cabin.",
+    "summary": "A freight yard crane: a tall orange gantry frame straddling a marked lane, with a trolley beam, hanging hook block, counterweight box and small grey operator cabin.",
+    "prompt": "Low-poly 3D game building of a big gantry crane, three-quarter view, isolated on a pale sand studio floor. Tall burnt-orange portal frame with two chunky A-shaped legs on wide concrete feet, joined by a double top beam. A grey trolley carries a hanging hook block on thick cables, with a cream counterweight box at one end and a small grey operator cabin with a teal window hanging under the other. Ladders, orange handrails, hazard-striped leg bases and a cable drum add weight. Heavy faceted geometry, matte painted steel, warm key light with soft teal rim, soft contact shadow, no readable text, no containers.",
+    "details": [
+      "Tall orange portal frame on wide concrete feet",
+      "Double top beam with grey trolley and hook block",
+      "Cream counterweight box and grey operator cabin",
+      "Hazard-striped leg bases, ladders and handrails"
+    ],
+    "palette": ["#E87524", "#8A8E94", "#EADFC8", "#F4B83F", "#3B4250"],
+    "avoid": ["harbor container cranes", "photoreal cables", "lattice tower", "tiny scale"],
+    "tags": ["building", "gantry crane", "freight", "yard", "industrial", "lifting", "utility"]
+  },
+  {
+    "id": "BL-49",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P13",
+    "name": "Grain Elevator Silo",
+    "tagline": "A cream grain elevator with a tall headhouse, manlift and round side bins.",
+    "summary": "A farm grain elevator: a tall cream headhouse with a teal roof and orange trim, beside three round bins of different sizes, with an external lift, chutes and dust pipes.",
+    "prompt": "Low-poly 3D game building of a grain elevator, three-quarter view, isolated on a pale sand studio floor. A tall narrow cream headhouse with a teal monitor roof, orange corner trim and small dark windows, flanked by three round bins: one tall, one medium and one squat, all cream with teal roof cones and riveted seams. An external bucket lift box climbs the side, chutes and dust pipes connect the bins, and a short ladder with orange rails wraps the base. Matte painted metal with light scuffs, chunky faceted cylinders, warm key light with soft teal rim, soft contact shadow, no readable text, no people, no grain sacks.",
+    "details": [
+      "Tall cream headhouse with teal monitor roof",
+      "Three round bins with teal roof cones",
+      "External bucket lift box and connecting chutes",
+      "Orange trim, seams and ladder rails"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#F4B83F", "#3B4250"],
+    "avoid": ["yellow silo copy", "photoreal industrial plant", "midwest farm photo", "trucks"],
+    "tags": ["building", "grain elevator", "silo", "farm", "storage", "bins", "utility"]
+  },
+  {
+    "id": "BL-50",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Hazard Fuel Silo Tank",
+    "tagline": "One big rust-red fuel tank with hazard stripes, a ladder and a fat valve wheel.",
+    "summary": "A single large cylindrical fuel tank in rust red and cream bands, with a domed cream roof, black-and-orange hazard stripes, a caged ladder, gauge and a fat orange valve wheel.",
+    "prompt": "Low-poly 3D game building of one large fuel silo tank, three-quarter view, isolated on a pale sand studio floor. Big cylindrical tank with a domed cream roof and thick base ring, painted in broad rust-red and cream horizontal bands. A wide black-and-orange hazard stripe wraps the lower third, and a dark stencilled stripe sits near the top. A caged ladder climbs the side to a small railed platform, with a cream gauge dial, an orange valve wheel on a fat outlet pipe and a vent cap. Matte weathered paint, chunky faceted cylinder, warm key light with soft teal rim, soft contact shadow, no readable numbers, no flames.",
+    "details": [
+      "Large cylinder with domed cream roof and base ring",
+      "Rust-red and cream bands with hazard stripe",
+      "Caged ladder and small railed platform",
+      "Cream gauge dial and fat orange valve wheel"
+    ],
+    "palette": ["#B63C2A", "#EADFC8", "#E87524", "#3B4250", "#F4B83F"],
+    "avoid": ["spherical tank", "photoreal rust streaks", "tank farm cluster", "flames"],
+    "tags": ["building", "fuel silo", "tank", "hazard", "storage", "industrial", "utility"]
+  },
+  {
+    "id": "BL-51",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P20",
+    "name": "Guard Watchtower",
+    "tagline": "A tall lookout tower with a roofed booth, searchlight and wrapped orange flag.",
+    "summary": "A frontier watchtower: a tall braced timber-and-metal tower topped by a small roofed booth with a wraparound rail, a big searchlight, a ladder and a hanging orange flag.",
+    "prompt": "Low-poly 3D game building of a frontier guard watchtower, three-quarter low-angle view, isolated on a pale sand studio floor. Tall square tower of thick tan timber posts with dark metal braces, cross-bracing and a sturdy ladder. On top sits a small cream booth with dark window slots and a sloped teal metal roof, ringed by a plank walkway and orange handrail. A chunky grey searchlight with a cyan lens points out from the rail, and a long orange flag hangs from a short pole. Matte painted wood and metal, chunky faceted geometry, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Tall braced tan timber tower with dark metal straps",
+      "Rooftop cream booth with teal roof and wraparound rail",
+      "Chunky grey searchlight with cyan lens",
+      "Long orange flag on a short pole"
+    ],
+    "palette": ["#C9A06A", "#EADFC8", "#2E8C90", "#E87524", "#3B4250"],
+    "avoid": ["medieval castle tower", "photoreal wood grain", "sniper figure", "spotlight beam cone"],
+    "tags": ["building", "watchtower", "lookout", "guard", "tower", "outpost", "frontier"]
+  },
+  {
+    "id": "BL-52",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P15",
+    "name": "Town Gate Arch",
+    "tagline": "A chunky gateway arch with cream pillars, orange beam and hanging lanterns.",
+    "summary": "A market town entrance: two thick cream pillars carrying a curved burnt-orange arch beam, with hanging lanterns, a blank sign board, bunting string and small guard posts.",
+    "prompt": "Low-poly 3D game building of a town gateway arch, three-quarter view, isolated on a pale sand studio floor. Two thick cream stone pillars with rust-red base blocks and orange cap bands carry a broad curved burnt-orange beam with riveted grey braces. A blank oval sign plate hangs in the center under the beam, flanked by two glowing lantern pods on short chains. A string of small teal and gold pennants stretches over one side, and two stubby guard posts with lime lamps stand at the feet. Chunky faceted geometry, matte painted stone and metal, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Two thick cream pillars with rust-red bases",
+      "Curved burnt-orange arch beam with grey braces",
+      "Blank oval hanging sign plate and two lantern pods",
+      "Teal and gold pennant string and lamp posts"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#B63C2A", "#2E8C90", "#F4B83F"],
+    "avoid": ["ornate stone castle gate", "readable town name", "photoreal masonry", "closed big doors"],
+    "tags": ["building", "gate arch", "town", "entrance", "lanterns", "frontier", "landmark"]
+  },
+  {
+    "id": "BL-53",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P30",
+    "name": "Skybridge Walkway",
+    "tagline": "A rounded enclosed walkway tube on two support legs with lit teal windows.",
+    "summary": "A pedestrian skybridge section: a fat cream tube corridor with orange rib rings, a row of round teal windows, grey support legs and short stair stubs at each end.",
+    "prompt": "Low-poly 3D game building of an enclosed skybridge walkway, three-quarter view, isolated on a pale sand studio floor. A fat rounded cream tube corridor with burnt-orange rib rings at regular intervals, a row of round teal-lit windows along the side and flat grey end caps with short stair stubs. Two chunky grey support legs with orange braces hold it above the ground, and a thin handrail runs along the top. A small vent box and cream seams add detail. Chunky faceted geometry, matte painted composite and metal, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Fat rounded cream tube with orange rib rings",
+      "Row of round teal-lit windows",
+      "Two grey support legs with orange braces",
+      "Flat end caps with short stair stubs"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#2E8C90", "#8A8E94", "#4CE3E8"],
+    "avoid": ["photoreal glass corridor", "suspension bridge", "city skyline", "two full buildings"],
+    "tags": ["building", "skybridge", "walkway", "bridge", "corridor", "modular", "utility"]
+  },
+  {
+    "id": "BL-54",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Comms Dish Array",
+    "tagline": "Three cream uplink dishes of different sizes on one orange frame with cable bundles.",
+    "summary": "An uplink cluster: three round cream dishes, one big and two small, mounted on a shared orange truss frame with grey receiver boxes, cable bundles and a lime beacon.",
+    "prompt": "Low-poly 3D game building of a comms dish array, three-quarter view, isolated on a pale sand studio floor. A stout orange truss frame on a wide concrete base carries three shallow cream dishes: one big dish tipped upward in the middle and two smaller dishes angled outward on the sides. Grey receiver boxes sit behind each dish, with fat black cable bundles looping down to a joint junction box. A small lime beacon, a ladder and hazard-striped feet finish the array. Chunky faceted geometry, matte painted metal, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Orange truss frame on wide concrete base",
+      "One big and two smaller cream dishes",
+      "Grey receiver boxes and looping cable bundles",
+      "Lime beacon, ladder and hazard-striped feet"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#8A8E94", "#A7D23C", "#3B4250"],
+    "avoid": ["radio telescope array", "photoreal dish mesh", "huge white observatory", "people"],
+    "tags": ["building", "comms", "dish array", "uplink", "antenna", "tower", "signal"]
+  },
+  {
+    "id": "BL-55",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P30",
+    "name": "Billboard Tower",
+    "tagline": "A tall truss with a big blank cream billboard, orange frame and lamp hoods.",
+    "summary": "A roadside billboard: a tall grey truss tower holding a large blank cream sign board framed in orange, with four lamp hoods on arms, a catwalk and a base cabinet.",
+    "prompt": "Low-poly 3D game building of a roadside billboard tower, three-quarter view, isolated on a pale sand studio floor. A tall grey lattice truss on a concrete block base carries a big horizontal cream sign board with a thick burnt-orange frame and visible bolts. Four chunky lamp hoods on curved arms tip over the top, a small catwalk with handrail runs along the bottom edge, and a grey cabinet with a lime status light sits at the base. Sparse paint scuffs and one peeling corner keep it lived-in. Faceted industrial geometry, matte painted metal, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Tall grey truss on a concrete block base",
+      "Big blank cream sign board with burnt-orange frame",
+      "Four lamp hoods on curved arms and a small catwalk",
+      "Base cabinet with lime status light"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#8A8E94", "#3B4250", "#A7D23C"],
+    "avoid": ["lit neon screens", "readable advertisement", "photoreal city light box", "hologram"],
+    "tags": ["building", "billboard", "sign tower", "roadside", "truss", "frontier", "landmark"]
+  },
+  {
+    "id": "BL-56",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P11",
+    "name": "Twin Wind Turbine Pair",
+    "tagline": "Two slim teal wind turbines with long cream blades and orange tips.",
+    "summary": "A small wind farm pair: two tall slim teal towers with cream nacelles and three long faceted cream blades tipped in orange, with squat base huts and cable boxes.",
+    "prompt": "Low-poly 3D game building of two wind turbines, three-quarter view, isolated on a pale sand studio floor. Two tall slim slate-teal towers, one slightly taller, with cream ring bands and wide concrete feet. Each carries a chunky cream nacelle and three long faceted cream blades with burnt-orange tips, set at different angles. Squat orange base huts with dark doors, grey cable boxes and a small transformer sit beside the feet. Crisp chunky geometry, matte painted metal, warm key light with soft teal rim, soft contact shadows, no readable text, no people, no birds.",
+    "details": [
+      "Two slim teal towers with cream ring bands",
+      "Chunky cream nacelles and three long blades each",
+      "Cream blades with burnt-orange tips",
+      "Orange base huts and grey transformer boxes"
+    ],
+    "palette": ["#2E8C90", "#EADFC8", "#E87524", "#F4B83F", "#8A8E94"],
+    "avoid": ["old farm windmill", "photoreal turbine farm", "dozens of turbines", "thin blades"],
+    "tags": ["building", "wind turbine", "energy", "tower", "pair", "farm", "utility"]
+  },
+  {
+    "id": "BL-57",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P07",
+    "name": "Power Line Pylon",
+    "tagline": "A chunky orange power pylon with three crossarms, cream insulators and sagging cables.",
+    "summary": "A transmission pylon: a tapered chunky orange frame with three grey crossarms holding cream insulators, with thick dark cables sagging from the arms and bolted concrete footings.",
+    "prompt": "Low-poly 3D game structure of a power line pylon, three-quarter low-angle view, isolated on a pale sand studio floor. A tapered burnt-orange frame built from chunky square beams and diagonal braces rises from four bolted concrete footings. Three grey crossarms of decreasing width carry rows of cream ceramic insulators, with thick dark cables sagging down in clean curves and trailing off to one side. A yellow hazard plate, a lime warning light and a short ladder at the base add detail. Heavy faceted industrial geometry, matte painted steel, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Tapered burnt-orange frame on four concrete footings",
+      "Three grey crossarms with rows of cream insulators",
+      "Thick dark cables sagging in clean curves",
+      "Hazard plate, lime warning light and short ladder"
+    ],
+    "palette": ["#E87524", "#8A8E94", "#EADFC8", "#3B4250", "#A7D23C"],
+    "avoid": ["thin steel lattice", "photoreal wires", "city skyline", "many pylons"],
+    "tags": ["building", "power pylon", "electricity", "cables", "utility", "tower", "industrial"]
+  },
+  {
+    "id": "BL-58",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P02",
+    "name": "Banded Water Cistern",
+    "tagline": "A banded cream water cistern with a hand pump, spigot and battered bucket.",
+    "summary": "A homestead water cistern: a round cream tank with teal and orange bands on a stone base, a tall orange hand pump at the side, a spigot, a tin bucket and a short ladder.",
+    "prompt": "Low-poly 3D game building of a homestead water cistern, three-quarter view, isolated on a pale sand studio floor. A round cream tank with a low domed top, thick teal and burnt-orange bands, riveted panel seams and a dark inspection hatch. It stands on a chunky stone base ringed by a small wooden platform. At one side an orange cast hand pump with a long curved handle feeds a stubby spigot above a battered grey bucket; a short ladder leans on the other side. Matte weathered paint, faceted chunky forms, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Round cream tank with domed top and teal-orange bands",
+      "Stone base and small wooden platform",
+      "Orange hand pump with long handle and spigot",
+      "Battered grey bucket and short ladder"
+    ],
+    "palette": ["#EADFC8", "#2E8C90", "#E87524", "#8A8E94", "#F4B83F"],
+    "avoid": ["photoreal water drops", "modern plumbing", "tall trestle tower", "people"],
+    "tags": ["building", "cistern", "water", "pump", "homestead", "tank", "utility"]
+  },
+  {
+    "id": "BL-59",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Pipeline Junction Hub",
+    "tagline": "A boxy pipe junction where orange, teal and cream lines meet at a manifold.",
+    "summary": "A pipeline junction: a chunky grey manifold block on a concrete pad where several fat pipes of different colors meet, fitted with big valve wheels, gauges and hazard markers.",
+    "prompt": "Low-poly 3D game structure of a pipeline junction hub, three-quarter view, isolated on a pale sand studio floor. A chunky dark grey manifold block sits on a concrete pad with four fat pipes entering at different angles: burnt-orange, slate-teal, cream and rust-red, each with thick flange collars. Three big colour-coded valve wheels and round cream gauges face outward, and a small orange control box with a lime light hangs on one side. Hazard-striped posts and a shallow cable trench frame the pad. Heavy faceted industrial geometry, matte painted metal, warm key light with soft teal rim, soft contact shadow, no readable text, no people, no leaks.",
+    "details": [
+      "Dark grey manifold block on a concrete pad",
+      "Four fat colored pipes with flange collars",
+      "Three big valve wheels and round cream gauges",
+      "Orange control box with lime light and hazard posts"
+    ],
+    "palette": ["#8A8E94", "#E87524", "#2E8C90", "#EADFC8", "#B63C2A"],
+    "avoid": ["photoreal refinery", "oil leak puddle", "long pipeline", "tiny instruments"],
+    "tags": ["building", "pipeline", "junction", "manifold", "valves", "industrial", "utility"]
+  },
+  {
+    "id": "BL-60",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P15",
+    "name": "Ice House Shed",
+    "tagline": "A low insulated shed with stacked ice blocks, a cold blue door and frosty awning.",
+    "summary": "A market ice house: a low cream insulated shed with thick walls, a teal-blue door edged in white frost, a striped awning, stacked blue ice blocks on a pallet and a small condensation pipe.",
+    "prompt": "Low-poly 3D game building of a small market ice house, three-quarter view, isolated on a pale sand studio floor. Low wide cream shed with thick chunky insulated walls, a flat charcoal roof and a teal-blue door edged with white frost patches. A short striped cream-and-orange awning shades the doorway, with a chunky thermometer plate and a small fan grille beside it. On a wooden pallet sits a tidy stack of faceted pale-blue ice blocks inside a grey tray, one block dripping a tiny frozen puddle. A condensation pipe and vent cap finish the roof. Matte painted surfaces, faceted geometry, warm key light with soft teal rim, soft contact shadow, no readable text, no people.",
+    "details": [
+      "Low wide cream shed with thick insulated walls",
+      "Teal-blue door edged with white frost patches",
+      "Striped cream-and-orange awning and fan grille",
+      "Stacked pale-blue ice blocks on a wooden pallet"
+    ],
+    "palette": ["#EADFC8", "#4B7A93", "#E87524", "#BFE6E8", "#3B4250"],
+    "avoid": ["photoreal ice cubes", "winter cabin", "snow landscape", "large warehouse"],
+    "tags": ["building", "ice house", "shed", "market", "cold storage", "frontier", "utility"]
+  }
+]

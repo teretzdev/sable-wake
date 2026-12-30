@@ -6,7 +6,7 @@ Original art belongs to Synty Studios. This catalog is a fan reference only. The
 
 ## Open the catalog
 
-1. Extract this folder to `D:\\sci-fi-frontier-catalog` (or any folder you like).
+1. Extract this folder to `D:\sci-fi-frontier-catalog` (or any folder you like).
 2. Double-click `index.html`.
    - It opens in your browser directly from the folder. No server is needed.
    - No internet is needed. Web fonts are optional and fall back to system fonts.

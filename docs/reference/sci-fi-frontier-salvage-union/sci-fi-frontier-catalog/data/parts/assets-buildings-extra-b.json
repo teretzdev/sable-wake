@@ -1,0 +1,72 @@
+[
+  {
+    "id": "BL-27",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P30",
+    "name": "Tarp-Roof Field Workshop",
+    "tagline": "A small orange-and-cream workshop half covered by a sloped green tarp.",
+    "summary": "A compact prefab garage with an orange side wall, dark open bay, sloped green-and-grey tarp awning, antenna and barrel beside it.",
+    "prompt": "Low-poly 3D game building prop of a small field workshop, three-quarter front view, isolated on a warm sand-grey studio floor. Compact orange-and-cream prefab shed with bolted panels, a dark open garage bay, small vent and a thin antenna mast on top. A large sloped canvas tarp in olive green and grey-blue drapes from the roof to two front poles, with a purple diagonal stripe. A grey pressure barrel, crates and a small orange tank sit at the side. Matte weathered panels and canvas, faceted geometry, warm studio key, soft contact shadow, no text.",
+    "details": ["Compact orange-and-cream prefab shed", "Dark open garage bay", "Large sloped olive-and-blue tarp roof over two poles", "Antenna mast, pressure barrel and crates"],
+    "palette": ["#E87524", "#E9D8BA", "#6F8E4B", "#4B5F7A", "#8A8E94"],
+    "avoid": ["large hangar", "brick garage", "red tile roof", "photoreal rust"],
+    "tags": ["building", "workshop", "garage", "tarp roof", "prefab", "small", "orange"]
+  },
+  {
+    "id": "BL-28",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P30",
+    "name": "Shade Sail Canopy",
+    "tagline": "A lime-green sun shade and a blue triangle tarp stretched on thin poles.",
+    "summary": "Two modular shade sails: one sagging lime-green rectangular canopy on two grey poles and one blue triangular tarp on angled poles.",
+    "prompt": "Low-poly 3D game building prop sheet of two shade sails, three-quarter view, isolated on a warm sand-grey studio floor. Left: a sagging olive-lime rectangular fabric canopy stretched between two slim grey poles and orange corner ties, with gentle angular folds. Right: a smaller slate-blue triangular tarp pulled taut between two angled grey poles with thatch-like folds. Matte woven canvas, simple clamp joints and round feet, faceted geometry, warm studio key, soft contact shadows, no text, no ground.",
+    "details": ["Sagging lime rectangular canopy on two grey poles", "Slate-blue triangular tarp on angled poles", "Orange corner ties and grey clamp joints", "Round pole feet and angular cloth folds"],
+    "palette": ["#8FAA3F", "#4B7A93", "#D9CDB8", "#E87524", "#3B4250"],
+    "avoid": ["large circus tent", "solid metal roof", "photoreal fabric weave", "people"],
+    "tags": ["building", "canopy", "shade sail", "tarp", "poles", "modular", "market"]
+  },
+  {
+    "id": "BL-29",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P30",
+    "name": "Compact Service Kiosk",
+    "tagline": "A small white-and-blue booth with a slanted roof and orange awning bars.",
+    "summary": "A tiny white-and-slate-blue service booth with a sloped roof, double dark doors, orange pipe awning and small roof vent.",
+    "prompt": "Low-poly 3D game building of a compact service kiosk, three-quarter front view, isolated on a warm sand-grey studio floor. Rounded rectangular white body with a slate-blue sloped roof, small orange vent and thin antenna on top. A dark double-door panel and small window sit under a set of orange horizontal pipe awning bars. Crisp white and blue wall panels with orange hazard accents and grey bumper blocks at the base. Small enough for four people. Matte painted composite, faceted geometry, warm studio key, soft contact shadow, no text.",
+    "details": ["Rounded white body with slate-blue sloped roof", "Dark double doors and small window", "Orange horizontal pipe awning bars", "Roof vent, antenna and grey base bumpers"],
+    "palette": ["#F1E1C3", "#4B6A8C", "#E87524", "#3B4250", "#F4B83F"],
+    "avoid": ["large storefront", "glass walls", "wooden shack", "photoreal brick"],
+    "tags": ["building", "kiosk", "service booth", "white", "blue roof", "orange pipes", "compact"]
+  },
+  {
+    "id": "BL-30",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P31",
+    "name": "SYNCOMM Wind Harvester Rig",
+    "tagline": "A tall weather-energy rig with a forest of curved black turbine arms.",
+    "summary": "A complex industrial weather tower on a tripod base, ringed by many long curved black-blue arms, solar paddles and wires.",
+    "prompt": "Low-poly 3D science-fantasy energy rig, three-quarter view, isolated on a pale cream studio background. Tall central grey industrial column with a cylindrical core, stacked vents, a small dome and antenna top. A heavy four-legged tripod base holds three round cream tank pods and a crossbar. Radiating from the middle like a mechanical fern are many long curved charcoal and slate-blue arms, some carrying rectangular blue solar paddles, all linked by sagging cables and orange connector rings. Complex silhouette, roughly three times human height, matte weathered metal, faceted geometry, warm key light, soft contact shadow, no text.",
+    "details": ["Tall central grey column with vents, dome and antenna", "Four-legged base with three round tank pods", "Many long curved charcoal-blue arms radiating outward", "Blue solar paddles, cables and orange connector rings"],
+    "palette": ["#8A8E94", "#3B4250", "#4B7A93", "#EADFC8", "#E87524"],
+    "avoid": ["classic Dutch windmill", "three simple white turbine blades", "photoreal wind farm", "small handheld device"],
+    "tags": ["building", "wind harvester", "energy rig", "tower", "solar paddles", "complex", "SYNCOMM", "landmark"]
+  },
+  {
+    "id": "BL-31",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P33",
+    "name": "Red Pop-Up Food Kiosk",
+    "tagline": "A boxy red street-food cart with a glass display roof and open serving hatch.",
+    "summary": "A chunky red-and-cream kiosk with a glass roof display of skewers and buns, open serving window, grey counter and small wheels.",
+    "prompt": "Low-poly 3D game building prop of a compact street-food kiosk, three-quarter front view, isolated on a pale cream studio floor. Boxy red vertical body with cream trim and grey corner bumpers, a raised glass display case on top filled with colorful skewers, buns and green food pieces, and an open dark serving hatch with a grey counter below. Small vents, an orange lamp, white side stripe, grey base skid with two small dark wheels and a tiny menu board. Matte painted metal and glass, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": ["Boxy red body with cream trim and grey bumpers", "Glass roof display filled with skewers and buns", "Open serving hatch and grey counter", "Small wheels, vents and orange lamp"],
+    "palette": ["#B63C2A", "#EADFC8", "#5B6470", "#E87524", "#8FAA3F"],
+    "avoid": ["wheeled food truck", "full restaurant", "photoreal food", "vendor character"],
+    "tags": ["building", "kiosk", "food cart", "red", "street food", "glass display", "compact"]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "BL-32",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Orange-Tarped Relay Tower",
+    "tagline": "A stepped tan relay tower with an orange cloth awning, dish and glowing red beacon.",
+    "summary": "A squat stepped tower in tan and cream with an orange tarp hung over its upper deck, side antenna pole, dish and a cluster of pipes and cables.",
+    "prompt": "Low-poly 3D game building of a stepped frontier relay tower, three-quarter view, isolated on a warm sand studio floor. Two-tier tapering tower: broad cream lower tier with panel seams, vents and orange caution marks; narrower tan upper tier with dark window slots and a purple accent stripe. A ragged burnt-orange tarp shades the upper platform beside a tall thin antenna pole with a red beacon, a small round dish, pipe elbows and dangling cables. Matte weathered paint, faceted geometry, warm key light, soft contact shadow, no text.",
+    "details": ["Broad cream lower tier with vents and orange marks", "Narrower tan upper tier with dark slot windows and purple stripe", "Ragged burnt-orange tarpaulin awning", "Antenna pole with red beacon, dish and pipes"],
+    "palette": ["#D9B382", "#EADFC8", "#E87524", "#B63C2A", "#5B3A7E"],
+    "avoid": ["modern radio mast", "photoreal rust", "thin lattice tower", "characters"],
+    "tags": ["building", "relay tower", "outpost", "tarp", "antenna", "beacon", "utility"]
+  },
+  {
+    "id": "BL-33",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Orange Pop-Out Habitat Pod",
+    "tagline": "A chunky orange expandable shelter with a rounded roof, vents and a side door.",
+    "summary": "A compact deployable habitat pod: bright orange rounded shell with charcoal roof ribs, cream corner guards, side door, fold-out steps and small lamps.",
+    "prompt": "Low-poly 3D game building of a compact pop-out habitat pod, three-quarter view, isolated on a warm sand studio floor. Boxy bright-orange shelter with a rounded charcoal ribbed roof, cream corner guards and base skid, a dark oval side door with a small round window and orange frame, two fold-out steps, vent grilles and a tiny awning. Small teal status lights and grey latch marks. Could be dropped from orbit and unfolded. Matte painted composite, faceted geometry, warm key light, soft contact shadow, no text, no characters.",
+    "details": ["Bright-orange rounded shell with charcoal ribbed roof", "Cream corner guards and base skid", "Dark oval door with round window and orange steps", "Vent grilles, tiny awning and teal status lights"],
+    "palette": ["#E87524", "#3B4250", "#EADFC8", "#2E8C90", "#F4B83F"],
+    "avoid": ["military tank", "rounded camper van", "large base", "photoreal tent"],
+    "tags": ["building", "habitat pod", "pop-out", "orange", "shelter", "deployable", "outpost"]
+  },
+  {
+    "id": "BL-34",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "White Capsule Tent Pod",
+    "tagline": "A soft white dome shelter with a dark opening, orange seam lines and low skid feet.",
+    "summary": "A small rounded tent pod: off-white padded shell with a dark arched doorway, orange piping, grey base ring and two small supply boxes beside it.",
+    "prompt": "Low-poly 3D game building of a small capsule tent pod, three-quarter view, isolated on a warm sand studio floor. Rounded off-white insulated dome with quilted panel seams, a dark oval doorway framed in grey, burnt-orange piping along the seams, small teal windows and a low grey skid base with stubby feet. A pair of tiny orange supply boxes and a lantern sit by the door. Soft padded forms with crisp facets, matte fabric and plastic, warm key light, soft contact shadow, no characters, no text.",
+    "details": ["Rounded off-white quilted dome pod", "Dark oval doorway with grey frame", "Burnt-orange piping and small teal windows", "Low grey skid base and tiny supply boxes"],
+    "palette": ["#EADFC8", "#F1E6D2", "#E87524", "#3B4250", "#2E8C90"],
+    "avoid": ["medieval tent", "hard angular bunker", "large hangar", "photoreal canvas"],
+    "tags": ["building", "tent pod", "capsule", "dome", "shelter", "white", "camp"]
+  },
+  {
+    "id": "BL-35",
+    "kind": "asset",
+    "category": "buildings",
+    "ref": "P29",
+    "name": "Green Stacked Container Hut",
+    "tagline": "A two-storey hut built from stacked green cargo boxes with a red frame and orange tag.",
+    "summary": "A compact two-level container home: big olive-green box modules stacked asymmetrically, grey steel frame, dark recessed window, cream top box and small orange sign.",
+    "prompt": "Low-poly 3D game building of a stacked container hut, three-quarter view, isolated on a warm sand studio floor. Two chunky olive-green cargo modules stacked off-center on a dark grey steel base, with a cream upper box, an open dark window recess, pale window frames, a small door hatch and orange corner markers. A reddish-brown metal frame wraps the side, with a tiny orange sign plate and short vent pipes on the roof. Lived-in frontier salvage look, matte painted metal, faceted geometry, warm key light, soft contact shadow, no readable text, no characters.",
+    "details": ["Two stacked olive-green cargo modules", "Cream upper box and dark open window", "Reddish-brown side frame and grey base", "Orange corner markers and roof vent pipes"],
+    "palette": ["#6F8E4B", "#EADFC8", "#8A3A2A", "#3B4250", "#E87524"],
+    "avoid": ["shipping port stack", "photoreal corrugated metal", "tall apartment block", "readable text"],
+    "tags": ["building", "container hut", "stacked", "green", "home", "outpost", "compact"]
+  }
+]

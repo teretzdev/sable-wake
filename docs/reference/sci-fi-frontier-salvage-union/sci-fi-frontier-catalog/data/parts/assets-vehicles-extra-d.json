@@ -1,0 +1,952 @@
+[
+  {
+    "id": "VH-52",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Orange Hover Freight Truck",
+    "tagline": "A tall orange cargo truck that floats on four round lift fans.",
+    "summary": "A boxy orange-and-cream freight truck with no wheels: a high cab, a long open crate bed and four dark teal lift fans tucked under the chassis.",
+    "prompt": "Low-poly 3D game vehicle of an orange hover freight truck, three-quarter front view, floating low over a pale sand studio floor. Boxy burnt-orange cab with a cream roof visor, dark windscreen, round headlamps and roof beacons. A long orange open crate bed with cream side rails, tie rings and a small SYNCOMM panel. Four round dark teal lift fans with grey shrouds sit under the chassis above a soft dust ring. Faceted chunky geometry, matte scuffed paint, warm key light, soft teal rim, no driver, no readable text.",
+    "details": [
+      "Boxy burnt-orange cab with cream roof visor and beacons",
+      "Long orange open crate bed with cream rails",
+      "Four round dark teal lift fans under the chassis",
+      "Small SYNCOMM side panel and tie rings"
+    ],
+    "palette": [
+      "#E87524",
+      "#F1E1C3",
+      "#2E6470",
+      "#262A30",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "wheels",
+      "modern semi truck",
+      "loaded crates",
+      "driver"
+    ],
+    "tags": [
+      "vehicle",
+      "hover truck",
+      "freight",
+      "cargo",
+      "lift fans",
+      "orange",
+      "SYNCOMM"
+    ]
+  },
+  {
+    "id": "VH-53",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P20",
+    "name": "Sand-Gold Hover Patrol Tank",
+    "tagline": "A squat gold hover tank with a low turret and twin stubby cannons.",
+    "summary": "A compact desert patrol tank: rounded harvest-gold hull, dark hover skirt, low teal turret with twin stubby pulse cannons and a roof scanner.",
+    "prompt": "Low-poly 3D game vehicle of a squat hover patrol tank, three-quarter front view, floating low over a pale sand studio floor. Rounded harvest-gold armored hull with cream bolt plates, a thick charcoal rubber hover skirt and two slate-teal intake vents on the flanks. A low faceted teal turret carries twin stubby dark cannons with orange muzzle rings, a small sensor block and a short whip antenna. Chunky toy-like tank proportions, matte painted metal, faceted geometry, warm key light with soft teal rim, soft ground shadow, no crew, no text.",
+    "details": [
+      "Rounded harvest-gold hull with cream bolt plates",
+      "Thick charcoal hover skirt with teal vents",
+      "Low teal turret with twin stubby cannons",
+      "Orange muzzle rings and short whip antenna"
+    ],
+    "palette": [
+      "#F4B83F",
+      "#2E6470",
+      "#262A30",
+      "#F1E1C3",
+      "#E87524"
+    ],
+    "avoid": [
+      "real tank",
+      "photoreal armor",
+      "crew",
+      "long cannon barrel"
+    ],
+    "tags": [
+      "vehicle",
+      "hover tank",
+      "patrol",
+      "turret",
+      "gold",
+      "armored",
+      "desert"
+    ]
+  },
+  {
+    "id": "VH-54",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Cream Cargo Dropship",
+    "tagline": "A fat VTOL dropship with twin tilt-ducted fans and a lowered rear ramp.",
+    "summary": "A stocky cream dropship with an orange nose band, two big tilt-ducted lift fans on short stub wings, teal cockpit glass and an open rear cargo ramp.",
+    "prompt": "Low-poly 3D game vehicle of a stocky VTOL cargo dropship, three-quarter front view, hovering just above a pale sand studio floor on grey landing skids. Fat cream fuselage with a burnt-orange nose band, dark teal cockpit glass, grey belly plating and stubby tail fins. Two big tilt-ducted fans in orange shrouds sit on short stub wings, and the rear ramp is down to show an empty dark hold with floor rails. Chunky toy-like aircraft, matte painted metal, faceted geometry, warm key light, teal rim glow, soft shadow, no pilot, no readable text.",
+    "details": [
+      "Fat cream fuselage with burnt-orange nose band",
+      "Two big tilt-ducted fans on stub wings",
+      "Lowered rear ramp showing empty cargo hold",
+      "Grey landing skids and stub tail fins"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#2E6470",
+      "#262A30",
+      "#7D858D"
+    ],
+    "avoid": [
+      "jet fighter",
+      "real military markings",
+      "passengers",
+      "photoreal rivets"
+    ],
+    "tags": [
+      "vehicle",
+      "dropship",
+      "vtol",
+      "cargo",
+      "tilt rotor",
+      "cream",
+      "aircraft"
+    ]
+  },
+  {
+    "id": "VH-55",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Egg-Pod Micro Flyer",
+    "tagline": "A tiny cream egg-shaped personal flyer with stub fan wings and a glass bubble.",
+    "summary": "A one-person micro aircraft: a cream egg-pod fuselage with two short fan wings, a round teal glass bubble, an orange tail and small skid feet.",
+    "prompt": "Low-poly 3D game vehicle of a tiny one-person egg-pod flyer, three-quarter front view, resting on small skid feet on a pale sand studio floor. Rounded cream egg-shaped fuselage with an orange belly band, a big round teal glass bubble canopy, and two stubby wings ending in small ducted fans with lime hub dots. A short orange tail fin, tiny antenna and twin headlamps finish the nose. Very compact toy-like proportions, about the size of a small car. Faceted geometry, matte painted metal, glossy simplified glass, warm key light, soft teal rim, soft shadow, no pilot, no text.",
+    "details": [
+      "Rounded cream egg-pod fuselage",
+      "Big round teal glass bubble canopy",
+      "Two stub wings with small ducted fans",
+      "Orange tail fin, belly band and skid feet"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#2E6470",
+      "#E87524",
+      "#A7D23C",
+      "#262A30"
+    ],
+    "avoid": [
+      "two-seat cabin",
+      "large airplane",
+      "propeller nose",
+      "pilot"
+    ],
+    "tags": [
+      "vehicle",
+      "micro flyer",
+      "egg pod",
+      "personal",
+      "duct fan",
+      "bubble canopy",
+      "compact"
+    ]
+  },
+  {
+    "id": "VH-56",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P11",
+    "name": "Patchwork Balloon Airship",
+    "tagline": "A striped patchwork balloon blimp with a small orange gondola slung underneath.",
+    "summary": "A homely balloon airship: a big teardrop envelope sewn from orange, cream and teal patch panels, rope netting, a small orange gondola and a rear fan.",
+    "prompt": "Low-poly 3D game vehicle of a patchwork balloon airship, three-quarter front view, floating above a pale sand studio floor with a soft shadow. Large teardrop envelope made of irregular orange, cream, gold and slate-teal fabric panels with stitched seams, a bulging nose cap and square patches. Rope netting and dark cables hold a small orange gondola with round windows, a tail rudder fin and one rear pusher fan in a grey ring. Chunky friendly proportions, matte painted cloth, faceted geometry, warm key light, soft teal rim, no crew, no readable text.",
+    "details": [
+      "Teardrop envelope of orange, cream, gold and teal patches",
+      "Visible stitched seams and square patches",
+      "Small orange gondola with round windows",
+      "Rope netting, tail rudder and rear pusher fan"
+    ],
+    "palette": [
+      "#E87524",
+      "#F1E1C3",
+      "#2E6470",
+      "#F4B83F",
+      "#262A30"
+    ],
+    "avoid": [
+      "photoreal wicker basket",
+      "modern blimp",
+      "crew",
+      "tiny lettering"
+    ],
+    "tags": [
+      "vehicle",
+      "airship",
+      "balloon",
+      "patchwork",
+      "gondola",
+      "blimp",
+      "sky"
+    ]
+  },
+  {
+    "id": "VH-57",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "SYNCOMM Fuel Airship",
+    "tagline": "A long cream blimp tanker with two big orange fuel tanks slung under its belly.",
+    "summary": "A rigid cargo blimp in SYNCOMM livery: a long cream envelope with orange stripes, tail fins, a small grey command gondola and two orange fuel tanks below.",
+    "prompt": "Low-poly 3D game vehicle of a rigid fuel-tanker airship, three-quarter front view, floating above a pale sand studio floor. Long faceted cream envelope with burnt-orange stripes, grey reinforcing rings, a dark nose cone and four tail fins with lime tips. Under the belly, a small grey command gondola with a strip of teal windows holds two large orange fuel tanks in dark cradles, linked by thick hoses and a rear pump box. Industrial frontier blimp, matte painted fabric and metal, faceted geometry, warm key light, soft teal rim, soft shadow, no crew, no readable text.",
+    "details": [
+      "Long cream envelope with burnt-orange stripes",
+      "Grey reinforcing rings and four lime-tipped tail fins",
+      "Small grey gondola with teal window strip",
+      "Two orange fuel tanks in dark cradles with hoses"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#7D858D",
+      "#2E6470",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "real airline logo",
+      "jet engines",
+      "crew",
+      "photoreal fabric"
+    ],
+    "tags": [
+      "vehicle",
+      "airship",
+      "tanker",
+      "fuel",
+      "blimp",
+      "SYNCOMM",
+      "cargo"
+    ]
+  },
+  {
+    "id": "VH-58",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P14",
+    "name": "Sail-Wing Desert Glider",
+    "tagline": "An ultralight trike glider with a wide cream-orange sail wing and a rear fan.",
+    "summary": "A tiny one-seat desert glider: a grey tube-frame trike with three small wheels, a wide fabric sail wing in cream, orange and teal panels, and one caged rear fan.",
+    "prompt": "Low-poly 3D game vehicle of an ultralight sail-wing trike glider, three-quarter front view, parked on a pale sand studio floor. Simple grey tube frame with a bike-style saddle seat, three small spoked wheels and a caged pusher fan behind the seat. Above, a wide delta sail wing stretched over a crossbar is sewn from cream, burnt-orange and slate-teal fabric panels with visible ribs and small orange wingtip pennants. A tiny cream windscreen sits in front. Light chunky toy-like build, matte painted fabric and metal, faceted geometry, warm key light, soft teal rim, soft shadow, no pilot, no text.",
+    "details": [
+      "Grey tube trike frame with saddle seat",
+      "Three small spoked wheels and caged rear fan",
+      "Wide delta sail wing in cream, orange and teal panels",
+      "Tiny windscreen and orange wingtip pennants"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#2E6470",
+      "#7D858D",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "modern carbon fiber",
+      "enclosed cockpit",
+      "pilot",
+      "missiles"
+    ],
+    "tags": [
+      "vehicle",
+      "glider",
+      "sail wing",
+      "ultralight",
+      "trike",
+      "desert",
+      "fan"
+    ]
+  },
+  {
+    "id": "VH-59",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P13",
+    "name": "Teal Survey Floatplane",
+    "tagline": "A small teal pontoon plane with a high cream wing and round camera pods.",
+    "summary": "A sturdy little survey seaplane: slate-teal hull on two orange-tipped cream pontoons, a high cream wing, single nose prop and round camera pods under the wings.",
+    "prompt": "Low-poly 3D game vehicle of a small survey floatplane, three-quarter front view, resting on a pale sand studio floor. Boxy slate-teal fuselage with a cream belly, round dark windscreen and a fat rounded nose with a two-blade prop in an orange spinner. A high straight cream wing sits on two grey struts and carries two round camera pods with dark lenses and short antenna whips. Twin cream pontoons with orange tips hang on grey legs, and a stubby tail has a cream fin with a small orange stripe. Chunky toy-like aircraft, matte painted metal, faceted geometry, warm key light, soft teal rim, soft shadow, no pilot, no text.",
+    "details": [
+      "Boxy slate-teal fuselage with cream belly",
+      "High cream wing on grey struts with two camera pods",
+      "Twin cream pontoons with orange tips",
+      "Fat round nose with two-blade prop and orange spinner"
+    ],
+    "palette": [
+      "#2E6470",
+      "#F1E1C3",
+      "#E87524",
+      "#7D858D",
+      "#262A30"
+    ],
+    "avoid": [
+      "jet airliner",
+      "floating cargo",
+      "pilot",
+      "photoreal water"
+    ],
+    "tags": [
+      "vehicle",
+      "floatplane",
+      "survey",
+      "pontoon",
+      "teal",
+      "camera pods",
+      "aircraft"
+    ]
+  },
+  {
+    "id": "VH-60",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P12",
+    "name": "Orange Hover Patrol Skiff",
+    "tagline": "A long low orange hover skiff with outrigger pods and a searchlight bar.",
+    "summary": "A fast two-seat hover skiff: a long low burnt-orange hull, cream nose stripe, dark teal cockpit glass, twin outrigger hover pods and a front searchlight bar.",
+    "prompt": "Low-poly 3D game vehicle of a sleek low hover patrol skiff, three-quarter front view, floating above a pale sand studio floor. Long wedge-shaped burnt-orange hull with a cream nose stripe, dark teal faceted windscreen, charcoal side panels and a gunmetal roll bar. Two long outrigger pods with round teal hover rings flank the rear, joined by short struts. A light bar with two pale lamps and one lime beacon sits above the cockpit, with twin fin antennas at the tail. Fast toy-like craft, matte painted metal, faceted geometry, warm key light, cool teal rim, soft shadow, no pilot, no readable text.",
+    "details": [
+      "Long wedge-shaped burnt-orange hull",
+      "Dark teal faceted windscreen and roll bar",
+      "Two outrigger pods with round teal hover rings",
+      "Searchlight bar and twin fin antennas"
+    ],
+    "palette": [
+      "#E87524",
+      "#F1E1C3",
+      "#2E6470",
+      "#262A30",
+      "#4CE3E8"
+    ],
+    "avoid": [
+      "pirate ship",
+      "large warship",
+      "pilot",
+      "photoreal waves"
+    ],
+    "tags": [
+      "vehicle",
+      "hover skiff",
+      "patrol",
+      "fast",
+      "outrigger",
+      "orange",
+      "searchlight"
+    ]
+  },
+  {
+    "id": "VH-61",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Quad-Leg Heavy Cargo Mech",
+    "tagline": "A tall four-legged orange mech that carries two cargo pods on its flat back.",
+    "summary": "A heavy industrial walker: four thick reverse-jointed orange legs support a flat grey deck loaded with two cream-and-teal cargo pods and a small glass cab.",
+    "prompt": "Low-poly 3D game vehicle-mech of a heavy four-legged cargo walker, three-quarter front view, standing on a pale sand studio floor. Four thick reverse-jointed grey legs with orange armor plates and broad round feet carry a flat rectangular deck. On top sit two chunky cargo pods in cream and slate teal with orange straps, plus a small glass cab at the front with two round lamps and a short antenna mast. A lime status light glows on the side. Sturdy industrial proportions, about the height of a house, matte painted metal, faceted geometry, warm key light, soft teal rim, soft contact shadow, no text.",
+    "details": [
+      "Four thick reverse-jointed legs with round feet",
+      "Flat grey deck carrying two cream-and-teal pods",
+      "Small front glass cab with round lamps",
+      "Orange armor plates and lime status light"
+    ],
+    "palette": [
+      "#E87524",
+      "#7D858D",
+      "#F1E1C3",
+      "#2E6470",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "tall battle mech",
+      "weapons",
+      "treads",
+      "tiny legs"
+    ],
+    "tags": [
+      "vehicle",
+      "mech",
+      "walker",
+      "quad leg",
+      "cargo",
+      "heavy",
+      "platform"
+    ]
+  },
+  {
+    "id": "VH-62",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P21",
+    "name": "Light Scout Mech",
+    "tagline": "A slim two-legged scout mech with a tall sensor mast and one big spotlight eye.",
+    "summary": "A small bipedal scout walker: pale grey chicken-style legs, a compact teal torso, a single large amber sensor eye and a tall mast with dishes and an antenna.",
+    "prompt": "Low-poly 3D game vehicle-mech of a light bipedal scout walker, three-quarter front view, standing on a pale sand studio floor. Compact slate-teal torso with cream shoulder plates, two thin reverse-jointed grey legs with orange knee pads and three-toed feet, and short folded arms. The head is one big round amber spotlight eye set in a dark socket, with a tall thin sensor mast behind it carrying a tiny dish and an antenna. A small orange pack with a lime indicator sits on the back. Sleek agile toy-like proportions, matte painted metal, faceted geometry, warm key light, soft teal rim, soft contact shadow, no text.",
+    "details": [
+      "Two thin reverse-jointed legs with three-toed feet",
+      "Compact slate-teal torso with cream shoulder plates",
+      "Single big amber spotlight eye",
+      "Tall sensor mast with tiny dish and antenna"
+    ],
+    "palette": [
+      "#2E6470",
+      "#7D858D",
+      "#F1E1C3",
+      "#E87524",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "tall battle mech",
+      "heavy cannons",
+      "treads",
+      "pilot"
+    ],
+    "tags": [
+      "vehicle",
+      "mech",
+      "scout",
+      "bipedal",
+      "walker",
+      "sensor mast",
+      "light"
+    ]
+  },
+  {
+    "id": "VH-63",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P06",
+    "name": "Orange Forklift Loader Mech",
+    "tagline": "A chunky orange warehouse mech with twin forks and a heavy counterweight.",
+    "summary": "A compact work mech for loading pods: orange boxy torso, two thick legs, a grey fork carriage in front and a big charcoal counterweight block behind.",
+    "prompt": "Low-poly 3D game vehicle-mech of a compact forklift loader mech, three-quarter front view, standing on a pale sand studio floor. Boxy burnt-orange torso with cream hazard stripes, a small cab shell with teal glass and twin roof lamps, and a heavy charcoal counterweight block at the back with a lime light. Two thick short legs with grey knee joints and flat wide feet support it, and a grey mast at the front carries a pair of long chunky lifting forks with orange tips. Practical workshop machine, matte painted metal, faceted toy-like geometry, warm key light, soft teal rim, soft contact shadow, no cargo, no text.",
+    "details": [
+      "Boxy burnt-orange torso with cream hazard stripes",
+      "Small cab with teal glass and twin roof lamps",
+      "Grey front mast with two long lifting forks",
+      "Heavy charcoal counterweight with lime light"
+    ],
+    "palette": [
+      "#E87524",
+      "#F1E1C3",
+      "#262A30",
+      "#2E6470",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "weapons",
+      "glass office building",
+      "cargo pallet",
+      "driver"
+    ],
+    "tags": [
+      "vehicle",
+      "mech",
+      "loader",
+      "forklift",
+      "warehouse",
+      "walker",
+      "orange"
+    ]
+  },
+  {
+    "id": "VH-64",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P22",
+    "name": "Rock-Cutter Mining Mech",
+    "tagline": "A squat rust-red mining mech with twin rotary cutter arms and a rock hopper.",
+    "summary": "A heavy digger walker: rust-red torso with a wide ore hopper on the back, two long articulated arms ending in spinning black cutter heads, and four stubby tracked feet.",
+    "prompt": "Low-poly 3D game vehicle-mech of a squat mining cutter walker, three-quarter front view, standing on a pale sand studio floor. Wide rust-red and charcoal torso with cream panel chips, a glass cab bubble with an orange roll cage and four stubby tracked feet. Two thick articulated grey arms reach forward, each ending in a round black toothed cutter head with an orange hub, while a small pile of faceted gold ore sits in an open hopper on its back. Lime work lights and a short exhaust stack finish it. Chunky heavy proportions, matte worn paint, faceted geometry, warm key light, soft teal rim, soft contact shadow, dust motes, no crew, no text.",
+    "details": [
+      "Wide rust-red and charcoal torso with glass cab bubble",
+      "Four stubby tracked feet",
+      "Two articulated arms with round black cutter heads",
+      "Open rear hopper with faceted gold ore"
+    ],
+    "palette": [
+      "#B63C2A",
+      "#262A30",
+      "#F1E1C3",
+      "#F4B83F",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "tank with gun barrel",
+      "crew",
+      "flames",
+      "smooth clean paint"
+    ],
+    "tags": [
+      "vehicle",
+      "mech",
+      "mining",
+      "cutter",
+      "walker",
+      "heavy",
+      "ore"
+    ]
+  },
+  {
+    "id": "VH-65",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Spider-Bot Cable Layer",
+    "tagline": "A six-legged crab-like robot that carries a big cable spool on its back.",
+    "summary": "A low six-legged utility robot: a flat teal-grey body on thin orange-jointed legs, a large cable spool on its back and a small cable guide claw in front.",
+    "prompt": "Low-poly 3D game vehicle-robot of a six-legged cable-layer walker, three-quarter front view, standing on a pale sand studio floor. Flat rounded slate-teal body with cream side panels supported by six thin faceted grey legs with orange joints and small pointed feet. On its back sits a large spool of thick dark cable held in an orange cradle, with the cable fed through a small guide claw between the two front legs. A single round lime sensor eye and a tiny antenna sit at the front. Agile mechanical spider look, toy-like proportions, matte painted metal, faceted geometry, warm key light, soft teal rim, soft contact shadow, no text.",
+    "details": [
+      "Six thin faceted legs with orange joints",
+      "Flat slate-teal body with cream side panels",
+      "Large dark cable spool in an orange cradle",
+      "Small front guide claw and single lime sensor eye"
+    ],
+    "palette": [
+      "#2E6470",
+      "#F1E1C3",
+      "#E87524",
+      "#7D858D",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "real spider",
+      "weapons",
+      "smooth glossy plastic",
+      "loose cable clutter"
+    ],
+    "tags": [
+      "vehicle",
+      "robot",
+      "spider",
+      "walker",
+      "cable layer",
+      "six legs",
+      "utility"
+    ]
+  },
+  {
+    "id": "VH-66",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P19",
+    "name": "Six-Legged Pack Walker",
+    "tagline": "A beetle-like pack robot carrying canvas bundles and rolled poles on its back.",
+    "summary": "A patient cargo walker shaped like a big beetle: olive-green shell body, six stubby legs, strapped canvas bundles, rolled poles and a small orange lantern on the front.",
+    "prompt": "Low-poly 3D game vehicle-robot of a six-legged beetle-style pack walker, three-quarter front view, standing on a pale sand studio floor. Rounded olive-green shell body with cream rib bands, six stubby grey legs with orange joint caps and flat feet, and a small blunt head with two pale lamps. Strapped to the shell with orange ropes are two cream canvas bundles, a rolled teal tarp and a bundle of long poles. A small orange lantern hangs from a hook at the front. Gentle beast-of-burden look, matte painted metal and canvas, faceted chunky geometry, warm key light, soft teal rim, soft contact shadow, no rider, no text.",
+    "details": [
+      "Rounded olive-green shell body with cream rib bands",
+      "Six stubby grey legs with orange joint caps",
+      "Canvas bundles, teal tarp and long poles strapped on top",
+      "Small blunt head with two pale lamps and hanging lantern"
+    ],
+    "palette": [
+      "#6F8E4B",
+      "#F1E1C3",
+      "#7D858D",
+      "#E87524",
+      "#2E6470"
+    ],
+    "avoid": [
+      "real beetle",
+      "rider",
+      "saddle bridle",
+      "tall legs"
+    ],
+    "tags": [
+      "vehicle",
+      "robot",
+      "pack walker",
+      "beetle",
+      "cargo",
+      "six legs",
+      "caravan"
+    ]
+  },
+  {
+    "id": "VH-67",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P06",
+    "name": "Teal Repair Drone",
+    "tagline": "A hovering toolbox drone with an orange welding arm and a stack of patch plates.",
+    "summary": "A small workshop drone: rounded teal body, four little lift fans, one articulated orange welding arm, a tool tray and a magnetic rack of cream patch plates.",
+    "prompt": "Low-poly 3D game drone of a repair drone, three-quarter front view, hovering on a plain warm sand-grey studio backdrop. Rounded slate-teal body with cream hazard panels, four small lift fans in grey ring shrouds on stubby arms and a top antenna. One articulated orange arm holds a welding torch with a tiny cyan spark at the tip; a shallow tray below the body carries a wrench and a screwdriver, and a side rack holds three cream patch plates. Two round lime sensor lights form the face. Toy-like workshop helper, matte painted metal, faceted geometry, warm key light, soft teal rim, no text.",
+    "details": [
+      "Rounded slate-teal body with cream hazard panels",
+      "Four small lift fans in grey ring shrouds",
+      "Articulated orange welding arm with cyan spark",
+      "Tool tray and rack of three cream patch plates"
+    ],
+    "palette": [
+      "#2E6470",
+      "#F1E1C3",
+      "#E87524",
+      "#4CE3E8",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "humanoid robot",
+      "large crane",
+      "photoreal welding arc",
+      "readable text"
+    ],
+    "tags": [
+      "vehicle",
+      "drone",
+      "repair",
+      "hover",
+      "welding",
+      "toolbox",
+      "workshop"
+    ]
+  },
+  {
+    "id": "VH-68",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P15",
+    "name": "Orange Courier Drone",
+    "tagline": "A boxy orange delivery drone that carries a neat stack of parcel boxes.",
+    "summary": "A small courier drone: cream-and-orange box body with four rotor arms, a dark front screen with a friendly dot face, and a strapped stack of brown and cream parcels underneath.",
+    "prompt": "Low-poly 3D game drone of a boxy delivery courier drone, three-quarter front view, hovering on a plain warm cream studio backdrop. Cube-shaped cream body with a burnt-orange lid, grey corner bumpers, four short arms with small dark rotor shrouds and an orange stripe on each. A dark rounded screen on the front shows two lime dot eyes and a curved line, and a little signal flag antenna sticks up on top. Strapped under the body with orange bands is a neat stack of two brown parcels and one cream box with teal tape. Chunky toy-like build, matte painted metal, faceted geometry, warm key light, soft teal rim, no readable text.",
+    "details": [
+      "Cube-shaped cream body with burnt-orange lid",
+      "Four short arms with small dark rotor shrouds",
+      "Dark front screen with lime dot eyes",
+      "Strapped stack of parcels underneath"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#262A30",
+      "#A7D23C",
+      "#2E6470"
+    ],
+    "avoid": [
+      "camera quadcopter",
+      "real brand logo",
+      "smiley emoji",
+      "helicopter"
+    ],
+    "tags": [
+      "vehicle",
+      "drone",
+      "courier",
+      "delivery",
+      "parcels",
+      "rotor",
+      "orange"
+    ]
+  },
+  {
+    "id": "VH-69",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P18",
+    "name": "Big-Lens Camera Drone",
+    "tagline": "A round hovering camera bot with one giant glass lens and twin film-reel pods.",
+    "summary": "A floating camera drone: cream sphere body with one oversized dark glass lens, a glowing ring light around it, orange film-reel pods on both sides and small top rotors.",
+    "prompt": "Low-poly 3D game drone of a round camera robot, three-quarter front view, hovering on a plain dark plum studio backdrop. Rounded cream ball body with a burnt-orange lower band, two orange film-reel pods on the sides and four small teal-tipped rotors on top. One oversized dark glass lens with concentric rings dominates the front, surrounded by a pale glowing ring light and a small lime recording dot. A short antenna and a little grip handle sit on top. Chunky friendly camcorder character, matte painted metal, faceted geometry, warm key light, soft teal rim, soft glow from the ring light, no text.",
+    "details": [
+      "Rounded cream ball body with orange lower band",
+      "One oversized dark glass lens with concentric rings",
+      "Pale glowing ring light and lime recording dot",
+      "Twin orange film-reel pods and small top rotors"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#262A30",
+      "#4CE3E8",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "photoreal camera",
+      "tripod",
+      "human operator",
+      "readable logos"
+    ],
+    "tags": [
+      "vehicle",
+      "drone",
+      "camera",
+      "lens",
+      "ring light",
+      "hover",
+      "film"
+    ]
+  },
+  {
+    "id": "VH-70",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P13",
+    "name": "Crop-Sprayer Drone",
+    "tagline": "A wide agri drone with twin teal spray tanks, a long boom and misting nozzles.",
+    "summary": "A farm spraying drone: flat gold-and-cream body, four large rotor shrouds, two teal liquid tanks on the back and a wide spray boom with hanging nozzles and pale mist.",
+    "prompt": "Low-poly 3D game drone of a crop-sprayer drone, three-quarter front view, hovering above a pale sand studio floor. Flat rectangular harvest-gold body with cream panel plates, four large circular rotor shrouds with dark blades and lime rim dots, and twin round slate-teal spray tanks strapped on the back with orange bands. A wide grey boom stretches out to both sides under the body, fitted with small orange nozzles that release short pale mist cones. A tiny sensor nose with two green lights sits at the front. Chunky farm machinery, matte painted metal, faceted geometry, warm key light, soft teal rim, soft shadow, no text.",
+    "details": [
+      "Flat harvest-gold body with cream panel plates",
+      "Four large rotor shrouds with lime rim dots",
+      "Twin round teal spray tanks with orange bands",
+      "Wide grey boom with orange nozzles and pale mist"
+    ],
+    "palette": [
+      "#F4B83F",
+      "#F1E1C3",
+      "#2E6470",
+      "#E87524",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "real crop duster plane",
+      "pilot",
+      "photoreal liquid",
+      "huge wings"
+    ],
+    "tags": [
+      "vehicle",
+      "drone",
+      "crop sprayer",
+      "farm",
+      "rotor",
+      "tanks",
+      "mist"
+    ]
+  },
+  {
+    "id": "VH-71",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P20",
+    "name": "Medevac Tilt-Rotor Drone",
+    "tagline": "A white medevac drone with two tilt rotors and an orange rescue pod slung below.",
+    "summary": "A medical rescue drone: rounded white-and-orange body, two large side tilt rotors, a lime status band and a cream rescue pod with a red cross clamped under its belly.",
+    "prompt": "Low-poly 3D game drone of a medevac tilt-rotor drone, three-quarter front view, hovering above a pale sand studio floor. Rounded white body with a burnt-orange nose stripe, dark teal sensor window, grey skids and two large side rotors in orange shrouds that tilt forward. A glowing lime band wraps the middle, and two round headlamps sit at the front. Clamped under the belly is a capsule-shaped cream rescue pod with an orange rim and a bold red cross plate. Chunky rescue aircraft, matte painted metal, faceted geometry, warm key light, soft teal rim, soft shadow, no text.",
+    "details": [
+      "Rounded white body with burnt-orange nose stripe",
+      "Two large side rotors in orange shrouds",
+      "Glowing lime status band and twin headlamps",
+      "Cream rescue pod with red cross plate"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#E87524",
+      "#B63C2A",
+      "#A7D23C",
+      "#2E6470"
+    ],
+    "avoid": [
+      "real helicopter",
+      "military missiles",
+      "patient",
+      "photoreal medical gear"
+    ],
+    "tags": [
+      "vehicle",
+      "drone",
+      "medevac",
+      "tilt rotor",
+      "rescue",
+      "medical",
+      "hover"
+    ]
+  },
+  {
+    "id": "VH-72",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P19",
+    "name": "River Patrol Skiff",
+    "tagline": "A low teal river boat with a caged fan, a light bar and orange rub rails.",
+    "summary": "A shallow-water patrol boat: long slate-teal hull, cream deck, orange rub rails, a rear roll cage with a caged pusher fan, twin bench seats and a front light bar.",
+    "prompt": "Low-poly 3D game vehicle of a small river patrol skiff, three-quarter front view, resting on a pale sand studio floor. Long shallow slate-teal hull with a cream flat deck, orange rub rails and a dark charcoal keel strip. A simple grey roll cage at the back holds a big caged pusher fan in an orange ring, two grey bench seats sit in the middle and a short light bar with two pale lamps rises at the bow. A coiled rope and a small teal cooler sit on deck. Chunky rugged boat, matte painted metal, faceted geometry, warm key light, soft teal rim, soft contact shadow, no pilot, no readable text.",
+    "details": [
+      "Long shallow slate-teal hull with cream deck",
+      "Orange rub rails and charcoal keel strip",
+      "Rear roll cage with caged pusher fan in orange ring",
+      "Twin bench seats, bow light bar and coiled rope"
+    ],
+    "palette": [
+      "#2E6470",
+      "#F1E1C3",
+      "#E87524",
+      "#262A30",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "modern yacht",
+      "sailboat",
+      "pilot",
+      "real wood planks"
+    ],
+    "tags": [
+      "vehicle",
+      "boat",
+      "skiff",
+      "river",
+      "patrol",
+      "fan boat",
+      "teal"
+    ]
+  },
+  {
+    "id": "VH-73",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P19",
+    "name": "Croc-Shaped Swamp Skimmer",
+    "tagline": "A low hover skimmer shaped like a blocky crocodile with seats on its back.",
+    "summary": "A playful swamp skimmer: a long olive-green crocodile-shaped hull with a toothy snout, stubby hover pads, a fan tail and two cream saddle seats with orange rails.",
+    "prompt": "Low-poly 3D game vehicle of a crocodile-shaped swamp skimmer, three-quarter front view, floating low over a pale sand studio floor. Long blocky olive-green hull shaped like a friendly crocodile, with a wide snout, cream teeth plates, two raised orange eye domes, ridged back scales and a short fan tail in a grey ring. Four round dark hover pads sit under the belly, and two cream saddle seats with orange grab rails are set into the back behind a small handlebar and a lime beacon. Playful toy-like craft, matte painted hull, faceted geometry, warm key light, soft teal rim, soft shadow, no rider, no readable text.",
+    "details": [
+      "Blocky olive-green crocodile-shaped hull",
+      "Wide snout with cream teeth plates and orange eye domes",
+      "Ridged back with two cream saddle seats and orange rails",
+      "Four round hover pads and grey ring fan tail"
+    ],
+    "palette": [
+      "#6F8E4B",
+      "#F1E1C3",
+      "#E87524",
+      "#262A30",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "real alligator",
+      "photoreal scales",
+      "rider",
+      "fangs and gore"
+    ],
+    "tags": [
+      "vehicle",
+      "skimmer",
+      "hover",
+      "crocodile",
+      "swamp",
+      "fan tail",
+      "playful"
+    ]
+  },
+  {
+    "id": "VH-74",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P22",
+    "name": "Mobile Lab Trailer",
+    "tagline": "A long cream lab trailer with teal windows, a roof dish and a glowing sample rack.",
+    "summary": "A rolling research station: long cream-and-teal trailer with a strip of teal windows, a folded side awning, roof dish and antennas, and a rack of glowing sample tubes.",
+    "prompt": "Low-poly 3D game vehicle of a mobile laboratory trailer, three-quarter front view, isolated on a pale sand studio floor. Long rectangular cream trailer with a slate-teal lower band, grey corner bumpers and two chunky wheels with orange hubs. One side has a strip of teal glowing windows, a folded cream awning on orange arms and an open hatch showing a rack of glowing lime and violet sample tubes. On the roof sit a small dish, two antennas and a vent box, and a tow hitch extends at the front. Matte painted metal, faceted geometry, warm key light, soft teal rim, soft contact shadow, no text.",
+    "details": [
+      "Long cream trailer with slate-teal lower band",
+      "Strip of glowing teal windows and folded cream awning",
+      "Open hatch with rack of lime and violet sample tubes",
+      "Roof dish, antennas and vent box"
+    ],
+    "palette": [
+      "#F1E1C3",
+      "#2E6470",
+      "#E87524",
+      "#A7D23C",
+      "#5B3A7E"
+    ],
+    "avoid": [
+      "photoreal RV",
+      "pop-out side slides",
+      "people",
+      "readable screens"
+    ],
+    "tags": [
+      "vehicle",
+      "trailer",
+      "laboratory",
+      "mobile lab",
+      "research",
+      "sample tubes",
+      "awning"
+    ]
+  },
+  {
+    "id": "VH-75",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P22",
+    "name": "Orange Crane Arm Attachment",
+    "tagline": "A big folded orange crane jib with a grey claw and a bolted clip-on base.",
+    "summary": "A vehicle add-on: a stout orange lattice crane boom folded over a grey swivel base, with hydraulic rams, a hanging cable and a three-finger claw.",
+    "prompt": "Low-poly 3D game vehicle attachment of a heavy crane arm, three-quarter view, isolated on a pale sand studio floor. Stout burnt-orange lattice boom folded into two hinged sections on a round grey swivel base with bolt lugs and two orange stabilizer pads. Thick grey hydraulic rams with cream rods push the boom, and a steel cable hangs from the tip holding a chunky three-finger grey claw with orange knuckle pins. Small hazard stripes, lime tip lights and scuffed edges finish it. Industrial clip-on add-on, matte painted metal, faceted chunky geometry, warm key light, soft teal rim, soft contact shadow, no vehicle body, no text.",
+    "details": [
+      "Folded burnt-orange lattice boom on grey swivel base",
+      "Bolt lugs and two orange stabilizer pads",
+      "Grey hydraulic rams with cream rods",
+      "Hanging cable with three-finger grey claw"
+    ],
+    "palette": [
+      "#E87524",
+      "#7D858D",
+      "#F1E1C3",
+      "#262A30",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "full crane truck",
+      "tower crane",
+      "cargo load",
+      "photoreal cables"
+    ],
+    "tags": [
+      "vehicle",
+      "attachment",
+      "crane",
+      "boom",
+      "claw",
+      "heavy",
+      "industrial"
+    ]
+  },
+  {
+    "id": "VH-76",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Twin-Tank Water Tanker Sled",
+    "tagline": "A low hover sled that carries two long cream tanks and a coiled orange hose.",
+    "summary": "A liquid-hauling sled: flat orange skid base on four round hover pads, two long cream cylindrical tanks with teal bands, a top hatch and a big orange hose reel at the back.",
+    "prompt": "Low-poly 3D game vehicle of a hover tanker sled, three-quarter front view, floating low over a pale sand studio floor. Flat rectangular burnt-orange skid base with grey bumpers and four round dark teal hover pads underneath. Two long cream cylindrical tanks with slate-teal bands and gold end caps lie side by side, linked by grey pipes to a top valve hatch and a round gauge. At the back sits a large orange hose reel with a coiled cream hose and a stubby nozzle. Chunky frontier utility trailer, matte painted metal, faceted geometry, warm key light, soft teal rim, soft shadow, no tow vehicle, no readable text.",
+    "details": [
+      "Flat orange skid base with four round hover pads",
+      "Two long cream tanks with slate-teal bands",
+      "Top valve hatch, grey pipes and round gauge",
+      "Large orange hose reel with coiled cream hose"
+    ],
+    "palette": [
+      "#E87524",
+      "#F1E1C3",
+      "#2E6470",
+      "#F4B83F",
+      "#7D858D"
+    ],
+    "avoid": [
+      "long fuel tanker truck",
+      "tow truck",
+      "real water",
+      "rust holes"
+    ],
+    "tags": [
+      "vehicle",
+      "tanker",
+      "water",
+      "hover sled",
+      "tanks",
+      "hose reel",
+      "utility"
+    ]
+  }
+]

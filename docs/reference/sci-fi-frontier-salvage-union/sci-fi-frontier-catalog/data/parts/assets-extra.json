@@ -1,0 +1,58 @@
+[
+  {
+    "id": "CH-21",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P18",
+    "name": "Box-Dog Robot D1",
+    "tagline": "A stubby robot dog with a cream box head, dark face screen and four short legs.",
+    "summary": "A friendly four-legged utility robot with a big boxy head, dark visor panel, orange side panels and small antenna, built like a mechanical camp pet.",
+    "prompt": "Low-poly 3D game character of a small box-headed robot dog, three-quarter front view, isolated on a dark plum studio floor. Large cream-grey rectangular head with rounded bevelled edges, a wide dark face screen, two tiny pale-blue eye lights and a short antenna; a compact slate-grey body with orange side panels, teal collar ring and a stubby tail stub. Four short articulated legs with dark knee joints and blocky feet stand in a playful alert pose. Head is about half the robot's height, toy-like friendly proportions. Matte painted metal, faceted planes, soft cool rim light with a warm key, soft contact shadow, no text, no collar tag.",
+    "details": ["Large cream box head with dark visor screen", "Two tiny pale-blue eye lights and short antenna", "Slate body with orange side panels and teal collar", "Four short articulated legs in an alert pose"],
+    "palette": ["#EADFC8", "#3B4250", "#E87524", "#4CB7CF", "#7A4C9E"],
+    "avoid": ["realistic dog anatomy", "tall humanoid robot", "weapons", "photoreal fur"],
+    "tags": ["robot", "robot dog", "box head", "quadruped", "D1", "camp", "pet", "full body"]
+  },
+  {
+    "id": "VH-14",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P07",
+    "name": "Teal Hover-Scooter",
+    "tagline": "A tiny one-person scooter with a round front pod, twin lamps and orange seat.",
+    "summary": "A compact teal-and-orange hover-scooter with a bulbous front nose, twin round lamps, curved handlebars and two small hover pods.",
+    "prompt": "Low-poly 3D game vehicle of a compact one-person hover-scooter, three-quarter front view, isolated on a warm sand-grey studio floor. Rounded teal front pod with a cream stripe, twin round cream headlamps with orange rings and a small dark grille; curved grey handlebars rise to a slim console. A burnt-orange saddle sits over a grey mid-frame, with two small circular hover pods instead of wheels, teal glowing centers, orange footboards and a short rear cargo rack. Cute, stubby proportions like a futuristic scooter crossed with a tiny submersible. Matte painted metal, faceted geometry, warm studio key, soft contact shadow, no rider, no text.",
+    "details": ["Rounded teal front pod with cream stripe", "Twin round cream lamps with orange rings", "Curved handlebars and orange saddle", "Two small circular hover pods with teal centers"],
+    "palette": ["#2E8C90", "#E87524", "#F1E1C3", "#5B6470", "#4CE3E8"],
+    "avoid": ["full motorcycle", "rubber tires with spokes", "two seats", "rider"],
+    "tags": ["vehicle", "scooter", "hover", "teal", "small", "one person", "logistics"]
+  },
+  {
+    "id": "PR-26",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Cap-Wearing Utility Robot",
+    "tagline": "A round white service bot with an orange cap and a friendly single-eye visor.",
+    "summary": "A chunky white-and-teal utility robot with a domed head, orange cap, wide eye visor, barrel torso and tool arms.",
+    "prompt": "Low-poly 3D game prop robot, three-quarter front view, isolated on a pale sand studio floor. Round white head with a wide dark visor containing a single glowing amber eye, a small orange worker's cap on top and a short antenna. Barrel-shaped cream torso with a teal chest panel, orange buttons and grey rubber bumper bands; short segmented arms with mitten grippers and a compact wheeled base with two large dark wheels. Stocky knee-high service droid, cute and sturdy. Matte painted metal and polymer, faceted geometry, warm studio key, soft contact shadow, no text, no tools in hand.",
+    "details": ["Round white head with orange worker cap", "Wide dark visor with a single amber eye", "Cream barrel torso with teal chest panel", "Short arms and a two-wheel utility base"],
+    "palette": ["#EADFC8", "#E87524", "#2E8C90", "#3B4250", "#F4B83F"],
+    "avoid": ["tall humanoid", "weapons", "photoreal plastic", "human face"],
+    "tags": ["robot", "prop", "utility", "orange cap", "service bot", "white", "wheeled"]
+  },
+  {
+    "id": "PR-27",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "SYNCOMM Drill Tank",
+    "tagline": "A squat green-and-cream drilling machine with a huge spiral conical bit.",
+    "summary": "A heavy mining vehicle prop with an oversized cream spiral drill cone, dark tread chassis, teal cab glass and orange hazard details.",
+    "prompt": "Low-poly 3D game prop of a compact industrial drill tank, three-quarter front view, isolated on a pale sand studio floor. Heavy dark-grey tracked chassis with chunky treads and orange hub rings, a boxy cream-and-green body, teal glass cab window, rear engine block, pipes and a small antenna. At the front, an enormous conical cream drill bit with bold spiral grooves and orange worn tip protrudes forward, about as long as the body. Hazard stripes, round lamps and small 'SYNCOMM' plate details. Matte scuffed paint, faceted geometry, warm studio key, soft contact shadow, no driver, no text.",
+    "details": ["Enormous cream spiral conical drill bit", "Dark tracked chassis with orange hub rings", "Cream-and-green body with teal cab glass", "Rear engine block, pipes and hazard stripes"],
+    "palette": ["#6F8E4B", "#EADFC8", "#3B4250", "#E87524", "#4CB7CF"],
+    "avoid": ["tower crane", "handheld drill", "photoreal treads", "driver"],
+    "tags": ["prop", "drill tank", "mining", "drill", "tracked", "SYNCOMM", "machine", "industrial"]
+  }
+]

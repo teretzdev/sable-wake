@@ -1,0 +1,951 @@
+[
+  {
+    "id": "EN-58",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Flat-Topped Mesa Butte",
+    "tagline": "A wide stepped mesa with a flat sandy cap and banded red-orange cliff walls.",
+    "summary": "A broad flat-topped desert butte built from stacked red-orange rock layers, talus skirts and a pale cracked cap.",
+    "prompt": "Low-poly 3D game environment asset of a flat-topped mesa butte, three-quarter view on a pale cream studio background. Broad stepped rock formation with sheer banded walls in terracotta, burnt orange and dusty tan, a flat pale sand cap with a few cracks, and a skirt of tumbled talus blocks around the base. Bold chunky angular planes, matte painted stone, warm key light with cool teal rim shadows, soft contact shadow at the base, no vegetation, no text, no people.",
+    "details": [
+      "Flat pale sand cap on a broad butte",
+      "Banded terracotta and orange cliff walls",
+      "Talus skirt of tumbled blocks at the base",
+      "Stepped ledges and chunky angular planes"
+    ],
+    "palette": [
+      "#C4603A",
+      "#E87524",
+      "#E8C79A",
+      "#6B3A44",
+      "#F0D3A2"
+    ],
+    "avoid": [
+      "snow caps",
+      "green forest",
+      "tall spire",
+      "photoreal rock grain"
+    ],
+    "tags": [
+      "environment",
+      "mesa",
+      "butte",
+      "desert",
+      "terrain",
+      "cliff",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-59",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P14",
+    "name": "Natural Sandstone Arch",
+    "tagline": "A weathered red-rock span with a wide open window and a thick uneven leg.",
+    "summary": "A free-standing sandstone arch with two thick legs, a lumpy curved span and a wide opening framed by layered orange and cream bands.",
+    "prompt": "Low-poly 3D game environment asset of a natural sandstone arch, three-quarter view on a pale cream studio background. Two chunky legs of layered red-orange rock carry a lumpy curved span with a wide irregular opening. Wavy bands of terracotta, cream and dusty rose follow the stone, with chipped corners and small undercut ledges. Bold faceted geometry, matte eroded sandstone, warm low sun, cool violet shadows under the span, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Two thick legs and a lumpy curved span",
+      "Wide irregular window through the rock",
+      "Wavy terracotta, cream and dusty rose bands",
+      "Chipped corners and undercut ledges"
+    ],
+    "palette": [
+      "#C9583A",
+      "#E8A46A",
+      "#F0D3A2",
+      "#7A4A52",
+      "#B63C2A"
+    ],
+    "avoid": [
+      "stone bridge with rails",
+      "green ivy",
+      "thin fragile span",
+      "white marble arch"
+    ],
+    "tags": [
+      "environment",
+      "arch",
+      "sandstone",
+      "rock",
+      "desert",
+      "terrain",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-60",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Balanced Boulder Outcrop",
+    "tagline": "A pile of rounded orange boulders with one big perched stone on top.",
+    "summary": "A balanced rock formation: a stack of fat rounded boulders in warm tan and rust, with a big oval stone perched high on a narrow pedestal.",
+    "prompt": "Low-poly 3D game environment asset of a balanced boulder outcrop, three-quarter view on a pale cream studio background. A stack of fat angular boulders in warm tan, rust and dusty grey-brown, crowned by one big oval stone perched on a narrow pedestal. Simple chunky rock planes, a few crack lines, small loose stones around the base. Matte painted stone, crisp faceted geometry, warm key light with cool teal rim, soft contact shadow, sparse and graphic, no plants, no text, no people.",
+    "details": [
+      "Big oval stone perched on a narrow pedestal",
+      "Stack of fat tan, rust and grey-brown boulders",
+      "Crack lines and small loose base stones",
+      "Simple chunky rock planes"
+    ],
+    "palette": [
+      "#C9854A",
+      "#E8B678",
+      "#8A6A5A",
+      "#6B4A52",
+      "#E87524"
+    ],
+    "avoid": [
+      "precarious tiny contact point",
+      "photoreal boulder scan",
+      "green moss",
+      "snow dusting"
+    ],
+    "tags": [
+      "environment",
+      "boulder",
+      "balanced rock",
+      "outcrop",
+      "desert",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-61",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Gravel Scree Slope",
+    "tagline": "A fan of loose orange and grey stones spilling from a cracked rock lip.",
+    "summary": "A ground-detail slope tile: a rough fan of small loose stones in orange, tan and slate grey spilling out under a broken rock lip.",
+    "prompt": "Low-poly 3D game environment asset of a gravel scree slope, three-quarter view on a pale cream studio background. A wedge-shaped ground patch with a cracked rock lip at the top and a fan of loose angular stones in burnt orange, tan and slate grey spilling downward. Larger chunks sit near the lip, smaller pebbles gather at the toe, with a few smooth patches of sand between. Matte painted stone, crisp facets, warm key light, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Cracked rock lip at the top of the wedge",
+      "Fan of angular orange, tan and grey stones",
+      "Larger chunks above, smaller pebbles at the toe",
+      "Patchy sand between the stones"
+    ],
+    "palette": [
+      "#C9854A",
+      "#E8B678",
+      "#5A6068",
+      "#8A7A64",
+      "#3B3A42"
+    ],
+    "avoid": [
+      "photoreal gravel texture",
+      "green grass",
+      "tall cliff",
+      "single giant rock"
+    ],
+    "tags": [
+      "environment",
+      "scree",
+      "gravel",
+      "slope",
+      "ground detail",
+      "terrain",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-62",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Cracked Salt Flat Patch",
+    "tagline": "Dry cream-colored tile split into raised polygon plates with orange dust in the cracks.",
+    "summary": "A flat ground tile of dried salt pan cracked into chunky cream polygon plates, with orange dust filling the seams and a few tilted slabs.",
+    "prompt": "Low-poly 3D game environment asset of a cracked salt flat patch, three-quarter view on a pale cream studio background. A flat square ground tile split into raised irregular polygon plates of cream-white salt crust, with deep seams filled by warm orange dust and a few tilted broken slabs at the edges. Slight upward curl on the crust plates, chunky beveled cracks. Matte dry surface, crisp facets, warm key light, cool shadow seams, soft contact shadow, no plants, no water, no text, no people.",
+    "details": [
+      "Cream-white salt crust split into polygon plates",
+      "Deep seams filled with warm orange dust",
+      "A few tilted broken slabs at the edges",
+      "Curl-up crust edges and beveled cracks"
+    ],
+    "palette": [
+      "#F0E3CC",
+      "#E8C79A",
+      "#E87524",
+      "#B08A64",
+      "#6B5A52"
+    ],
+    "avoid": [
+      "wet mud",
+      "photoreal salt texture",
+      "snow",
+      "blue ice"
+    ],
+    "tags": [
+      "environment",
+      "salt flat",
+      "cracked ground",
+      "desert",
+      "terrain",
+      "tile",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-63",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Rippled Sand Drift",
+    "tagline": "A soft dune mound with rhythmic ripple ridges and a sunlit orange crest.",
+    "summary": "A low wind-shaped sand drift with gentle curved ripple ridges, a bright orange sunlit crest and cool violet shadow hollows.",
+    "prompt": "Low-poly 3D game environment asset of a rippled sand drift, three-quarter view on a pale cream studio background. Low s-curved dune mound built from broad stacked ripple ridges that sweep across the surface, with a bright sunlit orange crest, warm sand-gold slopes and cool violet-blue shadow hollows. Clean faceted ridges with soft rounded shoulders, matte painted sand, warm low key light, soft contact shadow, sparse and graphic, no plants, no rocks, no text, no people.",
+    "details": [
+      "Low s-curved dune mound",
+      "Broad stacked ripple ridges across the surface",
+      "Bright sunlit orange crest and sand-gold slopes",
+      "Cool violet-blue shadow hollows"
+    ],
+    "palette": [
+      "#E87524",
+      "#F4B83F",
+      "#E8C79A",
+      "#8A6A8A",
+      "#F0D3A2"
+    ],
+    "avoid": [
+      "photoreal sand grain",
+      "footprints",
+      "cactus",
+      "flat floor"
+    ],
+    "tags": [
+      "environment",
+      "sand dune",
+      "ripples",
+      "drift",
+      "desert",
+      "terrain",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-64",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P13",
+    "name": "Oasis Pool",
+    "tagline": "A teal desert pool ringed by pale stones, reeds and a tiny stone spillway.",
+    "summary": "A small oasis: a faceted turquoise pool with a bright cyan rim, ringed by pale boulders, tufts of green reed blades and an old stone spillway.",
+    "prompt": "Low-poly 3D game environment asset of a small oasis pool, three-quarter view on a pale cream studio background. Shallow faceted pool of clear turquoise water with a bright cyan rim and soft inner glow, ringed by chunky pale sandstone boulders and a low ledge. A few clumps of stiff green reed blades and two flat lily pads sit at the edge, with a small stacked-stone spillway pouring a short ribbon of water. Matte stone, simplified glassy water, crisp facets, warm key light, soft contact shadow, no trees, no text, no people.",
+    "details": [
+      "Faceted turquoise pool with bright cyan rim",
+      "Ring of chunky pale sandstone boulders",
+      "Green reed clumps and two flat lily pads",
+      "Small stacked-stone spillway with water ribbon"
+    ],
+    "palette": [
+      "#2E9AA8",
+      "#4CE3E8",
+      "#E8C79A",
+      "#6FAE4B",
+      "#8A7A64"
+    ],
+    "avoid": [
+      "photoreal water",
+      "palm trees",
+      "large lake",
+      "swimming people"
+    ],
+    "tags": [
+      "environment",
+      "oasis",
+      "pool",
+      "water",
+      "desert",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-65",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P14",
+    "name": "Twin-Tier Waterfall Cliff",
+    "tagline": "A stepped rock wall with two chutes of pale water falling into turquoise pools.",
+    "summary": "A two-step waterfall cliff: orange layered rock shelves with a small upper chute and a wider lower fall, dropping into churning turquoise pools with white foam blocks.",
+    "prompt": "Low-poly 3D game environment asset of a two-tier waterfall cliff, three-quarter view on a pale cream studio background. Stepped shelf of layered orange-tan rock with a narrow upper chute of pale water falling onto a rock ledge, then widening into a second fall that drops into a round turquoise pool. Chunky white foam blocks, pale blue spray shards and a few dark wet rock faces around the water. Matte painted rock, simplified faceted water, warm key light, cool teal rim, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Two stepped rock shelves with upper and lower falls",
+      "Wide lower fall dropping into a round turquoise pool",
+      "Chunky white foam blocks and pale spray shards",
+      "Dark wet rock faces beside the water"
+    ],
+    "palette": [
+      "#E8A46A",
+      "#C9583A",
+      "#2E9AA8",
+      "#8FE3F2",
+      "#F1E6D2"
+    ],
+    "avoid": [
+      "photoreal rushing water",
+      "rainforest surroundings",
+      "tiny thin stream",
+      "snowy mountains"
+    ],
+    "tags": [
+      "environment",
+      "waterfall",
+      "cliff",
+      "water",
+      "pool",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-66",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Turquoise Hot Spring Pool",
+    "tagline": "A round travertine pool of milky cyan water with stepped rim terraces and steam.",
+    "summary": "A steaming hot spring: a round pool of milky cyan water held by stepped pale mineral terraces, with soft stylized steam puffs rising.",
+    "prompt": "Low-poly 3D game environment asset of a hot spring pool, three-quarter view on a pale cream studio background. Round pool of milky turquoise water cupped by stepped cream and pale-orange mineral terraces that spill into a small lower basin. Thick soft white steam puffs rise in chunky faceted curls from the surface, and bright cyan highlights trace the waterline. Matte mineral crust, simplified glossy water, warm key light with cool teal rim, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Round milky turquoise pool",
+      "Stepped cream and pale-orange mineral terraces",
+      "Small lower catchment basin",
+      "Chunky faceted white steam puffs"
+    ],
+    "palette": [
+      "#5AC8D8",
+      "#9FE8EC",
+      "#F0DCC2",
+      "#E8A46A",
+      "#3B8A96"
+    ],
+    "avoid": [
+      "photoreal steam",
+      "snow banks",
+      "wooden bathhouse",
+      "swimmers"
+    ],
+    "tags": [
+      "environment",
+      "hot spring",
+      "pool",
+      "steam",
+      "water",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-67",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Bubbling Mud Pot",
+    "tagline": "A grey-brown mud bubble pool with fat popping domes and thick splashes.",
+    "summary": "A mud pot: a shallow grey-brown pool with raised cracked clay lips and several fat bubbles caught mid-pop, with dark thick splashes.",
+    "prompt": "Low-poly 3D game environment asset of a bubbling mud pot, three-quarter view on a pale cream studio background. Shallow round pool of grey-brown mud sitting inside a raised ring of cracked orange clay, with several fat half-popped bubbles, one tall stretched dome and dark thick splash crowns frozen in the air. A few drips hang on the clay rim. Matte painted mud, simplified chunky fluid forms, crisp facets, warm key light with cool teal rim, soft contact shadow, no steam clouds, no plants, no text, no people.",
+    "details": [
+      "Shallow round pool of grey-brown mud",
+      "Raised ring of cracked orange clay",
+      "Fat half-popped bubbles and one tall stretched dome",
+      "Dark thick splash crowns frozen mid-pop"
+    ],
+    "palette": [
+      "#7A6652",
+      "#A88A64",
+      "#E87524",
+      "#4A3E36",
+      "#C9A87A"
+    ],
+    "avoid": [
+      "photoreal mud",
+      "green toxic slime",
+      "large geyser",
+      "trees"
+    ],
+    "tags": [
+      "environment",
+      "mud pot",
+      "bubbles",
+      "pool",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-68",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Steaming Geyser Vent",
+    "tagline": "A cone of pale mineral crust with a cyan throat that shoots a steam column.",
+    "summary": "A small geyser cone: a stepped pale mineral mound with a glowing cyan throat and a tall twist of chunky white steam and droplets.",
+    "prompt": "Low-poly 3D game environment asset of a steaming geyser vent, three-quarter view on a pale cream studio background. Low stepped cone of pale cream and orange mineral crust around a dark throat that glows bright cyan. A tall twist of chunky faceted white steam puffs shoots upward with a few small pale-blue droplet blocks at the base. Cracked crust plates and warm rust stains ring the mound. Matte mineral surfaces, crisp facets, warm key light with cool teal glow, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Low stepped cone of pale mineral crust",
+      "Dark throat glowing bright cyan",
+      "Tall twist of chunky white steam puffs",
+      "Pale-blue droplet blocks and rust stains"
+    ],
+    "palette": [
+      "#EAD9BE",
+      "#E8A46A",
+      "#4CE3E8",
+      "#F1EEE6",
+      "#B63C2A"
+    ],
+    "avoid": [
+      "photoreal eruption",
+      "tall thin water jet",
+      "green grass",
+      "people"
+    ],
+    "tags": [
+      "environment",
+      "geyser",
+      "vent",
+      "steam",
+      "crust",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-69",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Cave Mouth Rock",
+    "tagline": "A heavy rock outcrop with a dark arched opening, jagged teeth and pale rim light.",
+    "summary": "A cave entrance built into a squat orange-brown rock outcrop, with a wide black arched mouth, chunky rock fangs and a worn path of flat stones.",
+    "prompt": "Low-poly 3D game environment asset of a cave mouth rock, three-quarter view on a pale cream studio background. Squat orange-brown rock outcrop with a wide arched opening that fades to dark charcoal inside, framed by chunky hanging and rising stone teeth. Layered sandstone ledges and a few pale crystal flecks sit around the rim, with flat worn stepping stones leading to the mouth. Bold faceted geometry, matte painted rock, warm key light, cool teal rim on the cave lip, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Squat orange-brown rock outcrop",
+      "Wide dark arched cave mouth",
+      "Chunky hanging and rising rock teeth",
+      "Flat stepping stones leading inside"
+    ],
+    "palette": [
+      "#B66A3A",
+      "#E8A46A",
+      "#262A30",
+      "#6B4A52",
+      "#4CE3E8"
+    ],
+    "avoid": [
+      "photoreal cave interior",
+      "stalactite forest",
+      "glowing green slime",
+      "people"
+    ],
+    "tags": [
+      "environment",
+      "cave",
+      "rock",
+      "entrance",
+      "desert",
+      "terrain",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-70",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Sunken Sinkhole",
+    "tagline": "A round terraced pit with banded rock walls and a dusty turquoise pool at the bottom.",
+    "summary": "A circular sinkhole ground tile: stepped rings of red-brown rock sinking to a small dusty teal pool with scattered rubble and a broken rim.",
+    "prompt": "Low-poly 3D game environment asset of a sunken sinkhole, three-quarter view on a pale cream studio background. Round terraced pit dropping through stepped rings of red-brown and tan rock into a small dusty teal pool at the bottom, with rubble chunks on the ledges and one broken bite out of the upper rim. Bold banded strata, chunky angular steps and clear concentric layering. Matte stone and simplified water, crisp facets, warm key light, cool shadow rings, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Circular terraced pit with stepped rock rings",
+      "Small dusty teal pool at the bottom",
+      "Rubble chunks on the ledges",
+      "One broken bite out of the upper rim"
+    ],
+    "palette": [
+      "#B66A3A",
+      "#E8A46A",
+      "#E8C79A",
+      "#3B8A96",
+      "#5A3A44"
+    ],
+    "avoid": [
+      "photoreal crater photo",
+      "lush plants",
+      "bottomless black hole",
+      "straight walls"
+    ],
+    "tags": [
+      "environment",
+      "sinkhole",
+      "pit",
+      "terrain",
+      "tile",
+      "desert",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-71",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P17",
+    "name": "Impact Crater Ring",
+    "tagline": "A shallow bowl of scorched rock ringed by a raised lip of orange ejecta.",
+    "summary": "A fresh impact crater: a wide shallow bowl of charcoal-scorched rock with a raised jagged rim of orange ejecta blocks and radiating scorch streaks.",
+    "prompt": "Low-poly 3D game environment asset of an impact crater ring, three-quarter view on a pale cream studio background. Wide shallow bowl of charred charcoal rock with a raised jagged rim made of stacked orange ejecta blocks, radiating scorch streaks and a few glassy dark shards. The center dips to a flat cracked floor with glowing ember specks. Matte scorched stone with soft warm glow, crisp facets, warm key light with cool teal rim, soft contact shadow, no smoke, no plants, no text, no people.",
+    "details": [
+      "Wide shallow bowl of charred rock",
+      "Raised jagged rim of stacked orange ejecta",
+      "Radiating scorch streaks and glassy dark shards",
+      "Flat cracked floor with glowing ember specks"
+    ],
+    "palette": [
+      "#3B3A42",
+      "#262A30",
+      "#E87524",
+      "#B63C2A",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "photoreal explosion",
+      "tall mushroom cloud",
+      "green vegetation",
+      "smooth round bowl"
+    ],
+    "tags": [
+      "environment",
+      "crater",
+      "impact",
+      "rock",
+      "terrain",
+      "landing zone",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-72",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P17",
+    "name": "Fallen Meteor Rock",
+    "tagline": "A pitted charcoal boulder with glowing orange crevices and broken shards.",
+    "summary": "A semi-buried meteorite chunk: an angular charcoal-black boulder with glassy scorched faces, glowing orange cracks and small shards scattered in a dusty hollow.",
+    "prompt": "Low-poly 3D game environment asset of a fallen meteor rock, three-quarter view on a pale cream studio background. Angular charcoal-black boulder half sunk in a dusty hollow, with pitted faces, glassy melted ridges and bright glowing orange cracks branching across the shell. Small broken shards and pebbles of the same dark rock sit around the base with a faint warm glow in the dust. Matte and glassy scorched surfaces, crisp facets, warm key light with cool teal rim, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Angular charcoal-black boulder half sunk in dust",
+      "Glassy melted ridges and pitted faces",
+      "Bright glowing orange cracks across the shell",
+      "Small dark shards scattered around the base"
+    ],
+    "palette": [
+      "#2E3038",
+      "#4A4C54",
+      "#E87524",
+      "#F4B83F",
+      "#6B4A3A"
+    ],
+    "avoid": [
+      "space photo",
+      "tall smoke trail",
+      "green crystals",
+      "tiny pebble"
+    ],
+    "tags": [
+      "environment",
+      "meteor",
+      "rock",
+      "glowing cracks",
+      "space debris",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-73",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Shattered Geode Boulder",
+    "tagline": "A cracked brown boulder split open to show fat cyan and violet crystals inside.",
+    "summary": "A broken geode: a rough tan boulder cracked wide into two halves with a cluster of chunky cyan, violet and pale blue crystals bursting from the hollow center.",
+    "prompt": "Low-poly 3D game environment asset of a shattered geode boulder, three-quarter view on a pale cream studio background. Rough tan-brown geode boulder split into two cracked halves, revealing a hollow crust lined with chunky faceted crystals in cyan, violet and pale blue that burst upward from the center. A few loose crystal prisms and crumbs of rock sit at the base. Matte rock shell, glossy simple crystals with soft internal glow, warm key light with cool teal rim and soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Tan-brown boulder split into two cracked halves",
+      "Hollow crust lined with chunky cyan and violet crystals",
+      "Crystal cluster bursting upward from the center",
+      "Loose crystal prisms at the base"
+    ],
+    "palette": [
+      "#B08A64",
+      "#4CE3E8",
+      "#7A4C9E",
+      "#9FE8F2",
+      "#3B3A42"
+    ],
+    "avoid": [
+      "photoreal gemstone",
+      "thin needle crystals",
+      "green moss",
+      "wooden chest"
+    ],
+    "tags": [
+      "environment",
+      "geode",
+      "crystal",
+      "boulder",
+      "glowing",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-74",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Petrified Stump",
+    "tagline": "A grey stone tree stump with spiral rock rings and orange crystal splinters.",
+    "summary": "A fossilized stump: a squat grey-brown stone trunk with concentric rock rings on top, splintered petrified roots and small glowing orange crystal shards growing out of the cracks.",
+    "prompt": "Low-poly 3D game environment asset of a petrified stump, three-quarter view on a pale cream studio background. Squat grey-brown stone tree stump with twisting faceted bark ridges, concentric rock rings on the flat top and four chunky root legs gripping the ground. Three small glowing orange crystal shards push out of the cracks in the side. Heavy stone-like weight, matte weathered surface, crisp facets, warm key light with cool teal rim, soft contact shadow, no leaves, no text, no people.",
+    "details": [
+      "Squat grey-brown stone stump with bark ridges",
+      "Concentric rock rings on the flat top",
+      "Four chunky root legs gripping the ground",
+      "Small glowing orange crystal shards in the cracks"
+    ],
+    "palette": [
+      "#8A7A6A",
+      "#B0A08A",
+      "#6B5A52",
+      "#E87524",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "green living tree",
+      "leaves",
+      "realistic wood grain",
+      "small pebble"
+    ],
+    "tags": [
+      "environment",
+      "petrified",
+      "stump",
+      "fossil",
+      "rock",
+      "terrain",
+      "desert"
+    ]
+  },
+  {
+    "id": "EN-75",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Giant Clawed Track Patch",
+    "tagline": "Three deep three-toed footprints pressed into a cracked slab of orange mud.",
+    "summary": "A ground-detail tile with three huge three-toed monster footprints pressed deep into cracked orange-brown mud, with pushed-up rims and dusty water in the deepest toes.",
+    "prompt": "Low-poly 3D game environment asset of giant clawed footprints, three-quarter top-down view on a pale cream studio background. A flat tile of cracked orange-brown mud marked by three large three-toed prints in a walking line, each with deep claw gouges, pushed-up rim ridges and pale dusty water pooled in the deepest toe marks. A few loose mud chunks and pebbles sit around the edges. Matte dry mud, crisp faceted edges, warm key light, cool violet shadows, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Three huge three-toed prints in a walking line",
+      "Deep claw gouges and pushed-up rim ridges",
+      "Pale dusty water in the deepest toe marks",
+      "Cracked orange-brown mud tile"
+    ],
+    "palette": [
+      "#B66A3A",
+      "#E8A46A",
+      "#6B4A3A",
+      "#3B8A96",
+      "#F0D3A2"
+    ],
+    "avoid": [
+      "photoreal ground texture",
+      "human footprints",
+      "green grass",
+      "flat prints"
+    ],
+    "tags": [
+      "environment",
+      "footprints",
+      "track",
+      "ground detail",
+      "creature sign",
+      "terrain",
+      "tile"
+    ]
+  },
+  {
+    "id": "EN-76",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Alien Hive Mound",
+    "tagline": "A lumpy spire mound with dark vents, orange ribs and glowing amber cells.",
+    "summary": "An alien hive mound: a tall bumpy clay-orange spire with ribbed buttresses, dark round vents and warm glowing amber cells packed into hollows.",
+    "prompt": "Low-poly 3D game environment asset of an alien hive mound, three-quarter view on a pale cream studio background. Tall lumpy clay-orange mound made of stacked bulbous towers and ribbed buttresses, honeycombed with dark round vents and small warm glowing amber cells inside hollows. A few chunky spires lean at the top and a low skirt of smaller pods spreads at the base. Matte hardened clay with chitin-like ridges, crisp facets, warm key light with soft amber glow and cool teal rim, soft contact shadow, no insects, no plants, no text, no people.",
+    "details": [
+      "Tall lumpy clay-orange mound with bulbous towers",
+      "Ribbed buttresses and dark round vents",
+      "Warm glowing amber cells inside hollows",
+      "Low skirt of smaller pods at the base"
+    ],
+    "palette": [
+      "#D97A3A",
+      "#E8A46A",
+      "#8A4A32",
+      "#F4B83F",
+      "#FFD66B"
+    ],
+    "avoid": [
+      "photoreal termite mound",
+      "bees or insects",
+      "green slime",
+      "metal building"
+    ],
+    "tags": [
+      "environment",
+      "hive",
+      "mound",
+      "alien",
+      "glowing",
+      "terrain",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-77",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Wind-Carved Mushroom Rock Pair",
+    "tagline": "Two broad-capped mushroom rocks with thin waists and layered orange skirts.",
+    "summary": "A pair of wind-carved mushroom rocks: a tall one and a short one, each with a wide rounded pale cap balanced on a thin eroded waist, with layered orange and cream skirts.",
+    "prompt": "Low-poly 3D game environment asset of two wind-carved mushroom rocks, three-quarter view on a pale cream studio background. A tall rock and a shorter rock, each with a wide rounded pale tan cap balanced on a thin eroded neck, and a flared rusty-orange base skirt. Layered strata wrap the waist, with a few chips knocked out of the caps and loose pebbles at their feet. Bold faceted geometry, matte sandstone, warm key light with cool violet shadow, soft contact shadows, no plants, no text, no people.",
+    "details": [
+      "Tall rock and short rock with wide rounded caps",
+      "Thin eroded necks and flared orange base skirts",
+      "Layered strata wrapping the waists",
+      "Chipped cap edges and loose pebbles"
+    ],
+    "palette": [
+      "#E8C79A",
+      "#C9854A",
+      "#E87524",
+      "#8A5A52",
+      "#F0D3A2"
+    ],
+    "avoid": [
+      "real mushroom gills",
+      "green moss",
+      "photoreal erosion",
+      "single small pebble"
+    ],
+    "tags": [
+      "environment",
+      "mushroom rock",
+      "pillar",
+      "sandstone",
+      "terrain",
+      "pair",
+      "set"
+    ]
+  },
+  {
+    "id": "EN-78",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P14",
+    "name": "Layered Cliff Ledge Tile",
+    "tagline": "A chunky stack of red-orange cliff shelves with flat walkable tops and undercuts.",
+    "summary": "A modular cliff tile: stacked flat sandstone shelves in red-orange, tan and cream with walkable ledges, deep shadowed undercuts and scattered block rubble.",
+    "prompt": "Low-poly 3D game environment asset of a layered cliff ledge tile, three-quarter view on a pale cream studio background. Chunky stack of flat sandstone shelves in red-orange, tan and pale cream, with walkable flat tops, deep shadowed undercuts and blocky vertical cracks. A few loose rubble blocks sit on the ledges and at the base. Bold readable layers, matte painted stone, crisp faceted planes, warm key light with cool violet undercuts, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Stacked flat sandstone shelves",
+      "Walkable flat ledges and deep undercuts",
+      "Red-orange, tan and pale cream bands",
+      "Blocky cracks and loose rubble blocks"
+    ],
+    "palette": [
+      "#C9583A",
+      "#E8A46A",
+      "#F0D3A2",
+      "#6B4A52",
+      "#B66A3A"
+    ],
+    "avoid": [
+      "photoreal cliff scan",
+      "green vines",
+      "tall thin spire",
+      "snow ledges"
+    ],
+    "tags": [
+      "environment",
+      "cliff",
+      "ledge",
+      "tile",
+      "rock",
+      "terrain",
+      "modular"
+    ]
+  },
+  {
+    "id": "EN-79",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P21",
+    "name": "Pack Strider",
+    "tagline": "A long-legged orange pack animal with a saddle frame and a striped neck.",
+    "summary": "A tame frontier pack animal: a lean four-legged alien strider with long bent legs, a small striped head, a stiff neck and a wooden saddle frame with strapped bundles.",
+    "prompt": "Low-poly 3D game creature of a pack strider, three-quarter side view, isolated on a pale sand studio floor. Lean four-legged alien beast with long bent stilt-like legs and broad padded toes, a burnt-orange hide, a stiff striped neck and a small narrow head with two short feeler horns and dark eyes. A grey saddle frame with cream bundle rolls and teal straps sits on its back, and a short tufted tail hangs behind. Friendly chunky proportions, faceted low-poly forms, matte hide, warm key light with soft teal rim, soft contact shadow, no rider, no text.",
+    "details": [
+      "Long bent stilt-like legs with padded toes",
+      "Burnt-orange hide and striped stiff neck",
+      "Small narrow head with two feeler horns",
+      "Grey saddle frame with cream bundles and teal straps"
+    ],
+    "palette": [
+      "#E87524",
+      "#F4B83F",
+      "#E8C79A",
+      "#2E6470",
+      "#3B4250"
+    ],
+    "avoid": [
+      "real horse or camel",
+      "rider",
+      "thin spindly legs",
+      "photoreal fur"
+    ],
+    "tags": [
+      "environment",
+      "creature",
+      "pack animal",
+      "strider",
+      "fauna",
+      "mount",
+      "alien"
+    ]
+  },
+  {
+    "id": "EN-80",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P21",
+    "name": "Horned Grazer",
+    "tagline": "A round woolly herd beast with curled gold horns and a broad flat snout.",
+    "summary": "A placid herd animal: a round barrel-shaped grazer with thick cream-gold fleece tufts, big curled horns, a wide flat muzzle and stubby legs.",
+    "prompt": "Low-poly 3D game creature of a horned grazer, three-quarter side view, isolated on a pale sand studio floor. Round barrel-shaped herd beast with thick tufted fleece in cream and harvest gold, stubby dark legs and a wide flat muzzle with a gentle dark nose. Two big curled gold horns sweep back from a broad head and small droopy ears sit underneath, with a short tufted tail at the back. Calm, friendly, chunky toy-like proportions, faceted low-poly forms, matte hide and wool, warm key light with soft teal rim, soft contact shadow, no text, no people.",
+    "details": [
+      "Round barrel body with cream-gold fleece tufts",
+      "Two big curled gold horns and droopy ears",
+      "Wide flat muzzle with dark nose",
+      "Stubby dark legs and short tufted tail"
+    ],
+    "palette": [
+      "#F4B83F",
+      "#F1E1C3",
+      "#A8804A",
+      "#3B4250",
+      "#E87524"
+    ],
+    "avoid": [
+      "real bull or ram",
+      "photoreal wool",
+      "tall long legs",
+      "predator teeth"
+    ],
+    "tags": [
+      "environment",
+      "creature",
+      "grazer",
+      "herd beast",
+      "fauna",
+      "horned",
+      "alien"
+    ]
+  },
+  {
+    "id": "EN-81",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Sand Eel Mound",
+    "tagline": "A ring of sand vents with a segmented purple-grey eel poking its head out.",
+    "summary": "A burrowing sand predator shown at its mound: a ring of raised sand vents with a thick segmented purple-grey eel rising up, its round toothed mouth open and two glowing lime eyes.",
+    "prompt": "Low-poly 3D game creature asset of a sand eel mound, three-quarter view on a pale sand studio floor. A raised ring of sandy vents and cracked tubes with one thick segmented eel emerging upright from the center. The eel is purple-grey with pale belly bands, short stubby fins, two glowing lime eyes and a round open mouth ringed with blunt teeth. Loose sand chunks spill around the vents. Bold chunky faceted forms, matte hide and sand, warm key light with cool teal rim, soft contact shadow, no plants, no text, no people.",
+    "details": [
+      "Raised ring of sandy vents at the base",
+      "Thick segmented purple-grey eel rising upright",
+      "Round open mouth ringed with blunt teeth",
+      "Two glowing lime eyes and stubby fins"
+    ],
+    "palette": [
+      "#7A6A8A",
+      "#E8C79A",
+      "#A7D23C",
+      "#4A3E58",
+      "#C9A87A"
+    ],
+    "avoid": [
+      "photoreal worm",
+      "long thin snake",
+      "green slime",
+      "underwater scene"
+    ],
+    "tags": [
+      "environment",
+      "creature",
+      "sand eel",
+      "burrower",
+      "mound",
+      "fauna",
+      "alien"
+    ]
+  },
+  {
+    "id": "EN-82",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P21",
+    "name": "Bloom-Back Tortoise",
+    "tagline": "A slow grey-green tortoise with a huge mossy shell blooming with orange bulb plants.",
+    "summary": "A big slow desert tortoise with a grey-green wrinkled body and a domed shell that grows a garden of moss and glowing orange bulb plants, plus a tiny lantern on its neck strap.",
+    "prompt": "Low-poly 3D game creature of a bloom-back tortoise, three-quarter side view, isolated on a pale sand studio floor. Big slow tortoise with a grey-green wrinkled body, sturdy stubby legs, a heavy beak-like head and sleepy amber eyes. Its tall domed shell is a faceted garden of olive moss patches, orange bulb plants and small glowing amber blossoms, with a tiny lantern hanging from a cream neck strap. Chunky friendly proportions, crisp low-poly facets, matte skin and moss, warm key light with soft teal rim, soft contact shadow, no text, no people.",
+    "details": [
+      "Tall domed shell covered in olive moss",
+      "Glowing orange bulb plants and amber blossoms",
+      "Grey-green body with stubby legs and beak head",
+      "Tiny lantern on a cream neck strap"
+    ],
+    "palette": [
+      "#7A9A5A",
+      "#E8A43A",
+      "#F4B83F",
+      "#4A5A3A",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "photoreal turtle",
+      "water tank",
+      "fast running pose",
+      "sharp teeth"
+    ],
+    "tags": [
+      "environment",
+      "creature",
+      "tortoise",
+      "fauna",
+      "garden shell",
+      "alien",
+      "glowing"
+    ]
+  }
+]

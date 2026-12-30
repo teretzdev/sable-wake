@@ -1,0 +1,72 @@
+[
+  {
+    "id": "VH-22",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Blue Hover Tug Pod",
+    "tagline": "A low blue tug with a rear ring pod and twin front pontoons.",
+    "summary": "A compact blue-grey hover tug: teardrop hull with a cream canopy, twin round front hover pods, a large ring-shaped rear thruster and small orange lights.",
+    "prompt": "Low-poly 3D game vehicle of a compact blue-grey hover tug, three-quarter front view, isolated on a dark plum studio backdrop. Rounded slate-blue central hull with a cream bubble canopy, orange side stripe and small headlamps; two stubby pontoon pods flank the nose with dark teal hover rings, and a large open circular ring pod sits at the rear like a ducted fan with a pale hub and lime light. Chunky compact proportions, matte painted metal, faceted geometry, warm key light with teal rim glow, soft contact shadow, no driver, no text.",
+    "details": ["Rounded slate-blue hull with cream bubble canopy", "Two stubby front pontoons with teal hover rings", "Large open ring-shaped rear thruster", "Orange stripe, headlamps and lime light"],
+    "palette": ["#4B6A8C", "#EADFC8", "#2E8C90", "#E87524", "#A7D23C"],
+    "avoid": ["helicopter", "large spaceship", "rubber wheels", "driver"],
+    "tags": ["vehicle", "hover tug", "blue", "compact", "utility", "pods", "dock"]
+  },
+  {
+    "id": "VH-23",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Red Flatbed Farm Truck",
+    "tagline": "A red six-wheel farm truck with a long cream bed and white rails.",
+    "summary": "A high red utility truck with a boxy cab, tall stacks and a long low flatbed with white side rails and orange toolboxes.",
+    "prompt": "Low-poly 3D game vehicle of a red flatbed farm truck, three-quarter front view, isolated on a dark plum studio backdrop. Tall boxy red cab with a cream roof, dark grille, round headlamps and two vertical exhaust stacks; long low red bed with cream-planked side rails, grey tie hooks, orange toolboxes and three chunky dark wheels per side with orange hubs. Sturdy slightly worn frontier workhorse, matte painted metal, faceted geometry, warm key light, soft contact shadow, no cargo, no driver, no text.",
+    "details": ["Tall boxy red cab with cream roof and dark grille", "Long low flatbed with white side rails", "Orange toolboxes and grey tie hooks", "Six chunky dark wheels with orange hubs"],
+    "palette": ["#B63C2A", "#D94A2E", "#EADFC8", "#3B4250", "#E87524"],
+    "avoid": ["modern pickup truck", "sports car", "cargo load", "driver"],
+    "tags": ["vehicle", "truck", "flatbed", "farm", "red", "six wheel", "utility"]
+  },
+  {
+    "id": "VH-24",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Open-Frame Farm Trailer",
+    "tagline": "A pale skeleton trailer with triangular truss sides and four small wheels.",
+    "summary": "A lightweight farm trailer: a cream-grey open truss frame with diagonal braces, a flat deck, orange clamp accents and four small wheels.",
+    "prompt": "Low-poly 3D game vehicle of an open-frame farm trailer, three-quarter front view, isolated on a dark plum studio backdrop. Long rectangular trailer built from cream-grey triangular truss side frames with visible diagonal braces and orange corner clamps, a slatted flat deck, a short front hitch bar and four small dark wheels with cream hubs. Part of the truss is a separate matching skeletal panel leaning behind it. Lightweight industrial look, matte painted metal, faceted geometry, warm key light, soft contact shadow, no cargo, no text.",
+    "details": ["Cream-grey triangular truss side frames", "Orange corner clamps and slatted flat deck", "Short front hitch bar", "Four small dark wheels with cream hubs"],
+    "palette": ["#C9B89A", "#8A8E94", "#E87524", "#3B4250", "#EADFC8"],
+    "avoid": ["enclosed box trailer", "heavy modern semitrailer", "cargo", "photoreal metal"],
+    "tags": ["vehicle", "trailer", "truss frame", "farm", "open frame", "attachment"]
+  },
+  {
+    "id": "VH-25",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Bubble-Canopy Weather Cart",
+    "tagline": "A rounded teal canopy cart with a grey base and purple-green trim.",
+    "summary": "A small enclosed bubble cart: dark teal glass-like canopy over a grey chassis, purple and lime trim and small low hover pads.",
+    "prompt": "Low-poly 3D game vehicle of a small bubble-canopy cart, three-quarter front view, isolated on a dark plum studio backdrop. Compact rounded grey chassis with short stabilizer feet, a dark teal faceted bubble canopy covering the top half, framed in mint green with two purple side panels and lime indicator dots. The front has a small cream light bar and orange handle detail; the low base has four tiny round hover pads. Snug weatherproof pod look, matte painted metal with glossy simplified canopy, faceted geometry, warm key light, soft contact shadow, no driver, no text.",
+    "details": ["Dark teal faceted bubble canopy", "Mint-green frame with purple side panels", "Grey chassis with four tiny hover pads", "Front cream light bar and orange handle detail"],
+    "palette": ["#2E8C90", "#7A4C9E", "#8A8E94", "#A7D23C", "#EADFC8"],
+    "avoid": ["real car", "large van", "rubber tires with tread", "driver"],
+    "tags": ["vehicle", "bubble canopy", "cart", "hover", "weather pod", "compact", "purple"]
+  },
+  {
+    "id": "VH-26",
+    "kind": "asset",
+    "category": "vehicles",
+    "ref": "P27",
+    "name": "Tarped Cargo Load Pods",
+    "tagline": "Low brown and slate tarp-covered loads that clip onto trailers and pads.",
+    "summary": "Two strapped cargo loads: a low rust-brown tarp-covered bulk and a darker slate tarp-covered load with cream ribs and orange tie-downs.",
+    "prompt": "Low-poly 3D game vehicle attachment sheet of two tarp-covered cargo loads, three-quarter view, isolated on a dark plum studio backdrop. One low rounded load wrapped in a rust-brown tarp with visible fold ridges, a cream strap and small grey corner hooks; one taller dark slate tarp-covered load with pale cream ribs showing through and orange tie-down bands over a flat skid base. Soft faceted fabric forms, matte painted canvas, warm key light, soft contact shadow, no trailers, no text.",
+    "details": ["Low rust-brown tarp load with fold ridges", "Taller dark slate tarp load with cream ribs", "Orange tie-down bands and cream strap", "Flat skid base with grey hooks"],
+    "palette": ["#8E5A3A", "#3B4250", "#EADFC8", "#E87524", "#B63C2A"],
+    "avoid": ["uncovered crate", "photoreal cloth", "large shipping container", "text"],
+    "tags": ["vehicle", "cargo", "tarp", "load", "attachment", "trailer", "pair"]
+  }
+]

@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PR-41",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Rustic Dining Table & Mismatched Chairs",
+    "tagline": "A long plank table ringed by a bench, two chairs, a stool and a small jug.",
+    "summary": "A communal mess table set: a thick plank-top table on grey trestle legs with a bench, two mismatched chairs, a red stool and a small cream jug.",
+    "prompt": "Low-poly 3D game prop set of a frontier dining table and seating, three-quarter view on a pale cream studio floor. Main item: a long thick plank-top table in warm tan wood on chunky grey trestle legs, with an orange bench tucked under one side, two mismatched wooden chairs, one red stool and a small cream jug on top. Sturdy worn edges, matte painted wood and metal, faceted geometry, warm studio key with soft cool rim, soft contact shadows, no characters, no text.",
+    "details": [
+      "Thick tan plank table on grey trestle legs",
+      "Orange bench and two mismatched wooden chairs",
+      "One red stool and a cream jug",
+      "Sturdy chunky worn proportions"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#8A8E94", "#EADFC8", "#B63C2A"],
+    "avoid": ["ornate carved furniture", "photoreal wood grain", "tablecloth", "characters"],
+    "tags": ["prop", "table", "chairs", "bench", "furniture", "dining", "set"]
+  },
+  {
+    "id": "PR-42",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Cantina Bar Stool Trio",
+    "tagline": "Three chunky round bar stools with metal foot rails and worn padded seats.",
+    "summary": "A matching trio of tall cantina stools: one orange, one teal and one cream, each with a padded round seat and thick tubular legs with circular foot rails.",
+    "prompt": "Low-poly 3D game prop sheet of three cantina bar stools, three-quarter front view on a pale cream studio floor. Tall stools with thick padded round seats, stubby cylindrical frames and circular foot rails in grey metal. One stool is burnt orange, one slate teal and one dust cream, all with scuffed matte paint and stitched seat buttons. Squat chunky proportions, faceted legs and cushions, warm studio key, soft contact shadows, no characters, no text.",
+    "details": [
+      "Three tall round padded stools",
+      "Orange, teal and cream seat colors",
+      "Grey tubular frames with circular foot rails",
+      "Scuffed matte paint and seat buttons"
+    ],
+    "palette": ["#E87524", "#2E8C90", "#EADFC8", "#8A8E94", "#3B4250"],
+    "avoid": ["thin wire legs", "chrome modern bar stools", "photoreal leather", "characters"],
+    "tags": ["prop", "bar stool", "stool", "cantina", "furniture", "trio", "set"]
+  },
+  {
+    "id": "PR-43",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Wooden Porch Bench",
+    "tagline": "A slatted wooden bench with orange cushion, curved armrests and cream pillows.",
+    "summary": "A wide slatted wooden porch bench with chunky curved armrests, a padded burnt-orange seat cushion, two cream pillows and short sturdy legs.",
+    "prompt": "Low-poly 3D game prop of a wooden porch bench, three-quarter front view, isolated on a pale cream studio floor. Wide slatted bench in warm tan wood with chunky curved armrests, short splayed legs and a dark metal brace underneath. A burnt-orange padded seat cushion and two small cream pillows rest against the slatted back. Worn rounded edges, matte painted wood and canvas, faceted geometry, warm studio key with soft cool rim, soft contact shadow, no characters, no text.",
+    "details": [
+      "Wide tan slatted wooden bench",
+      "Chunky curved armrests and short legs",
+      "Burnt-orange seat cushion",
+      "Two cream pillows and dark metal brace"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#EADFC8", "#3B4250", "#8A8E94"],
+    "avoid": ["park bench with iron curls", "photoreal wood grain", "long waiting-room bench", "characters"],
+    "tags": ["prop", "bench", "porch", "furniture", "wooden", "seating"]
+  },
+  {
+    "id": "PR-44",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P19",
+    "name": "Striped Rope Hammock",
+    "tagline": "A sagging striped sling with wooden spreader bars, knotted ropes and fringe.",
+    "summary": "A single hammock prop: a wide striped fabric sling in orange, cream and teal, strung from wooden spreader bars with knotted rope tails and fringe.",
+    "prompt": "Low-poly 3D game prop of a rope hammock, three-quarter view, isolated on a pale sand studio floor. A deep sagging sling of striped canvas in burnt orange, dust cream and slate teal, gathered at both ends to chunky wooden spreader bars. Thick knotted ropes trail from each bar into a hanging loop, with short cream fringe along the lower edge and two small grey pillows inside. Matte woven fabric and rope, faceted folds, warm studio key, soft contact shadow, no trees, no characters, no text.",
+    "details": [
+      "Sagging orange, cream and teal striped sling",
+      "Chunky wooden spreader bars at both ends",
+      "Thick knotted rope tails with hanging loops",
+      "Cream fringe and two small grey pillows"
+    ],
+    "palette": ["#E87524", "#EADFC8", "#2E8C90", "#C98C4A", "#3B4250"],
+    "avoid": ["rope-only net hammock", "hammock with trees", "photoreal fabric weave", "characters"],
+    "tags": ["prop", "hammock", "camp", "rope", "rest", "outdoor"]
+  },
+  {
+    "id": "PR-45",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P18",
+    "name": "Bedroll & Camp Bedding Set",
+    "tagline": "A rolled canvas bedroll, folded blanket, pillow and cap resting on a sleeping mat.",
+    "summary": "A compact camp bedding kit: a dark green sleeping mat with a rolled tan bedroll, a folded orange blanket, a small cream pillow and a carry cover.",
+    "prompt": "Low-poly 3D game prop sheet of camp bedding, three-quarter view on a pale cream studio floor. Include a flat dark-olive sleeping mat with rolled corners, a tightly rolled tan canvas bedroll bound by two leather straps, a folded burnt-orange wool blanket with cream stripes, a small cream pillow and a loose grey bedroll cover with a handle. Chunky soft shapes, simplified fabric folds, matte canvas and wool, faceted geometry, warm studio key, soft contact shadows, no tent, no characters, no text.",
+    "details": [
+      "Flat dark-olive sleeping mat",
+      "Rolled tan bedroll with two leather straps",
+      "Folded orange blanket with cream stripes",
+      "Small cream pillow and grey carry cover"
+    ],
+    "palette": ["#5E6B3E", "#C98C4A", "#E87524", "#EADFC8", "#8A8E94"],
+    "avoid": ["inflatable modern air mattress", "photoreal fabric", "full tent scene", "characters"],
+    "tags": ["prop", "bedroll", "camp", "bedding", "blanket", "pillow", "set"]
+  },
+  {
+    "id": "PR-46",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Metal Drum Barrels",
+    "tagline": "Three dented steel drums in orange, teal and cream with hazard bands.",
+    "summary": "A trio of industrial steel drums: one burnt orange with a hazard band, one slate teal and one cream, each with ribbed rings, bungs and scuffed lids.",
+    "prompt": "Low-poly 3D game prop sheet of three steel drum barrels, three-quarter view on a pale sand studio floor. Chunky cylindrical drums with rolled ribbed rings, dented sides, round lid caps and small bung plugs. One drum is burnt orange with a yellow hazard band, one is slate teal with a cream stripe and one is dust cream with an orange lid. Scuffed matte paint, chipped edges and a few rust nicks, faceted curves, warm studio key, soft contact shadows, no text.",
+    "details": [
+      "Three ribbed cylindrical steel drums",
+      "Orange, slate teal and cream paint jobs",
+      "Round lids, bung plugs and hazard band",
+      "Scuffed matte paint with rust nicks"
+    ],
+    "palette": ["#E87524", "#2E8C90", "#EADFC8", "#F4B83F", "#3B4250"],
+    "avoid": ["wooden wine barrels", "shiny chrome drums", "photoreal rust", "stacked tower"],
+    "tags": ["prop", "barrel", "drum", "steel", "container", "industrial", "set"]
+  },
+  {
+    "id": "PR-47",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Wooden Barrel & Tap",
+    "tagline": "A bulging plank barrel with dark hoops, a brass spout and a wooden bung.",
+    "summary": "A classic bulging wooden barrel built from tan staves, banded with thick grey hoops, with a small brass tap, a wooden drip tray and a red bung.",
+    "prompt": "Low-poly 3D game prop of a wooden barrel with a tap, three-quarter view, isolated on a pale cream studio floor. Fat bulging barrel made of thick tan wooden staves, bound by three broad dark grey metal hoops with visible rivets. A small brass tap and handle project from the lower front above a shallow wooden drip tray, and a red plug sits in the top. Chunky stylized proportions, matte painted wood and metal, faceted staves, warm studio key, soft contact shadow, no text.",
+    "details": [
+      "Bulging barrel of thick tan staves",
+      "Three riveted dark grey metal hoops",
+      "Brass tap over a shallow drip tray",
+      "Red plug on the barrel top"
+    ],
+    "palette": ["#C98C4A", "#5B6470", "#B98A3C", "#B63C2A", "#EADFC8"],
+    "avoid": ["wine barrels with logos", "photoreal oak grain", "metal keg", "characters"],
+    "tags": ["prop", "barrel", "wooden", "tap", "cask", "container", "cantina"]
+  },
+  {
+    "id": "PR-48",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Fuel Jerry Can Cluster",
+    "tagline": "Three chunky fuel cans in orange, olive and grey with caps and carry handles.",
+    "summary": "A cluster of three rectangular fuel cans with X-shaped side ribs, stubby spouts, top carry handles and hazard-colored caps.",
+    "prompt": "Low-poly 3D game prop sheet of three fuel jerry cans, three-quarter view on a pale sand studio floor. Chunky rectangular cans with rounded corners, pressed X-ribbed side panels, thick top handles and stubby angled spouts with bright caps. One can is burnt orange, one olive green and one grey with an orange stripe. Scuffed matte painted metal, small hazard label squares, faceted geometry, warm studio key, soft contact shadows, no hands, no readable text.",
+    "details": [
+      "Three rectangular cans with X-ribbed sides",
+      "Orange, olive and grey colorways",
+      "Stubby angled spouts and bright caps",
+      "Thick top carry handles"
+    ],
+    "palette": ["#E87524", "#6F7A3E", "#8A8E94", "#F4B83F", "#3B4250"],
+    "avoid": ["clear plastic jugs", "photoreal fuel cans", "modern NATO logos", "leaking fuel"],
+    "tags": ["prop", "jerry can", "fuel", "can", "container", "garage", "set"]
+  },
+  {
+    "id": "PR-49",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Roughneck Ammo Chest",
+    "tagline": "An olive lockbox with orange latches and a tray of cartridges and cell packs.",
+    "summary": "A low rectangular ammo chest in olive green with corner brackets, orange latches, a rope handle and a pull-out tray of brass and teal cell cartridges.",
+    "prompt": "Low-poly 3D game prop of a low ammo chest, three-quarter front view, isolated on a pale cream studio floor. Rectangular olive-green chest with rounded lid, worn metal corner brackets, two orange latches, a rope carry handle and a faded yellow stripe. A shallow tray is pulled partway out, showing rows of chunky brass cartridges and two glowing teal cell packs. Chunky toy-like scale, scuffed matte paint, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Olive-green chest with rounded lid",
+      "Metal corner brackets and two orange latches",
+      "Rope carry handle and faded yellow stripe",
+      "Pull-out tray of brass cartridges and teal cells"
+    ],
+    "palette": ["#6F7A3E", "#E87524", "#F4B83F", "#4CE3E8", "#3B4250"],
+    "avoid": ["modern gun safe", "photoreal bullet boxes", "explosives labels", "hands"],
+    "tags": ["prop", "ammo chest", "lockbox", "cartridges", "storage", "frontier"]
+  },
+  {
+    "id": "PR-50",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P02",
+    "name": "Saddle Rack & Tack Stand",
+    "tagline": "A wooden saddle stand holding an orange-trimmed saddle, pad and coiled rope.",
+    "summary": "A frontier tack prop: a grey metal saddle rack on a wide base with a tan-and-orange leather saddle, striped pad, hanging bridle and coiled rope.",
+    "prompt": "Low-poly 3D game prop of a saddle rack with tack, three-quarter view, isolated on a pale sand studio floor. Sturdy freestanding rack with a wide wooden base, grey tubular frame and curved saddle horn bar. A chunky tan leather saddle with burnt-orange blanket trim sits on top, with a striped teal saddle pad underneath, a hanging bridle on a side hook and a coiled cream rope. Worn matte leather and painted metal, faceted chunky shapes, warm studio key, soft contact shadow, no text, no animal.",
+    "details": [
+      "Freestanding grey rack with wide wooden base",
+      "Tan leather saddle with orange trim",
+      "Striped teal pad underneath",
+      "Hanging bridle and coiled cream rope"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#2E8C90", "#EADFC8", "#5B6470"],
+    "avoid": ["western show saddle with silver studs", "photoreal leather tooling", "horse included", "characters"],
+    "tags": ["prop", "saddle", "rack", "tack", "frontier", "stable", "ranch"]
+  },
+  {
+    "id": "PR-51",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P02",
+    "name": "Spare Wagon Wheel Pair",
+    "tagline": "Two big wooden spoked wheels leaning together with iron rims and orange hubs.",
+    "summary": "A pair of large frontier wagon wheels: thick tan wooden spokes, dark iron rims with bolt heads, orange-painted hubs and one wheel leaning on the other.",
+    "prompt": "Low-poly 3D game prop of two spare wagon wheels, three-quarter view, isolated on a pale sand studio floor. One big wheel stands upright and a second leans against it. Thick tan wooden spokes radiate from painted burnt-orange hubs with grey metal caps, and the outer rims are banded in dark iron with chunky bolts. Worn matte paint and wood, simple faceted spokes, warm studio key with soft cool rim, soft contact shadow, no wagon body, no text.",
+    "details": [
+      "Two large wooden spoked wheels leaning together",
+      "Dark iron rims with chunky bolts",
+      "Orange hubs with grey metal caps",
+      "Thick simplified spokes"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#3B4250", "#8A8E94", "#EADFC8"],
+    "avoid": ["small cart wheel", "photoreal carved spokes", "rubber tire", "wagon included"],
+    "tags": ["prop", "wagon wheel", "wheel", "spare", "frontier", "wooden", "pair"]
+  },
+  {
+    "id": "PR-52",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P13",
+    "name": "Hay Bale Stack",
+    "tagline": "Three golden straw bales, one split open, with twine and a loose pitchfork.",
+    "summary": "A farm prop: two rectangular golden hay bales stacked with a smaller one on top, bound with dark twine, plus a split bale spilling straw and a simple pitchfork.",
+    "prompt": "Low-poly 3D game prop sheet of hay bales and a pitchfork, three-quarter view on a pale sand studio floor. Two big rectangular golden-yellow hay bales stacked with a smaller bale on top, all bound by dark twine bands with chunky frayed corners. Beside them a split bale spills loose faceted straw, with a simple three-tine grey pitchfork and a coil of rope. Warm harvest-gold straw, matte painted texture, faceted geometry, warm studio key, soft contact shadows, no barn, no text.",
+    "details": [
+      "Two big stacked hay bales with small top bale",
+      "Dark twine bands and frayed corners",
+      "Split bale spilling loose straw",
+      "Three-tine grey pitchfork and rope coil"
+    ],
+    "palette": ["#F4B83F", "#D9A23A", "#EADFC8", "#8A8E94", "#5E6B3E"],
+    "avoid": ["round modern hay rolls", "photoreal straw", "field scene", "animals"],
+    "tags": ["prop", "hay bale", "hay", "farm", "straw", "pitchfork", "set"]
+  },
+  {
+    "id": "PR-53",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P04",
+    "name": "Feed Sack Pile",
+    "tagline": "Stacked burlap feed sacks with stencil bands, one open to show golden grain.",
+    "summary": "Farm supply sacks: three plump tan burlap sacks stacked and tied, one open with grain spilling, with teal stencil bands and a small metal scoop.",
+    "prompt": "Low-poly 3D game prop sheet of stacked feed sacks, three-quarter view on a pale sand studio floor. Three plump tan burlap sacks with folded tops, tied twine necks and stitched seams, stacked two below and one above. Bold slate-teal stencil bands and simple crop icons decorate the cloth, and one open sack spills a small pile of faceted golden grain beside a grey metal scoop. Chunky soft shapes, matte burlap, faceted folds, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Three plump tan burlap sacks stacked",
+      "Tied twine necks and stitched seams",
+      "Slate-teal stencil bands with crop icons",
+      "Open sack spilling golden grain with scoop"
+    ],
+    "palette": ["#C9A46A", "#2E8C90", "#F4B83F", "#EADFC8", "#8A8E94"],
+    "avoid": ["photoreal woven burlap", "real grain brand sacks", "warehouse interior", "characters"],
+    "tags": ["prop", "feed sack", "sack", "grain", "farm", "burlap", "set"]
+  },
+  {
+    "id": "PR-54",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P15",
+    "name": "Clay Water Jar & Ladle Set",
+    "tagline": "A big terracotta water jar with a cloth lid, a dipper and two small cups.",
+    "summary": "A market water station: a rounded clay jar in warm terracotta with painted teal bands, a cloth-covered lid, a wooden ladle resting in it and two stacked cups.",
+    "prompt": "Low-poly 3D game prop sheet of a market water jar set, three-quarter view on a pale cream studio floor. Big round-bellied clay jar in warm terracotta with a narrow neck, painted slate-teal zigzag band and two chunky side handles. A cream cloth lid is tied over the top, a wooden ladle rests in the mouth and two small clay cups sit in a little stack next to it on a woven mat. Faceted rounded form, matte earthenware, warm studio key, soft contact shadows, no water spill, no text.",
+    "details": [
+      "Round-bellied terracotta jar with narrow neck",
+      "Painted slate-teal zigzag band",
+      "Cream cloth lid tied over the top",
+      "Wooden ladle and stacked clay cups on a woven mat"
+    ],
+    "palette": ["#C46A3A", "#2E8C90", "#EADFC8", "#F4B83F", "#8A8E94"],
+    "avoid": ["photoreal glazed pottery", "plastic water cooler", "glass jug", "characters"],
+    "tags": ["prop", "water jar", "clay", "ladle", "market", "cups", "set"]
+  },
+  {
+    "id": "PR-55",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Rope Coils & Pulley Set",
+    "tagline": "Neat coils of thick cream rope, a block pulley, iron hook and a peg rail.",
+    "summary": "A small utility set: three coiled ropes in different thicknesses, a chunky wooden-and-metal pulley block, a big iron hook and a short hanging line with wooden pegs.",
+    "prompt": "Low-poly 3D game prop sheet of rope and rigging gear, three-quarter view on a pale cream studio floor. Include three neat coils of thick cream and tan rope in different sizes, a chunky grey metal pulley block with a wooden wheel and a large iron hook, two tied rope loops hanging from a short wooden peg rail, and a short line with chunky wooden pegs. Faceted stylized rope coils, matte natural fibre and painted metal, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Three neat coils of cream and tan rope",
+      "Chunky grey pulley block with wooden wheel",
+      "Large iron hook on a rope loop",
+      "Short peg rail with a pegged line"
+    ],
+    "palette": ["#EADFC8", "#C9A46A", "#8A8E94", "#3B4250", "#E87524"],
+    "avoid": ["climbing carabiners", "photoreal twisted rope fibre", "nautical anchor scene", "thin threads"],
+    "tags": ["prop", "rope", "pulley", "hook", "rigging", "utility", "set"]
+  },
+  {
+    "id": "PR-56",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Leaning Wooden Ladder",
+    "tagline": "A tall worn wooden ladder with thick rungs, orange feet and a rope tie.",
+    "summary": "A tall straight wooden ladder in warm tan planks with chunky rungs, orange-painted foot caps, a rope tie near the top and a small hooked paint tin hanging from a rung.",
+    "prompt": "Low-poly 3D game prop of a tall leaning wooden ladder, three-quarter view, isolated on a pale sand studio floor. Two thick warm-tan side rails with chunky flat rungs, worn orange-painted foot caps, a knotted rope loop near the top and a small grey paint tin with a bent handle hanging from a middle rung. Chunky simplified carpentry, scuffed matte wood and paint, faceted geometry, warm studio key with soft cool rim, soft contact shadow, no wall, no characters, no text.",
+    "details": [
+      "Tall tan side rails with chunky flat rungs",
+      "Orange-painted foot caps",
+      "Knotted rope loop near the top",
+      "Small grey paint tin hooked on a rung"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#8A8E94", "#EADFC8", "#3B4250"],
+    "avoid": ["aluminium extension ladder", "photoreal wood grain", "room wall included", "tiny rungs"],
+    "tags": ["prop", "ladder", "wooden", "paint tin", "workshop", "tall"]
+  },
+  {
+    "id": "PR-57",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Two-Tier Step Stool",
+    "tagline": "A squat wooden step stool with orange side panels and cream tread strips.",
+    "summary": "A sturdy two-step wooden stool in tan planks with burnt-orange side panels, rounded cut-out hand holds and scuffed cream top treads.",
+    "prompt": "Low-poly 3D game prop of a two-tier wooden step stool, three-quarter view, isolated on a pale cream studio floor. Squat two-step stool built from thick warm-tan planks with burnt-orange side panels, rounded cut-out hand holds on top and cream-painted tread strips with light scuffs. Chunky rounded corners and simple bolt heads where the sides meet the steps. Faceted stylized carpentry, matte painted wood, warm studio key, soft contact shadow, no characters, no text.",
+    "details": [
+      "Squat two-step stool in tan planks",
+      "Burnt-orange side panels",
+      "Rounded cut-out hand holds",
+      "Cream tread strips with light scuffs"
+    ],
+    "palette": ["#C98C4A", "#E87524", "#EADFC8", "#8A8E94", "#3B4250"],
+    "avoid": ["plastic folding stool", "tall library ladder", "photoreal wood grain", "characters"],
+    "tags": ["prop", "step stool", "stool", "wooden", "kitchen", "workshop"]
+  },
+  {
+    "id": "PR-58",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Tarp-Covered Cargo Pallet",
+    "tagline": "A wooden pallet under a sagging teal tarp, lashed with rope and weighted with blocks.",
+    "summary": "A stacked cargo pallet on a chunky wooden base, draped with a sagging slate-teal tarp and tied down with cream rope, with orange corner guards and two grey weight blocks.",
+    "prompt": "Low-poly 3D game prop of a tarp-covered cargo pallet, three-quarter view, isolated on a pale sand studio floor. Chunky tan wooden pallet with thick planks and block feet, carrying a tall boxy load hidden under a sagging slate-teal tarp with faceted folds. Thick cream rope wraps tightly around the tarp in a criss-cross pattern, with burnt-orange corner guards, two grey weight blocks on the base and one strap end hanging loose. Matte canvas and wood, faceted geometry, warm studio key, soft contact shadow, no text.",
+    "details": [
+      "Chunky wooden pallet with block feet",
+      "Sagging slate-teal tarp with faceted folds",
+      "Cream rope tied in a criss-cross pattern",
+      "Orange corner guards and two grey weight blocks"
+    ],
+    "palette": ["#2E8C90", "#C98C4A", "#EADFC8", "#E87524", "#8A8E94"],
+    "avoid": ["photoreal blue plastic tarp", "forklift included", "open uncovered crate", "see-through cloth"],
+    "tags": ["prop", "pallet", "tarp", "cargo", "rope", "storage", "warehouse"]
+  },
+  {
+    "id": "PR-59",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Orange Hand Truck Dolly",
+    "tagline": "A tall orange steel dolly with big grey wheels, toe plate and a single crate.",
+    "summary": "A chunky upright hand truck in burnt-orange tubular steel with two thick grey wheels, a grey toe plate, black grip handles and a strapped cream crate on the frame.",
+    "prompt": "Low-poly 3D game prop of a loaded hand truck dolly, three-quarter view, isolated on a pale sand studio floor. Upright burnt-orange tubular steel frame with chunky grey rubber wheels, a wide grey toe plate, black grip handles and a small hazard stripe on the back rail. A single cream crate with orange straps and a lime marker sits on the toe plate against the frame. Matte painted metal and rubber, faceted chunky geometry, warm studio key, soft contact shadow, no hands, no characters, no text.",
+    "details": [
+      "Upright burnt-orange tubular frame",
+      "Two thick grey wheels and wide toe plate",
+      "Cream crate with orange straps",
+      "Black grip handles and hazard stripe"
+    ],
+    "palette": ["#E87524", "#8A8E94", "#EADFC8", "#3B4250", "#A7D23C"],
+    "avoid": ["modern warehouse hydraulic cart", "photoreal steel", "tall rack loaded with boxes", "hands"],
+    "tags": ["prop", "hand truck", "dolly", "cart", "cargo", "warehouse", "orange"]
+  },
+  {
+    "id": "PR-60",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P04",
+    "name": "Wooden Sack Barrow",
+    "tagline": "An old wooden two-wheel barrow with big spoked wheels and a strapped grain sack.",
+    "summary": "A farm sack barrow: a worn tan wooden frame with long handles, two big spoked wheels with iron rims, a grey nose plate and one plump feed sack strapped to the frame.",
+    "prompt": "Low-poly 3D game prop of a wooden sack barrow, three-quarter view, isolated on a pale sand studio floor. Old farm hand barrow made of worn tan wooden rails with long lift handles, two big spoked wheels with dark iron rims and orange hubs, and a chunky grey metal nose plate. One plump tan feed sack with a teal stencil band is strapped to the frame with a brown belt. Scuffed matte wood and canvas, faceted geometry, warm studio key, soft contact shadow, no characters, no readable text.",
+    "details": [
+      "Worn tan wooden rails with long handles",
+      "Two big spoked wheels with dark iron rims",
+      "Chunky grey metal nose plate",
+      "Tan feed sack with teal band strapped on"
+    ],
+    "palette": ["#C98C4A", "#2E8C90", "#3B4250", "#C9A46A", "#E87524"],
+    "avoid": ["modern steel hand truck", "photoreal rope and wood", "wheelbarrow with single front wheel", "characters"],
+    "tags": ["prop", "sack barrow", "barrow", "cart", "farm", "wooden", "wheels"]
+  },
+  {
+    "id": "PR-61",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P15",
+    "name": "Alien Fruit Crate Stack",
+    "tagline": "Slatted wooden crates stacked with round purple, yellow and teal fruit.",
+    "summary": "A market stack of three slatted tan crates, two on the ground and one on top, brimming with faceted alien fruit in purple, yellow, teal and lime, with a few pieces spilled.",
+    "prompt": "Low-poly 3D game prop sheet of stacked fruit crates, three-quarter view on a pale sand studio floor. Three chunky slatted tan wooden crates, two side by side and one stacked on top, each packed with round faceted alien fruit in purple, harvest yellow, teal and lime. A few pieces spill beside the base with two green leaves, and a bold orange stripe is painted on the top crate. Chunky friendly shapes, matte painted wood, faceted geometry, warm studio key, soft contact shadows, no vendor, no readable text.",
+    "details": [
+      "Three slatted tan crates, two plus one stacked",
+      "Round fruit in purple, yellow, teal and lime",
+      "Spilled fruit and green leaves at the base",
+      "Orange painted stripe on the top crate"
+    ],
+    "palette": ["#C98C4A", "#7A4C9E", "#F4B83F", "#2E8C90", "#A7D23C"],
+    "avoid": ["plastic supermarket crates", "photoreal fruit", "tall pallet tower", "price signs"],
+    "tags": ["prop", "crates", "fruit", "market", "produce", "stack", "set"]
+  },
+  {
+    "id": "PR-62",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P03",
+    "name": "Woven Harvest Basket Set",
+    "tagline": "Three woven baskets holding root vegetables, alien greens and round melons.",
+    "summary": "A farm-market basket set: a tall handled tan wicker basket, a shallow wide basket and a small round one, filled with chunky orange roots, leafy greens and striped melons.",
+    "prompt": "Low-poly 3D game prop sheet of woven harvest baskets, three-quarter view on a pale sand studio floor. Include a tall tan wicker basket with a thick handle full of chunky orange root vegetables and cream leaves, a wide shallow basket piled with lime and violet alien greens, and a small round basket holding two striped teal-and-cream melons. Coarse faceted weave pattern, matte natural fibres, chunky simplified produce, warm studio key, soft contact shadows, no characters, no readable text.",
+    "details": [
+      "Tall handled tan wicker basket",
+      "Wide shallow basket of lime and violet greens",
+      "Small round basket with striped melons",
+      "Chunky orange roots and cream leaves"
+    ],
+    "palette": ["#C9A46A", "#E87524", "#A7D23C", "#2E8C90", "#7A4C9E"],
+    "avoid": ["photoreal wicker texture", "plastic shopping baskets", "flowers only", "characters"],
+    "tags": ["prop", "basket", "harvest", "market", "produce", "wicker", "set"]
+  },
+  {
+    "id": "PR-63",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P05",
+    "name": "Bakery Bread Tray & Loaves",
+    "tagline": "A wooden tray of crusty golden loaves, braided buns and a striped cloth.",
+    "summary": "A bakery prop: a wide wooden serving tray lined with a cream-and-orange cloth, holding two round golden loaves, a long baton, four swirled buns and a wooden peel.",
+    "prompt": "Low-poly 3D game prop sheet of a bakery bread tray, three-quarter view on a pale cream studio floor. Wide tan wooden tray lined with a cream cloth with an orange stripe, holding two round golden loaves scored with simple crosses, one long baton loaf, four swirled buns and a small teal bowl of butter. A wooden baker's peel rests beside the tray. Chunky stylized bread shapes, matte crusts, faceted geometry, warm studio key, soft contact shadows, no readable text, no hands.",
+    "details": [
+      "Wide tan wooden tray with striped cloth",
+      "Two round scored loaves and a long baton",
+      "Four swirled buns and a teal butter bowl",
+      "Wooden baker's peel beside the tray"
+    ],
+    "palette": ["#D9A24A", "#EADFC8", "#E87524", "#2E8C90", "#F4B83F"],
+    "avoid": ["photoreal bread photos", "plastic packaged bread", "bakery interior", "readable labels"],
+    "tags": ["prop", "bread", "bakery", "tray", "loaves", "food", "set"]
+  },
+  {
+    "id": "PR-64",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P19",
+    "name": "Hanging Smoker Rack",
+    "tagline": "A sturdy wooden frame hung with stylized cured cuts and orange sausage loops.",
+    "summary": "A camp smoker rack: a thick wooden A-frame with a top bar, metal hooks holding stylized orange-brown cured cuts and sausage links, with a small grey drip pan below.",
+    "prompt": "Low-poly 3D game prop of a hanging food smoker rack, three-quarter view, isolated on a pale sand studio floor. Sturdy tan wooden A-frame with a chunky top bar and rope lashings, hung with grey metal hooks. Four stylized cured cuts and two loops of orange sausage links dangle from the hooks, with a small grey drip pan on the ground below. Friendly chunky simplified shapes, matte painted wood and meat, faceted geometry, warm studio key, soft contact shadow, no fire, no gore, no text.",
+    "details": [
+      "Tan wooden A-frame with rope lashings",
+      "Grey metal hooks on a top bar",
+      "Four stylized cured cuts and two sausage loops",
+      "Small grey drip pan below"
+    ],
+    "palette": ["#C98C4A", "#B7562E", "#E87524", "#8A8E94", "#EADFC8"],
+    "avoid": ["photoreal raw meat", "blood or gore", "barbecue grill scene", "characters"],
+    "tags": ["prop", "smoker", "rack", "food", "camp", "sausage", "frontier"]
+  },
+  {
+    "id": "PR-65",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P06",
+    "name": "Wall Tool Rack",
+    "tagline": "A pegboard rack with hammers, saw, pliers, a hose loop and a tin of brushes.",
+    "summary": "A workshop wall rack: a grey metal pegboard panel on a wooden rail holding two hammers, a hand saw, pliers, a wrench, a looped orange hose, a small tin of brushes and a coil of wire.",
+    "prompt": "Low-poly 3D game prop of a wall tool rack, three-quarter front view, isolated on a pale sand-grey studio backdrop. Grey metal pegboard panel framed by tan wooden rails, hung with chunky simplified tools: two hammers with orange grips, a cream hand saw, grey pliers, one big wrench, a loop of orange hose, a small tin of brushes and a coiled wire. A small orange shelf holds two paint tins. Matte painted metal and wood, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Grey pegboard panel with tan wooden rails",
+      "Two hammers, hand saw, pliers and big wrench",
+      "Loop of orange hose and coiled wire",
+      "Small orange shelf with paint tins"
+    ],
+    "palette": ["#8A8E94", "#E87524", "#C98C4A", "#EADFC8", "#3B4250"],
+    "avoid": ["photoreal chrome tools", "modern laser-cut organizer", "garage wall scene", "readable labels"],
+    "tags": ["prop", "tool rack", "tools", "workshop", "garage", "wall", "set"]
+  }
+]

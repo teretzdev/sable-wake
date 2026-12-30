@@ -1,0 +1,72 @@
+[
+  {
+    "id": "WP-16",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Olive Double-Barrel Sawn-Off",
+    "tagline": "A short twin-barrel shotgun in olive green with a brown grip and white top stripe.",
+    "summary": "A stubby double-barrel break-action shotgun with olive-green barrels and body, charcoal muzzle blocks and a curved brown wooden grip.",
+    "prompt": "Low-poly 3D game weapon of a short double-barrel sawn-off shotgun, side view on a pale sand studio surface with soft shadow. Thick olive-green twin barrels with charcoal muzzle openings and a small white stripe along the top, compact olive receiver, brown wooden pistol grip, dark trigger guard and a small orange shell loop under the fore-end. Chunky, short, wide-bore proportions. Matte painted metal and worn wood, faceted geometry, even studio light, no hands, no muzzle flash, no text.",
+    "details": ["Olive-green twin barrels with dark muzzle openings", "Small white stripe along the top", "Curved brown wooden pistol grip", "Compact receiver with orange shell loop"],
+    "palette": ["#6F7D46", "#7A4B2A", "#3B4250", "#EADFC8", "#E87524"],
+    "avoid": ["long hunting shotgun", "scope", "photoreal engraving", "hands"],
+    "tags": ["weapon", "shotgun", "sawn-off", "double barrel", "olive", "short", "frontier"]
+  },
+  {
+    "id": "WP-17",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Cream Palm Derringer",
+    "tagline": "A tiny single-shot holdout pistol in cream and tan.",
+    "summary": "A palm-sized cream-and-tan derringer with a short thick barrel, compact grip and a single orange-tipped muzzle.",
+    "prompt": "Low-poly 3D game weapon of a tiny single-shot palm pistol, side view on a pale sand studio surface with soft shadow. Short thick cream-tan barrel with a darker orange muzzle tip and small front notch, simple rounded breech block, short angled brown grip and a small dark trigger. Very compact, stubby, almost toy-like holdout weapon with thick walls. Matte painted metal and wood, faceted geometry, even studio light, no hands, no firing effect, no text.",
+    "details": ["Short thick cream-tan barrel", "Orange-tipped muzzle with small front notch", "Rounded breech block and angled brown grip", "Tiny dark trigger and palm-sized scale"],
+    "palette": ["#EADFC8", "#D9B98A", "#7A4B2A", "#E87524", "#3B4250"],
+    "avoid": ["long pistol", "revolver cylinder", "photoreal steel", "hands"],
+    "tags": ["weapon", "derringer", "holdout pistol", "cream", "small", "single shot"]
+  },
+  {
+    "id": "WP-18",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Grey Pressure Wrench",
+    "tagline": "A heavy grey industrial claw tool with a thick cylindrical power grip.",
+    "summary": "A bulky grey hydraulic hand tool with a wide squared head, thick cylindrical body and dark grip rings, sized like a heavy wrench.",
+    "prompt": "Low-poly 3D game tool of a heavy pressure wrench, diagonal layout on a pale sand studio surface with soft shadow. Thick dark-grey handle with grip ribs, a large cylindrical central power housing, and a wide T-shaped claw head with squared jaws and rounded pistons. Small orange warning light and thin teal band on the body. Industrial, blunt, oversized, like a cross between a pipe wrench and a powered clamp. Matte painted metal, faceted geometry, even studio light, no hands, no text.",
+    "details": ["Wide T-shaped squared claw head", "Thick cylindrical power housing", "Dark ribbed grip and small teal band", "Small orange warning light"],
+    "palette": ["#5B6470", "#8A8E94", "#3B4250", "#E87524", "#2E8C90"],
+    "avoid": ["sharp pickaxe", "long staff", "glowing plasma", "hands"],
+    "tags": ["tool", "wrench", "pressure wrench", "industrial", "grey", "hydraulic", "melee"]
+  },
+  {
+    "id": "WP-19",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Dark Violet Long Rifle",
+    "tagline": "A slim charcoal-violet rifle with a brown wooden stock and orange receiver stripe.",
+    "summary": "A long slender lever-action rifle in dark violet-charcoal with a warm brown wooden stock, orange-white receiver band and slotted muzzle.",
+    "prompt": "Low-poly 3D game weapon of a long slim frontier rifle, side view, slightly diagonal on a pale sand studio surface with soft shadow. Very long dark charcoal-violet barrel and receiver, small orange and white stripe on the forward receiver, warm brown wooden buttstock, slim dark grip and trigger guard, low iron sight and three small slots at the muzzle end. Elegant, narrow silhouette with chunky simplified planes. Matte worn wood and dark metal, faceted geometry, even studio light, no scope, no hands, no text.",
+    "details": ["Long charcoal-violet barrel and receiver", "Warm brown wooden buttstock", "Orange-white receiver band", "Low iron sight and slotted muzzle"],
+    "palette": ["#4B4358", "#7A4B2A", "#3B3548", "#E87524", "#EADFC8"],
+    "avoid": ["modern tactical stock", "large scope", "bipod", "hands"],
+    "tags": ["weapon", "rifle", "long gun", "violet", "wood stock", "slim", "frontier"]
+  },
+  {
+    "id": "WP-20",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Green Bio-Cell Charger",
+    "tagline": "A chunky olive-green field charger with three glowing lime cell bars.",
+    "summary": "A boxy olive-green portable charging block with angled casing, dark corner guards and three vertical glowing lime-green cell slots.",
+    "prompt": "Low-poly 3D game prop of a portable bio-cell charger, three-quarter view on a pale sand studio surface with soft shadow. Chunky olive-green angular casing wider at the base, with a recessed front panel holding three vertical glowing lime-green bars, small orange switch, grey skid feet and dark corner guards. Top has a carry notch and two low charging pins. Compact, rugged, battery-box look. Matte painted polymer and metal, faceted geometry, soft green glow, even studio light, no hands, no text.",
+    "details": ["Boxy olive-green angular casing", "Three vertical glowing lime-green cell bars", "Small orange switch and dark corner guards", "Low charging pins and carry notch on top"],
+    "palette": ["#6F7D46", "#A7D23C", "#3B4250", "#E87524", "#EADFC8"],
+    "avoid": ["long weapon", "transparent glass tank", "photoreal circuit board", "hands"],
+    "tags": ["prop", "charger", "bio-cell", "power", "green", "glowing bars", "field equipment"]
+  }
+]

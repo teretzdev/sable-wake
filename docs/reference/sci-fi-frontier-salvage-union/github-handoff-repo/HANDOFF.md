@@ -1,6 +1,6 @@
 # Sci-Fi Frontier Catalog + Salvage Union Mechs — Handoff
 
-Date: December 29, 2026
+Date: December 29, 2026 (updated December 30, 2026)
 
 ## Summary
 
@@ -44,8 +44,11 @@ Two projects were built in this conversation:
 Note: The published site above reflects the state at the time of the earlier deploy (51 chassis). The updated version with 53 chassis (Strider + Raptor) and the gunpod component is in the workspace at `salvage-union-mechs/site/`.
 
 ### Sci-Fi Frontier Catalog
-- **Preview (owner-only)**: https://sbi6upvfe2-3000.agent37.app
-- **ZIP package**: `dist/sci-fi-frontier-catalog.zip` (87 files, 14.9MB, in workspace)
+- **Public site (preview environment, published)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site
+- **ZIP package (public download, 15 MB)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site/files/sci-fi-frontier-catalog.zip
+- **Site ID**: efc3dd27-074b-4ec6-8d09-0569c8422968
+- The viewer has a "Download full ZIP" button in the hero and a "Full ZIP package (15 MB)" link in the footer.
+- Local copy: `dist/sci-fi-frontier-catalog.zip` (87 files, 14,888,325 bytes)
 
 ## Workspace Files
 
@@ -59,6 +62,8 @@ Note: The published site above reflects the state at the time of the earlier dep
 - `data/parts/*.json` — 45 source files
 - `scripts/build_catalog.mjs` — build/validate script (v1.2)
 - `dist/sci-fi-frontier-catalog.zip` — packaged download
+- `files/sci-fi-frontier-catalog.zip` — copy of the ZIP for the viewer's download link
+- `deploy/` — static site deploy bundle (`worker.js`, `manifest.json`, `public/` with viewer + ZIP + data + images)
 
 ### Salvage Union Mechs (`/workspace/chats/5b82d81f78d2af66d231e644/salvage-union-mechs/`)
 - `site/index.html` — viewer HTML (53 chassis)
@@ -116,6 +121,7 @@ python3 -m http.server 8000
 - Salvage union: `node --input-type=module --check` on mech.js, app.js, data.js (all pass)
 - All 53 salvage union models build with 0 errors (tested with three.js 0.160.0 from npm in /tmp/testsite)
 - ZIP integrity: `testzip()` OK, 87 files, 14,888,325 bytes
+- Public sci-fi site checked with curl: `/` 200, ZIP 200 (14,888,325 bytes, sha256 b015d2e0cb9112522eff1de274f2e52651423626b532dcbbf71fdef252aab50b, matches local), catalog.json 200, images 200
 
 ## Conversation History
 
@@ -129,19 +135,20 @@ This conversation covered:
 7. Merging with "constructor humanoid series" to extend component library
 8. Adding gunpod gear component
 9. Handoff via GitHub repo and published links
+10. Publishing the sci-fi catalog as a public site so the ZIP is visible to others
 
 ## All Links
 
 | Resource | URL |
 |----------|-----|
 | GitHub repo | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff |
+| Sci-Fi Catalog (public site) | https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site |
+| Sci-Fi Catalog ZIP (public download) | https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site/files/sci-fi-frontier-catalog.zip |
 | Salvage Union (prod) | https://salvage-union-g5m0ei.freebuff.site |
 | Salvage Union (preview) | https://salvage-union-g5m0ei-preview.freebuff.site |
 | Salvage Union (old deploy, with handoff) | https://salvage-union-mechs-41c7cb-preview.freebuff.site |
 | Salvage Union handoff doc | https://salvage-union-mechs-41c7cb-preview.freebuff.site/HANDOFF.md |
 | Salvage Union download ZIP | https://salvage-union-mechs-41c7cb-preview.freebuff.site/files/salvage-union-mechs-handoff.zip |
-| Sci-Fi Catalog (preview, owner-only) | https://sbi6upvfe2-3000.agent37.app |
-| Sci-Fi Catalog ZIP | dist/sci-fi-frontier-catalog.zip (in workspace) |
 
 ---
 

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "CH-01",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P01",
+    "name": "Auburn-Haired Frontier Mechanic",
+    "tagline": "The cover heroine: top-knot, cropped utility jacket and oversized pipe wrench.",
+    "summary": "A confident human mechanic with tan skin, auburn undercut hair and a dark cyan-piped utility jacket, carrying a huge pipe wrench across one shoulder.",
+    "prompt": "Full-body low-poly 3D game character of a confident frontier mechanic woman, three-quarter view facing slightly left, standing with weight on one hip and a huge steel pipe wrench resting across her right shoulder. Warm tan skin, angular jaw, thick dark eyebrows, small dark eyes. Her auburn red-orange hair is shaved at the sides and tied in a high top knot with a long side fringe. Outfit: grey crop top, dark navy sleeveless utility jacket with white shoulder straps and cyan piping, fingerless gloves, grey tool belt with pouches, dark cargo trousers with maroon knee and thigh accents, heavy dark boots. Faceted low-poly planes, flat-shaded matte materials, clean silhouette, warm key light from the front-left with a cool cyan rim light. Isolated on a plain warm grey-sand studio backdrop with a soft contact shadow, no text, no props.",
+    "details": [
+      "Auburn top knot with shaved sides and a long side fringe.",
+      "Cropped grey top under a dark vest with cyan piping and white straps.",
+      "Oversized wrench rests on the right shoulder and reads clearly in silhouette.",
+      "Dark cargo trousers, tool belt and heavy boots ground the figure."
+    ],
+    "palette": ["#C45C2E", "#E87524", "#26303B", "#4BC8CC", "#D9A47C"],
+    "avoid": ["photoreal fabric", "long flowing hair", "small delicate tools", "cartoon outlines"],
+    "tags": ["hero", "mechanic", "human", "woman", "wrench", "top knot", "cover", "full body"]
+  },
+  {
+    "id": "CH-02",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P05",
+    "name": "Frontier Wrangler",
+    "tagline": "Orange range hat, aviator glasses and a long rifle — the settlement's watchful guard.",
+    "summary": "A lanky armed guard in a wide orange range hat, cream-orange long coat and dark rifle, standing with an easy but watchful stance.",
+    "prompt": "Full-body low-poly 3D game character of a lanky frontier guard, three-quarter view facing slightly right, holding a long dark rifle diagonally across his body with both hands. He wears a very wide flat-brimmed burnt-orange ranger hat, amber aviator glasses, a long cream-and-orange panelled duster coat with rolled sleeves, a grey under-suit, dark cargo trousers, a brown belt with pouches and tall dark boots. Tan angular face, short dark hair under the hat, calm alert expression. Chunky faceted geometry with simplified realistic proportions, matte painted cloth and metal, warm golden-hour key light, soft teal rim light. Isolated on a plain warm sand-grey studio backdrop with a soft ground shadow, no text.",
+    "details": [
+      "Very wide burnt-orange ranger hat is the main silhouette cue.",
+      "Amber aviator glasses over a tan, angular face.",
+      "Cream-and-orange long coat over a grey under-suit.",
+      "Long dark rifle held across the torso; tall dark boots."
+    ],
+    "palette": ["#E87524", "#F1E1C3", "#4A4038", "#F4B83F", "#2E6470"],
+    "avoid": ["cowboy chaps", "photoreal guns", "modern tactical gear", "tiny hat brim"],
+    "tags": ["guard", "wrangler", "ranger hat", "rifle", "coat", "human", "full body"]
+  },
+  {
+    "id": "CH-03",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P24",
+    "name": "Old Frontier Prospector",
+    "tagline": "A short, white-bearded elder with a flat cap, ink-orange robe and claw pick.",
+    "summary": "A compact elderly prospector with a white beard, flat cap and orange-brown layered robe, gripping a small claw-headed pick.",
+    "prompt": "Full-body low-poly 3D game character of a short, stocky elderly frontier prospector, three-quarter view. He has a blocky tan face with a broad nose, thick white eyebrows and a full squared white beard and moustache, beneath a flat wide cream-grey cap with an orange band. Outfit: layered orange-brown sleeveless robe over a cream long-sleeve shirt, a dark belt and pouch, dark gloves, cropped dark trousers and small heavy boots. He grips a short pick with a curved claw head in one hand. Exaggerated short proportions: large head, broad torso, very short legs. Faceted low-poly planes, matte painted surfaces, warm sunset key light with cool rim light. Isolated on a plain warm tan studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Short, stocky proportions with a large head and very short legs.",
+      "Full squared white beard and moustache under a flat cap.",
+      "Layered orange-brown sleeveless robe over cream sleeves.",
+      "Curved claw pick held in one hand."
+    ],
+    "palette": ["#D86A2A", "#F4E9D8", "#7A4B2A", "#3A3438", "#F4B83F"],
+    "avoid": ["tall realistic proportions", "long wizard beard", "metallic full armor", "young face"],
+    "tags": ["prospector", "elder", "short", "white beard", "cap", "robe", "pick", "full body"]
+  },
+  {
+    "id": "CH-04",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P24",
+    "name": "Goggled Radio Mechanic",
+    "tagline": "Red-and-white flight jacket, orange scarf and a chunky handheld scanner-radio.",
+    "summary": "A dark-haired mechanic with orange goggles pushed up on her forehead, an orange scarf and a red-white technical jacket, raising a chunky orange radio with a long antenna.",
+    "prompt": "Full-body low-poly 3D game character of a female field mechanic, three-quarter view, raising a chunky orange handheld radio-scanner with a long whip antenna in her right hand. She has short tousled dark hair in a loose bun, round orange goggles pushed up on her forehead, a tan face and a focused expression. Outfit: thick orange scarf, cropped red-and-white panelled utility jacket with grey shoulder pads, dark grey undershirt, dark cargo trousers with orange knee patches, fingerless gloves, heavy boots. Balanced athletic proportions with slightly enlarged head, hands and equipment. Faceted low-poly planes, matte paint and cloth, warm golden light with a cool teal rim. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Round orange goggles sit on the forehead, not over the eyes.",
+      "Chunky orange radio with a long antenna raised in one hand.",
+      "Red-and-white panelled jacket and orange scarf.",
+      "Dark cargo trousers with orange knee patches."
+    ],
+    "palette": ["#B63C2A", "#E87524", "#F1E1C3", "#2E3440", "#4BC8CC"],
+    "avoid": ["modern smartphone", "full helmet", "long dress", "photoreal hair"],
+    "tags": ["mechanic", "radio", "goggles", "scarf", "human", "woman", "full body"]
+  },
+  {
+    "id": "CH-05",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P20",
+    "name": "Frontier Trooper",
+    "tagline": "White-and-orange armor with a rounded helmet and glowing cyan visor.",
+    "summary": "A disciplined explorer-trooper in white and orange segmented armor, a rounded helmet with a cyan visor and a cyan-emitting handheld scanner.",
+    "prompt": "Full-body low-poly 3D game character of a frontier trooper in a white, warm grey and burnt-orange armored suit, three-quarter view. The head is enclosed in a rounded helmet with an orange crown stripe, cheek guards and a wide glowing cyan-green visor. Armor: chunky white chest plate with an orange diagonal stripe, orange shoulder caps, grey undersuit, utility belt with pouches, thigh plates, knee guards and heavy boots. The trooper holds a compact cyan-glowing handheld emitter at waist height with both hands. Slightly heroic proportions, oversized gloves and helmet. Faceted low-poly geometry, matte ceramic-metal armor, warm orange key light, cyan visor and emitter glow. Isolated on a plain warm grey studio backdrop with a soft ground shadow, no text.",
+    "details": [
+      "Rounded white helmet with an orange crown stripe and glowing cyan visor.",
+      "White chest armor with orange shoulder caps and diagonal stripe.",
+      "Cyan-glowing emitter held at waist height.",
+      "Segmented thigh plates, knee guards and heavy boots."
+    ],
+    "palette": ["#F1E1C3", "#E87524", "#4CE3E8", "#2E6470", "#3B4250"],
+    "avoid": ["bulky space marine", "full black visor", "photoreal military gear", "passive empty hands"],
+    "tags": ["trooper", "armor", "helmet", "cyan visor", "explorer", "scanner", "full body"]
+  },
+  {
+    "id": "CH-06",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P04",
+    "name": "Red-Apron Chef Robot",
+    "tagline": "A squat service robot in a red apron carrying a loaded tray of alien food.",
+    "summary": "A friendly short-order robot with a red apron, visor face and square food tray covered in colorful alien dishes.",
+    "prompt": "Full-body low-poly 3D game character of a compact service robot cook, three-quarter view, holding a rectangular tray piled with colorful alien food at chest height. The robot has a squat grey metal body, a boxy head with a dark visor and two small light eyes, a small orange service cap and a red apron tied at the back. Its arms are segmented with orange joint caps and teal-blue forearms; its short legs end in tread-like feet. The tray holds stylized buns, fruit, skewers and sauce cups in yellow, teal, red and green. Chunky toy-like proportions, faceted low-poly geometry, matte painted metal and fabric, warm sunlight with soft cool rim light. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Red apron over a squat grey robot body.",
+      "Boxy head with dark visor, two small light eyes and tiny orange cap.",
+      "Large rectangular tray loaded with stylized alien fruit, buns and skewers.",
+      "Short legs with tread-like feet and orange joint caps."
+    ],
+    "palette": ["#B63C2A", "#9BA3A8", "#E87524", "#4CB7CF", "#F4B83F"],
+    "avoid": ["human chef", "tall slender robot", "photoreal food", "angry expression"],
+    "tags": ["robot", "chef", "apron", "tray", "food", "service", "short", "full body"]
+  },
+  {
+    "id": "CH-07",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P08",
+    "name": "Green Cantina Giant",
+    "tagline": "A towering green bartender with a leather vest and a grey cybernetic eyepiece.",
+    "summary": "A huge, broad-shouldered green alien barkeep with a bald head, heavy brow and mechanical eyepiece, built to tower over the bar.",
+    "prompt": "Three-quarter upper-body low-poly 3D game character of a massive green-skinned alien bartender. He is bald with a domed head, heavy brow ridge, tiny dark eyes, a wide flat nose and a strong square jaw. A grey mechanical cybernetic eyepiece covers his right eye and temple, with small bolts and a side strap. He wears a dark brown leather vest over a bare green chest, with thick muscular forearms, large hands and a towel tucked at the waist. Imposing scale: shoulders more than twice as wide as a human's, head relatively small. Faceted flat-shaded planes, matte skin and leather, warm amber key light from above, cool teal rim light. Isolated on a plain warm brown-grey studio backdrop with a soft shadow, no text, no bar counter.",
+    "details": [
+      "Massive broad shoulders and thick green forearms.",
+      "Bald domed head, heavy brow and square jaw.",
+      "Grey mechanical eyepiece over the right eye with strap and bolts.",
+      "Dark brown leather vest over bare green chest."
+    ],
+    "palette": ["#6FAE4B", "#3E6E37", "#5A4033", "#9AA3A6", "#F4B83F"],
+    "avoid": ["slender body", "orc tusks", "photoreal muscles", "full armor"],
+    "tags": ["alien", "bartender", "giant", "green", "cybernetic eye", "vest", "cantina"]
+  },
+  {
+    "id": "CH-08",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P10",
+    "name": "Crimson Crime Boss",
+    "tagline": "A heavy-jawed alien mobster in square glasses and a dark red suit, holding a cyan vial.",
+    "summary": "An enormous orange-skinned alien boss with a huge jaw, thick black square glasses and a sharp crimson suit, holding a glowing cyan vial.",
+    "prompt": "Three-quarter upper-body low-poly 3D game character of a huge alien crime boss. He has warm orange skin, a massive blocky head with a very heavy jaw, heavy brow, small eyes behind thick black square glasses and a tiny flat nose. He wears a sharp dark crimson suit jacket with broad shoulders, a cream dress shirt, dark tie and a small lapel pin. One thick hand holds up a small glowing cyan vial between thumb and forefinger. Imposing seated-crime-lord proportions, thick neck, wide chest. Faceted flat-shaded planes, matte cloth and stylized skin, dramatic crimson key light with a hot cyan glow from the vial. Isolated on a plain dark plum studio backdrop, no text, no booth.",
+    "details": [
+      "Enormous blocky jaw and heavy brow on orange skin.",
+      "Thick black square glasses with small eyes behind them.",
+      "Dark crimson suit, cream shirt and dark tie.",
+      "Large hand holds a glowing cyan vial."
+    ],
+    "palette": ["#8F1F2A", "#E87524", "#2A2430", "#4CE3E8", "#F0DCC2"],
+    "avoid": ["thin human face", "round glasses", "friendly smile", "lab coat"],
+    "tags": ["villain", "crime boss", "alien", "crimson suit", "glasses", "cyan vial", "large"]
+  },
+  {
+    "id": "CH-09",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P09",
+    "name": "Purple Saurian Card Player",
+    "tagline": "A lanky purple long-snouted alien holding a fan of cards.",
+    "summary": "A tall violet alien gambler with a long tapering snout, head tendrils and a cream-orange flight suit, holding a fan of cards.",
+    "prompt": "Full-body low-poly 3D game character of a tall, lanky purple alien card player, three-quarter view. The head has a long tapering snout, small side-set eyes, a pale jaw and several short dark-blue head tendrils swept back like hair. Skin is violet with lighter lavender facets. Outfit: neat cream-and-orange flight suit with a high collar, orange shoulder panels, dark gloves and boots, and a slim utility belt. One hand holds a fan of playing cards at chest height; the other rests on the hip. Very long limbs, narrow waist, slightly hunched neck. Faceted low-poly geometry, matte cloth and skin, warm amber key light, teal-violet rim light. Isolated on a plain warm dark-brown studio backdrop, no text, no table.",
+    "details": [
+      "Long tapering snout and small side-set eyes.",
+      "Short dark-blue head tendrils swept back like a crest.",
+      "Cream-and-orange high-collar flight suit.",
+      "Fan of cards in one hand; long, lanky limbs."
+    ],
+    "palette": ["#6B4397", "#C9A6E0", "#E9D8BA", "#E87524", "#2C3245"],
+    "avoid": ["dinosaur tail", "muscular build", "human face", "armor"],
+    "tags": ["alien", "saurian", "purple", "card player", "flight suit", "gambler", "full body"]
+  },
+  {
+    "id": "CH-10",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P09",
+    "name": "Bearded Cantina Drover",
+    "tagline": "Rolled orange sleeves, a full brown beard and a dented metal mug.",
+    "summary": "A sturdy bearded human regular with shoulder-length brown hair, an orange shirt and a metal mug, built for cantina scenes.",
+    "prompt": "Full-body low-poly 3D game character of a rugged human cantina regular, three-quarter view, holding a dented metal mug in one hand. He has shoulder-length brown hair, a full squared brown beard and moustache, a tan angular face and a relaxed half-smile. Outfit: burnt-orange work shirt with rolled sleeves, a dark brown vest, grey-brown trousers, a wide belt with a small pouch, a wrist communicator on one forearm and heavy dark boots. Broad-shouldered, sturdy build with slightly oversized hands and forearms. Faceted low-poly planes, matte painted cloth and metal, warm amber key light, faint teal rim light. Isolated on a plain warm neutral studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Full squared brown beard and shoulder-length hair.",
+      "Burnt-orange shirt with rolled sleeves under a dark vest.",
+      "Dented metal mug in one hand and wrist device on the forearm.",
+      "Broad, sturdy build with heavy boots."
+    ],
+    "palette": ["#D86A2A", "#5A3D2B", "#7A6A58", "#E9D8BA", "#2E3B42"],
+    "avoid": ["clean-shaven face", "modern suit", "slim agile build", "weapons"],
+    "tags": ["human", "beard", "cantina", "mug", "orange shirt", "settler", "full body"]
+  },
+  {
+    "id": "CH-11",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P08",
+    "name": "Trio of Bean Critters",
+    "tagline": "Three tiny round orange aliens with big ears, dot eyes and stubby limbs.",
+    "summary": "A set of three palm-sized orange critters with pear-shaped bodies, large pointed ears, tiny hands and simple cream bellies.",
+    "prompt": "Low-poly 3D game asset sheet of three tiny alien critters standing side by side, three-quarter view. Each has a pear-shaped burnt-orange body, a large round head with two oversized pointed ears, small black dot eyes, a tiny mouth, a pale cream belly patch, stubby arms and short feet. Variant A wears a teal neckerchief; Variant B is plain orange with a small brown satchel; Variant C has slightly taller ears and a green vest. Each is about knee-height to a human, cute and simple, with exaggerated head-to-body ratio. Faceted planes, matte clay-like surfaces, warm key light, soft teal rim. Isolated on a plain warm grey studio backdrop with individual soft shadows, no text.",
+    "details": [
+      "Three variants: teal neckerchief, brown satchel, green vest.",
+      "Pear-shaped orange bodies with pale cream bellies.",
+      "Oversized pointed ears and tiny black dot eyes.",
+      "Stubby limbs and knee-high scale."
+    ],
+    "palette": ["#E87524", "#F4D6A0", "#3D9B8E", "#6FAE4B", "#4A3026"],
+    "avoid": ["realistic cats", "tall humanoid bodies", "weapons", "detailed fur"],
+    "tags": ["critter", "small alien", "orange", "trio", "ears", "cute", "cantina", "set"]
+  },
+  {
+    "id": "CH-12",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P15",
+    "name": "Hooded Forager",
+    "tagline": "A small grey-cloaked wanderer whose only bright feature is two lime eyes in shadow.",
+    "summary": "A tiny mysterious figure in a layered charcoal hooded cloak, with a blacked-out face and two glowing lime-green eyes.",
+    "prompt": "Full-body low-poly 3D game character of a small hooded forager, three-quarter view, standing still with hands tucked into sleeves. The figure is child-sized and wrapped in a layered charcoal-grey hood and ankle-length cloak with angular overlapping folds, a pointed hood peak and an orange cloth sash at the waist. Inside the deep hood, the face is completely dark except for two glowing lime-green rectangular eyes. Only tan hands and small feet show beneath the wraps. Mysterious, compact silhouette with a large head and narrow body. Faceted low-poly geometry, matte woven fabric, warm key light, subtle lime glow on the hood rim. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Layered charcoal hood and ankle-length cloak with angular folds.",
+      "Face is pure shadow with two glowing lime rectangular eyes.",
+      "Orange waist sash adds the single warm accent.",
+      "Small child-sized figure with tan hands and feet."
+    ],
+    "palette": ["#3D424B", "#6A6F78", "#A7E03F", "#E87524", "#C99666"],
+    "avoid": ["visible face", "tall adult proportions", "bright colorful robe", "weapons"],
+    "tags": ["hooded", "small", "forager", "glowing eyes", "cloak", "mysterious", "full body"]
+  },
+  {
+    "id": "CH-13",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P15",
+    "name": "Violet Sproutling",
+    "tagline": "A small lavender alien child with purple spots and an orange-trimmed padded suit.",
+    "summary": "A round-headed purple child alien with darker spots, big teal eyes and a white-orange padded suit, holding a small orange device.",
+    "prompt": "Full-body low-poly 3D game character of a small alien child, three-quarter view, holding a tiny orange handheld device with both hands. It has lavender-purple skin with darker violet rounded spots across the crown and cheeks, a large round head, huge teal-blue eyes, a small snout and short pointed ears. Outfit: puffy white padded suit with orange trim, an orange chest plate, dark belt, short grey boots and small gloves. Child proportions with a head about one-third of total height, short legs and curious posture. Faceted low-poly planes, matte toy-like surfaces, warm key light, soft teal rim. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Lavender skin with darker violet spots on the head.",
+      "Large teal eyes and round child-like head.",
+      "Puffy white padded suit with orange trim and chest plate.",
+      "Holds a small orange handheld device."
+    ],
+    "palette": ["#9A6CC9", "#F1E1C3", "#E87524", "#4BC8CC", "#44365A"],
+    "avoid": ["adult proportions", "creepy teeth", "photoreal skin", "weapons"],
+    "tags": ["alien child", "purple", "sproutling", "spotted", "padded suit", "small", "full body"]
+  },
+  {
+    "id": "CH-14",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P23",
+    "name": "Teal Horned Duster",
+    "tagline": "A tall teal-skinned gunslinger with a black horned hat and a white-black-orange suit.",
+    "summary": "A gaunt, tall teal alien with a wide black horn-tipped hat, cream armored suit and a long dark rifle.",
+    "prompt": "Full-body low-poly 3D game character of a tall gaunt teal-skinned alien gunslinger, three-quarter view, holding a long black rifle at his side. He has a narrow teal face, high cheekbones, small orange-red eyes and a wide black hat shaped like a flat manta with two upward-curving horns. Outfit: fitted white-and-black armored suit with burnt-orange shoulder panels, chest harness, grey gloves and boots, and a short dark coat tail. Long thin limbs, upright posture, crisp silhouette. Faceted low-poly geometry, matte cloth and skin, warm sunset key light, gentle teal rim light. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Teal face with small orange-red eyes, gaunt cheekbones.",
+      "Wide flat black hat with two upward horn tips.",
+      "White-and-black suit with burnt-orange shoulder panels.",
+      "Long black rifle held low in one hand."
+    ],
+    "palette": ["#2E8C8A", "#222630", "#F1E1C3", "#E87524", "#6A4A3A"],
+    "avoid": ["cowboy hat with rounded brim", "muscular giant", "colorful poncho", "photoreal rifle"],
+    "tags": ["alien", "teal", "gunslinger", "horned hat", "rifle", "tall", "full body"]
+  },
+  {
+    "id": "CH-15",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P19",
+    "name": "Lime-Green Deckhand",
+    "tagline": "A long-limbed lime alien dock worker in a yellow-orange vest.",
+    "summary": "A lanky lime-green alien laborer in a yellow utility vest and grey trousers, built to haul cargo around the convoy.",
+    "prompt": "Full-body low-poly 3D game character of a tall, lanky lime-green alien dockhand, three-quarter view, carrying a small crate against one hip. He has a narrow elongated head with small dark eyes, a flat mouth, two short antenna-like nubs and bright lime skin. Outfit: mustard-yellow utility vest with orange reflective stripes over a grey shirt, dark grey work trousers with knee pads, heavy gloves and work boots. Very long arms and legs, slightly stooped shoulders, relaxed worker posture. Faceted low-poly planes, matte workwear, warm daylight key, teal shadow rim. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Lime-green skin on a tall, lanky frame with long arms.",
+      "Narrow head with small dark eyes and short nubs.",
+      "Mustard-yellow utility vest with orange stripes.",
+      "Carries a small crate at one hip."
+    ],
+    "palette": ["#9CCB3B", "#F4B83F", "#5B6470", "#E87524", "#DFD3BC"],
+    "avoid": ["muscular brute", "full spacesuit", "human face", "idle empty hands"],
+    "tags": ["alien", "deckhand", "worker", "lime", "vest", "cargo", "tall", "full body"]
+  },
+  {
+    "id": "CH-16",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P06",
+    "name": "Bulky Bouncer Robot",
+    "tagline": "A tall grey enforcer with red shoulder plates, heavy forearms and an orange visor.",
+    "summary": "A hulking grey security robot with red shoulder armor, a small head and a glowing orange visor, built for doorways and crowd control.",
+    "prompt": "Full-body low-poly 3D game character of a tall, bulky security robot, three-quarter view, leaning slightly forward with heavy arms at its sides. It has a small rounded grey head with a single wide glowing orange visor slit, a barrel chest with panel seams and a tiny chest light, red angular shoulder plates, oversized dark-grey forearms and blocky fists, a narrow waist with exposed dark joints, and thick grey legs with broad feet. Matte painted metal with chipped edges, a few orange cable accents, no weapon. Faceted low-poly geometry, cool ambient fill with warm orange visor glow. Isolated on a plain warm grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Small grey head with one wide glowing orange visor slit.",
+      "Barrel chest and oversized dark forearms with blocky fists.",
+      "Red angular shoulder plates are the main color break.",
+      "Narrow mechanical waist over thick, broad-legged stance."
+    ],
+    "palette": ["#7D858D", "#B63C2A", "#E87524", "#2B3038", "#D9C7AC"],
+    "avoid": ["sleek humanoid android", "weapons integrated in arms", "blue glowing eyes", "thin fragile limbs"],
+    "tags": ["robot", "bouncer", "guard", "bulky", "orange visor", "red shoulders", "full body"]
+  },
+  {
+    "id": "CH-17",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P10",
+    "name": "Twin Armored Sentinels",
+    "tagline": "A slim rifle robot and a heavy blaster robot that work as a matched pair.",
+    "summary": "Two security robots: a tall slim cream-and-red sentinel with a green visor and long rifle, and a broader grey-and-red brute with a cyan visor and heavy blaster.",
+    "prompt": "Low-poly 3D game asset sheet showing two armored security robots standing side by side, three-quarter view. Left robot: tall and slim, cream-and-red segmented armor, narrow head with a glowing green visor, long legs and a long dark laser rifle held across the chest. Right robot: shorter and broader, grey-and-crimson armor with oversized shoulder pads, a heavy chest plate, glowing cyan visor and a thick two-handed blaster. Both have matte painted plating, dark mechanical joints, tiny antennae and hazard-yellow accent marks. Faceted geometry, even warm studio light, soft rim highlights. Isolated on a plain dark warm-grey backdrop with soft ground shadows, no text.",
+    "details": [
+      "Slim left sentinel: cream-red armor, green visor, long laser rifle.",
+      "Broad right sentinel: grey-crimson armor, cyan visor, heavy blaster.",
+      "Matching hazard-yellow accents and small antennae tie them together.",
+      "Clear height and build contrast between the pair."
+    ],
+    "palette": ["#E9D8BA", "#B63C2A", "#5F6873", "#8CD13E", "#4CE3E8"],
+    "avoid": ["identical twins", "human faces", "sleek sci-fi curves", "photoreal weapons"],
+    "tags": ["robot", "guard", "pair", "rifle", "blaster", "visors", "armor", "sentinel"]
+  },
+  {
+    "id": "CH-18",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P18",
+    "name": "Red Cyber-Brawler",
+    "tagline": "A seated red-and-black armored alien with a cyan visor and heavy gauntlets.",
+    "summary": "A broad red-and-charcoal alien fighter with an angular crested head, cyan visor and bulky cybernetic arms, posed sitting and leaning forward.",
+    "prompt": "Full-body low-poly 3D game character of an alien cyber-brawler seated on an unseen edge, three-quarter view, elbows resting on knees and hands clasped. The head is angular and crested like a swept-back fin, red-orange on top with a dark face and a bright cyan visor strip. Torso: red-and-black segmented chest armor with exposed grey cables at the sides. Arms: mismatched heavy cybernetic gauntlets with orange joint rings and thick fists. Legs: dark charcoal cargo trousers, orange knee guards, heavy boots. Broad shoulders, thick forearms and a relaxed but dangerous slouch. Faceted low-poly planes, matte armor and cloth, cyan visor glow, cool teal rim with warm orange fill. Isolated on a plain deep plum studio backdrop with a soft shadow, no text, no seat.",
+    "details": [
+      "Swept-back fin-like red head crest with a cyan visor strip.",
+      "Red-and-black segmented chest armor with side cables.",
+      "Mismatched oversized cybernetic gauntlets.",
+      "Seated slouch with elbows on knees."
+    ],
+    "palette": ["#B63C2A", "#262A31", "#4CE3E8", "#E87524", "#6A3F5A"],
+    "avoid": ["standing pose", "human face", "slim build", "clean armor without cables"],
+    "tags": ["alien", "brawler", "cybernetic", "red", "visor", "seated", "gauntlets", "full body"]
+  },
+  {
+    "id": "CH-19",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P24",
+    "name": "Patchwork Box Robot",
+    "tagline": "A purple box-bodied bot with a lime stripe, one lens eye and a waving arm.",
+    "summary": "A quirky utility robot with a big purple box torso, vertical lime stripe, single round camera eye and thin hazard-striped legs, raising one arm.",
+    "prompt": "Full-body low-poly 3D game character of a quirky box-bodied utility robot, three-quarter view, raising its right fist in a cheerful wave. Its torso is an oversized purple rectangular box with bevelled corners, a vertical lime-green stripe down the front and a single large round camera-lens eye set near the top. Thin dark jointed arms connect to purple mitten hands. The legs are narrow purple struts with yellow-and-black hazard stripes at the thighs and small blocky feet. Asymmetric, handmade, slightly clumsy proportions with a big box torso and small head area. Faceted low-poly geometry, matte painted metal, warm studio key light, soft contact shadow. Isolated on a plain warm grey studio backdrop, no text.",
+    "details": [
+      "Oversized purple box torso with a vertical lime stripe.",
+      "Single large round camera-lens eye near the top of the box.",
+      "Thin dark arms, purple mitten hands, one raised in a wave.",
+      "Yellow-black hazard stripes on narrow legs."
+    ],
+    "palette": ["#7A4C9E", "#A7D23C", "#F4B83F", "#292D35", "#E9D8BA"],
+    "avoid": ["humanoid proportions", "two eyes", "sleek chrome", "weapons"],
+    "tags": ["robot", "box", "purple", "lime stripe", "lens eye", "hazard stripes", "waving", "full body"]
+  },
+  {
+    "id": "CH-20",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P24",
+    "name": "Colour-Block Heavy Robot",
+    "tagline": "A huge blue, pink and mint construction robot with a raised sledgehammer.",
+    "summary": "A towering top-heavy robot with a slate-blue chest, pink-and-mint arms and a long-handled hammer, built as the big friendly machine of the cast.",
+    "prompt": "Full-body low-poly 3D game character of a huge construction robot, three-quarter view, raising a long-handled sledgehammer in its right hand. It has a small flat-topped head with a thin antenna, a massive dark slate-blue barrel chest with orange hazard marks, broad shoulder joints, pink upper arms, mint-green forearms and green mechanical fingers. Its waist is narrow, with teal-blue legs, bulky knee pads and wide block feet. Wild colour-block palette of slate blue, magenta-pink, mint green, burnt orange and grey, unified by matte painted metal. Towering top-heavy proportions, friendly giant stance. Faceted low-poly geometry, warm key light, soft teal rim. Isolated on a plain warm sand-grey studio backdrop with a soft contact shadow, no text.",
+    "details": [
+      "Tiny flat head with thin antenna on a massive slate-blue chest.",
+      "Pink upper arms and mint-green forearms with green fingers.",
+      "Long-handled sledgehammer raised overhead.",
+      "Narrow waist and thick teal legs with wide feet."
+    ],
+    "palette": ["#4B6A8C", "#D95C9A", "#7FC9A8", "#E87524", "#2C3B48"],
+    "avoid": ["single accent color", "sleek human proportions", "small toy scale", "weapon firearm"],
+    "tags": ["robot", "heavy", "construction", "hammer", "colour block", "pink", "mint", "giant", "full body"]
+  }
+]

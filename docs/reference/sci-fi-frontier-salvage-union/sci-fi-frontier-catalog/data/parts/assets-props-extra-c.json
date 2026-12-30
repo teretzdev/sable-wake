@@ -1,0 +1,955 @@
+[
+  {
+    "id": "PR-66",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Control Console Desk",
+    "tagline": "A wrap-around orange command desk with angled cyan screens, toggles and a joystick.",
+    "summary": "A wide curved control desk with a dark worktop, three angled monitors glowing cyan, rows of chunky switches, a lever and a padded stool.",
+    "prompt": "Low-poly 3D game prop of a curved control console desk, three-quarter front view, isolated on a pale cream studio floor. Wide burnt-orange base cabinet with rounded ends, a thick charcoal worktop and a raised back panel carrying three angled dark monitors with simple cyan and lime readout lines. Rows of chunky cream and orange switches, two big round buttons, a joystick and a pull lever sit on the desk. A padded grey stool with an orange seat stands in front. Matte painted metal and plastic, faceted geometry, soft screen glow, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Curved burnt-orange base cabinet with charcoal worktop",
+      "Three angled monitors with cyan and lime readout lines",
+      "Chunky switches, round buttons, joystick and pull lever",
+      "Padded grey stool with orange seat"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#4CE3E8",
+      "#A7D23C",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "modern slim monitors",
+      "photoreal keyboard",
+      "readable text",
+      "office cubicle"
+    ],
+    "tags": [
+      "prop",
+      "console",
+      "control desk",
+      "screens",
+      "command",
+      "tech",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-67",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Server Rack Tower",
+    "tagline": "A tall dark data cabinet stacked with cream modules and blinking lime lights.",
+    "summary": "A chunky server tower with a charcoal frame, rows of cream equipment trays, lime status lights, a fan grille and thick cable bundles.",
+    "prompt": "Low-poly 3D game prop of a tall server rack cabinet, three-quarter front view, isolated on a pale cream studio floor. Boxy charcoal frame with rounded corner posts on short feet, filled with stacked cream equipment modules. Each module has a thin dark vent slot, small lime and orange status lights and tiny handle bars. A circular fan grille sits near the top, a side panel shows a thick bundle of teal and orange cables, and a small orange plate caps the case. Matte painted metal, faceted geometry, small emissive dots, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Charcoal cabinet frame on short feet",
+      "Stacked cream modules with vents and handles",
+      "Lime and orange status lights plus fan grille",
+      "Side cable bundle and orange top plate"
+    ],
+    "palette": [
+      "#3B4250",
+      "#EADFC8",
+      "#A7D23C",
+      "#E87524",
+      "#2E8C90"
+    ],
+    "avoid": [
+      "glass-door data center",
+      "photoreal LEDs",
+      "readable labels",
+      "laptop"
+    ],
+    "tags": [
+      "prop",
+      "server",
+      "rack",
+      "data",
+      "tech",
+      "cabinet",
+      "lights"
+    ]
+  },
+  {
+    "id": "PR-68",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Battery Bank & Charging Rack",
+    "tagline": "A shelf rack of chunky orange-and-grey battery cells with green charge bars.",
+    "summary": "A compact power storage rack with three shelves of large cylindrical and box battery cells linked by cables, a charge meter and warning stripes.",
+    "prompt": "Low-poly 3D game prop of a battery storage rack, three-quarter view, isolated on a pale cream studio floor. A stout grey metal frame with three shelves holds six chunky battery cells: fat orange cylinders with dark caps and grey box cells with orange terminals. Short black jumper cables link the cells, a small panel on the side shows three glowing lime charge bars, and hazard stripes run along the base. Matte painted metal and plastic, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Grey three-shelf metal frame",
+      "Orange cylindrical cells and grey box cells",
+      "Black jumper cables linking the terminals",
+      "Lime charge bars and hazard base stripes"
+    ],
+    "palette": [
+      "#E87524",
+      "#8A8E94",
+      "#A7D23C",
+      "#3B4250",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "car battery photo",
+      "modern lithium pack",
+      "huge power plant",
+      "photoreal wiring"
+    ],
+    "tags": [
+      "prop",
+      "battery",
+      "charging",
+      "power",
+      "rack",
+      "tech",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-69",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Air Compressor Tank",
+    "tagline": "A cream horizontal air tank on wheels with an orange motor, gauge and hose coil.",
+    "summary": "A wheeled horizontal compressor with a cream pressure tank, orange motor housing, teal belt guard, round gauge and coiled black hose.",
+    "prompt": "Low-poly 3D game prop of a wheeled air compressor, three-quarter view, isolated on a pale cream studio floor. A fat cream horizontal cylinder tank with dark end caps sits on a grey cart frame with two chunky wheels and small front feet. On top sit an orange motor housing with cooling fins, a teal belt guard and a round pressure gauge with a lime needle. A black hose coils on a front hook beside a spray nozzle, and a hazard stripe marks the tank band. Matte painted metal, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Cream horizontal tank on grey wheeled cart",
+      "Orange motor housing with cooling fins",
+      "Teal belt guard and round pressure gauge",
+      "Coiled black hose with spray nozzle"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#3B4250",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "photoreal garage compressor",
+      "large industrial plant",
+      "thin fragile hose",
+      "readable labels"
+    ],
+    "tags": [
+      "prop",
+      "air compressor",
+      "tank",
+      "motor",
+      "workshop",
+      "machine",
+      "wheels"
+    ]
+  },
+  {
+    "id": "PR-70",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P06",
+    "name": "Welding Cart & Gas Cylinders",
+    "tagline": "A two-cylinder welding cart with torch, hoses and a chunky face mask.",
+    "summary": "An orange welding trolley carrying a tall teal oxygen cylinder and a rust-red gas cylinder, a torch on a hook, coiled hoses and a dark face mask.",
+    "prompt": "Low-poly 3D game prop of a welding cart with gas cylinders, three-quarter view, isolated on a pale cream studio floor. An orange two-wheeled trolley with a grey push handle holds two tall cylinders, one teal and one rust red, both with cream shoulder bands, brass valves and small caps. A welding torch hangs on a side hook with coiled dark hoses, a small box of rods sits on the lower tray, and a chunky charcoal face mask with a dark visor rests on the handle. Matte painted metal, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Orange two-wheeled trolley with grey handle",
+      "Teal and rust-red tall gas cylinders",
+      "Brass valves, torch and coiled hoses",
+      "Charcoal face mask and rod tray"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#B63C2A",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal welding gear",
+      "sparks and fire",
+      "tiny fragile valves",
+      "readable labels"
+    ],
+    "tags": [
+      "prop",
+      "welding",
+      "cart",
+      "cylinders",
+      "torch",
+      "workshop",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-71",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Pipe Manifold & Valve Wheel Set",
+    "tagline": "A skid of fat teal and cream pipes with big red hand wheels and gauges.",
+    "summary": "A compact pipe manifold unit with two horizontal pipes, bolted flanges, four large red valve wheels, two dial gauges and a small drain tap.",
+    "prompt": "Low-poly 3D game prop of a pipe manifold skid, three-quarter view, isolated on a pale cream studio floor. A grey steel base frame carries two fat horizontal pipes, one teal and one cream, joined by bolted orange flanges and a vertical riser. Four big red hand wheels turn chunky valve stems, two round dial gauges stand on short necks, and a small drain tap points down. Hazard stripes edge the base. Matte painted metal with light scuffs, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Grey base frame with teal and cream fat pipes",
+      "Bolted orange flanges and vertical riser",
+      "Four large red hand wheels",
+      "Two round dial gauges and drain tap"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#EADFC8",
+      "#E87524",
+      "#B63C2A",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "photoreal plumbing",
+      "thin copper pipes",
+      "steam clouds",
+      "readable numbers"
+    ],
+    "tags": [
+      "prop",
+      "pipes",
+      "valve",
+      "manifold",
+      "gauges",
+      "industrial",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-72",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P07",
+    "name": "Conveyor Belt Segment",
+    "tagline": "A short orange-framed conveyor with a rolling dark belt, parcels and a motor box.",
+    "summary": "A standalone conveyor section with orange side rails, a dark belt on chunky rollers, a teal motor housing and two small cargo parcels riding the belt.",
+    "prompt": "Low-poly 3D game prop of a short conveyor belt segment, three-quarter view, isolated on a pale cream studio floor. A stout orange steel frame with grey legs supports a dark rubber belt wrapped around chunky rollers. A teal motor box with cooling fins sits at one end, with a small control lever and hazard stripes on the side rails. Two cargo pieces ride the belt: a small cream box and an orange striped parcel, each with bold corner blocks. Matte painted metal and rubber, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Orange steel frame with grey legs",
+      "Dark rubber belt on chunky rollers",
+      "Teal motor box with lever and hazard stripes",
+      "Two small parcels riding the belt"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#2E8C90",
+      "#EADFC8",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "long factory line",
+      "photoreal machinery",
+      "thin belt",
+      "readable labels"
+    ],
+    "tags": [
+      "prop",
+      "conveyor",
+      "belt",
+      "cargo",
+      "logistics",
+      "machine",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-73",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P06",
+    "name": "Industrial Robot Arm",
+    "tagline": "A heavy jointed work arm in orange and charcoal with a two-finger gripper.",
+    "summary": "A bolted articulated robot arm on a round dark base, with orange segments, teal rotary joints, a cable spine and a wide two-finger gripper.",
+    "prompt": "Low-poly 3D game prop of an industrial robot arm, three-quarter view, isolated on a pale cream studio floor. A round charcoal bolted base supports three chunky articulated segments painted burnt orange with cream edge trim. Teal rotary joint drums connect the segments, a ribbed dark cable spine runs along the back, and the arm ends in a wide grey two-finger gripper held half open. Small warning stripes and round pivot caps complete the machine. Matte weathered paint, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Round bolted charcoal base",
+      "Three chunky orange arm segments",
+      "Teal rotary joint drums and cable spine",
+      "Wide half-open two-finger gripper"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#2E8C90",
+      "#EADFC8",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "humanoid robot",
+      "delicate medical arm",
+      "photoreal hydraulics",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "robot arm",
+      "industrial",
+      "gripper",
+      "automation",
+      "machine",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-74",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P20",
+    "name": "Comms Desk Terminal & Headset",
+    "tagline": "A low orange radio desk with a handset, headset, tall antenna and glyph screen.",
+    "summary": "A compact comms workstation with an orange cabinet desk, a wide dark screen showing cyan bars and a waveform, a chunky handset, a padded headset, a keypad and a whip antenna.",
+    "prompt": "Low-poly 3D game prop of a compact communications desk, three-quarter front view, isolated on a pale cream studio floor. A low burnt-orange cabinet with a dark sloped top holds a wide dark screen showing simple cyan bars and a lime waveform. In front sit a chunky cream keypad block, a grey handset on a cradle, a padded headset with an orange band and a small microphone. A tall whip antenna rises from the rear corner beside a teal blinking node, and a coiled cable droops over the edge. Matte painted metal and plastic, faceted geometry, soft screen glow, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Low orange cabinet with dark sloped top",
+      "Wide screen with cyan bars and lime waveform",
+      "Chunky handset, headset and keypad block",
+      "Tall whip antenna with teal node"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#4CE3E8",
+      "#A7D23C",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "modern office desk",
+      "photoreal headset",
+      "readable text",
+      "large computer tower"
+    ],
+    "tags": [
+      "prop",
+      "comms",
+      "desk",
+      "terminal",
+      "headset",
+      "antenna",
+      "tech",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-75",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P20",
+    "name": "Holo-Table Map Projector",
+    "tagline": "A round projector table floating a cyan holographic map with tiny pylons.",
+    "summary": "A squat hexagonal projector table with an orange rim, dark base and a glowing cyan hologram of ridges, a river line and tiny marker pylons.",
+    "prompt": "Low-poly 3D game prop of a holographic map table, three-quarter view, isolated on a pale cream studio floor. A squat hexagonal table with a thick orange rim, charcoal panel sides and a dark glass top. From the center rises a soft cone of blue light supporting a small glowing cyan hologram: stepped terrain ridges, a winding river line and a few tiny orange marker pylons. Chunky round feet and a small control dial sit at the base. Matte painted metal, faceted geometry, cool emissive glow, soft contact shadow, no readable text.",
+    "details": [
+      "Hexagonal table with orange rim",
+      "Dark glass top and blue light cone",
+      "Cyan terrain hologram with river line",
+      "Tiny orange marker pylons and control dial"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#4CE3E8",
+      "#EADFC8",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "flat paper map",
+      "photoreal projector",
+      "large war room",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "holo table",
+      "map",
+      "projector",
+      "hologram",
+      "planning",
+      "tech"
+    ]
+  },
+  {
+    "id": "PR-76",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Security Camera & Sensor Post",
+    "tagline": "A chunky orange wall camera with a big dark lens, plus a short sensor bollard.",
+    "summary": "A pair of security devices: a boxy orange camera on a grey bracket with a large round lens and lime light, and a short sensor post with a dome head and keypad.",
+    "prompt": "Low-poly 3D game prop sheet of two security devices, three-quarter view, isolated on a pale cream studio floor. Left: a boxy orange bullet camera with a thick dark lens barrel, cream side stripe, lime status dot and a grey swivel bracket on a short wall plate. Right: a short grey sensor bollard with an orange collar, a teal dome head, a tiny antenna and a small cream keypad with chunky buttons. Matte painted metal and plastic, faceted geometry, small emissive lights, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Boxy orange bullet camera with big dark lens",
+      "Grey swivel bracket and short wall plate",
+      "Short grey sensor bollard with teal dome",
+      "Orange collar, antenna and cream keypad"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#2E8C90",
+      "#A7D23C",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "photoreal CCTV",
+      "modern slim camera",
+      "glass skyscraper",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "security camera",
+      "sensor",
+      "post",
+      "surveillance",
+      "tech",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-77",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P15",
+    "name": "Loudspeaker Horn Array",
+    "tagline": "Three stacked cream-and-orange horn speakers on a teal pole bracket.",
+    "summary": "A pole-mounted PA cluster with three flared horn speakers, orange rims, a dark bracket and a small green amplifier box with a cable.",
+    "prompt": "Low-poly 3D game prop of a pole-mounted loudspeaker cluster, three-quarter view, isolated on a pale cream studio floor. A teal metal bracket wraps around a grey pole and carries three flared cream horn speakers with thick burnt-orange rims, pointing at three slightly different angles. A small dark amplifier box with a lime indicator and two knobs sits below, with a short coiled cable looping up to the horn cluster. Matte painted metal and plastic, chunky friendly proportions, faceted geometry, warm studio key, soft contact shadow, no readable text.",
+    "details": [
+      "Teal bracket on grey pole",
+      "Three flared cream horns with orange rims",
+      "Dark amplifier box with lime light",
+      "Short coiled cable"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#3B4250",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "modern line array",
+      "photoreal speakers",
+      "giant concert stage",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "loudspeaker",
+      "horn",
+      "PA",
+      "pole",
+      "market",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-78",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P16",
+    "name": "Lantern Post Light",
+    "tagline": "A stout frontier street lamp with a caged cream lantern and warm amber glow.",
+    "summary": "A short street lamp post with an orange fluted base, grey shaft, curved arm and a hanging caged lantern glowing warm yellow.",
+    "prompt": "Low-poly 3D game prop of a street lantern post, three-quarter view, isolated on a pale cream studio floor. A stout grey metal post rises from a burnt-orange stepped base with bolted feet. At the top, a short curved arm holds a hanging hexagon lantern: bright warm-yellow glowing glass inside a cream cage frame with a dark cap and small finial. A small orange bracket box with a lever is clamped halfway up the shaft. Matte painted metal and frosted glass, faceted geometry, soft amber glow, cool rim light, soft contact shadow, no readable text.",
+    "details": [
+      "Orange stepped base with bolted feet",
+      "Grey post with curved top arm",
+      "Hanging hexagon lantern in cream cage",
+      "Warm amber glass and small bracket box"
+    ],
+    "palette": [
+      "#E87524",
+      "#8A8E94",
+      "#FFD24A",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "victorian gas lamp",
+      "ornate wrought iron",
+      "photoreal glass",
+      "cold white LED"
+    ],
+    "tags": [
+      "prop",
+      "lantern",
+      "street lamp",
+      "post",
+      "light",
+      "night",
+      "market"
+    ]
+  },
+  {
+    "id": "PR-79",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P18",
+    "name": "Campfire Grill & Tripod",
+    "tagline": "An iron tripod hanging a pot over a stone fire ring with a grill grate.",
+    "summary": "A camp cooking set: a dark three-legged tripod suspending a blackened pot, a round stone fire ring with orange embers, a grill grate and a small kettle.",
+    "prompt": "Low-poly 3D game prop of a campfire cooking set, three-quarter view, isolated on a dark warm studio floor. Three stout charcoal poles meet at a lashed top ring, with a chain and hook holding a blackened cream-grey cooking pot above a ring of faceted stones. Inside the ring, chunky orange and gold embers glow. A simple grill grate leans on the stones, a small grey kettle sits beside it, and a short stack of split wood rests nearby. Matte painted metal and stone, faceted geometry, warm ember glow, soft contact shadows, no characters, no text.",
+    "details": [
+      "Three charcoal tripod poles with chain and hook",
+      "Blackened pot hanging above stone fire ring",
+      "Glowing orange ember chunks",
+      "Grill grate, grey kettle and split wood"
+    ],
+    "palette": [
+      "#3B4250",
+      "#E87524",
+      "#F4B83F",
+      "#8A8E94",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "roaring flames",
+      "photoreal food",
+      "modern gas grill",
+      "characters"
+    ],
+    "tags": [
+      "prop",
+      "campfire",
+      "grill",
+      "tripod",
+      "pot",
+      "camp",
+      "cooking",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-80",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P04",
+    "name": "Stove & Fryer Station",
+    "tagline": "A cantina kitchen range with orange knobs, griddle, fryer basket and stock pot.",
+    "summary": "A chunky cooking range with a grey body, dark griddle top, orange control knobs, a fryer well with basket, a tall stock pot and a boxy exhaust hood.",
+    "prompt": "Low-poly 3D game prop of a cantina cooking range, three-quarter view, isolated on a pale cream studio floor. A stout grey stove body with a charcoal griddle top, orange control knobs, a teal oven door with a cream handle and a small dial panel. On top sit a tall steel stock pot with a lid, a fryer well holding a wire basket and a stubby kettle. A boxy cream exhaust hood rises behind on two posts, with a warm orange light strip underneath. Matte painted metal, faceted geometry, warm studio key, soft contact shadows, no readable text, no cook.",
+    "details": [
+      "Grey stove with charcoal griddle and orange knobs",
+      "Teal oven door with cream handle",
+      "Stock pot, fryer basket and kettle on top",
+      "Boxy cream exhaust hood with warm light strip"
+    ],
+    "palette": [
+      "#8A8E94",
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "modern stainless kitchen",
+      "photoreal chef",
+      "open flame",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "stove",
+      "fryer",
+      "kitchen",
+      "cantina",
+      "cooking",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-81",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Noodle Pot & Broth Burner",
+    "tagline": "A big teal stock pot simmering on a low orange burner with ladle and bowls.",
+    "summary": "A cantina cooking station: a wide teal pot with a cream rim and ladle on a squat orange burner, with stacked bowls, a tray of noodles and a small timer.",
+    "prompt": "Low-poly 3D game prop of a noodle cooking station, three-quarter view, isolated on a pale cream studio floor. A wide teal stock pot with a thick cream rim, two loop handles and a long grey ladle sits on a squat orange burner with a dark grate and a big red knob. Beside it sit a stack of cream bowls with an orange stripe, a shallow tray of chunky pale noodles with a lime garnish, and a small round dial timer. Matte painted metal and ceramic, faceted geometry, warm studio key, soft contact shadows, no readable text, no steam cloud.",
+    "details": [
+      "Wide teal pot with cream rim and loop handles",
+      "Long grey ladle resting inside",
+      "Squat orange burner with red knob",
+      "Stacked bowls, noodle tray and dial timer"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#EADFC8",
+      "#E87524",
+      "#B63C2A",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "photoreal noodles",
+      "modern induction hob",
+      "heavy steam",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "noodle pot",
+      "broth",
+      "burner",
+      "kitchen",
+      "cantina",
+      "cooking",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-82",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Coffee Urn & Cup Rack",
+    "tagline": "A tall grey coffee urn with orange tap beside a rack of stacked cream cups.",
+    "summary": "A break-room drink set: a tall cylindrical grey urn with an orange lid, tap and gauge, next to a wire cup rack holding stacked cream cups and a small tray.",
+    "prompt": "Low-poly 3D game prop sheet of a coffee station, three-quarter view, isolated on a pale cream studio floor. A tall cylindrical grey urn with a burnt-orange lid, side handles, a chunky orange tap, a round gauge and a dark base band stands on a drip tray. Beside it, a simple dark wire cup rack holds three stacks of cream cups with orange rims, and a small tray carries a teal sugar jar, a spoon and a tiny milk bottle. Matte painted metal, faceted geometry, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Tall grey urn with orange lid and tap",
+      "Round gauge and dark base band",
+      "Wire cup rack with stacked cream cups",
+      "Tray with sugar jar, spoon and milk bottle"
+    ],
+    "palette": [
+      "#8A8E94",
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal glass carafe",
+      "modern espresso machine",
+      "readable labels",
+      "steam cloud"
+    ],
+    "tags": [
+      "prop",
+      "coffee urn",
+      "cups",
+      "drink station",
+      "break room",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-83",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Ice Dispenser & Cube Bin",
+    "tagline": "A cream ice machine with an orange lid, chunky ice cubes and a scoop.",
+    "summary": "A cantina ice station: a boxy cream dispenser on short legs with an orange hinged lid, a dark chute, a bin full of pale blue cubes and an orange scoop.",
+    "prompt": "Low-poly 3D game prop of an ice dispenser and bin, three-quarter view, isolated on a pale cream studio floor. A boxy cream machine with a rounded burnt-orange lid flipped open, showing chunky pale-blue ice cubes piled inside. The front has a dark recessed chute, a grey drip grate, a small teal dial and two chunky buttons. An orange scoop hooks on the side, and a small stack of pale-blue cubes rests on the floor beside it. Matte painted metal and plastic, faceted geometry, warm studio key with cool rim, soft contact shadows, no readable text.",
+    "details": [
+      "Cream machine with open orange lid",
+      "Pale-blue cube pile inside the bin",
+      "Dark recessed chute, drip grate and teal dial",
+      "Orange scoop on side hook and loose cubes"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#8FB8C9",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal ice",
+      "glass drink fridge",
+      "water puddles",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "ice machine",
+      "dispenser",
+      "bin",
+      "cantina",
+      "kitchen",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-84",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Med-Bay Cot & Vital Monitor",
+    "tagline": "A cream clinic cot with orange pad, side rail and a small green-trace monitor.",
+    "summary": "A compact medical bed: a cream wheeled frame with an orange mattress pad, raised side rails, a strapped pillow, and a pole stand carrying a monitor with a green heartbeat line.",
+    "prompt": "Low-poly 3D game prop of a med-bay cot with a vital monitor, three-quarter view, isolated on a pale cream studio floor. A cream metal bed frame on four chunky castor wheels holds a burnt-orange mattress pad and a small cream pillow. One side has a raised grey rail, and a teal strap lies across the pad. At the head, a grey pole stand supports a small dark monitor showing a simple lime heartbeat line and two tiny buttons. Matte painted metal and vinyl, faceted geometry, soft green screen glow, warm studio key, soft contact shadow, no characters, no readable text.",
+    "details": [
+      "Cream wheeled frame with chunky castors",
+      "Orange mattress pad and cream pillow",
+      "Raised grey side rail and teal strap",
+      "Pole stand with green-trace monitor"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#7FC96B",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "modern hospital bed",
+      "photoreal linen",
+      "patient character",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "med-bay",
+      "cot",
+      "bed",
+      "monitor",
+      "clinic",
+      "medical",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-85",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "IV Stand & Medicine Trolley",
+    "tagline": "A wheeled orange medicine trolley with drawers, bottles and a hanging IV bag.",
+    "summary": "A clinic cart with a grey frame, three orange drawers, a top tray of teal and cream bottles, a small box, and a tall IV pole with a teal hanging bag.",
+    "prompt": "Low-poly 3D game prop sheet of medical trolley equipment, three-quarter view, isolated on a pale cream studio floor. A grey wheeled cart with three burnt-orange drawers with cream pulls, a raised tray top and short side handles. On top sits a cluster of teal and cream medicine bottles, a small cream box and a roll of bandage. A tall grey IV pole rises from one corner with two hooks, holding a teal fluid bag with a thin dark tube. Chunky castor wheels below. Matte painted metal, faceted geometry, warm studio key, soft contact shadows, no characters, no readable text.",
+    "details": [
+      "Grey cart with three orange drawers",
+      "Top tray with teal and cream bottles",
+      "Tall IV pole with teal hanging bag",
+      "Chunky castor wheels and side handles"
+    ],
+    "palette": [
+      "#8A8E94",
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal medicine labels",
+      "hospital corridor",
+      "patient character",
+      "tiny pills"
+    ],
+    "tags": [
+      "prop",
+      "IV stand",
+      "medicine trolley",
+      "cart",
+      "clinic",
+      "medical",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-86",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P20",
+    "name": "Lab Bench & Flask Set",
+    "tagline": "A grey research bench with flasks, test tubes, sample jars and a burner.",
+    "summary": "A field laboratory bench with a dark top, orange leg frames, a rack of test tubes, stacked flasks, teal and lime liquids, a small burner and sample jars.",
+    "prompt": "Low-poly 3D game prop of a field laboratory bench, three-quarter view, isolated on a pale cream studio floor. A grey bench with a thick charcoal top and burnt-orange leg frames. On top sit a cream rack holding five test tubes with teal, lime and orange liquids, two round flasks on a stand, a squat burner with a teal base, three sample jars with purple and green contents, a chunky grey viewer box and a clipboard with bold glyph marks. Matte painted metal, simplified glass, faceted geometry, warm studio key with cool rim, soft contact shadows, no readable text.",
+    "details": [
+      "Grey bench with charcoal top and orange legs",
+      "Cream rack of five colorful test tubes",
+      "Two flasks on a stand and a squat burner",
+      "Sample jars, grey viewer box and clipboard"
+    ],
+    "palette": [
+      "#8A8E94",
+      "#E87524",
+      "#2E8C90",
+      "#A7D23C",
+      "#7A4C9E"
+    ],
+    "avoid": [
+      "photoreal chemistry lab",
+      "modern white bench",
+      "readable formulas",
+      "microscopic detail"
+    ],
+    "tags": [
+      "prop",
+      "lab bench",
+      "flasks",
+      "test tubes",
+      "science",
+      "research",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-87",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P20",
+    "name": "Diagnostic Scanner Bed",
+    "tagline": "A cream scan bed passing through a teal-lit ring arch with an orange head unit.",
+    "summary": "A medical scanner: a long cream bed with a dark pad, wrapped by a chunky round arch glowing teal inside, with an orange control head and a small readout.",
+    "prompt": "Low-poly 3D game prop of a diagnostic scanner bed, three-quarter view, isolated on a pale cream studio floor. A long cream bed on a grey rectangular base with a dark charcoal pad and small rails. A thick round arch ring wraps around the middle of the bed, cream outside with a burnt-orange rim and a soft glowing teal inner band. At the head sits a chunky orange control head with a small dark screen showing lime bars and two round knobs. Matte painted metal and vinyl, faceted geometry, cool teal glow, warm studio key, soft contact shadow, no characters, no readable text.",
+    "details": [
+      "Long cream bed with dark pad and rails",
+      "Thick round arch ring around the bed",
+      "Teal glowing inner band and orange rim",
+      "Orange control head with lime bar screen"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#4CE3E8",
+      "#3B4250",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "photoreal MRI machine",
+      "slim modern scanner",
+      "patient character",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "scanner",
+      "diagnostic",
+      "bed",
+      "medical",
+      "clinic",
+      "machine"
+    ]
+  },
+  {
+    "id": "PR-88",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Crew Equipment Lockers",
+    "tagline": "A row of tall teal-and-cream crew lockers with orange handles and vents.",
+    "summary": "A bank of four tall metal lockers in teal and cream, with orange pull handles, louvered vents, small blank plates, and one open door showing a shelf and helmet.",
+    "prompt": "Low-poly 3D game prop of a bank of crew lockers, three-quarter front view, isolated on a pale cream studio floor. Four tall narrow lockers stand side by side on short feet: two teal, two cream, each with a burnt-orange pull handle, louvered top vents and a small blank orange plate. One door swings open to show a shelf with a chunky grey helmet, a folded cream cloth and a pair of boots. A dark cable duct runs along the top. Matte painted metal, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text, no characters.",
+    "details": [
+      "Four tall lockers, two teal and two cream",
+      "Orange pull handles and louvered vents",
+      "One open door with helmet, cloth and boots",
+      "Small blank plates and top cable duct"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#EADFC8",
+      "#E87524",
+      "#3B4250",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "wooden wardrobe",
+      "photoreal gym lockers",
+      "readable labels",
+      "characters"
+    ],
+    "tags": [
+      "prop",
+      "lockers",
+      "crew",
+      "storage",
+      "gear",
+      "changing",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-89",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P32",
+    "name": "Alarm Bell & Siren Post",
+    "tagline": "A big orange alarm bell, red beacon dome and pull lever on a short grey post.",
+    "summary": "An emergency alarm set: a wide orange bell with a dark clapper housing, a red beacon dome on top, a pull lever box and a coiled cable on a post.",
+    "prompt": "Low-poly 3D game prop sheet of emergency alarm equipment, three-quarter view, isolated on a pale cream studio floor. Left: a short grey post carrying a wide burnt-orange alarm bell with a dark rim and clapper housing, a red beacon dome on top and a small cream pull-lever box with a red handle and coiled cable. Right: a wall bracket version of the same bell with a compact red button block and a small lime status light. Matte painted metal, faceted geometry, soft red and amber glow, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Short grey post with wide orange alarm bell",
+      "Red beacon dome on top",
+      "Cream pull-lever box with red handle",
+      "Wall bracket bell with red button block"
+    ],
+    "palette": [
+      "#E87524",
+      "#B63C2A",
+      "#8A8E94",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal fire alarm",
+      "modern smoke detector",
+      "giant siren tower",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "alarm bell",
+      "siren",
+      "beacon",
+      "emergency",
+      "post",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-90",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P06",
+    "name": "Water Heater & Boiler Tank",
+    "tagline": "A squat cream boiler tank with orange bands, pipes, gauge and a pressure valve.",
+    "summary": "A chunky utility boiler: a squat vertical cream cylinder with orange bands, a round gauge, a red pressure valve, side pipes and a dark pilot hatch with a small orange glow.",
+    "prompt": "Low-poly 3D game prop of a utility boiler tank, three-quarter view, isolated on a pale cream studio floor. A squat vertical cream cylinder with a domed top, thick burnt-orange bands, a flat grey base skid and bolted seams. A round dial gauge and a red hand valve sit on the front beside a small dark hatch with a warm orange pilot glow. Two bent teal pipes leave the side and elbow down, with a few pale scuffs and a hazard stripe near the base. Matte painted metal, faceted geometry, warm studio key with cool rim, soft contact shadow, no readable text.",
+    "details": [
+      "Squat cream cylinder with domed top",
+      "Thick orange bands and grey base skid",
+      "Round gauge and red hand valve",
+      "Dark hatch with orange pilot glow and teal pipes"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#B63C2A",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal copper boiler",
+      "tall factory chimney",
+      "steam clouds",
+      "readable text"
+    ],
+    "tags": [
+      "prop",
+      "boiler",
+      "water heater",
+      "tank",
+      "utility",
+      "industrial",
+      "set"
+    ]
+  }
+]

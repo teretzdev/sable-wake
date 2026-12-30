@@ -1,0 +1,477 @@
+[
+  {
+    "id": "EN-33",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Giant Fan Fern",
+    "tagline": "A big fern with broad lime fan fronds arching out of a teal root crown.",
+    "summary": "A giant low-poly fern with six broad fan-shaped fronds in lime and teal, two curled fiddlehead shoots and a small orange-tipped bulb at the center of a dark root crown.",
+    "prompt": "Low-poly 3D environment asset of a giant fan fern, three-quarter view on a pale cream studio background. Six broad fan-shaped fronds arch out from a dark teal root crown, each split into thick finger lobes with pale lime veins and deeper teal undersides. Two curled fiddlehead shoots spiral up from the center with orange tips. Chunky stylized plant silhouette, matte painted surfaces, crisp faceted planes, warm key light with cool teal rim, soft contact shadow, no pot, no text.",
+    "details": [
+      "Six broad fan fronds with finger lobes",
+      "Lime tops and dark teal undersides",
+      "Two curled fiddlehead shoots with orange tips",
+      "Dark teal root crown"
+    ],
+    "palette": ["#A7D23C", "#2E6470", "#6FAE4B", "#E87524", "#1F4A4E"],
+    "avoid": ["photoreal fern", "thin frilly leaves", "flower pot", "trees"],
+    "tags": ["environment", "fern", "fronds", "frond fan", "alien plant", "lime", "flora"]
+  },
+  {
+    "id": "EN-34",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Dune Fan Palm",
+    "tagline": "A squat palm with a ringed orange trunk and stiff blue-green fan leaves.",
+    "summary": "A short desert palm with a thick ringed orange trunk, a crown of stiff blue-green fan leaves and a cluster of orange date pods under the leaves.",
+    "prompt": "Low-poly 3D environment asset of a squat dune fan palm, three-quarter view on a pale cream studio background. Thick barrel trunk with stacked orange and sand ringed segments and a flared grey root base, topped by a crown of six stiff blue-green fan leaves on short spiked stems. A cluster of glowing orange date pods hangs below the crown, with two small cream husk leaves. Chunky toy-like silhouette, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Thick barrel trunk with orange and sand rings",
+      "Crown of six stiff blue-green fan leaves",
+      "Cluster of glowing orange date pods",
+      "Flared grey root base and cream husks"
+    ],
+    "palette": ["#E87524", "#2E7A7A", "#4CB7CF", "#F4B83F", "#8A8E94"],
+    "avoid": ["tall coconut palm", "photoreal leaves", "beach scene", "pot"],
+    "tags": ["environment", "palm", "desert", "orange trunk", "fan leaves", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-35",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Moss Carpet Patch",
+    "tagline": "Low pads of lime and teal moss dotted with tiny glowing blue buds.",
+    "summary": "A ground-cover set of flat moss cushions in lime, olive and teal with soft bumpy tops, tiny cyan glowing buds and a few pale root threads.",
+    "prompt": "Low-poly 3D environment asset sheet of moss ground cover, three-quarter view on a pale cream studio background. Three low rounded moss cushions in lime, olive and deep teal with bumpy faceted tops and ragged edges, dotted with tiny cyan glowing buds and pale cream root threads trailing from underneath. One thin slice of sand shows at the base. Matte soft-painted surface, crisp facets, warm key light with cool teal rim, soft contact shadows, no flowers, no text.",
+    "details": [
+      "Three low moss cushions in lime, olive and teal",
+      "Bumpy faceted tops with ragged edges",
+      "Tiny cyan glowing buds",
+      "Pale root threads under the base"
+    ],
+    "palette": ["#A7D23C", "#6F8E4B", "#2E6470", "#4CE3E8", "#EADFC8"],
+    "avoid": ["photoreal grass", "tall meadow", "flowers", "tiling texture"],
+    "tags": ["environment", "moss", "ground cover", "patch", "glowing buds", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-36",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Thorn-Spike Briar Bush",
+    "tagline": "A dry rust-brown briar bush with pale needle spikes and magenta berries.",
+    "summary": "A round tangled desert briar of dark rust and grey-brown branches, studded with long pale spikes and a few glowing magenta berries.",
+    "prompt": "Low-poly 3D environment asset of a thorn-spike briar bush, three-quarter view on a pale cream studio background. Dense round knot of angular rust-brown and grey branches with sharp pale cream spikes jutting out in every direction. A few small lime leaves and four bright magenta berries sit near the top, with a dark twisted root base. Aggressive spiky silhouette, matte painted wood, crisp faceted planes, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Round knot of rust-brown angular branches",
+      "Long pale cream spikes all over",
+      "A few lime leaves and magenta berries",
+      "Dark twisted root base"
+    ],
+    "palette": ["#8A4A32", "#5B3A3A", "#EADFC8", "#D946A8", "#A7D23C"],
+    "avoid": ["green rose bush", "photoreal thorns", "flowers", "garden pot"],
+    "tags": ["environment", "briar", "thorn bush", "desert", "magenta berries", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-37",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Giant Pitcher Plant",
+    "tagline": "A tall teal pitcher with a cream lid and a glowing orange nectar lure.",
+    "summary": "A waist-high alien pitcher plant: a deep teal fluted jug with a cream-rimmed mouth, a hinged lid and a dangling orange glowing lure above a striped root base.",
+    "prompt": "Low-poly 3D environment asset of a giant pitcher plant, three-quarter view on a pale cream studio background. Deep teal fluted pitcher body swelling from a striped red-and-cream root pot, with a thick cream lip and a curved lid tipped with a small glowing orange lure hanging over the opening. Lime vein bands run down the body and a soft cyan glow rises from inside. Bold chunky silhouette, matte painted skin, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Deep teal fluted pitcher body",
+      "Cream rimmed mouth with curved lid",
+      "Glowing orange lure hanging over the opening",
+      "Striped red-and-cream root base with lime veins"
+    ],
+    "palette": ["#2E6470", "#EADFC8", "#E87524", "#A7D23C", "#B63C2A"],
+    "avoid": ["real carnivorous plant photo", "small tabletop pot", "cartoon eyes", "water inside"],
+    "tags": ["environment", "pitcher plant", "carnivorous", "giant", "glowing lure", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-38",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P19",
+    "name": "Climbing Vine Wall",
+    "tagline": "A curtain of braided vines with heart leaves and glowing cyan seed pods.",
+    "summary": "A vertical curtain of climbing vines: braided teal-green stems, layered heart-shaped lime leaves and hanging cyan seed pods, made to hang on a wall or frame.",
+    "prompt": "Low-poly 3D environment asset sheet of a climbing vine curtain, front three-quarter view on a pale cream studio background. Three long braided teal-green vines hang from a short twisted top bar, covered in overlapping heart-shaped lime and olive leaves of chunky thickness. Small glowing cyan seed pods dangle at different heights among a few orange tendrils that curl at the tips. Dense layered silhouette, matte painted surfaces, crisp facets, warm key light with cool rim, soft contact shadow, no pot, no text.",
+    "details": [
+      "Three braided vines hanging from a twisted bar",
+      "Overlapping chunky heart-shaped lime leaves",
+      "Glowing cyan seed pods at different heights",
+      "Curling orange tendrils at the tips"
+    ],
+    "palette": ["#6FAE4B", "#A7D23C", "#2E6470", "#4CE3E8", "#E87524"],
+    "avoid": ["flat alpha texture", "ivy-covered building", "photoreal leaves", "flowers"],
+    "tags": ["environment", "vines", "climbing plant", "wall cover", "glowing pods", "alien plant", "set"]
+  },
+  {
+    "id": "EN-39",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Glowing Mushroom Ring",
+    "tagline": "A ring of cream-capped mushrooms with cyan glowing gills and tiny sprouts.",
+    "summary": "A fairy-ring cluster of chunky mushrooms: tall cream caps with orange spots, glowing cyan gills underneath and small blue sprouts at the center.",
+    "prompt": "Low-poly 3D environment asset of a glowing mushroom ring, three-quarter high view on a pale cream studio background. Eight chunky cream-capped mushrooms form an uneven circle, with three tall caps and five short ones, each cap dotted with orange spots and showing bright cyan glowing gills underneath. Small blue sprouts and a few dark teal rocks sit inside the ring. Matte painted stems with soft cyan light spill, crisp faceted planes, warm key light with cool rim, soft contact shadows, no ground tile, no text.",
+    "details": [
+      "Eight mushrooms arranged in an uneven ring",
+      "Cream caps with orange spots",
+      "Bright cyan glowing gills underneath",
+      "Small blue sprouts and dark rocks inside"
+    ],
+    "palette": ["#EADFC8", "#E87524", "#4CE3E8", "#2E6470", "#F4B83F"],
+    "avoid": ["photoreal mushrooms", "red Amanita caps", "single mushroom", "grass"],
+    "tags": ["environment", "mushrooms", "ring", "glowing", "fungus", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-40",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Tangle Weed Clump",
+    "tagline": "A dry knot of olive tendrils with hooked thorns and papery seed pods.",
+    "summary": "A tangled tumbleweed-style desert plant: a dense ball of dry olive and tan wiry tendrils with hooked thorns, small cream pods and a few dry leaves.",
+    "prompt": "Low-poly 3D environment asset of a tangle weed clump, three-quarter view on a pale cream studio background. Dense loose ball of thick olive, brown and tan tendrils curling and weaving in every direction, with hooked thorns at the ends and small papery cream seed pods caught in the strands. A few dusty lime leaves cling near the base. Dry scrubby silhouette, matte painted plant material, crisp faceted segments, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Loose ball of thick curling olive and tan tendrils",
+      "Hooked thorns at the tendril ends",
+      "Papery cream seed pods caught in the strands",
+      "A few dusty lime leaves near the base"
+    ],
+    "palette": ["#8A8E4B", "#B0A56A", "#6B6238", "#EADFC8", "#A7D23C"],
+    "avoid": ["green grass", "photoreal tumbleweed", "tall tree", "pot"],
+    "tags": ["environment", "weed", "tumbleweed", "dry", "tendrils", "desert", "flora"]
+  },
+  {
+    "id": "EN-41",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P03",
+    "name": "Grain Stalk Clump",
+    "tagline": "Tall golden grain stalks with heavy orange seed heads and papery leaves.",
+    "summary": "A clump of tall grain stalks with thick jointed stems, long tan leaves and heavy drooping orange-gold seed heads like a frontier crop.",
+    "prompt": "Low-poly 3D environment asset of a grain stalk clump, three-quarter view on a pale cream studio background. Eight tall grain stalks rise from a small brown soil mound, with thick jointed golden stems, long papery tan leaves bending outward and heavy drooping seed heads packed with chunky orange-gold kernels. A few shorter green shoots fill the base. Stylized crop silhouette, matte painted surfaces, crisp faceted planes, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Eight tall jointed golden stalks",
+      "Long papery tan leaves bending outward",
+      "Heavy drooping orange-gold seed heads",
+      "Short green shoots at the base"
+    ],
+    "palette": ["#F4B83F", "#E87524", "#D9B98A", "#A7D23C", "#8A6A3A"],
+    "avoid": ["photoreal wheat field", "bread or flour", "harvest tool", "pot"],
+    "tags": ["environment", "grain", "crop", "stalks", "farm", "flora", "desert"]
+  },
+  {
+    "id": "EN-42",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Bulb Melon Patch",
+    "tagline": "Low spreading vines carrying striped orange-green melon bulbs and yellow blooms.",
+    "summary": "A creeping melon patch: fat lime-and-olive vines spread over a sand mound with three striped orange-green melon pods, curled tendrils and yellow star blooms.",
+    "prompt": "Low-poly 3D environment asset of a bulb melon patch, three-quarter view on a pale cream studio background. Thick lime and olive vines creep across a low sand mound, with broad notched leaves and curling tendrils. Three fat oval melon bulbs striped in orange, cream and dark green sit among them, plus two yellow star-shaped blooms and a few small unripe teal buds. Squat chunky forms, matte painted skin, crisp faceted planes, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Thick lime and olive vines over a sand mound",
+      "Three striped orange, cream and dark green melons",
+      "Broad notched leaves and curling tendrils",
+      "Two yellow star blooms and teal buds"
+    ],
+    "palette": ["#A7D23C", "#E87524", "#6F8E4B", "#F4B83F", "#2E6470"],
+    "avoid": ["real watermelons", "photoreal leaves", "vegetable stall", "pot"],
+    "tags": ["environment", "melon patch", "vines", "bulbs", "crop", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-43",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Alien Fruit Bush",
+    "tagline": "A round teal bush hung with glowing violet and orange fruit pods.",
+    "summary": "A compact orchard bush with a dark teal leafy crown, twisted grey stems and hanging glowing fruit pods in violet, orange and magenta.",
+    "prompt": "Low-poly 3D environment asset of an alien fruit bush, three-quarter view on a pale cream studio background. Round compact bush with a dark teal and olive leafy crown made of chunky leaf blades, a short twisted grey-brown trunk and three exposed root toes. Hanging beneath the leaves are eight glowing round fruit pods in violet, orange and magenta with small cream caps and tiny cyan stems. Friendly orchard silhouette, matte painted surfaces with soft fruit glow, crisp facets, warm key light, soft contact shadow, no basket, no text.",
+    "details": [
+      "Round compact crown of chunky teal and olive leaves",
+      "Short twisted grey-brown trunk with root toes",
+      "Eight glowing violet, orange and magenta fruit pods",
+      "Small cream caps and cyan stems on the fruit"
+    ],
+    "palette": ["#2E6470", "#7A4C9E", "#E87524", "#D946A8", "#F4B83F"],
+    "avoid": ["photoreal apple tree", "real orchard", "basket of fruit", "pot"],
+    "tags": ["environment", "fruit bush", "glowing fruit", "orchard", "alien plant", "flora", "bush"]
+  },
+  {
+    "id": "EN-44",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Giant Bean Stalk",
+    "tagline": "A tall curling stalk with broad round leaves and hanging lime bean pods.",
+    "summary": "A fast-growing bean stalk: a thick lime-green stem curling up around itself, carrying broad round leaves and long hanging pods full of glowing lime beans.",
+    "prompt": "Low-poly 3D environment asset of a giant bean stalk, three-quarter view on a pale cream studio background. Thick lime-green stem rises in a loose spiral from a dark brown root mound, wrapped with thinner orange tendrils. Broad round teal-tipped leaves fan out in tiers, and six long pale green pods hang open to reveal rows of glowing lime beans. Tall playful silhouette, matte painted surfaces, crisp faceted planes, warm key light, soft contact shadow, no support pole, no text.",
+    "details": [
+      "Thick lime stem spiraling up from a root mound",
+      "Thin orange tendrils wrapped around the stem",
+      "Tiers of broad round teal-tipped leaves",
+      "Six open pods with glowing lime beans"
+    ],
+    "palette": ["#A7D23C", "#6FAE4B", "#2E6470", "#E87524", "#8A6A3A"],
+    "avoid": ["photoreal bean plant", "wooden trellis", "human character", "pot"],
+    "tags": ["environment", "bean stalk", "climbing plant", "pods", "giant", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-45",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Fluff-Pod Plant",
+    "tagline": "Brown stalks topped with big cream cotton-puff pods and drifting fluff.",
+    "summary": "A soft frontier plant with thin brown stalks, each tipped with a large cream puff pod, plus a few loose tufts drifting and small leaves at the base.",
+    "prompt": "Low-poly 3D environment asset of a fluff-pod plant, three-quarter view on a pale cream studio background. Five thin rusty-brown stalks grow from a small green-grey base, each topped with a big rounded cream puff pod made of clustered faceted white balls, with two pods split open showing orange seeds. Small dry olive leaves wrap the lower stems and two loose cream fluff tufts drift beside the plant. Soft round shapes, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Five thin rusty-brown stalks",
+      "Large round cream puff pods of clustered balls",
+      "Two split pods showing orange seeds",
+      "Dry olive leaves and two drifting fluff tufts"
+    ],
+    "palette": ["#EADFC8", "#8A5A3A", "#E87524", "#8A8E4B", "#F4B83F"],
+    "avoid": ["photoreal cotton field", "white cloud", "sheep", "pot"],
+    "tags": ["environment", "fluff plant", "cotton", "pods", "desert", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-46",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P19",
+    "name": "Segmented Bamboo Stalks",
+    "tagline": "Tall teal-green bamboo-like stalks with pale rings and tufty leaf sprays.",
+    "summary": "A clump of tall segmented alien bamboo with thick teal-green culms, pale cream joint rings, orange shoots and tufty lime leaf sprays near the top.",
+    "prompt": "Low-poly 3D environment asset of segmented bamboo stalks, three-quarter view on a pale cream studio background. A clump of seven tall thick teal-green culms rise at slight angles from a dark root mound, each divided into chunky segments by pale cream joint rings. A few pointed orange shoots poke up at the base, and tufty sprays of lime leaf blades cluster near the top of each stalk, with one broken stem showing hollow dark rings. Clean stylized forms, matte painted surface, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Seven tall thick teal-green culms",
+      "Pale cream joint rings dividing the segments",
+      "Pointed orange shoots at the base",
+      "Tufty lime leaf sprays near the tops"
+    ],
+    "palette": ["#2E7A6A", "#6FAE4B", "#A7D23C", "#EADFC8", "#E87524"],
+    "avoid": ["photoreal bamboo forest", "panda", "wooden fence", "pot"],
+    "tags": ["environment", "bamboo", "stalks", "jungle", "segmented", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-47",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Giant Lily Pad Cluster",
+    "tagline": "Thick teal lily pads with notched edges and a glowing pink candle bud.",
+    "summary": "A water-garden cluster of oversized round lily pads with upturned notched rims, small lime buds and one tall glowing magenta candle flower.",
+    "prompt": "Low-poly 3D environment asset of a giant lily pad cluster, three-quarter high view on a pale cream studio background. Five thick round teal lily pads with notched wedge cuts and pale upturned rims sit in a loose group, one large and four smaller, with lime veins radiating across the tops. A single tall glowing magenta candle bud rises from the largest pad between two curled orange sepals, and a few small cream buds rest on the others. Clean round stylized forms, matte painted surface with soft magenta glow, crisp facets, warm key light, soft contact shadows, no water tile, no text.",
+    "details": [
+      "Five round teal pads with notch cuts and pale rims",
+      "Lime veins radiating across the pads",
+      "One tall glowing magenta candle bud",
+      "Small cream buds on the other pads"
+    ],
+    "palette": ["#2E8C90", "#4CB7CF", "#D946A8", "#A7D23C", "#EADFC8"],
+    "avoid": ["real pond water", "frog", "photoreal lotus", "small floating leaves"],
+    "tags": ["environment", "lily pads", "aquatic", "glowing flower", "cluster", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-48",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Water Reed Candles",
+    "tagline": "Tall olive reeds tipped with brown-orange candle heads and wispy leaves.",
+    "summary": "A marsh reed clump with thin jointed olive stems, long blade leaves, brown-orange candle-shaped seed heads and a few cream tufts.",
+    "prompt": "Low-poly 3D environment asset of water reed candles, three-quarter view on a pale cream studio background. Nine slim jointed olive and teal reeds rise from a small mud-brown base, each topped with a chunky brown-orange candle-shaped seed head, with a few taller cream tufts. Long blade leaves arc outward from the lower stems, and two bent stalks lean across the group. Light airy silhouette, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no water, no text.",
+    "details": [
+      "Nine slim jointed olive and teal reeds",
+      "Chunky brown-orange candle seed heads",
+      "Long arcing blade leaves on the lower stems",
+      "Two bent stalks leaning across the group"
+    ],
+    "palette": ["#8A8E4B", "#B0703A", "#2E6470", "#EADFC8", "#5B4A3A"],
+    "avoid": ["photoreal cattails", "marsh water", "ducks", "pot"],
+    "tags": ["environment", "reeds", "marsh", "candles", "stalks", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-49",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Alien Orchid Bloom",
+    "tagline": "A big magenta-and-cream orchid with spotted lips and trailing pale roots.",
+    "summary": "A dramatic alien orchid: wide magenta petals edged in cream, a spotted violet lip with a glowing cyan center, two dark leaves and trailing pale aerial roots.",
+    "prompt": "Low-poly 3D environment asset of an alien orchid bloom, three-quarter view on a pale cream studio background. Three large blooms rise on thick dark green stems above two broad leathery teal leaves, each flower with five wide magenta petals shading to cream at the edges and a folded violet lip covered in lime spots around a glowing cyan center. Thick pale aerial roots tangle beneath the leaves. Sculptural stylized forms, matte painted petals, crisp faceted planes, warm key light with cool rim, soft contact shadow, no pot, no text.",
+    "details": [
+      "Three large magenta petals shading to cream rims",
+      "Folded violet lip with lime spots",
+      "Glowing cyan flower center",
+      "Two leathery teal leaves and pale tangled roots"
+    ],
+    "palette": ["#D946A8", "#EADFC8", "#5B3A7E", "#4CE3E8", "#2E6470"],
+    "avoid": ["photoreal orchid photo", "delicate thin petals", "flower pot", "bouquet"],
+    "tags": ["environment", "orchid", "flower", "magenta", "glowing", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-50",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Sunburst Bloom",
+    "tagline": "A huge golden flower with pointed petals and a spiral seed disk.",
+    "summary": "A tall sunflower-like frontier bloom: a thick olive stalk with two broad leaves and a wide golden flower head with pointed petals around a spiral orange-brown seed disk.",
+    "prompt": "Low-poly 3D environment asset of a sunburst bloom, three-quarter view on a pale cream studio background. A thick olive-green stalk rises from a small sand mound, with two broad teal leaves and a bent orange tip. The big round flower head tilts forward, built from two rings of pointed golden petals around a raised spiral orange-brown seed disk studded with chunky dark seeds. Bold sunny silhouette, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Thick olive stalk with two broad teal leaves",
+      "Two rings of pointed golden petals",
+      "Raised orange-brown seed disk with chunky seeds",
+      "Large forward-tilting flower head"
+    ],
+    "palette": ["#F4B83F", "#E87524", "#8A6A3A", "#2E6470", "#A7D23C"],
+    "avoid": ["photoreal sunflower field", "thin realistic petals", "flower pot", "bees"],
+    "tags": ["environment", "flower", "sunburst", "golden", "bloom", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-51",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Dandelion Puff Tree",
+    "tagline": "A forked desert tree carrying big cream seed-puff balls on its tips.",
+    "summary": "A short desert tree with a pale grey-brown forked trunk and five big spherical cream seed-puff globes on its branch tips, with a few loose fluff seeds nearby.",
+    "prompt": "Low-poly 3D environment asset of a dandelion puff tree, three-quarter view on a pale cream studio background. Short pale grey-brown trunk splits into five fat branches, each tip carrying a big sphere of clustered cream-white puffs with soft pale dots and a small orange calyx cup underneath. A couple of loose cream seeds drift on thin stalks beside the crown, and three dark teal leaves sprout near the roots. Round playful silhouette, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Short grey-brown trunk splitting into five fat branches",
+      "Five big spherical cream puff globes",
+      "Orange calyx cups under each puff",
+      "Loose drifting seeds and dark teal leaves at the roots"
+    ],
+    "palette": ["#EADFC8", "#D9B98A", "#E87524", "#2E6470", "#8A7A64"],
+    "avoid": ["green leafy tree", "photoreal dandelion", "wind lines", "pot"],
+    "tags": ["environment", "puff tree", "dandelion", "seed heads", "desert", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-52",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Snap-Jaw Flytrap",
+    "tagline": "A low rosette of lime jaws with red teeth and a glowing cyan lure.",
+    "summary": "A ground-hugging alien flytrap: a ring of lime leaf jaws with red inner pads and cream teeth, plus one raised jaw on a thick stem holding a glowing cyan lure.",
+    "prompt": "Low-poly 3D environment asset of a snap-jaw flytrap, three-quarter view on a pale cream studio background. Six chunky lime-green jaws spread as a low rosette over a dark root base, each jaw lined with cream triangular teeth and a rust-red inner pad. One jaw rises on a thick curved stem, open wide around a glowing cyan lure bead, with small orange spots on the outer leaves. Bold cartoony-but-wild silhouette, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Six chunky lime jaws in a low rosette",
+      "Cream triangular teeth and rust-red inner pads",
+      "One raised jaw with a glowing cyan lure bead",
+      "Small orange spots on the outer leaves"
+    ],
+    "palette": ["#A7D23C", "#6FAE4B", "#B63C2A", "#4CE3E8", "#EADFC8"],
+    "avoid": ["cartoon eyes", "photoreal Venus flytrap", "flowerpot", "insects"],
+    "tags": ["environment", "flytrap", "carnivorous", "jaws", "glowing lure", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-53",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Puffball Fungus Cluster",
+    "tagline": "A cluster of round cream-and-teal puffballs, some puffing glowing spores.",
+    "summary": "A cluster of round ground puffballs in cream, tan and teal, with faceted warty caps and three open tops leaking glowing lime spores.",
+    "prompt": "Low-poly 3D environment asset of a puffball fungus cluster, three-quarter view on a pale cream studio background. Seven round puffballs of mixed size grow from a dark mossy base, in cream, tan and slate teal with faceted warty caps and stubby pale stems. Three of the largest have cracked open tops that leak glowing lime spore dust and a few floating lime dots, while tiny pink buttons cluster at the feet. Chunky soft shapes, matte painted surfaces, crisp facets, warm key light, soft contact shadow, no ground tile, no text.",
+    "details": [
+      "Seven round puffballs in cream, tan and teal",
+      "Faceted warty caps on stubby pale stems",
+      "Three cracked tops leaking glowing lime spores",
+      "Tiny pink buttons around the base"
+    ],
+    "palette": ["#EADFC8", "#2E6470", "#A7D23C", "#D9B98A", "#D946A8"],
+    "avoid": ["photoreal mushroom photo", "poison warning symbols", "tall toadstools", "grass"],
+    "tags": ["environment", "puffball", "fungus", "spores", "glowing", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-54",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Rainbow Lichen Patch",
+    "tagline": "Flat lichen crusts in lime, cyan, gold and magenta spreading over stone.",
+    "summary": "A ground detail patch: layered flat lichen crusts in lime, cyan, gold and magenta spreading in rings over a thin tan rock slab, with tiny pale dots.",
+    "prompt": "Low-poly 3D environment asset of rainbow lichen patches, three-quarter high view on a pale cream studio background. A thin pale tan rock slab carries overlapping flat crusts of lichen in lime, cyan, gold and magenta, each broken into chunky irregular lobes with paler rings, small raised dots and crisp scalloped edges. Some crusts climb a small ridged grey stone at the edge. Matte dry painted surface, crisp facets, soft even key light, gentle contact shadow, no grass, no text.",
+    "details": [
+      "Thin pale tan rock slab base",
+      "Overlapping flat lichen crusts in lime, cyan, gold and magenta",
+      "Irregular lobed edges with paler rings and raised dots",
+      "Small ridged grey stone at the edge"
+    ],
+    "palette": ["#A7D23C", "#4CE3E8", "#F4B83F", "#D946A8", "#D9B98A"],
+    "avoid": ["photoreal moss macro", "grass lawn", "large boulder", "tiling texture"],
+    "tags": ["environment", "lichen", "patch", "rainbow", "ground detail", "alien growth", "flora"]
+  },
+  {
+    "id": "EN-55",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P19",
+    "name": "Weeping Lantern Willow",
+    "tagline": "A tall drooping tree with long strands tipped with glowing amber lantern pods.",
+    "summary": "A tall willow-like alien tree with a twisted dark trunk, a crown of long drooping teal strands and glowing amber lantern pods hanging at every strand tip.",
+    "prompt": "Low-poly 3D environment asset of a weeping lantern willow, three-quarter view on a pale cream studio background. Tall twisted trunk in dark brown and teal bark splits into arching branches, from which long teal and lime leaf strands droop almost to the ground. Each strand tip carries a small glowing amber lantern pod, and a few orange root knuckles grip the base. Graceful tall silhouette, matte painted bark, soft warm lantern glow, crisp faceted planes, warm key light with cool rim, soft contact shadow, no pot, no text.",
+    "details": [
+      "Tall twisted dark brown and teal trunk",
+      "Arching branches with long drooping teal and lime strands",
+      "Glowing amber lantern pods at strand tips",
+      "Orange root knuckles at the base"
+    ],
+    "palette": ["#2E6470", "#7A8E4B", "#F4B83F", "#E87524", "#5B4A3A"],
+    "avoid": ["photoreal willow tree", "green lawn", "water pond", "tiny leaves"],
+    "tags": ["environment", "willow", "lantern tree", "weeping", "glowing", "alien plant", "tree"]
+  },
+  {
+    "id": "EN-56",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Ember Pepper Bush",
+    "tagline": "A low dark-leafed bush hung with glowing red-orange ember pepper pods.",
+    "summary": "A low dark-leafed bush carrying many small glowing red and orange pepper pods, with a few split pods showing golden seeds.",
+    "prompt": "Low-poly 3D environment asset of an ember pepper bush, three-quarter view on a pale cream studio background. Low wide bush with chunky charcoal-teal and deep olive leaves on short rust stems, crowded with small glowing red and orange pepper pods that curve upward like little flames. Three pods are split open to show golden seeds, and a few pale ash-grey leaves sit near the base. Compact aromatic silhouette, matte painted leaves with soft warm glow from the pods, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": [
+      "Low wide bush of chunky charcoal-teal and deep olive leaves",
+      "Many small glowing red and orange pepper pods",
+      "Three split pods showing golden seeds",
+      "Pale ash-grey leaves at the base"
+    ],
+    "palette": ["#B63C2A", "#E87524", "#2E4A4E", "#F4B83F", "#8A4A32"],
+    "avoid": ["photoreal chili plant", "vegetable basket", "cute face", "pot"],
+    "tags": ["environment", "pepper bush", "ember", "glowing pods", "shrub", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-57",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Bottle-Bulb Baobab",
+    "tagline": "A swollen cream-trunk tree with a tiny crown and hanging blue glow pods.",
+    "summary": "A squat bottle-shaped desert tree with a fat cream-and-tan ringed trunk, a small cap of olive leaves and short branches hung with glowing blue water pods.",
+    "prompt": "Low-poly 3D environment asset of a bottle-bulb baobab, three-quarter view on a pale cream studio background. Fat bottle-shaped trunk in cream and tan with chunky horizontal ridges and a rusty orange collar band, narrowing into a short neck topped by a small flat crown of olive leaf blades. Four stubby branches stick out sideways, each hung with two or three glowing pale-blue water pods in cream rinds. Squat whimsical silhouette, matte painted bark, crisp faceted planes, warm key light with cool rim, soft contact shadow, no pot, no text.",
+    "details": [
+      "Fat bottle-shaped cream and tan ringed trunk",
+      "Rusty orange collar band and short neck",
+      "Small flat crown of olive leaf blades",
+      "Stubby branches with glowing pale-blue water pods"
+    ],
+    "palette": ["#EADFC8", "#D9B98A", "#4CB7CF", "#8A8E4B", "#E87524"],
+    "avoid": ["photoreal baobab", "dense leafy crown", "large hanging vines", "pot"],
+    "tags": ["environment", "baobab", "bottle tree", "water pods", "glowing", "desert", "flora"]
+  }
+]

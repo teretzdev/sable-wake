@@ -1,0 +1,947 @@
+[
+  {
+    "id": "PR-91",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Spice Rack & Mortar Set",
+    "tagline": "A small wooden rack of colored spice jars with a chunky mortar and pestle.",
+    "summary": "A cantina kitchen shelf set: a three-tier rack of glass spice jars in warm colors, a grey stone mortar with a wooden pestle, a tall red pepper mill and two small shaker bottles.",
+    "prompt": "Low-poly 3D game prop set of cantina spices, three-quarter view on a pale cream studio floor. Include a small three-tier wooden rack holding nine squat glass jars of orange, yellow, red, lime and brown spices with dark lids; a chunky grey stone mortar with a stout wooden pestle; a tall red pepper mill; and two small cream shaker bottles. Matte painted wood, glass and stone, faceted simplified shapes, warm studio key light, soft contact shadows, no readable labels, no hands.",
+    "details": [
+      "Three-tier wooden rack with nine colored spice jars",
+      "Grey stone mortar with stout wooden pestle",
+      "Tall red pepper mill and two cream shakers",
+      "Warm spice colors with dark lids"
+    ],
+    "palette": [
+      "#E87524",
+      "#F4B83F",
+      "#B63C2A",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal spice photos",
+      "modern stainless kitchen",
+      "tiny unreadable jars",
+      "readable labels"
+    ],
+    "tags": [
+      "prop",
+      "spice rack",
+      "jars",
+      "mortar",
+      "pestle",
+      "cantina",
+      "kitchen",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-92",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Potted Tentacle Plant",
+    "tagline": "A curling purple tentacle houseplant in a chunky orange pot with lime soil.",
+    "summary": "A quirky desk plant: thick purple tentacle fronds with pale spot rings curl up from dark soil in a ribbed orange pot on a matching saucer.",
+    "prompt": "Low-poly 3D game prop of a strange potted houseplant, three-quarter view, isolated on a pale cream studio floor. A chunky ribbed burnt-orange pot on a matching saucer holds dark soil and a small lime sprout. Five thick purple tentacle fronds with cream ring spots and pale tips curl upward like a friendly sea creature. Playful chunky shapes, matte painted ceramic and faceted organic surfaces, warm studio key with soft teal rim, soft contact shadow, no text, no characters.",
+    "details": [
+      "Ribbed burnt-orange pot and saucer",
+      "Five curling purple tentacle fronds",
+      "Cream ring spots and pale tips",
+      "Small lime sprout in dark soil"
+    ],
+    "palette": [
+      "#E87524",
+      "#7A4C9E",
+      "#A7D23C",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "realistic houseplant",
+      "scary monster",
+      "glass vase",
+      "flowering blooms"
+    ],
+    "tags": [
+      "prop",
+      "potted plant",
+      "tentacle",
+      "decor",
+      "indoor",
+      "quirky",
+      "pot"
+    ]
+  },
+  {
+    "id": "PR-93",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Desk Lamp & Oil Lantern Pair",
+    "tagline": "A green shade desk lamp beside a caged orange oil lantern.",
+    "summary": "A pair of portable lights: a chunky green banker-style desk lamp with an orange switch, and a squat oil lantern with a dark cage and a warm glowing glass bulb.",
+    "prompt": "Low-poly 3D game prop sheet of two small portable lamps, three-quarter view on a pale cream studio floor. Left: a chunky desk lamp with a rounded green shade, dark grey stem, cream base and small orange switch. Right: a squat orange oil lantern with a dark metal cage, a curved carry handle and a softly glowing warm cream glass bulb. Matte painted metal and glass, faceted toy-like geometry, warm key light plus gentle lamp glow, soft contact shadows, no text.",
+    "details": [
+      "Green shaded desk lamp with cream base",
+      "Orange switch on a dark grey stem",
+      "Squat orange oil lantern with dark cage",
+      "Warm glowing glass bulb and carry handle"
+    ],
+    "palette": [
+      "#6FAE4B",
+      "#E87524",
+      "#EADFC8",
+      "#3B4250",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "modern LED lamp",
+      "photoreal glass",
+      "floor lamp",
+      "cable clutter"
+    ],
+    "tags": [
+      "prop",
+      "lamp",
+      "lantern",
+      "desk lamp",
+      "lighting",
+      "set",
+      "small"
+    ]
+  },
+  {
+    "id": "PR-94",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P09",
+    "name": "Wall Clock & Barometer Set",
+    "tagline": "A chunky round wall clock, a dial barometer and two small gauge plaques.",
+    "summary": "A wall decor set: a round cream-and-orange clock with bold tick blocks, a gold barometer with a fat needle, and two small teal and red dial plaques.",
+    "prompt": "Low-poly 3D game prop sheet of wall-mounted dials, front three-quarter view on a pale cream studio wall. Include a chunky round clock with a thick orange rim, cream face, bold dark tick blocks and two thick hands; a round gold barometer with a fat needle and simple arc; a small teal dial plaque; and a small red gauge plaque. Matte painted metal and enamel, simplified faceted geometry, warm studio key, soft contact shadows, no readable numbers, no words.",
+    "details": [
+      "Round clock with thick orange rim and tick blocks",
+      "Gold barometer with fat needle",
+      "Small teal dial plaque and red gauge plaque",
+      "Chunky hands with no numbers"
+    ],
+    "palette": [
+      "#E87524",
+      "#F4B83F",
+      "#EADFC8",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal clock face",
+      "readable numbers",
+      "ornate antique clocks",
+      "tiny thin hands"
+    ],
+    "tags": [
+      "prop",
+      "clock",
+      "barometer",
+      "wall decor",
+      "gauge",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-95",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P09",
+    "name": "Picture Frame & Painted Canvas Set",
+    "tagline": "Chunky wooden frames holding simple paintings of mesas, rockets and critters.",
+    "summary": "A gallery set of five chunky frames in orange, cream and teal, each holding a simple bold painting: a red mesa at sunset, a cream rocket, a goofy alien critter and two abstract color blocks.",
+    "prompt": "Low-poly 3D game prop sheet of framed pictures, front three-quarter view on a pale cream studio wall. Include five chunky wooden frames with thick borders in orange, cream and teal: a wide landscape of a red mesa under a gold sky, a small portrait of a cream rocket, a square painting of a goofy purple critter face, and two small abstract color-block prints. Bold simple shapes, matte painted wood and canvas, faceted geometry, warm studio key, soft contact shadows, no text.",
+    "details": [
+      "Five chunky frames in orange, cream and teal",
+      "Red mesa sunset landscape",
+      "Cream rocket portrait and purple critter face",
+      "Two abstract color-block prints"
+    ],
+    "palette": [
+      "#E87524",
+      "#EADFC8",
+      "#B63C2A",
+      "#2E8C90",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "photoreal paintings",
+      "detailed fine art",
+      "empty frames only",
+      "readable signatures"
+    ],
+    "tags": [
+      "prop",
+      "picture frame",
+      "painting",
+      "wall decor",
+      "art",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-96",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Woven Rug & Door Mat Set",
+    "tagline": "A rolled striped rug, a flat patterned runner and a rough door mat.",
+    "summary": "A floor dressing set: a flat hand-woven runner with orange, teal and cream bands, a matching rolled rug tied with rope, and a small rough grey door mat with an orange border.",
+    "prompt": "Low-poly 3D game prop sheet of frontier rugs, three-quarter high view on a pale cream studio floor. Include a flat woven runner with bold burnt-orange, teal, cream and lime stripes and short cream fringe at both ends, a matching rolled rug tied with a rope, and a small rough grey door mat with a thick orange border. Chunky woven band patterns, matte fabric, faceted low-poly edges, warm studio key, soft contact shadows, no text.",
+    "details": [
+      "Flat runner with orange, teal, cream and lime stripes",
+      "Cream fringe at both ends",
+      "Rolled rug tied with rope",
+      "Rough grey door mat with orange border"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#A7D23C",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "photoreal carpet",
+      "fancy Persian rug",
+      "fringe tassels everywhere",
+      "floor scene"
+    ],
+    "tags": [
+      "prop",
+      "rug",
+      "mat",
+      "floor",
+      "woven",
+      "decor",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-97",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Hanging Cookware Rack",
+    "tagline": "A wall rail of pots, pans, ladles and a big orange kettle.",
+    "summary": "A cantina kitchen rail: a dark metal bar with hooks holding two grey pots, a red fry pan, a cream kettle, a long ladle and a round strainer.",
+    "prompt": "Low-poly 3D game prop of a hanging cookware rail, three-quarter view on a pale cream studio wall. A dark grey metal bar with chunky hooks holds two grey stock pots, a red frying pan, a cream whistling kettle with an orange handle, a long ladle and a round mesh strainer. Matte painted metal, bold simple forms with thick handles, faceted low-poly geometry, warm studio key, soft contact shadows, no text, no kitchen scene.",
+    "details": [
+      "Dark wall bar with chunky hooks",
+      "Two grey pots and a red frying pan",
+      "Cream kettle with orange handle",
+      "Long ladle and round strainer"
+    ],
+    "palette": [
+      "#8A8E94",
+      "#B63C2A",
+      "#EADFC8",
+      "#E87524",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal cookware",
+      "knife blades",
+      "modern kitchen",
+      "hanging herbs"
+    ],
+    "tags": [
+      "prop",
+      "cookware",
+      "rack",
+      "pots",
+      "pan",
+      "kitchen",
+      "cantina"
+    ]
+  },
+  {
+    "id": "PR-98",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Wind-Up Toy Hoverbike & Blocks",
+    "tagline": "A chunky orange wind-up toy hoverbike with a key and painted race stripes.",
+    "summary": "A child's toy set: a fat orange wind-up toy hoverbike with a big gold key, black wheels, cream stripes and a small toy rider helmet, plus a small pile of painted wooden blocks.",
+    "prompt": "Low-poly 3D game prop sheet of children's toys, three-quarter view on a pale cream studio floor. Center piece: a chunky wind-up toy hoverbike in burnt orange with cream racing stripes, a fat gold wind-up key on its side, four small black wheels and a rounded teal canopy. Beside it: a small toy helmet with lime stripes and six painted wooden blocks in orange, teal, cream and purple. Bright matte painted wood and tin, rounded shapes, faceted geometry, warm studio key, soft contact shadows, no text.",
+    "details": [
+      "Fat orange wind-up toy hoverbike",
+      "Big gold wind-up key and black wheels",
+      "Cream stripes and teal canopy",
+      "Toy helmet and six painted blocks"
+    ],
+    "palette": [
+      "#E87524",
+      "#F4B83F",
+      "#EADFC8",
+      "#2E8C90",
+      "#5B3A7E"
+    ],
+    "avoid": [
+      "photoreal toy",
+      "sharp parts",
+      "brand logos",
+      "real motorcycle"
+    ],
+    "tags": [
+      "prop",
+      "toy",
+      "wind-up",
+      "hoverbike",
+      "blocks",
+      "kids",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-99",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Plush Bean Critter & Toy Crate",
+    "tagline": "A round plush bean critter, a second tiny one and an open toy crate.",
+    "summary": "A soft toy set: a fat round lime-and-cream plush bean critter with stubby arms and big dark eyes, a smaller orange one, and an open wooden toy crate with a padded blanket.",
+    "prompt": "Low-poly 3D game prop sheet of plush toys, three-quarter view on a pale cream studio floor. Include a fat round lime-green plush bean critter with a cream belly, stubby arms, tiny feet and big glossy dark eyes; a smaller orange plush critter with teal spots; and an open slatted wooden toy crate with a folded cream blanket and a tiny orange ball inside. Soft rounded shapes with faceted low-poly planes, matte fabric and painted wood, warm studio key, soft contact shadows, no text.",
+    "details": [
+      "Fat lime plush bean critter with cream belly",
+      "Big glossy dark eyes and stubby arms",
+      "Smaller orange critter with teal spots",
+      "Open wooden toy crate with blanket and ball"
+    ],
+    "palette": [
+      "#A7D23C",
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal plush",
+      "scary teeth",
+      "real animal",
+      "brand tags"
+    ],
+    "tags": [
+      "prop",
+      "plush",
+      "toy",
+      "bean critter",
+      "crate",
+      "kids",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-100",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P09",
+    "name": "Playing Card Deck & Dice Cup",
+    "tagline": "A fan of chunky cards, a red dice cup, three dice and betting chips.",
+    "summary": "A cantina game set: a fanned stack of cream playing cards with simple orange and teal suit icons, a red dice cup, three cream dice with dark pips, and stacked orange, teal and cream betting chips.",
+    "prompt": "Low-poly 3D game prop sheet of tabletop gambling items, three-quarter view on a pale cream studio floor. Include a fanned stack of chunky cream playing cards with bold orange and teal suit icons, a red dice cup with a gold rim lying on its side, three cream dice with dark pips, and three stacks of round betting chips in orange, teal and cream. Chunky stylized shapes, matte card and leather, faceted geometry, warm studio key, soft contact shadows, no readable numbers, no hands.",
+    "details": [
+      "Fanned cream cards with orange and teal suit icons",
+      "Red dice cup with gold rim",
+      "Three cream dice with dark pips",
+      "Three stacks of colored betting chips"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#B63C2A",
+      "#E87524",
+      "#2E8C90",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "photoreal casino cards",
+      "readable numbers",
+      "real casino brand",
+      "tiny thin cards"
+    ],
+    "tags": [
+      "prop",
+      "cards",
+      "dice",
+      "game",
+      "cantina",
+      "chips",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-101",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Trophy Cup & Medal Ribbon Set",
+    "tagline": "A gold trophy cup, two medals on striped ribbons and a small star statuette.",
+    "summary": "A prize shelf set: a chunky gold trophy with two handles on a dark base, two gold medals on orange and teal ribbons, and a small star-topped cream statuette.",
+    "prompt": "Low-poly 3D game prop sheet of awards, three-quarter view on a pale cream studio floor. Include a chunky gold two-handled trophy cup on a dark grey base with a small cream plate, two round gold medals hanging from orange and teal striped ribbons, and a small star-topped cream statuette on a square base. Bold toy-like proportions, matte painted gold and metal, faceted geometry, warm studio key with a little glint, soft contact shadows, no readable text, no words.",
+    "details": [
+      "Gold two-handled trophy on dark base",
+      "Two gold medals on striped ribbons",
+      "Star-topped cream statuette",
+      "Blank cream name plates"
+    ],
+    "palette": [
+      "#F4B83F",
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal silver trophies",
+      "readable engraved text",
+      "real sports logos",
+      "thin fragile handles"
+    ],
+    "tags": [
+      "prop",
+      "trophy",
+      "medal",
+      "award",
+      "decor",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-102",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P15",
+    "name": "Wall Banner Flag & Pennant Set",
+    "tagline": "Three cloth wall banners with bold stripe emblems and a crossed flag pair.",
+    "summary": "A set of hanging cloth banners: a long vertical orange banner with a cream sunburst, a teal banner with a lime cactus emblem, a cream pennant string, and two small crossed hand flags on poles.",
+    "prompt": "Low-poly 3D game prop sheet of hanging cloth banners and flags, front three-quarter view on a pale cream studio wall. Include a long vertical burnt-orange banner with a bold cream sunburst, a teal banner with a simple lime cactus emblem, a short string of cream swallow-tail pennants with orange tips, and two small crossed hand flags on short grey poles with gold finials. Stylized bold emblem shapes, matte printed cloth, faceted folds, warm studio key, soft contact shadows, no text, no words.",
+    "details": [
+      "Long orange banner with cream sunburst",
+      "Teal banner with lime cactus emblem",
+      "String of cream swallow-tail pennants",
+      "Two crossed hand flags on poles with gold finials"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#A7D23C",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "national flags",
+      "real logos",
+      "readable words",
+      "photoreal silk"
+    ],
+    "tags": [
+      "prop",
+      "banner",
+      "flag",
+      "pennant",
+      "cloth",
+      "market",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-103",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Wind Chime & Bead Mobile",
+    "tagline": "A hanging wind chime of cans, tubes and bright beads with feather dangles.",
+    "summary": "A porch decoration: a round wooden top ring with hanging metal tubes, tin can lids, orange and teal beads, and three cream feather-shaped dangles.",
+    "prompt": "Low-poly 3D game prop of a hanging wind chime mobile, front three-quarter view on a dark plum studio backdrop. A round cream-and-orange wooden top ring supports five hanging strands: grey metal tubes of different lengths, two dangling tin can lids, chunky orange and teal beads, and three cream feather-shaped wood dangles. Matte painted metal and wood, bold chunky pieces, faceted geometry, soft warm key light with gentle rim, no floor, no text.",
+    "details": [
+      "Round cream-orange wooden top ring",
+      "Five strands of metal tubes and can lids",
+      "Chunky orange and teal beads",
+      "Three cream feather-shaped dangles"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#8A8E94",
+      "#5B3A7E"
+    ],
+    "avoid": [
+      "photoreal chimes",
+      "fragile thin strings",
+      "glass beads",
+      "floor scene"
+    ],
+    "tags": [
+      "prop",
+      "wind chime",
+      "mobile",
+      "hanging",
+      "decor",
+      "porch",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-104",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P02",
+    "name": "Laundry Line & Wash Tub Set",
+    "tagline": "A sagging clothesline of patched shirts beside a wash tub and washboard.",
+    "summary": "A homestead laundry set: a rope line between two short poles with pegged shirts, trousers and a patchwork blanket, plus a round grey wash tub, a wooden washboard and a box of soap bars.",
+    "prompt": "Low-poly 3D game prop sheet of frontier laundry, three-quarter view on a pale sand studio floor. Include a sagging cream rope between two short grey poles, hung with an orange shirt, teal trousers, a patched cream blanket and two small cloths held by chunky wooden pegs; a round grey metal wash tub with a wooden scrub board; and a small orange box of cream soap bars. Chunky matte fabric and painted metal, faceted geometry, warm studio key, soft contact shadows, no text, no people.",
+    "details": [
+      "Rope line between two short poles",
+      "Orange shirt, teal trousers and patched blanket",
+      "Chunky wooden pegs",
+      "Round grey wash tub, wooden washboard and soap box"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#8A8E94",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "photoreal laundry",
+      "modern washing machine",
+      "people",
+      "tiny thin rope"
+    ],
+    "tags": [
+      "prop",
+      "laundry",
+      "clothesline",
+      "wash tub",
+      "homestead",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-105",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Boot Rack & Hat Stand",
+    "tagline": "A wooden boot rack, a tall hat stand with a wide-brim hat and a hanging duster.",
+    "summary": "An entryway set: a low slatted boot rack holding two pairs of scuffed boots, a tall grey hat stand with a wide orange-banded hat and a cream duster coat, and a small boot brush.",
+    "prompt": "Low-poly 3D game prop sheet of entryway gear, three-quarter view on a pale cream studio floor. Include a low wooden boot rack with two pairs of chunky scuffed brown and grey boots, a tall dark grey hat stand topped with a wide cream cowboy hat with an orange band, a long cream duster coat hanging from a hook, and a small wooden boot brush. Chunky stylized shapes, matte leather and cloth, faceted geometry, warm studio key, soft contact shadows, no text, no people.",
+    "details": [
+      "Low wooden boot rack with two pairs of boots",
+      "Tall grey hat stand",
+      "Wide cream hat with orange band",
+      "Hanging cream duster coat and boot brush"
+    ],
+    "palette": [
+      "#8A7A64",
+      "#EADFC8",
+      "#E87524",
+      "#3B4250",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "photoreal leather",
+      "people",
+      "modern closet",
+      "fragile coat hangers"
+    ],
+    "tags": [
+      "prop",
+      "boots",
+      "hat stand",
+      "duster",
+      "entryway",
+      "gear",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-106",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Field Backpack & Satchel Set",
+    "tagline": "A chunky explorer pack with a bedroll, a satchel and a dangling tin mug.",
+    "summary": "A traveler's gear set: a boxy olive-and-orange canvas backpack with side pockets and a rolled cream mat on top, a teal cross-body satchel, and a small tin mug on a clip.",
+    "prompt": "Low-poly 3D game prop sheet of explorer bags, three-quarter view on a pale cream studio floor. Include a boxy olive-green canvas backpack with burnt-orange straps, two side pockets, a rolled cream sleeping mat on top and a small dangling tin mug; and a smaller teal cross-body satchel with a cream flap and orange buckle. Chunky rounded pouches, thick straps, matte canvas and leather, faceted geometry, warm studio key, soft contact shadows, no text, no people.",
+    "details": [
+      "Boxy olive canvas backpack with orange straps",
+      "Two side pockets and rolled cream mat",
+      "Dangling tin mug",
+      "Teal satchel with cream flap and orange buckle"
+    ],
+    "palette": [
+      "#6F8E4B",
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal hiking gear",
+      "modern tactical backpack",
+      "people",
+      "brand logos"
+    ],
+    "tags": [
+      "prop",
+      "backpack",
+      "satchel",
+      "gear",
+      "explorer",
+      "travel",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-107",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Travel Trunk & Suitcase Stack",
+    "tagline": "A battered steamer trunk under two suitcases and a round hat box.",
+    "summary": "A luggage stack: a big grey-green travel trunk with gold corners and orange straps, an orange suitcase on top, a cream case leaning beside it, and a round teal hat box with a cream lid.",
+    "prompt": "Low-poly 3D game prop sheet of travel luggage, three-quarter view on a pale cream studio floor. Include a big grey-green steamer trunk with gold corner caps, dark bands and two broad orange leather straps; a smaller burnt-orange suitcase with cream straps and a handle; a cream case leaning against the side; and a round teal hat box with a cream lid and orange cord. Chunky toy-like shapes, matte leather and painted metal, faceted geometry, warm studio key, soft contact shadows, no text, no labels.",
+    "details": [
+      "Grey-green trunk with gold corners and dark bands",
+      "Two broad orange leather straps",
+      "Burnt-orange suitcase and leaning cream case",
+      "Round teal hat box with cream lid"
+    ],
+    "palette": [
+      "#6F8E7A",
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "photoreal luggage",
+      "modern wheeled suitcases",
+      "airport scene",
+      "stickers with words"
+    ],
+    "tags": [
+      "prop",
+      "trunk",
+      "suitcase",
+      "luggage",
+      "hat box",
+      "travel",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-108",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Book Stack, Ledgers & Map Rolls",
+    "tagline": "Piles of chunky books, a fat ledger and rolled star charts tied with ribbon.",
+    "summary": "A scholar's desk set: three stacks of thick books in muted orange, teal, cream and violet with simple spine bands, an open ledger with cream pages, two rolled map scrolls tied with ribbon and a small teal ink bottle.",
+    "prompt": "Low-poly 3D game prop sheet of books and papers, three-quarter view on a pale cream studio floor. Include three stacks of thick chunky books with simple spine bands in burnt orange, teal, cream and violet, an open fat ledger with blank cream pages and an orange ribbon marker, two rolled parchment scrolls tied with teal ribbon, and a small teal ink bottle with a cork. Chunky stylized shapes, matte paper and cloth covers, faceted geometry, warm studio key, soft contact shadows, no readable text.",
+    "details": [
+      "Three stacks of thick books in muted colors",
+      "Open ledger with blank pages and orange ribbon",
+      "Two rolled scrolls tied with teal ribbon",
+      "Small teal ink bottle with cork"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8",
+      "#5B3A7E",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "readable titles",
+      "photoreal paper",
+      "modern textbooks",
+      "library shelves"
+    ],
+    "tags": [
+      "prop",
+      "books",
+      "ledger",
+      "scrolls",
+      "papers",
+      "desk",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-109",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P09",
+    "name": "Desk Globe & Orrery Ornament",
+    "tagline": "A chunky desk globe on a wooden stand beside a brass ringed orrery.",
+    "summary": "A pair of desk ornaments: a cream-and-teal globe on a wooden stand showing bold orange land blobs, and a small gold orrery with three colored planet spheres on rings.",
+    "prompt": "Low-poly 3D game prop sheet of two desk ornaments, three-quarter view on a pale cream studio floor. Left: a chunky globe with teal oceans and bold orange and cream land blobs on a wooden stand with a gold half arc. Right: a small gold orrery with three planet spheres in orange, lime and purple held by rings around a glowing cream sun ball. Matte painted surfaces, simplified faceted spheres, warm studio key with gentle glow, soft contact shadows, no text.",
+    "details": [
+      "Teal globe with bold orange and cream land blobs",
+      "Wooden stand with gold half arc",
+      "Small gold orrery with ring arm",
+      "Three planet spheres around a cream sun"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#E87524",
+      "#F4B83F",
+      "#EADFC8",
+      "#5B3A7E"
+    ],
+    "avoid": [
+      "accurate world map",
+      "photoreal globe",
+      "thin fragile rings",
+      "modern sculpture"
+    ],
+    "tags": [
+      "prop",
+      "globe",
+      "orrery",
+      "desk",
+      "ornament",
+      "decor",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-110",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P19",
+    "name": "Fishing Net, Traps & Buoy Set",
+    "tagline": "A draped net, woven traps, two floats and a string of dried fish.",
+    "summary": "A fishing gear set: a loosely draped cream net, two woven basket traps, two round orange and teal buoys, a coil of thin rope and three dried fish on a string.",
+    "prompt": "Low-poly 3D game prop sheet of fishing gear, three-quarter view on a pale sand studio floor. Include a loosely draped cream net with chunky mesh diamonds, two round woven basket traps with funnel mouths, two round buoys striped orange and teal, a neat coil of thin rope, and three stylized dried fish on a string. Chunky readable shapes, matte woven fiber and painted floats, faceted geometry, warm studio key, soft contact shadows, no text, no people.",
+    "details": [
+      "Cream net with chunky mesh diamonds",
+      "Two woven basket traps with funnel mouths",
+      "Round orange and teal striped buoys",
+      "Coiled rope and three dried fish"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#8A7A64",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal net",
+      "living fish",
+      "water scene",
+      "people"
+    ],
+    "tags": [
+      "prop",
+      "fishing",
+      "net",
+      "traps",
+      "buoys",
+      "river",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-111",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P18",
+    "name": "Firewood Stack & Kindling Crate",
+    "tagline": "A stacked woodpile, a cream kindling crate and an axe stuck in a stump.",
+    "summary": "A camp wood set: a neat stack of split logs with cream cut ends, an orange crate of kindling sticks, and a grey axe buried in a round chopping stump.",
+    "prompt": "Low-poly 3D game prop sheet of camp firewood, three-quarter view on a pale sand studio floor. Include a tidy stack of chunky split logs with pale cream cut ends and brown bark, an orange slatted crate packed with kindling sticks, and a chopping stump with a grey axe stuck in its top. Bold simplified wood shapes, matte painted bark, faceted geometry, warm studio key, soft contact shadows, no text, no people.",
+    "details": [
+      "Stack of split logs with cream cut ends",
+      "Orange crate packed with kindling sticks",
+      "Round chopping stump",
+      "Grey axe stuck in the stump top"
+    ],
+    "palette": [
+      "#8A7A64",
+      "#EADFC8",
+      "#E87524",
+      "#8A8E94",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal firewood",
+      "burning fire",
+      "people",
+      "modern tools"
+    ],
+    "tags": [
+      "prop",
+      "firewood",
+      "logs",
+      "kindling",
+      "axe",
+      "camp",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-112",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P33",
+    "name": "Pet Bed & Feeding Bowl Set",
+    "tagline": "A round cushioned pet bed, a pair of bowls and a chew bone.",
+    "summary": "A critter-care set: a round orange pet bed with a cream cushion and rolled rim, two ceramic bowls in teal and cream, a small water bottle and a chunky bone chew toy.",
+    "prompt": "Low-poly 3D game prop sheet of small pet supplies, three-quarter view on a pale cream studio floor. Include a round burnt-orange pet bed with a fat rolled rim and cream cushion, two squat ceramic bowls (one teal, one cream) on a small grey tray, a tiny teal water bottle with a metal spout, and a chunky cream bone chew toy. Soft rounded shapes, matte fabric and ceramic, faceted geometry, warm studio key, soft contact shadows, no text, no animals.",
+    "details": [
+      "Round orange bed with fat rolled rim",
+      "Cream cushion inside the bed",
+      "Teal and cream ceramic bowls on grey tray",
+      "Tiny water bottle and cream bone toy"
+    ],
+    "palette": [
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90",
+      "#8A8E94",
+      "#3B4250"
+    ],
+    "avoid": [
+      "photoreal pet products",
+      "animals",
+      "brand logos",
+      "large furniture"
+    ],
+    "tags": [
+      "prop",
+      "pet bed",
+      "bowls",
+      "chew toy",
+      "critter",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-113",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P08",
+    "name": "Hanging Herb & Chili Drying Rack",
+    "tagline": "A kitchen bar hung with herb bundles, red chili strings and a garlic braid.",
+    "summary": "A cantina kitchen hanger: a dark wooden bar with hooks holding three tied herb bundles, two strings of red chili peppers, a cream garlic braid and a small orange tin scoop.",
+    "prompt": "Low-poly 3D game prop of a hanging drying rack, front three-quarter view on a pale cream studio wall. A dark wooden bar with chunky hooks holds three tied bundles of green and purple herbs, two hanging strings of plump red chili peppers, a cream garlic braid, and a small orange tin scoop. Chunky simplified plant shapes, matte dried leaves and painted wood, faceted geometry, warm studio key, soft contact shadows, no text, no kitchen scene.",
+    "details": [
+      "Dark wooden bar with chunky hooks",
+      "Three tied bundles of green and purple herbs",
+      "Two strings of red chili peppers",
+      "Cream garlic braid and orange tin scoop"
+    ],
+    "palette": [
+      "#6FAE4B",
+      "#B63C2A",
+      "#EADFC8",
+      "#E87524",
+      "#5B3A7E"
+    ],
+    "avoid": [
+      "photoreal herbs",
+      "glass jars",
+      "kitchen scene",
+      "tiny thin strings"
+    ],
+    "tags": [
+      "prop",
+      "herbs",
+      "chili",
+      "drying rack",
+      "kitchen",
+      "cantina"
+    ]
+  },
+  {
+    "id": "PR-114",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P18",
+    "name": "Hanging Camp Shower & Towel Set",
+    "tagline": "A bag-style camp shower on a hook beside a towel rail and a small mirror.",
+    "summary": "A camp comfort set: a dark bag shower with a short hose and orange nozzle hanging from a hook, a towel rail with a striped cream towel, a small round mirror and a soap pouch.",
+    "prompt": "Low-poly 3D game prop sheet of camp washing gear, three-quarter view on a pale sand studio floor. Include a dark grey bag-style camp shower with a stubby hose and burnt-orange shower head hanging from a hook on a short pole, a small wooden towel rail with a striped cream-and-teal towel, a round mirror on a swivel arm, and a small orange soap pouch. Chunky rounded shapes, matte fabric and painted metal, faceted geometry, warm studio key, soft contact shadows, no text, no water spray, no people.",
+    "details": [
+      "Dark camp shower bag with orange shower head",
+      "Short hose hanging from a hooked pole",
+      "Wooden rail with striped cream-teal towel",
+      "Round swivel mirror and orange soap pouch"
+    ],
+    "palette": [
+      "#3B4250",
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90",
+      "#8A7E64"
+    ],
+    "avoid": [
+      "photoreal plumbing",
+      "running water",
+      "people",
+      "modern bathroom"
+    ],
+    "tags": [
+      "prop",
+      "camp shower",
+      "towel",
+      "mirror",
+      "gear",
+      "camp",
+      "set"
+    ]
+  },
+  {
+    "id": "PR-115",
+    "kind": "asset",
+    "category": "props",
+    "ref": "P09",
+    "name": "Tabletop Gramophone & Record Crate",
+    "tagline": "A brass-horn gramophone on a small cabinet with a crate of fat records.",
+    "summary": "A cantina music set: a boxy orange-and-wood gramophone with a big gold horn, a crank handle, and a small crate of thick black records with cream and teal sleeve art.",
+    "prompt": "Low-poly 3D game prop sheet of an old gramophone set, three-quarter view on a pale cream studio floor. Include a boxy wooden gramophone cabinet with burnt-orange panels, a crank handle, a turntable disc and a large faceted gold horn; plus a small slatted crate holding five thick black records with blank cream and teal sleeves. Chunky stylized shapes, matte wood and painted brass, faceted geometry, warm studio key with soft glint, soft contact shadows, no readable text, no notes.",
+    "details": [
+      "Boxy wooden cabinet with orange panels",
+      "Large faceted gold horn",
+      "Turntable disc and crank handle",
+      "Slatted crate with five thick records"
+    ],
+    "palette": [
+      "#8A7A64",
+      "#F4B83F",
+      "#E87524",
+      "#2E8C90",
+      "#262A30"
+    ],
+    "avoid": [
+      "photoreal antique",
+      "modern speakers",
+      "readable labels",
+      "floating music notes"
+    ],
+    "tags": [
+      "prop",
+      "gramophone",
+      "records",
+      "music",
+      "cantina",
+      "vintage",
+      "set"
+    ]
+  }
+]

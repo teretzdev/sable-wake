@@ -1,0 +1,58 @@
+[
+  {
+    "id": "EN-29",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Red Spiky Bloom & Orange Fan Plant",
+    "tagline": "A coral-red star flower and a spray of flat orange fan leaves.",
+    "summary": "Two bright desert plants: a low coral-red bloom with spiky curling petals around a dark center, and an orange fan of stiff flame-shaped blades.",
+    "prompt": "Low-poly 3D environment asset sheet of two vivid alien plants, three-quarter view on a pale cream studio background. Left: a coral-red bloom made of thick curling spiky petals radiating around a dark maroon center, on a short green-grey base. Right: a fan-shaped clump of stiff orange flame-like blades rising from a small red-brown root mound. Bold graphic silhouettes, matte painted plant surfaces, crisp faceted geometry, warm key light, soft contact shadows, no pots, no text.",
+    "details": ["Coral-red bloom with curling spiky petals", "Dark maroon center on a low green-grey base", "Fan clump of stiff orange flame-like blades", "Small red-brown root mound"],
+    "palette": ["#D94A3A", "#E87524", "#F4B83F", "#7A2A2E", "#8A8E6B"],
+    "avoid": ["real succulent", "green leaves", "potted plants", "photoreal petals"],
+    "tags": ["environment", "alien plant", "red bloom", "orange fan", "desert", "set", "flora"]
+  },
+  {
+    "id": "EN-30",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Blue-Glow Spire Cactus",
+    "tagline": "A tall cobalt cactus with cyan glowing ticks and pale blue ribbed sides.",
+    "summary": "A narrow blue cactus column with dark cobalt faces, bright cyan glowing ticks, a pale spiny top and small side bulbs.",
+    "prompt": "Low-poly 3D environment asset of a tall blue spire cactus, three-quarter view on a pale cream studio background. Slim upright column built from stacked cobalt-blue angular segments with pale blue ribbed edges, small cyan glowing tick marks down the sides and a crown of pale spikes. Two short side arms end in glowing cyan bulbs, with a dark blue root base. Sparse tall silhouette, matte painted plant surface with soft emissive cyan accents, crisp facets, warm key light, soft contact shadow, no pot, no text.",
+    "details": ["Slim cobalt-blue column of stacked segments", "Pale blue ribbed edges and crown spikes", "Cyan glowing tick marks down the sides", "Two side arms with glowing cyan bulbs"],
+    "palette": ["#2E4FA0", "#4CB7E8", "#8FE3F2", "#1D3A6A", "#7FE6E0"],
+    "avoid": ["real saguaro", "green cactus", "flowers", "photoreal spines"],
+    "tags": ["environment", "cactus", "blue", "glowing", "cyan", "alien plant", "spire", "flora"]
+  },
+  {
+    "id": "EN-31",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Amber Pagoda Bulb Tree",
+    "tagline": "A golden-orange tiered tree stacked with glowing amber bulb leaves.",
+    "summary": "A small pagoda-shaped alien tree: dark red-brown trunk with tiered cream shelves carrying glowing amber bulb clusters.",
+    "prompt": "Low-poly 3D environment asset of an amber pagoda bulb tree, three-quarter view on a pale cream studio background. Short dark red-brown trunk with an exposed root flare, rising into three tapering tiers of pale tan shelf branches. Each tier is crowded with chunky glowing amber and gold bulb leaves, with a pointed orange tip at the top and a few drooping teal-grey pods below. Warm lantern-like glow, matte painted forms with emissive bulbs, crisp faceted geometry, warm key light, soft contact shadow, no pot, no text.",
+    "details": ["Short dark red-brown trunk with root flare", "Three tapering tiers of pale tan shelves", "Clusters of glowing amber bulb leaves", "Pointed orange top and drooping teal-grey pods"],
+    "palette": ["#F4B83F", "#FFD66B", "#E87524", "#8A4A32", "#7A8E8A"],
+    "avoid": ["pine tree", "green foliage", "real fruit", "photoreal bark"],
+    "tags": ["environment", "tree", "amber", "bulbs", "glowing", "pagoda", "alien plant", "flora"]
+  },
+  {
+    "id": "EN-32",
+    "kind": "asset",
+    "category": "environment",
+    "ref": "P31",
+    "name": "Moss-Topped Boulders & Pebble Scatter",
+    "tagline": "Flat olive mossy rocks, cracked tan boulders and low pebble piles.",
+    "summary": "A ground-detail set of rock props: broad moss-topped boulders, a cracked tan rock slab, small grey-brown stones and flat lime moss patches.",
+    "prompt": "Low-poly 3D environment asset sheet of ground rocks and moss, three-quarter view on a pale cream studio background. Include two broad angular boulders with olive-green mossy tops and tan-grey faceted sides, a flat cracked sandstone slab, a scatter of small rounded grey-brown pebbles, a few dark basalt shards and two flat lime-green moss patches. Simple chunky rock forms with clear planes, matte painted stone, warm key light, soft contact shadows, no plants, no text.",
+    "details": ["Two broad boulders with olive mossy tops", "Flat cracked sandstone slab", "Scatter of grey-brown pebbles and dark shards", "Two flat lime-green moss patches"],
+    "palette": ["#8A8E6B", "#A79A6A", "#6F7A3A", "#8A7A64", "#3B3A32"],
+    "avoid": ["photoreal rock scan", "tall mountain", "snow", "plants"],
+    "tags": ["environment", "rocks", "boulders", "moss", "pebbles", "ground detail", "set"]
+  }
+]

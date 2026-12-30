@@ -1,0 +1,72 @@
+[
+  {
+    "id": "CH-37",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P23",
+    "name": "Grey-Hooded Glow-Eyed Child",
+    "tagline": "A small grey-cloaked kid with bright amber-green eyes under a deep hood.",
+    "summary": "A tiny hooded figure in a layered grey robe, with a dark face slot showing two glowing amber-green eyes and small pale hands holding a grey block.",
+    "prompt": "Full-body low-poly 3D game character of a small hooded child, three-quarter front view, isolated on a warm sand-grey backdrop. Oversized grey wrap hood and layered grey robe with a short orange sash, wrapped forearms and stubby dark boots. The face is a dark shadow slot with two bright amber-green glowing eyes. Small pale hands cup a chunky grey block at chest height. Very short, big-headed silhouette with a mysterious but cute mood. Faceted low-poly planes, matte rough cloth, warm key light with soft teal rim, soft contact shadow, no text.",
+    "details": ["Oversized grey hood and layered grey robe", "Dark face slot with two glowing amber-green eyes", "Short orange sash and wrapped forearms", "Small pale hands holding a grey block"],
+    "palette": ["#7D858D", "#A9AFB5", "#E87524", "#FFD24A", "#3B4250"],
+    "avoid": ["tall adult body", "visible face", "weapons", "bright neon clothes"],
+    "tags": ["character", "child", "hood", "grey robe", "glowing eyes", "small", "cast"]
+  },
+  {
+    "id": "CH-38",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P23",
+    "name": "Black-Suit Salvager with Prosthetic Arm",
+    "tagline": "A slender salvager in a black-orange bodysuit with a bulky yellow-tipped mechanical arm.",
+    "summary": "A lean woman in a dark fitted suit with orange chest panels, yellow boots and a heavy articulated left arm that raises a small tool.",
+    "prompt": "Full-body low-poly 3D game character of a lean salvager, three-quarter view, standing with weight on one hip and her left arm raised holding a small tool. Dark charcoal fitted bodysuit with orange panels on the chest and shoulders, a pale belt with pouches, yellow-orange knee pads and tall boots. Her left arm is a bulky mechanical prosthetic with grey joints, orange plates and a small red claw or torch tip; dark hair is pulled back under a low grey cap. Tall slim silhouette with a big gadget arm. Faceted low-poly planes, matte cloth and painted metal, warm key light with cool rim, soft contact shadow on a warm sand-grey backdrop, no text.",
+    "details": ["Dark fitted suit with orange chest panels", "Bulky grey-and-orange prosthetic left arm", "Raised tool with a red tip", "Yellow boots, knee pads and pale pouch belt"],
+    "palette": ["#262A30", "#E87524", "#F4B83F", "#8A8E94", "#B63C2A"],
+    "avoid": ["bulky full armor", "long coat", "rifle", "bare arms"],
+    "tags": ["character", "salvager", "woman", "prosthetic arm", "black suit", "orange", "mechanic", "cast"]
+  },
+  {
+    "id": "CH-39",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P24",
+    "name": "Tan-Coat Explorer Kid",
+    "tagline": "A short explorer kid in a tan coat, flat cap and orange scarf with a chunky scanner.",
+    "summary": "A small stocky explorer wearing a wide tan coat, cream cap and orange neckerchief, with a chunky grey-and-orange scanner gadget in both hands.",
+    "prompt": "Full-body low-poly 3D game character of a short explorer kid, three-quarter front view, isolated on a warm sand-grey backdrop. Big head under a flat cream cap with a short brim, tan angular face with dark eyes, orange neckerchief. Oversized tan duster coat with rolled sleeves over a dark grey shirt, brown belt with pouches, dark shorts or trousers and stubby boots. Both hands hold a chunky grey-and-orange scanner box with a small antenna and glowing green dot. Short big-headed proportions. Faceted low-poly planes, matte cloth, warm sunset key with cool rim, soft contact shadow, no text.",
+    "details": ["Flat cream cap and orange neckerchief", "Oversized tan coat with rolled sleeves", "Brown pouch belt and stubby boots", "Chunky grey-orange scanner with green dot"],
+    "palette": ["#C9A06A", "#EADFC8", "#E87524", "#3B4250", "#7FC96B"],
+    "avoid": ["tall adult", "future armor", "rifle", "photoreal face"],
+    "tags": ["character", "kid", "explorer", "tan coat", "cap", "scanner", "small", "cast"]
+  },
+  {
+    "id": "CH-40",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P15",
+    "name": "Bowl-Helmet Market Kid",
+    "tagline": "A small stall kid in a white bowl-cut helmet, striped shirt and green trousers.",
+    "summary": "A chunky child helper wearing a white bowl-shaped helmet with a teal band, a striped shirt, olive-green trousers and tiny gadgets on the belt.",
+    "prompt": "Full-body low-poly 3D game character of a small market kid, three-quarter view, standing with hands on hips. Large smooth bowl-shaped white helmet with a teal band and short rear vent, dark hair peeking out, simple tan face with dark eyes. Cream short-sleeved shirt with thin horizontal green stripes, dark suspenders, olive-green trousers, grey knee pads and little dark boots. A small pouch and tool loop hang from the belt. Round compact silhouette with an oversized helmet. Faceted low-poly planes, matte cloth and painted shell, warm key light, soft contact shadow on a warm sand-grey backdrop, no text.",
+    "details": ["White bowl-shaped helmet with teal band and rear vent", "Cream shirt with thin green stripes", "Dark suspenders and olive-green trousers", "Belt pouch and tool loop"],
+    "palette": ["#F1E1C3", "#2E8C90", "#6F8E4B", "#3B4250", "#C9A06A"],
+    "avoid": ["tall slim adult", "soldier helmet", "weapons", "photoreal face"],
+    "tags": ["character", "kid", "bowl helmet", "market", "stall helper", "small", "green trousers", "cast"]
+  },
+  {
+    "id": "CH-41",
+    "kind": "asset",
+    "category": "characters",
+    "ref": "P15",
+    "name": "Green-Panel Robot Porter",
+    "tagline": "A boxy white-and-green porter robot with an orange canopy head and thin legs.",
+    "summary": "A friendly walking porter robot with a tall cream body, green side panel, orange top box, twin round eyes on a dark face, skinny legs and a curved handle.",
+    "prompt": "Full-body low-poly 3D game character of a boxy porter robot, three-quarter view, carrying a small orange parcel with one arm. Tall rounded-rectangle cream body with a green side panel and white trim, a dark head band showing two round pale cyan eyes, a small orange cap or canopy box on top and a short antenna. A curved grey carry handle loops over one shoulder; thin articulated grey legs end in chunky teal boots, and one jointed arm holds the parcel. Gentle lanky helper silhouette. Faceted low-poly planes, matte painted metal, warm key light with soft teal rim, soft contact shadow on a warm sand-grey backdrop, no readable text.",
+    "details": ["Tall cream body with green side panel", "Dark head band with two round cyan eyes", "Orange canopy box on top and short antenna", "Curved carry handle, thin grey legs and teal boots"],
+    "palette": ["#EADFC8", "#6FAE4B", "#E87524", "#8A8E94", "#4CB7CF"],
+    "avoid": ["humanoid armored robot", "weapons", "four legs", "photoreal plastic"],
+    "tags": ["character", "robot", "porter", "green", "orange", "tall", "market", "cast"]
+  }
+]

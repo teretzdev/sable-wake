@@ -1,0 +1,939 @@
+[
+  {
+    "id": "WP-27",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Cream-Slide Heavy Pistol",
+    "tagline": "A chunky cream-and-charcoal hand cannon with an oversized top slide and orange grip.",
+    "summary": "A heavy semi-auto pistol with a big cream slide, charcoal frame, orange side panels, a squared trigger guard and a stubby compensator muzzle.",
+    "prompt": "Low-poly 3D game weapon of a heavy frontier service pistol, three-quarter side view, isolated on a pale sand studio floor. Big boxy cream slide over a charcoal frame, wide flared compensator muzzle with dark bore, orange grip panels with cream inlay, chunky trigger guard and a small orange front sight. Thick toy-like proportions, like a bulky hand cannon. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no readable text.",
+    "details": [
+      "Big boxy cream top slide",
+      "Flared compensator muzzle with dark bore",
+      "Orange grip panels with cream inlay",
+      "Small orange front sight"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#3B4250",
+      "#E87524",
+      "#F4B83F",
+      "#5B6470"
+    ],
+    "avoid": [
+      "slim modern pistol",
+      "real gun maker marks",
+      "glowing plasma beams",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "pistol",
+      "heavy",
+      "hand cannon",
+      "cream",
+      "orange",
+      "sidearm"
+    ]
+  },
+  {
+    "id": "WP-28",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P24",
+    "name": "Rust-Red Flare Revolver",
+    "tagline": "A six-chamber revolving flare launcher in rust red with a fat fluted cylinder.",
+    "summary": "A stubby revolving signal launcher with a rust-red cylinder, dark frame, brass flare tips and a cream-wrapped grip.",
+    "prompt": "Low-poly 3D game weapon of a revolving flare launcher, three-quarter side view, isolated on a pale sand studio floor. Chunky rust-red six-chamber cylinder with brass cartridges peeking from the front, dark grey frame and short wide muzzle, small orange sight bead, cream cloth-wrapped grip with a brass pommel ring. Slightly oversized and stubby, like a frontier signal sidearm. Matte painted metal with worn edges, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Rust-red six-chamber cylinder",
+      "Brass flare cartridges at the front",
+      "Short wide dark muzzle",
+      "Cream-wrapped grip with brass ring"
+    ],
+    "palette": [
+      "#B63C2A",
+      "#F4B83F",
+      "#3B4250",
+      "#EADFC8",
+      "#8A5A32"
+    ],
+    "avoid": [
+      "real revolver engraving",
+      "long barrel",
+      "flaming flare trail",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "revolver",
+      "flare",
+      "signal",
+      "rust red",
+      "frontier",
+      "launcher"
+    ]
+  },
+  {
+    "id": "WP-29",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Teal-Pump Field Shotgun",
+    "tagline": "A grey pump shotgun with a chunky teal slide, cream stock and orange shell loop.",
+    "summary": "A practical farm-and-frontier pump shotgun with a long dark barrel, ribbed teal pump, cream composite stock and a side shell holder with orange shells.",
+    "prompt": "Low-poly 3D game weapon of a pump-action field shotgun, three-quarter side view, isolated on a pale sand studio floor. Long dark-grey barrel with a slim magazine tube below, a ribbed teal pump slide, cream composite stock and fore-end, orange side saddle holding four orange shotgun shells and a grey butt pad. Chunky simplified proportions, matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no readable text.",
+    "details": [
+      "Ribbed teal pump slide",
+      "Cream composite stock and butt pad",
+      "Orange side saddle with four shells",
+      "Long dark barrel over magazine tube"
+    ],
+    "palette": [
+      "#3B4250",
+      "#2E8C90",
+      "#EADFC8",
+      "#E87524",
+      "#5B6470"
+    ],
+    "avoid": [
+      "tactical rail accessories",
+      "wooden double barrel",
+      "hands",
+      "muzzle flash"
+    ],
+    "tags": [
+      "weapon",
+      "shotgun",
+      "pump action",
+      "teal",
+      "field",
+      "frontier"
+    ]
+  },
+  {
+    "id": "WP-30",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Bolt-Action Hunting Rifle",
+    "tagline": "A warm wood-stocked bolt rifle with a long barrel and a stubby orange bolt handle.",
+    "summary": "A classic frontier hunting rifle with a walnut-brown stock, dark long barrel, orange bolt knob, cream wrap and a small iron sight.",
+    "prompt": "Low-poly 3D game weapon of a bolt-action hunting rifle, three-quarter side view, isolated on a pale sand studio floor. Long slim dark-grey barrel, rich brown wooden stock with a raised cheek rest, chunky orange bolt handle, teal cloth wrap around the fore-end, small iron rear sight and a thin grey butt plate. Simple, readable silhouette with a slightly oversized bolt. Matte wood grain blocks and painted metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no scope, no hands, no text.",
+    "details": [
+      "Brown wooden stock with raised cheek rest",
+      "Chunky orange bolt handle",
+      "Teal cloth fore-end wrap",
+      "Long dark barrel with iron sight"
+    ],
+    "palette": [
+      "#8A5A32",
+      "#3B4250",
+      "#E87524",
+      "#2E8C90",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "modern sniper chassis",
+      "large scope",
+      "bipod",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "rifle",
+      "bolt action",
+      "hunting",
+      "wood",
+      "frontier"
+    ]
+  },
+  {
+    "id": "WP-31",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P24",
+    "name": "Charcoal Marksman Rifle",
+    "tagline": "A long charcoal rifle with a violet cheek pad, tall scope and folded bipod.",
+    "summary": "A marksman rifle with a charcoal body, long fluted barrel, violet scope body with cyan lens, orange accents and a small folded bipod.",
+    "prompt": "Low-poly 3D game weapon of a long marksman rifle, three-quarter side view, isolated on a pale sand studio floor. Charcoal-grey chassis with a skeletal stock and violet cheek pad, long fluted barrel with a blocky muzzle brake, tall chunky scope with a violet tube and glowing cyan front lens, orange magazine and trigger accents, small folded bipod under the fore-end. Chunky exaggerated proportions, matte painted metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Charcoal skeletal chassis with violet cheek pad",
+      "Tall violet scope with cyan lens",
+      "Long fluted barrel with muzzle brake",
+      "Small folded bipod and orange magazine"
+    ],
+    "palette": [
+      "#3B4250",
+      "#7A4C9E",
+      "#4CE3E8",
+      "#E87524",
+      "#5B6470"
+    ],
+    "avoid": [
+      "photoreal rifle",
+      "thin fragile parts",
+      "glowing laser beam",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "rifle",
+      "marksman",
+      "scope",
+      "charcoal",
+      "violet",
+      "long gun"
+    ]
+  },
+  {
+    "id": "WP-32",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P25",
+    "name": "Desert Bullpup Carbine",
+    "tagline": "A short sand-and-orange bullpup carbine with a rear magazine and top carry handle.",
+    "summary": "A compact bullpup assault carbine in sand cream and burnt orange, with the magazine behind the grip, a chunky top carry handle and teal accent stripes.",
+    "prompt": "Low-poly 3D game weapon of a compact bullpup carbine, three-quarter side view, isolated on a pale sand studio floor. Sand-cream body with burnt-orange panels, short dark barrel with a slotted flash hider, magazine seated behind the pistol grip, big top carry handle with a small iron sight, dark grey grip and teal accent stripes. Stubby, thick-set and toy-like, built for tight alleys and vehicle cabs. Matte painted polymer and metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Rear-mounted magazine behind the grip",
+      "Chunky top carry handle with sight",
+      "Sand-cream body with orange panels",
+      "Short barrel and slotted flash hider"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#E87524",
+      "#3B4250",
+      "#2E8C90",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "long rifle",
+      "front magazine",
+      "real military markings",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "carbine",
+      "bullpup",
+      "assault rifle",
+      "orange",
+      "compact",
+      "frontier"
+    ]
+  },
+  {
+    "id": "WP-33",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Compact Grey SMG",
+    "tagline": "A stubby grey machine pistol with a long curved magazine and safety-orange band.",
+    "summary": "A small boxy SMG in charcoal and grey with a long curved magazine, orange band on the shroud, folding wire stock and teal charging handle.",
+    "prompt": "Low-poly 3D game weapon of a compact machine pistol, three-quarter side view, isolated on a pale sand studio floor. Boxy charcoal receiver, perforated grey barrel shroud with a bright orange band, long curved magazine with a cream base plate, short folding wire stock, teal charging handle and a small top sight. Squat, thick proportions like a spray-and-pray sidearm for raiders. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Boxy charcoal receiver",
+      "Perforated grey shroud with orange band",
+      "Long curved magazine with cream base",
+      "Short folding wire stock"
+    ],
+    "palette": [
+      "#3B4250",
+      "#8A8E94",
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90"
+    ],
+    "avoid": [
+      "long rifle silhouette",
+      "modern tactical SMG",
+      "hands",
+      "muzzle flash"
+    ],
+    "tags": [
+      "weapon",
+      "smg",
+      "machine pistol",
+      "grey",
+      "compact",
+      "raider"
+    ]
+  },
+  {
+    "id": "WP-34",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P25",
+    "name": "Belt-Fed Heavy Machine Gun",
+    "tagline": "A massive olive machine gun with a perforated barrel jacket and a hanging ammo box.",
+    "summary": "A heavy machine gun with a fat olive receiver, perforated barrel shroud, wide muzzle brake, long belt of brass rounds and a cream ammo box.",
+    "prompt": "Low-poly 3D game weapon of a heavy belt-fed machine gun, three-quarter side view, isolated on a pale sand studio floor. Fat olive-drab receiver, thick perforated barrel jacket with a wide slotted muzzle brake, top carry handle, orange selector knob, long linked belt of chunky brass rounds hanging into a cream ammo box, and a short rear spade grip. Massive, exaggerated but readable form. Matte painted metal with scuffed edges, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no text.",
+    "details": [
+      "Fat olive receiver and perforated barrel jacket",
+      "Wide slotted muzzle brake",
+      "Hanging belt of chunky brass rounds",
+      "Cream ammo box and rear spade grip"
+    ],
+    "palette": [
+      "#6F7D46",
+      "#F4B83F",
+      "#EADFC8",
+      "#E87524",
+      "#3B4250"
+    ],
+    "avoid": [
+      "realistic military gun",
+      "thin barrel",
+      "tripod mount",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "machine gun",
+      "heavy",
+      "belt fed",
+      "olive",
+      "ammo box",
+      "long gun"
+    ]
+  },
+  {
+    "id": "WP-35",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Cylinder Grenade Launcher",
+    "tagline": "A fat teal-and-cream launcher with a revolving drum and a stubby wide muzzle.",
+    "summary": "A short revolving grenade launcher with a drum cylinder holding chunky orange-tipped rounds, cream body, teal barrel ring, top sight and a simple shoulder stock.",
+    "prompt": "Low-poly 3D game weapon of a revolving grenade launcher, three-quarter side view, isolated on a pale sand studio floor. Fat cream body with a big teal-and-grey drum cylinder showing chunky orange-tipped grenade rounds, short wide dark muzzle, top ladder sight, dark grip, orange trigger guard and a simple folding shoulder stock. Squat, heavy and cartoonishly thick. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no explosion, no text.",
+    "details": [
+      "Fat revolving drum with orange-tipped rounds",
+      "Short wide dark muzzle",
+      "Teal barrel ring and top ladder sight",
+      "Simple folding shoulder stock"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#2E8C90",
+      "#E87524",
+      "#3B4250",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "long rocket tube",
+      "real military launcher",
+      "explosion",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "launcher",
+      "grenade",
+      "revolver drum",
+      "teal",
+      "heavy"
+    ]
+  },
+  {
+    "id": "WP-36",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Shoulder Rocket Tube",
+    "tagline": "A long olive rocket tube with a flared cream rear vent and an orange warhead tip.",
+    "summary": "A shoulder-fired rocket tube with an olive body, flared cream exhaust bell, orange cone warhead poking from the front, top grip and side sight.",
+    "prompt": "Low-poly 3D game weapon of a shoulder-fired rocket launcher, three-quarter side view, isolated on a pale sand studio floor. Long chunky olive-green tube with cream bands, a flared cream exhaust bell at the back, orange cone warhead with a dark fuze tip peeking from the front, dark grip and trigger block underneath, small orange side sight and a padded cream shoulder rest. Oversized, toy-like anti-armor launcher. Matte painted metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no soldiers, no smoke, no text.",
+    "details": [
+      "Long olive tube with cream bands",
+      "Flared cream exhaust bell",
+      "Orange cone warhead with dark fuze",
+      "Dark grip with orange side sight"
+    ],
+    "palette": [
+      "#6F7D46",
+      "#EADFC8",
+      "#E87524",
+      "#3B4250",
+      "#F4B83F"
+    ],
+    "avoid": [
+      "real RPG launcher",
+      "thin tube",
+      "smoke trail",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "rocket launcher",
+      "rocket tube",
+      "olive",
+      "heavy",
+      "anti armor"
+    ]
+  },
+  {
+    "id": "WP-37",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P22",
+    "name": "Harpoon Line Launcher",
+    "tagline": "A chunky teal launcher with a barbed harpoon tip, coiled cream rope and orange spool.",
+    "summary": "A short harpoon gun with a teal barrel, big orange side spool of cream rope, visible barbed harpoon head at the front, dark grip and a rear shoulder pad.",
+    "prompt": "Low-poly 3D game weapon of a harpoon line launcher, three-quarter side view, isolated on a pale sand studio floor. Thick teal barrel housing with cream bands, a large orange spool wound with thick cream rope on the side, a barbed grey harpoon head with a bright orange sleeve at the front, dark pistol grip and a curved rear shoulder pad. Chunky industrial fishing-tool look, slightly oversized. Matte painted metal and rope texture blocks, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no water, no text.",
+    "details": [
+      "Thick teal barrel housing with cream bands",
+      "Large orange side spool of cream rope",
+      "Barbed grey harpoon with orange sleeve",
+      "Dark grip and curved shoulder pad"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#E87524",
+      "#EADFC8",
+      "#8A8E94",
+      "#3B4250"
+    ],
+    "avoid": [
+      "speargun realism",
+      "thin loose line",
+      "water effects",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "harpoon",
+      "launcher",
+      "rope",
+      "teal",
+      "industrial",
+      "tool"
+    ]
+  },
+  {
+    "id": "WP-38",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Yellow Taser Pistol",
+    "tagline": "A safety-yellow stun pistol with twin short prongs and a teal charge window.",
+    "summary": "A bright yellow boxy taser with two stubby front prongs, teal charge window, dark grip with cream panels and a small orange safety switch.",
+    "prompt": "Low-poly 3D game weapon of a boxy stun pistol, three-quarter side view, isolated on a pale sand studio floor. Bright yellow casing with charcoal trim, two short grey prongs at the front with small lime tips, a teal charge window on the side, dark grip with cream panels, orange safety switch and a stubby top rail. Chunky, friendly, almost toy-like security sidearm. Matte painted polymer, faceted planes, faint lime glow at the prong tips, warm key light with soft teal rim, soft contact shadow, no hands, no electric arcs, no text.",
+    "details": [
+      "Bright yellow boxy casing",
+      "Two short grey prongs with lime tips",
+      "Teal charge window on the side",
+      "Dark grip with orange safety switch"
+    ],
+    "palette": [
+      "#F4B83F",
+      "#3B4250",
+      "#2E8C90",
+      "#A7D23C",
+      "#EADFC8"
+    ],
+    "avoid": [
+      "real taser brand",
+      "lightning arcs",
+      "slim pistol",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "taser",
+      "stun pistol",
+      "yellow",
+      "security",
+      "sidearm"
+    ]
+  },
+  {
+    "id": "WP-39",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P20",
+    "name": "Cyan Coil Stun Rifle",
+    "tagline": "A long cream stun rifle wrapped with glowing cyan coils and an orange stock.",
+    "summary": "A single-shot stun rifle with a cream body, three glowing cyan coils around the barrel, orange stock, grey prong emitter and teal side canister.",
+    "prompt": "Low-poly 3D game weapon of a stun rifle, three-quarter side view, isolated on a pale sand studio floor. Long cream body with three fat glowing cyan coils wrapped around the barrel, a grey two-prong emitter at the muzzle, orange shoulder stock with a grey pad, teal side canister, dark grip and small lime readiness light. Chunky pest-control rifle with rounded toy-like volume. Matte painted polymer and metal, faceted planes, bright cyan emissive coils, warm key light with soft rim, soft contact shadow, no hands, no electric arcs, no text.",
+    "details": [
+      "Three fat glowing cyan barrel coils",
+      "Grey two-prong emitter muzzle",
+      "Orange shoulder stock with grey pad",
+      "Teal side canister and lime light"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#4CE3E8",
+      "#E87524",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "firearm realism",
+      "lightning arcs",
+      "thin barrel",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "stun rifle",
+      "coil",
+      "cyan",
+      "energy",
+      "long gun",
+      "security"
+    ]
+  },
+  {
+    "id": "WP-40",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Double-Barrel Blaster Pistol",
+    "tagline": "A chunky orange sidearm with two stacked cream barrels and a lime charge bar.",
+    "summary": "A stubby double-barrel energy pistol with an orange body, two stacked cream barrels with dark bores, violet grip and a lime charge bar along the top.",
+    "prompt": "Low-poly 3D game weapon of a double-barrel energy blaster pistol, three-quarter side view, isolated on a pale sand studio floor. Chunky orange body with two short stacked cream barrels and dark bores, violet grip panels, a lime-green charge bar along the top, grey trigger guard and small teal vents. Compact, wide and cartoonishly thick, like a space-age derringer. Matte painted metal and polymer, faceted planes, soft lime glow from the charge bar, warm key light with soft teal rim, soft contact shadow, no hands, no beams, no text.",
+    "details": [
+      "Two stacked cream barrels with dark bores",
+      "Chunky orange body",
+      "Violet grip panels",
+      "Lime charge bar along the top"
+    ],
+    "palette": [
+      "#E87524",
+      "#EADFC8",
+      "#7A4C9E",
+      "#A7D23C",
+      "#3B4250"
+    ],
+    "avoid": [
+      "single barrel",
+      "real firearm detail",
+      "laser beam",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "blaster",
+      "pistol",
+      "double barrel",
+      "orange",
+      "energy",
+      "sidearm"
+    ]
+  },
+  {
+    "id": "WP-41",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Triple-Barrel Scatter Blaster",
+    "tagline": "A wide violet scatter blaster with three fat barrels in a triangle and an orange cage.",
+    "summary": "A heavy scatter blaster with three short fat barrels arranged in a triangle inside an orange muzzle cage, violet body, cream drum, dark stock and cyan vents.",
+    "prompt": "Low-poly 3D game weapon of a triple-barrel scatter blaster, three-quarter side view, isolated on a pale sand studio floor. Wide violet body with three short fat charcoal barrels arranged in a triangle inside an orange muzzle cage, large cream drum at the rear, dark stubby stock, lime front sight and cyan cooling vents. Broad, heavy and loud-looking, like a shotgun built from engine parts. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no hands, no blast, no text.",
+    "details": [
+      "Three fat barrels in a triangle",
+      "Orange muzzle cage",
+      "Wide violet body with cyan vents",
+      "Large cream rear drum and lime front sight"
+    ],
+    "palette": [
+      "#7A4C9E",
+      "#3B4250",
+      "#E87524",
+      "#EADFC8",
+      "#4CE3E8"
+    ],
+    "avoid": [
+      "single barrel shotgun",
+      "thin long gun",
+      "muzzle flash",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "scatter blaster",
+      "triple barrel",
+      "violet",
+      "heavy",
+      "shotgun"
+    ]
+  },
+  {
+    "id": "WP-42",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Tranquilizer Dart Rifle",
+    "tagline": "A slim lime dart rifle with a big cream air tank, orange scope and teal stock.",
+    "summary": "A field dart rifle for alien fauna, with a lime-green body, long thin barrel, fat cream pressure tank under the fore-end, orange scope, teal skeleton stock and a small dart magazine.",
+    "prompt": "Low-poly 3D game weapon of a tranquilizer dart rifle, three-quarter side view, isolated on a pale sand studio floor. Lime-green body with a long slim dark barrel and small muzzle cap, fat cream pressure tank under the fore-end, orange compact scope, teal skeleton stock with a cream pad, dark grip and a short top-mounted magazine of orange-tipped darts. Friendly field-vet equipment, chunky but light. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no animals, no hands, no text.",
+    "details": [
+      "Fat cream pressure tank under the fore-end",
+      "Orange compact scope",
+      "Teal skeleton stock with cream pad",
+      "Short magazine of orange-tipped darts"
+    ],
+    "palette": [
+      "#A7D23C",
+      "#EADFC8",
+      "#E87524",
+      "#2E8C90",
+      "#3B4250"
+    ],
+    "avoid": [
+      "lethal military sniper",
+      "long thin rifle",
+      "animals",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "dart rifle",
+      "tranquilizer",
+      "lime",
+      "scope",
+      "field",
+      "veterinary"
+    ]
+  },
+  {
+    "id": "WP-43",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Bounty Net Launcher",
+    "tagline": "A fat orange short-barreled launcher with four stubby nozzles and a teal net canister.",
+    "summary": "A close-range net launcher with a wide four-nozzle orange muzzle, teal canister drum, cream stock, dark grip and a folded lime net bundle clipped on top.",
+    "prompt": "Low-poly 3D game weapon of a short bounty net launcher, three-quarter side view, isolated on a pale sand studio floor. Chunky orange body with a wide four-nozzle muzzle cluster, teal canister drum at the side, cream shoulder stock, dark grip and a folded lime-green net bundle clipped on top with an orange strap. Squat, wide and unusual, like a handheld fishing cannon. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no net flying, no hands, no text.",
+    "details": [
+      "Wide four-nozzle orange muzzle cluster",
+      "Teal side canister drum",
+      "Folded lime net bundle on top",
+      "Cream shoulder stock and dark grip"
+    ],
+    "palette": [
+      "#E87524",
+      "#2E8C90",
+      "#A7D23C",
+      "#EADFC8",
+      "#3B4250"
+    ],
+    "avoid": [
+      "giant cannon",
+      "flying net",
+      "handgun",
+      "hands"
+    ],
+    "tags": [
+      "weapon",
+      "net launcher",
+      "bounty",
+      "launcher",
+      "orange",
+      "capture",
+      "tool"
+    ]
+  },
+  {
+    "id": "WP-44",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Orange Reflex Sight",
+    "tagline": "A chunky orange reflex sight with a teal-tinted lens and a grey clamp base.",
+    "summary": "A compact reflex sight with an orange hooded frame, teal-tinted glass lens, glowing lime dot, grey rail clamp and small adjustment knob.",
+    "prompt": "Low-poly 3D game attachment of a chunky reflex sight, three-quarter front view, isolated on a pale sand studio floor. Rounded orange hood frame with thick cream edges, a rectangular teal-tinted glass lens showing a small glowing lime dot, grey rail clamp base with two bold bolts, and a small grey adjustment knob on the side. Toy-like, thick and readable, sized to clip onto a chunky rifle rail. Matte painted metal, faceted planes, soft lime glow from the dot, warm key light with soft teal rim, soft contact shadow, no weapon, no hands, no text.",
+    "details": [
+      "Rounded orange hood frame with cream edges",
+      "Teal-tinted glass lens with lime dot",
+      "Grey rail clamp base with two bolts",
+      "Small grey adjustment knob"
+    ],
+    "palette": [
+      "#E87524",
+      "#EADFC8",
+      "#2E8C90",
+      "#A7D23C",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "realistic military optic",
+      "full rifle",
+      "readable reticle numbers",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "sight",
+      "reflex sight",
+      "optic",
+      "orange",
+      "rail",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-45",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Teal Long Scope",
+    "tagline": "A long teal telescopic sight with cream lens caps, orange knobs and grey rings.",
+    "summary": "A long rifle scope with a teal main tube, flared cream objective bell, violet-tinted lens, orange turret knobs and two chunky grey mounting rings.",
+    "prompt": "Low-poly 3D game attachment of a long rifle scope, three-quarter side view, isolated on a pale sand studio floor. Long teal tube with a flared cream objective bell at the front and a smaller cream eyepiece at the back, violet-tinted glass lenses with cyan glints, two orange turret knobs on top and the side, and two chunky grey mounting rings underneath. Oversized, toy-like proportions meant to pair with a chunky long rifle. Matte painted metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no rifle, no hands, no text.",
+    "details": [
+      "Long teal tube with flared cream objective bell",
+      "Violet-tinted lenses with cyan glints",
+      "Orange top and side turret knobs",
+      "Two chunky grey mounting rings"
+    ],
+    "palette": [
+      "#2E8C90",
+      "#EADFC8",
+      "#E87524",
+      "#7A4C9E",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "real photographic lens",
+      "mounted on rifle",
+      "thin fragile tube",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "scope",
+      "long scope",
+      "optic",
+      "teal",
+      "rail",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-46",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Grey Drum Magazine",
+    "tagline": "A tall grey drum magazine with orange follower marks and visible brass rounds.",
+    "summary": "A round high-capacity drum magazine in charcoal grey with a cream feed tower, an orange stripe, a top row of visible brass cartridges and a small winding key.",
+    "prompt": "Low-poly 3D game attachment of a drum magazine, three-quarter front view, isolated on a pale sand studio floor. Fat charcoal-grey cylinder with radial ribs, a bright orange stripe around the rim, a cream feed tower on top showing two brass cartridge tips, a small cream winding key on the side and a grey latch plate. Chunky and slightly oversized, built for a bulky sci-fi rifle. Matte painted metal with scuffed edges, faceted planes, warm key light with soft teal rim, soft contact shadow, no rifle, no hands, no text.",
+    "details": [
+      "Fat ribbed charcoal cylinder",
+      "Bright orange rim stripe",
+      "Cream feed tower with brass cartridge tips",
+      "Small cream winding key"
+    ],
+    "palette": [
+      "#3B4250",
+      "#E87524",
+      "#EADFC8",
+      "#F4B83F",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "small real ammo drum",
+      "full weapon",
+      "loose bullets",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "magazine",
+      "drum magazine",
+      "ammo",
+      "grey",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-47",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Olive Belt Ammo Box",
+    "tagline": "An olive ammo box with a cream lid, orange latch and a short belt of fat brass rounds.",
+    "summary": "A boxy olive-green belt box with a cream hinged lid, orange latch, grey carry handle and a short linked belt of chunky brass-and-orange rounds spilling from the side.",
+    "prompt": "Low-poly 3D game attachment of a belt ammo box, three-quarter view, isolated on a pale sand studio floor. Boxy olive-green container with a cream hinged lid, bright orange front latch, grey carry handle on top and two small lime status windows. A short linked belt of chunky brass rounds with orange tips spills from a grey feed chute on the side. Sturdy, used and toy-like, sized for a heavy machine gun. Matte painted metal, faceted planes, warm key light with soft teal rim, soft contact shadow, no weapon, no hands, no text.",
+    "details": [
+      "Boxy olive container with cream hinged lid",
+      "Bright orange front latch",
+      "Grey carry handle and lime status windows",
+      "Belt of brass rounds with orange tips"
+    ],
+    "palette": [
+      "#6F7D46",
+      "#EADFC8",
+      "#E87524",
+      "#F4B83F",
+      "#A7D23C"
+    ],
+    "avoid": [
+      "modern ammo crate",
+      "full machine gun",
+      "loose pile of bullets",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "ammo box",
+      "belt",
+      "olive",
+      "heavy weapon",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-48",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Speed-Loader Cylinder Pack",
+    "tagline": "A cream speed-loader frame holding six fat orange-tipped cartridges and a belt clip.",
+    "summary": "A circular speed-loader pack: a cream and grey ring holding six chunky cartridges with orange caps, a small teal grip tab and a belt clip on the back.",
+    "prompt": "Low-poly 3D game attachment of a revolver speed-loader pack, three-quarter view, isolated on a pale sand studio floor. Round cream-and-grey ring holding six chunky brass cartridges upright with orange rounded caps, a small teal pull tab in the middle, a dark central post and a grey belt clip on the back. Bold simplified shapes, slightly oversized so the six chambers read clearly. Matte painted metal and polymer, faceted planes, warm key light with soft teal rim, soft contact shadow, no revolver, no hands, no text.",
+    "details": [
+      "Round cream-and-grey loader ring",
+      "Six chunky cartridges with orange caps",
+      "Teal center pull tab",
+      "Grey belt clip on the back"
+    ],
+    "palette": [
+      "#EADFC8",
+      "#F4B83F",
+      "#E87524",
+      "#2E8C90",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "tiny realistic rounds",
+      "revolver in frame",
+      "hands",
+      "loose cartridges"
+    ],
+    "tags": [
+      "attachment",
+      "speed loader",
+      "revolver",
+      "ammo",
+      "cream",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-49",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Frontier Bayonet",
+    "tagline": "A broad grey bayonet with a cream edge highlight and an orange clamp mount.",
+    "summary": "A chunky clip-on bayonet with a wide single-edged grey blade, cream sharpened edge, dark spine, orange clamp mount with two bolts and a small lime side button.",
+    "prompt": "Low-poly 3D game attachment of a clip-on bayonet, diagonal layout on a pale sand studio floor with soft shadow. Wide single-edged grey blade with a thick dark spine, a bright cream sharpened edge, a clipped point and a fuller groove. The base has a chunky orange clamp mount with two grey bolts and a small lime release button. Oversized, readable blade like a machete crossed with a combat knife. Matte painted steel with worn edge highlights, faceted planes, warm key light with soft teal rim, soft contact shadow, no rifle, no hands, no blood, no text.",
+    "details": [
+      "Wide single-edged grey blade",
+      "Bright cream sharpened edge",
+      "Orange clamp mount with two grey bolts",
+      "Small lime release button"
+    ],
+    "palette": [
+      "#5B6470",
+      "#EADFC8",
+      "#E87524",
+      "#A7D23C",
+      "#262A30"
+    ],
+    "avoid": [
+      "thin fencing sword",
+      "blood",
+      "rifle attached",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "bayonet",
+      "blade",
+      "knife",
+      "weapon mod",
+      "grey"
+    ]
+  },
+  {
+    "id": "WP-50",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Recoil Stock Kit",
+    "tagline": "An orange-and-charcoal shoulder stock kit with a thick cream recoil pad and teal struts.",
+    "summary": "A modular rear stock kit with an orange skeleton frame, charcoal cheek rest, thick cream ribbed recoil pad, two teal hydraulic struts and a grey receiver mount.",
+    "prompt": "Low-poly 3D game attachment of a recoil stock kit, three-quarter side view, isolated on a pale sand studio floor. Open orange skeleton stock frame with a charcoal cheek rest, thick cream ribbed recoil pad at the rear, two short teal hydraulic struts under the frame, orange adjustment wheel and a grey clamp mount at the front with two bolts. Chunky mechanical shapes, slightly oversized for a heavy sci-fi rifle. Matte painted metal and rubber, faceted planes, warm key light with soft teal rim, soft contact shadow, no rifle, no hands, no text.",
+    "details": [
+      "Open orange skeleton frame",
+      "Charcoal cheek rest",
+      "Thick cream ribbed recoil pad",
+      "Two teal struts and orange adjustment wheel"
+    ],
+    "palette": [
+      "#E87524",
+      "#3B4250",
+      "#EADFC8",
+      "#2E8C90",
+      "#8A8E94"
+    ],
+    "avoid": [
+      "full weapon",
+      "thin wire stock",
+      "photoreal carbon fiber",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "stock",
+      "recoil kit",
+      "orange",
+      "modular",
+      "weapon mod"
+    ]
+  },
+  {
+    "id": "WP-51",
+    "kind": "asset",
+    "category": "weapons",
+    "ref": "P28",
+    "name": "Clamp-On Barrel Torch",
+    "tagline": "A stubby orange weapon light with a glowing cream lens and a grey rail clamp.",
+    "summary": "A chunky under-barrel torch with an orange ribbed body, glowing warm-white cream lens, dark bezel, grey clamp with two bolts and a small teal switch.",
+    "prompt": "Low-poly 3D game attachment of a clamp-on barrel torch, three-quarter front view, isolated on a pale sand studio floor. Stubby orange ribbed cylinder body with a dark bezel holding a glowing warm-cream lens, grey clamp bracket with two chunky bolts, a small teal push switch on top and a short grey cable loop at the back. Thick, functional, toy-like proportions sized to hang under a rifle barrel. Matte painted metal and polymer, faceted planes, soft warm lens glow, warm key light with soft teal rim, soft contact shadow, no beam, no rifle, no hands, no text.",
+    "details": [
+      "Stubby orange ribbed body",
+      "Dark bezel with glowing warm-cream lens",
+      "Grey clamp bracket with two bolts",
+      "Small teal switch and short cable loop"
+    ],
+    "palette": [
+      "#E87524",
+      "#EADFC8",
+      "#3B4250",
+      "#8A8E94",
+      "#2E8C90"
+    ],
+    "avoid": [
+      "long flashlight beam",
+      "mounted rifle",
+      "thin cylinder",
+      "hands"
+    ],
+    "tags": [
+      "attachment",
+      "torch",
+      "weapon light",
+      "orange",
+      "rail",
+      "weapon mod"
+    ]
+  }
+]
