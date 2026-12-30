@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 1a0c6f0269954eb5b66de53e9724cb1e
+timeCreated: 1510652919
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Example/GlobalMotorPusher.cs
+  uploadId: 967198

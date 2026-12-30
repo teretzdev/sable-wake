@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 77bc96883510f55439a3a5963d8a435e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/BehaviourTree/Reactive/Basic/StepList.asset
+  uploadId: 1100450

@@ -22,9 +22,13 @@ namespace Breachline.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/MainMenu.unity";
 
-        // Build Settings order: the menu boots first, then the scenes it loads.
+        // Build Settings order: the game boots in the MoveenSquad demo scene, then the menu and
+        // the scenes the menu loads.
+        public const string MoveenSquadScenePath = "Assets/Scenes/MoveenSquad.unity";
+
         static readonly string[] SceneOrder =
         {
+            MoveenSquadScenePath,
             ScenePath,
             "Assets/Scenes/Garage.unity",
             "Assets/Scenes/Arena.unity",

@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: d335b63fd2824be9bf12a3f4a92793a1
+timeCreated: 1510652656
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Example/LocalMotor.cs
+  uploadId: 967198

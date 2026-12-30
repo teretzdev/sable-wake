@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 3ba9bed4001d4b84ab4466b97b27e833
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Common/Orchestrator/Grouping/IAgentGroupingService.cs
+  uploadId: 1100450

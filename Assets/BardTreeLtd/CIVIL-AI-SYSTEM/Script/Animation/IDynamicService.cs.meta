@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: faeb183969d050b478b02c2b13aea55d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Animation/IDynamicService.cs
+  uploadId: 1100450

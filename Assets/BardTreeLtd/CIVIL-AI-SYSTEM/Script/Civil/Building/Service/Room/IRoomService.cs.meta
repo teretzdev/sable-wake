@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 9ebc6a36742a7814ea775aa6d2c72b2c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Civil/Building/Service/Room/IRoomService.cs
+  uploadId: 1100450

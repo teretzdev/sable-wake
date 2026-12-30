@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 7b2c467c72d1e02448cd64c390039f85
+timeCreated: 1546374107
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 39834
+  packageName: Quest Machine
+  packageVersion: 1.2.79
+  assetPath: Assets/Plugins/Pixel Crushers/Common/Wrappers/UI/KeepRectTransformOnscreen.cs
+  uploadId: 1095558

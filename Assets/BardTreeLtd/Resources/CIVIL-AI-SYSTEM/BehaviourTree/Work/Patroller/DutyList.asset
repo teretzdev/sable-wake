@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e2e157e58268604faab405e70084c01, type: 3}
+  m_Name: DutyList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - 4f7bb096-9a12-44bd-8cff-fb2fcc9f5e7b
+    - 5efd2e88-085a-47ee-bf6a-aa38c67c722d
+    _values:
+    - id: 4f7bb096-9a12-44bd-8cff-fb2fcc9f5e7b
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 01081ed9-67f1-42d4-b2ad-8ea787eed4a2
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Patrol
+      desc: 
+      weighting: 0
+    - id: 5efd2e88-085a-47ee-bf6a-aa38c67c722d
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: cc847e10-ec8a-45d2-b6e7-35b5ac45c5ef
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Patrol
+      desc: 
+      weighting: 0
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: 809a9d02bd7284865870dab4dbe437dc
+timeCreated: 1510921626
+licenseType: Store
+AudioImporter:
+  serializedVersion: 6
+  defaultSettings:
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  preloadAudioData: 1
+  3D: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Audio/big-shot-2.mp3
+  uploadId: 967198

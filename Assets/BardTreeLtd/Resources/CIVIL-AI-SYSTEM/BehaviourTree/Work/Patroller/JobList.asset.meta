@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 99686211496629349b2c95c70a34c790
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/BehaviourTree/Work/Patroller/JobList.asset
+  uploadId: 1100450

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 112cf533480db3f4da9860eaa2e3f4ce
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Examples/Scenes/Example Scene/Lighting/ExampleSettings.lighting
+  uploadId: 1100450

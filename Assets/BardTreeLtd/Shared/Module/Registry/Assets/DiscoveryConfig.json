@@ -1,0 +1,12 @@
+{
+  "ModuleRootPath": "Assets/BardTreeLtd",
+  "ModuleExtensionPattern": "*Module.cs",
+  "ScanResources": true,
+  "ScanScriptableObjects": true,
+  "ScanAssemblies": true,
+  "DependencyResolution": {
+    "Enabled": true,
+    "AutoResolve": true,
+    "MaxDependencies": 10
+  }
+}

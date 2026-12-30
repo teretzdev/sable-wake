@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 907c135b65cf11a4a92cced8f620627a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Common/Action/Service/ILocateService.cs
+  uploadId: 1100450

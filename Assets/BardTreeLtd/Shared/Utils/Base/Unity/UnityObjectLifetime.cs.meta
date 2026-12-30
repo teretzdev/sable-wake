@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 860e099486bf3f742917fc07a5ef71e5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Shared/Utils/Base/Unity/UnityObjectLifetime.cs
+  uploadId: 1100450

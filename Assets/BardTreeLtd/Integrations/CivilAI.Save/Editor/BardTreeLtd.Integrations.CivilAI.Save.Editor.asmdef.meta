@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5c6a4b4aac51eeb4e929167c4bf99c8c
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/CivilAI.Save/Editor/BardTreeLtd.Integrations.CivilAI.Save.Editor.asmdef
+  uploadId: 1100450

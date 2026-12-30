@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 67fe2bbd7f1f4d9c9c03032c05c3c9fa
+timeCreated: 1512636688
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Descs/MoveenScaleHelper.cs
+  uploadId: 967198

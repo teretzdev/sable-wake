@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 632c6212d1e74bd3a68e30a288cb7929
+timeCreated: 1647010237
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Editor/Scripts/WarningDrawer.cs
+  uploadId: 967198

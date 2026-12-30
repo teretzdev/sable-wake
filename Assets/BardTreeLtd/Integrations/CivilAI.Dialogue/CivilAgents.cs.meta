@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b0cd1463b27185f4ea6dfce1105ce3ea
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/CivilAI.Dialogue/CivilAgents.cs
+  uploadId: 1100450

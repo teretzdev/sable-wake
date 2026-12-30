@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: c70991346073241899380ed0c2716e6e
+timeCreated: 1499063477
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Utils/BiConsumerImplV3V3Const.cs
+  uploadId: 967198

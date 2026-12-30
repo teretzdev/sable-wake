@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 48261b8733723b746b5f0d551a9c620d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Examples/Art/Animation/ExampleIdle.controller
+  uploadId: 1100450

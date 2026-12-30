@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d812c931039c8084c926d0402379c506
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/CivilAI.Save/PopulationRegionSpawnSaveParticipant.cs
+  uploadId: 1100450

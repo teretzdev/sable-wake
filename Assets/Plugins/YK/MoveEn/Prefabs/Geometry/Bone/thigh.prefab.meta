@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ba9d0a51ecbc4494d80aa98cc3625661
+timeCreated: 1509013005
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Geometry/Bone/thigh.prefab
+  uploadId: 967198

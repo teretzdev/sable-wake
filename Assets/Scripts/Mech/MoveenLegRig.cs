@@ -7,7 +7,7 @@
 
 using UnityEngine;
 
-namespace Breachline.Mech
+namespace Breachline.MechRig
 {
     public class MoveenLegRig : MonoBehaviour
     {

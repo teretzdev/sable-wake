@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 41b8706a30f425744ae1861fc05d549f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/Interrupt/WatchPerformer.asset
+  uploadId: 1100450

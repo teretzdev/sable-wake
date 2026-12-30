@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19011d0b624e49a5a3fb89f6eebb7d9e, type: 3}
+  m_Name: StepList
+  m_EditorClassIdentifier: BardTreeLtd.CivilAI::BardTreeLtd.CivilAiSystem.Civil.Objects.V3.Reactive.StepList
+  nodes:
+    _keys:
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c22
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c25
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c28
+    _values:
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c22
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c23
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Watch
+      desc: 
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c25
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c26
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Browse
+      desc: 
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c28
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c29
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Wait at the counter
+      desc: 

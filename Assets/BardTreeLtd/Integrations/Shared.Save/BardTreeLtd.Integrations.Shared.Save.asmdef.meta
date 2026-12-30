@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 529d63a50e70fc04d811c72e366cdaad
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/Shared.Save/BardTreeLtd.Integrations.Shared.Save.asmdef
+  uploadId: 1100450

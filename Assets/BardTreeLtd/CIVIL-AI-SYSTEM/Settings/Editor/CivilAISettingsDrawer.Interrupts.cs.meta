@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: c28e06af8e284cb7b4bb7f64f965454f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Settings/Editor/CivilAISettingsDrawer.Interrupts.cs
+  uploadId: 1100450

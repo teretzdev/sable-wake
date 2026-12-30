@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c40a127a9b66b294ebedef5693fd006d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/Spawn/Base Character Pool
+    Service.asset
+  uploadId: 1100450

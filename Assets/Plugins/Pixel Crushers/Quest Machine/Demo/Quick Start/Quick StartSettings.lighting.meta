@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8e1f86bb09fd5d445b25e04ece3c3493
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 39834
+  packageName: Quest Machine
+  packageVersion: 1.2.79
+  assetPath: Assets/Plugins/Pixel Crushers/Quest Machine/Demo/Quick Start/Quick StartSettings.lighting
+  uploadId: 1095558

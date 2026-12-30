@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 3ed666d9cb354143a3ea621fb8761825
+timeCreated: 1510648490
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Example/RecoilRigidBodyStarter.cs
+  uploadId: 967198

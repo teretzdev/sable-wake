@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Breachline.World;
 
-namespace Breachline.Mech
+namespace Breachline.MechRig
 {
     public class DefaultMech : MonoBehaviour
     {

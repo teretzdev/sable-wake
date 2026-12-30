@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 78ca07f40e6306e97181610f7c45de8c
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Menu/HoldPointEditor/Core/Preview/Shaders/HoldPointEditorFloor.shader
+  uploadId: 1100450

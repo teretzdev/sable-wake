@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: dcbce6e4bdb7d034484b382e352aadf8
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Examples/Art/Materials/ExampleStone.mat
+  uploadId: 1100450

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0d3e6e61b5bf44efdb814fcf95770704
+timeCreated: 1513333233
+licenseType: Store
+TextScriptImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/readme.txt
+  uploadId: 967198

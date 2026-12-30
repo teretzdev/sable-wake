@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34a06d1fcb30efa49b3cf82bd49d3828, type: 3}
+  m_Name: JobList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - 9c67b28b-ab05-47c2-b686-55a0908238aa
+    _values:
+    - id: 9c67b28b-ab05-47c2-b686-55a0908238aa
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 575e00cc-c0ed-462f-a9b8-a7ed961cf71c
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Slot Example
+      desc: 
+      startTime: 0
+      endTime: 2400
+      weighting: 0.7
+      useGlobals: 1
+      checkIn: 0
+  references:
+    version: 2
+    RefIds: []

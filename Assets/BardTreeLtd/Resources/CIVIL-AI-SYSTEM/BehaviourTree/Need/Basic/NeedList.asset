@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a38b1bedb331b1e4ca7c974b2f1ceb0b, type: 3}
+  m_Name: NeedList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - HUNGAR
+    - SLEEP
+    _values:
+    - id: 4a3dee73-644d-4a47-8946-4275f4bdd7e6
+      nodeConnection:
+      - guid: a201ea8f-1587-434d-bc80-a714e91a250b
+        requirementData:
+          rid: -2
+      - guid: 843b0d3f-1fb7-4ff5-a305-aebffc9ad5c3
+        requirementData:
+          rid: -2
+      nodeConnectionData:
+      - guid: a201ea8f-1587-434d-bc80-a714e91a250b
+        requirementCollection: {fileID: 0}
+      - guid: 843b0d3f-1fb7-4ff5-a305-aebffc9ad5c3
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0
+      localWeighting: 0
+      name: HUNGAR
+      desc: 
+      weighting:
+        nodes:
+        - inTangent: -3.007076
+          inWeight: 0
+          outTangent: -3.007076
+          time: 0
+          value: 1
+          mode: 0
+        - inTangent: -2.9982276
+          inWeight: 0.14689785
+          outTangent: -2.9982276
+          time: 1
+          value: 0
+          mode: 0
+      range:
+      - 0
+      - 300
+    - id: 318354f4-8670-4373-b6ce-f7e2aed5a3f7
+      nodeConnection:
+      - guid: 8cbf51b5-6d90-4988-89ea-8b66beae7dda
+        requirementData:
+          rid: -2
+      nodeConnectionData:
+      - guid: 8cbf51b5-6d90-4988-89ea-8b66beae7dda
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0
+      localWeighting: 0
+      name: SLEEP
+      desc: 
+      weighting:
+        nodes:
+        - inTangent: -0.9033515
+          inWeight: 0
+          outTangent: -0.9033515
+          time: 0
+          value: 1
+          mode: 0
+        - inTangent: -2.170808
+          inWeight: 0.33333334
+          outTangent: -2.170808
+          time: 0.5332154
+          value: 0.5080645
+          mode: 0
+        - inTangent: 0
+          inWeight: 0
+          outTangent: 0
+          time: 1
+          value: 0
+          mode: 0
+      range:
+      - 0
+      - 1500
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

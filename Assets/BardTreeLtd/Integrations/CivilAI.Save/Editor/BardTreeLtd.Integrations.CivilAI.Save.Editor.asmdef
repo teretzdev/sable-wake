@@ -1,0 +1,18 @@
+{
+    "name": "BardTreeLtd.Integrations.CivilAI.Save.Editor",
+    "references": [
+        "BardTreeLtd.Integrations.CivilAI.Save",
+        "BardTreeLtd.CivilAI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

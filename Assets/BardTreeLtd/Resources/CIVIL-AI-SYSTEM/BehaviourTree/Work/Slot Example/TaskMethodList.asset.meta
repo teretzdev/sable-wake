@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 6aa114f005e91f746b04711d5c42aeeb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/BehaviourTree/Work/Slot
+    Example/TaskMethodList.asset
+  uploadId: 1100450

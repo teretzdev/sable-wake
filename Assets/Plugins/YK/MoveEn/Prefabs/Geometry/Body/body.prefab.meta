@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 3d199ac20ab624faf89fdbab04d0e6de
+timeCreated: 1509020997
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Geometry/Body/body.prefab
+  uploadId: 967198

@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 372be059306b4a26b1918113f9727295
+timeCreated: 1504865453
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Editor/Scripts/MoveenSurfaceDetector2Editor.cs
+  uploadId: 967198

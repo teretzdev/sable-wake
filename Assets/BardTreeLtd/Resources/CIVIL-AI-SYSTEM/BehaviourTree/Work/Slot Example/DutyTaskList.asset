@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21818473e9e5e88419781342de5bb3d6, type: 3}
+  m_Name: DutyTaskList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - 66d09a97-61b0-448c-bc95-af35d61d9e93
+    _values:
+    - id: 66d09a97-61b0-448c-bc95-af35d61d9e93
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: fcddb24a-b881-47a5-a870-30d1467cd665
+        requirementCollection: {fileID: 0}
+      iterator: 1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: New Task
+      desc: 
+  references:
+    version: 2
+    RefIds: []

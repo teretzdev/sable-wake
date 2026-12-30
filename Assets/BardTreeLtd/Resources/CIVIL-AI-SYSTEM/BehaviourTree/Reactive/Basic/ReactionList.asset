@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c343e650feb54924ab52b4ba6bba8baa, type: 3}
+  m_Name: ReactionList
+  m_EditorClassIdentifier: BardTreeLtd.CivilAI::BardTreeLtd.CivilAiSystem.Civil.Objects.V3.Reactive.ReactionList
+  nodes:
+    _keys:
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c21
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c24
+    - 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c27
+    _values:
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c21
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c22
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Watch performer
+      desc: Stand with the crowd for a while.
+      kind: {fileID: 11400000, guid: 41b8706a30f425744ae1861fc05d549f, type: 2}
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c24
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c25
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Window shop
+      desc: Stop at the window and look in.
+      kind: {fileID: 11400000, guid: e4adc10e073693f46b794298fa8c3cce, type: 2}
+    - id: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c27
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 5b1a9c2e-1f3d-4e6a-9c0b-2d7f8a4e1c28
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Visit the shop
+      desc: Stand at the counter long enough to be served.
+      kind: {fileID: 11400000, guid: f04431a14f33e4645b8ae49e276b3798, type: 2}

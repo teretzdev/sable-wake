@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a17249c7d83a1f44add14268276271e, type: 3}
+  m_Name: Base
+  m_EditorClassIdentifier: 
+  modeName: New Group
+  requirementCollection: {fileID: 0}
+  set:
+    idle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+    move: {fileID: 1657602633327794031, guid: 0b5018f3044fb64438ff509268db993d, type: 3}
+    rotate: {fileID: 0}

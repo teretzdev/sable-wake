@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcf276d96b48ac4f8919a560cc5ed54, type: 3}
+  m_Name: CharacterNamePool
+  m_EditorClassIdentifier: 
+  firstNames:
+  - Aldric
+  - Beatrice
+  - Cedric
+  - Eleanor
+  - Edmund
+  - Gwyneth
+  - Harold
+  - Isolde
+  - Godwin
+  - Matilda
+  - Leofric
+  - Rowena
+  - Oswald
+  - Agnes
+  - Wulfric
+  - Margery
+  - Baldric
+  - Elowen
+  - Thurstan
+  - Hildegard
+  - Alaric
+  - Constance
+  - Randolph
+  - Rosalind
+  - Gilbert
+  - Millicent
+  - Percival
+  - Sybilla
+  - Godfrey
+  - Aveline
+  lastNames:
+  - Ashford
+  - Blackwood
+  - Colville
+  - Dunmore
+  - Everard
+  - Fairfax
+  - Greystone
+  - Hartwell
+  - Ironside
+  - Kingsford
+  - Lockwood
+  - Mercer
+  - Norwood
+  - Oakley
+  - Pemberton
+  - Redfield
+  - Stonebridge
+  - Thornhill
+  - Underwood
+  - Whitmore
+  - Alderton
+  - Briarwood
+  - Chadwick
+  - Drayton
+  - Fletcher
+  - Graves
+  - Hargrove
+  - Langford
+  - Montague
+  - Wyatt

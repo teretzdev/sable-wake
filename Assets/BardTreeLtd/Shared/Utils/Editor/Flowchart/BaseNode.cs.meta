@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 837e955131a61d243ba1f8d4b9c67f8b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Shared/Utils/Editor/Flowchart/BaseNode.cs
+  uploadId: 1100450

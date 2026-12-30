@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 46e16846a37b4c7b988cca95bdc72954
+timeCreated: 1508416619
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Core/MotorBean.cs
+  uploadId: 967198

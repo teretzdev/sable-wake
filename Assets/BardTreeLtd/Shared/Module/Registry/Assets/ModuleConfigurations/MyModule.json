@@ -1,0 +1,25 @@
+{
+  "ModuleId": "MyModule",
+  "ModuleName": "My Module",
+  "Version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "Enabled": true,
+  "Priority": "Normal",
+  "AutoLoad": true,
+  "DebugMode": false,
+  "Settings": {},
+  "ModuleSettings": {
+    "Version": {
+      "Major": 1,
+      "Minor": 0,
+      "Patch": 0
+    },
+    "ModuleName": "My Module",
+    "ModuleConfiguration": {},
+    "RequiredModules": [],
+    "OptionalModules": []
+  }
+}

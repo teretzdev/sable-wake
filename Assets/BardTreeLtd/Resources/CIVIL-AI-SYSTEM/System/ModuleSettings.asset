@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d094b085ced5548438efdf581875992b, type: 3}
+  m_Name: ModuleSettings
+  m_EditorClassIdentifier: 
+  workBehaviourRepository: Demo0.3.0
+  needBehaviourRepository: Basic
+  reactiveBehaviourRepository: 
+  actionTypeCollectionRepository: System/ActionType/V3
+  startTime: 800
+  startDay: 0
+  characterPoolService: {fileID: 11400000, guid: c40a127a9b66b294ebedef5693fd006d, type: 2}
+  characterNamePool: {fileID: 11400000, guid: 6d73e0cd548bf6946a04a2a142ac89d8, type: 2}
+  defaultCharacter: {fileID: 2810924699631796756, guid: d2bc4081a69d01f42af017db648870bc, type: 3}
+  defaultCharacterPoolData: {fileID: 11400000, guid: 99c92bba27d83a74e9db74261735c2b7, type: 2}
+  itemNameCollection: {fileID: 11400000, guid: 38b46584fa2dbf84eaee8cc7faad25fa, type: 2}
+  itemTypeCollection: {fileID: 11400000, guid: 7149b8f3edb649040907efc21986d3c0, type: 2}
+  itemSizeCollection: {fileID: 11400000, guid: d68ddd5ce4214f343b61297c4cc7064b, type: 2}
+  poiTypeGroupRepository: {fileID: 11400000, guid: b593dbd6bfcf5144a894f992d3c10bd8, type: 2}
+  navMode: 1
+  speed: 2.3
+  speedOffset: 0.2
+  acceleration: 4
+  angularSpeed: 80
+  stoppingDistance: 0.1
+  continueToExactDestination: 1
+  needSystemEnabled: 1
+  maxBatchSize: 150
+  groupingTickRate: 1000
+  tickRate: 1
+  cullingTickRate: 10
+  needSystemTickRate: 5
+  npcGroupingDistance:
+  - 100
+  npcBandUpdateInterval: 0100000001000000
+  groupingMoveThreshold: 2
+  npcCullFromBand: 1
+  bark:
+    enabled: 1
+    tickRate: 3
+    tickJitter: 0.25
+    barkUpToBand: 2
+    probabilityScale: 1
+    agentCooldownSeconds: 15
+    postConversationHushSeconds: 5
+    maxConcurrentAudio: 4
+    audibleDistance: 20
+    audioMixerGroup: {fileID: 0}
+    pitchVariation: 0.08
+    showText: 1
+    textHeadOffset: {x: 0, y: 2, z: 0}
+    textMaxWidth: 4
+    textFontSize: 36
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    showBackground: 1
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0.5}
+    backgroundPadding: {x: 0.15, y: 0.08}
+    fadeDuration: 0.2
+    charactersPerSecond: 18
+    minimumHoldSeconds: 1
+    maximumHoldSeconds: 4
+  animation:
+    coreSelector: {fileID: 11400000, guid: 48892ff79d6fdc54b959f7f0e89c80a4, type: 2}
+    profile: {fileID: 11400000, guid: 1af8499619885ad43844b22ff886cbdb, type: 2}
+    coreSetBlendSeconds: 0.25
+    actionBlendSeconds: 0.15
+    clipCrossfadeSeconds: 0.1
+    turnRateAtFullWeight: 90
+  interruptSettings:
+    enabled: 1
+    autoAttachReceivers: 1
+    maxConcurrentInterrupts: 16
+    debugRingBufferSize: 64
+    logInterrupts: 0
+    drawGizmos: 1

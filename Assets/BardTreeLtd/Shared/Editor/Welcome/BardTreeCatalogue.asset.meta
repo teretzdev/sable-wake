@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fa71c2f4f7a949c5a66a8880442f7e93
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Shared/Editor/Welcome/BardTreeCatalogue.asset
+  uploadId: 1100450

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ddf67d66b82dfbe43b2419ee680d3a95
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Examples/Prefab/Item/Tree.prefab
+  uploadId: 1100450

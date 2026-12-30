@@ -2,7 +2,7 @@
 // Run: NODE_OPTIONS= unity build --target WebGL \
 //        --execute-method Breachline.EditorTools.BuildScript.BuildWebGL .
 // The scene list comes from Build Settings (EditorBuildSettings.scenes), which
-// UIMainMenuBuilder.RegisterScenes sets to MainMenu first, then Garage, Junkyard and Main. The
+// UIMainMenuBuilder.RegisterScenes sets to MoveenSquad first, then MainMenu, Garage, Junkyard and Raid. The
 // build and UISelfTest read the same list, so a missing menu scene fails the test, not the player.
 
 using System.Collections.Generic;

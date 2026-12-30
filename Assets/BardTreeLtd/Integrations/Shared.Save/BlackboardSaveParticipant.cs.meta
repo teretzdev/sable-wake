@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4b2dce4276b86b640b913e3a52b1dc31
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/Shared.Save/BlackboardSaveParticipant.cs
+  uploadId: 1100450

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9167a1a085746489316f2f3bf4e276, type: 3}
+  m_Name: TaskMethodList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - c688eced-4dbd-4bb1-b14b-bd028f6069e9
+    - cfbca5b2-6a99-4024-9b9a-a79ae96764d9
+    _values:
+    - id: c688eced-4dbd-4bb1-b14b-bd028f6069e9
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 7cfc45b9-22e6-4786-8d3a-b54e73dbdf61
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Basic Route
+      desc: testing
+    - id: cfbca5b2-6a99-4024-9b9a-a79ae96764d9
+      nodeConnection: []
+      nodeConnectionData:
+      - guid: 4c219654-fb42-4069-b0c0-1985781a78c9
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Basic Route
+      desc: testing
+  references:
+    version: 2
+    RefIds: []

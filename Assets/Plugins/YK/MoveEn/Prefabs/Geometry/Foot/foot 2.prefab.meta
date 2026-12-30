@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 3a3c49c4cfa844458aa2c8b03aa45cec
+timeCreated: 1509099782
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Geometry/Foot/foot 2.prefab
+  uploadId: 967198

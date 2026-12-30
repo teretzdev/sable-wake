@@ -1,0 +1,19 @@
+{
+  "name": "BardTreeLtd.Integrations.CivilAI.Dialogue",
+  "references": [
+    "BardTreeLtd.Shared",
+    "BardTreeLtd.Dialogue",
+    "BardTreeLtd.CivilAI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "CAS_DIALOGUE_EXISTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

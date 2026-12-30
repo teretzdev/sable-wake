@@ -1,0 +1,24 @@
+{
+    "name": "BardTreeLtd.CivilAiSystem.Examples.Editor",
+    "rootNamespace": "",
+    "references": [
+        "BardTreeLtd.CivilAI",
+        "BardTreeLtd.Shared",
+        "BardTreeLtd.Examples.Editor",
+        "BardTreeLtd.Player",
+        "Unity.AI.Navigation",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

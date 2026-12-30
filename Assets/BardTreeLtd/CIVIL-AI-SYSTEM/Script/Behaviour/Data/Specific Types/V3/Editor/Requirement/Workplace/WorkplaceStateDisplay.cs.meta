@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 82bd3364c75768f42aea4fb1b7192c2a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Behaviour/Data/Specific Types/V3/Editor/Requirement/Workplace/WorkplaceStateDisplay.cs
+  uploadId: 1100450

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 71e122a1b68c73c4d9d755cc1f722557
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Shared/Requirement/Editor/Condition/Agent/ConditionItemSizeCarriedElement.cs
+  uploadId: 1100450

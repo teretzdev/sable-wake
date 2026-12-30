@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 const allowedHosts = [
@@ -7,7 +8,17 @@ const allowedHosts = [
   'd9wki9pglg-3000.agent37.app',
 ];
 
+// Two pages: index.html is the Sable-Wake task dashboard (the default page), demo.html is the
+// three.js Breachline demo slice.
 export default defineConfig({
   server: { host: '0.0.0.0', port: 3000, allowedHosts },
   preview: { host: '0.0.0.0', port: 3000, allowedHosts },
+  build: {
+    rollupOptions: {
+      input: {
+        dashboard: fileURLToPath(new URL('./index.html', import.meta.url)),
+        demo: fileURLToPath(new URL('./demo.html', import.meta.url)),
+      },
+    },
+  },
 });

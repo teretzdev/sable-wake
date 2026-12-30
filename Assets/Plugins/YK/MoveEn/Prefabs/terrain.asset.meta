@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 48ffd0bbfd94f4409a61460f275635ab
+timeCreated: 1501838485
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: -1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/terrain.asset
+  uploadId: 967198

@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 734a14b38adc94a1ba4547d2032a0a21
+timeCreated: 1503127576
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Utils/CustomSkelControlAttribute.cs
+  uploadId: 967198

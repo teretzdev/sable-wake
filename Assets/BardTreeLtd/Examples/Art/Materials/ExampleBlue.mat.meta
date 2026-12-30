@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a4b827cf89b2c1b4f968e9dd30dd8d76
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Examples/Art/Materials/ExampleBlue.mat
+  uploadId: 1100450

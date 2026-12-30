@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9167a1a085746489316f2f3bf4e276, type: 3}
+  m_Name: TaskMethodList
+  m_EditorClassIdentifier: BardTreeLtd.CivilAI::BardTreeLtd.CivilAiSystem.Civil.Objects.V3.TaskMethodList
+  nodes:
+    _keys:
+    - c6a83052-4110-4811-9105-b6d6b9c164e4
+    - ed60e352-6c66-43eb-bf8b-d36941efc12d
+    - dd7f4d28-2b2b-4bcb-ad95-9ca0c6048e80
+    - 96130bd8-e3ed-4c40-9ac1-b8f47e43d0ef
+    - c327902a-11bd-4249-9622-20332480daf3
+    _values:
+    - id: c6a83052-4110-4811-9105-b6d6b9c164e4
+      nodeConnection:
+      - guid: f98eecf5-7b4e-48bb-a6eb-4ac4ec0daa8e
+        requirementCollection: {fileID: 0}
+      - guid: c0702004-0670-4359-9caa-1025ca030267
+        requirementCollection: {fileID: 0}
+      - guid: a74b9de8-1b0d-4e10-878a-8445c7711c30
+        requirementCollection: {fileID: 0}
+      - guid: e0add983-b00f-405e-aae6-a0ea7bf2e035
+        requirementCollection: {fileID: 0}
+      - guid: fb0fae8f-f375-4a92-bc7b-eab1cee8a904
+        requirementCollection: {fileID: 0}
+      nodeConnectionData:
+      - guid: f98eecf5-7b4e-48bb-a6eb-4ac4ec0daa8e
+        requirementCollection: {fileID: 0}
+      - guid: c0702004-0670-4359-9caa-1025ca030267
+        requirementCollection: {fileID: 0}
+      - guid: e0add983-b00f-405e-aae6-a0ea7bf2e035
+        requirementCollection: {fileID: 0}
+      - guid: fb0fae8f-f375-4a92-bc7b-eab1cee8a904
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Small Tree with Axe
+      desc: testing
+    - id: ed60e352-6c66-43eb-bf8b-d36941efc12d
+      nodeConnection:
+      - guid: 0eaf7902-7327-4984-b397-0972ccfb5835
+        requirementCollection: {fileID: 0}
+      - guid: ca7e8b62-b81c-4fbb-a6e5-7e90c3fcbc64
+        requirementCollection: {fileID: 0}
+      - guid: 5ed5262d-7d8e-427c-8afd-d9858dc4a424
+        requirementCollection: {fileID: 0}
+      nodeConnectionData:
+      - guid: 0eaf7902-7327-4984-b397-0972ccfb5835
+        requirementCollection: {fileID: 0}
+      - guid: ca7e8b62-b81c-4fbb-a6e5-7e90c3fcbc64
+        requirementCollection: {fileID: 0}
+      - guid: 5ed5262d-7d8e-427c-8afd-d9858dc4a424
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: From Counter
+      desc: testing
+    - id: dd7f4d28-2b2b-4bcb-ad95-9ca0c6048e80
+      nodeConnection:
+      - guid: a5978c30-cead-4936-8639-a32182319942
+        requirementCollection: {fileID: 0}
+      - guid: 362d8bb2-338c-41ef-99c4-bc017e71958d
+        requirementCollection: {fileID: 0}
+      - guid: 8a3dfb82-63dd-42c8-bcec-e696587924b3
+        requirementCollection: {fileID: 0}
+      - guid: 05f6c42b-ed0a-4af0-87e9-9e9f6ca5841c
+        requirementCollection: {fileID: 0}
+      nodeConnectionData:
+      - guid: a5978c30-cead-4936-8639-a32182319942
+        requirementCollection: {fileID: 0}
+      - guid: 362d8bb2-338c-41ef-99c4-bc017e71958d
+        requirementCollection: {fileID: 0}
+      - guid: 8a3dfb82-63dd-42c8-bcec-e696587924b3
+        requirementCollection: {fileID: 0}
+      - guid: 05f6c42b-ed0a-4af0-87e9-9e9f6ca5841c
+        requirementCollection: {fileID: 0}
+      iterator: 0
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: Via lake
+      desc: testing
+    - id: 96130bd8-e3ed-4c40-9ac1-b8f47e43d0ef
+      nodeConnection:
+      - guid: 1d385385-756f-42a5-8584-30b64f8711ab
+        requirementCollection: {fileID: 0}
+      - guid: 86150bae-b203-458f-b260-1d9e8f46e1f1
+        requirementCollection: {fileID: 0}
+      - guid: 776334b2-17a1-4d0b-9e12-d4c7ac1e1d3b
+        requirementCollection: {fileID: 0}
+      - guid: 7f400e26-324a-4cba-b1ec-3f2f3301adf0
+        requirementCollection: {fileID: 0}
+      nodeConnectionData:
+      - guid: 1d385385-756f-42a5-8584-30b64f8711ab
+        requirementCollection: {fileID: 0}
+      - guid: 86150bae-b203-458f-b260-1d9e8f46e1f1
+        requirementCollection: {fileID: 0}
+      - guid: 776334b2-17a1-4d0b-9e12-d4c7ac1e1d3b
+        requirementCollection: {fileID: 0}
+      - guid: 7f400e26-324a-4cba-b1ec-3f2f3301adf0
+        requirementCollection: {fileID: 0}
+      iterator: 4
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: From Woodcutter
+      desc: testing
+    - id: c327902a-11bd-4249-9622-20332480daf3
+      nodeConnection:
+      - guid: cf93778c-a602-463d-ba91-404771af69ec
+        requirementCollection: {fileID: 0}
+      - guid: 6b75c7a2-7c6f-4ba5-a01f-80ab79688085
+        requirementCollection: {fileID: 0}
+      - guid: a838e6a0-bb30-40bc-985f-2f910c7e3b65
+        requirementCollection: {fileID: 0}
+      - guid: dbb03dca-7905-4c02-b2a9-c8f19a8c3a47
+        requirementCollection: {fileID: 0}
+      - guid: b0ae9466-d229-4712-a8b6-6b9d1caa2faa
+        requirementCollection: {fileID: 0}
+      - guid: 39575eb1-9ffe-4598-a2dd-dc01723a9e5d
+        requirementCollection: {fileID: 0}
+      nodeConnectionData:
+      - guid: cf93778c-a602-463d-ba91-404771af69ec
+        requirementCollection: {fileID: 0}
+      - guid: 6b75c7a2-7c6f-4ba5-a01f-80ab79688085
+        requirementCollection: {fileID: 0}
+      - guid: a838e6a0-bb30-40bc-985f-2f910c7e3b65
+        requirementCollection: {fileID: 0}
+      - guid: dbb03dca-7905-4c02-b2a9-c8f19a8c3a47
+        requirementCollection: {fileID: 0}
+      - guid: 5c24a936-cd8c-44d7-a3d7-41fe9a457618
+        requirementCollection: {fileID: 0}
+      - guid: b0ae9466-d229-4712-a8b6-6b9d1caa2faa
+        requirementCollection: {fileID: 0}
+      - guid: 39575eb1-9ffe-4598-a2dd-dc01723a9e5d
+        requirementCollection: {fileID: 0}
+      iterator: 4
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      name: From Store
+      desc: testing

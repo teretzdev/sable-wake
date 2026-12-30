@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0db25660e4b2a4e4cbd5f4d404b89166
+timeCreated: 1510569330
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Effects/black smoke.mat
+  uploadId: 967198

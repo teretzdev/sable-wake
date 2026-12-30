@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 13e33610acb44f1d8aa73f082bcc62ad
+timeCreated: 1519281487
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Editor/Scripts/BindOrLocalWarningAttributeDrawer.cs
+  uploadId: 967198

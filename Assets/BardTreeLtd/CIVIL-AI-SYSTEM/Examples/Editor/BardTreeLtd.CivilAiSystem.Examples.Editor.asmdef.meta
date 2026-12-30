@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a435b56b050091e40a2e69000fe8ecec
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Examples/Editor/BardTreeLtd.CivilAiSystem.Examples.Editor.asmdef
+  uploadId: 1100450

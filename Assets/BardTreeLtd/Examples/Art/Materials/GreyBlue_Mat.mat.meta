@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e53fda0c3c5052344a78e66265ad4dfe
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Examples/Art/Materials/GreyBlue_Mat.mat
+  uploadId: 1100450

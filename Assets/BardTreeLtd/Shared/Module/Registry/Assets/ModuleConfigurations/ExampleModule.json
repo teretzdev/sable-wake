@@ -1,0 +1,35 @@
+{
+  "ModuleId": "ExampleModule",
+  "ModuleName": "Example Module",
+  "Version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "Enabled": false,
+  "Priority": "Normal",
+  "AutoLoad": true,
+  "DebugMode": false,
+  "Settings": {
+    "ExampleSetting": 1.0,
+    "ExampleBooleanSetting": true,
+    "ExampleStringSetting": "Default Value"
+  },
+  "ModuleSettings": {
+    "Version": {
+      "Major": 1,
+      "Minor": 0,
+      "Patch": 0
+    },
+    "ModuleName": "Example Module",
+    "ModuleConfiguration": {
+      "ExampleSetting": 1.0,
+      "ExampleBooleanSetting": true,
+      "ExampleStringSetting": "Default Value"
+    },
+    "RequiredModules": [],
+    "OptionalModules": [
+      "Dialogue"
+    ]
+  }
+}

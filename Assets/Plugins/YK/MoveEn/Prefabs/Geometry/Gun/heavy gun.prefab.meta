@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 6e25bab14407c402a9659d5f0bf310f9
+timeCreated: 1509012900
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Geometry/Gun/heavy gun.prefab
+  uploadId: 967198

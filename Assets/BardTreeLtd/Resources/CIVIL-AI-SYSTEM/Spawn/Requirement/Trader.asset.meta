@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3eda18e9306a65347b7d00d7ffc1d34a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/Spawn/Requirement/Trader.asset
+  uploadId: 1100450

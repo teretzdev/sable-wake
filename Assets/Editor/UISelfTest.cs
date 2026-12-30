@@ -181,14 +181,14 @@ namespace Breachline.EditorTools
             UIMainMenuBuilder.Build();
 
             EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
-            Check("menu: MainMenu is the first build scene",
-                scenes.Length > 0 && scenes[0].path == UIMainMenuBuilder.ScenePath && scenes[0].enabled);
+            Check("menu: MoveenSquad is the first build scene",
+                scenes.Length > 0 && scenes[0].path == UIMainMenuBuilder.MoveenSquadScenePath && scenes[0].enabled);
             Check("menu: build scenes hold MainMenu, Garage, Junkyard and Raid, all enabled",
                 scenes.Length >= 4 && HasScene(scenes, "Assets/Scenes/Garage.unity") && HasScene(scenes, "Assets/Scenes/Junkyard.unity")
                 && HasScene(scenes, "Assets/Scenes/Raid.unity") && AllEnabled(scenes));
             string[] buildScenes = BuildScript.WebGLScenePaths();
-            Check("menu: BuildScript takes its build scene list from Build Settings (enabled scenes, MainMenu first)",
-                buildScenes.Length == scenes.Length && buildScenes[0] == UIMainMenuBuilder.ScenePath && buildScenes.Length >= 4);
+            Check("menu: BuildScript takes its build scene list from Build Settings (enabled scenes, MoveenSquad first)",
+                buildScenes.Length == scenes.Length && buildScenes[0] == UIMainMenuBuilder.MoveenSquadScenePath && buildScenes.Length >= 4);
             Check("menu: every scene name the menus load is in the build list (MainMenu, Garage, Junkyard, Raid)",
                 BuildScript.HasSceneNamed(buildScenes, MainMenuUI.MenuScene)
                 && BuildScript.HasSceneNamed(buildScenes, MainMenuUI.GarageSceneName)

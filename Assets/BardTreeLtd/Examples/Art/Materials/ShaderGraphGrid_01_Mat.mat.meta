@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: eaef9c006684d0b4c862c4598b9419de
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Examples/Art/Materials/ShaderGraphGrid_01_Mat.mat
+  uploadId: 1100450

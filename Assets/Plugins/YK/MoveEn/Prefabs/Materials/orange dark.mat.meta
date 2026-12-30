@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d31974c4b85124aaeb1494a6133b3354
+timeCreated: 1512744766
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Materials/orange dark.mat
+  uploadId: 967198

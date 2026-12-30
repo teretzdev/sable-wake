@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 962ac9a7806df4a4aa013cebc97ad965
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/PLAYER-SYSTEM/BardTreeLtd.Player.asmdef
+  uploadId: 1100450

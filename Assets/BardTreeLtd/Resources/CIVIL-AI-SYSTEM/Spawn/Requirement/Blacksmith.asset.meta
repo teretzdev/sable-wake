@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f81d1462bf7960c4b902f68c0e9fcd9c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/Spawn/Requirement/Blacksmith.asset
+  uploadId: 1100450

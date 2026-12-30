@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bf2bb24d5fa93fb4abb927e27847f970
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Requirements/Condition/ConditionCivilAgentNeedWeightCompare.cs
+  uploadId: 1100450

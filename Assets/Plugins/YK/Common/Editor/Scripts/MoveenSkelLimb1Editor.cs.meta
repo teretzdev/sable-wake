@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 1d4d11084d4648d6a74776d2c9f321dd
+timeCreated: 1512144729
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Editor/Scripts/MoveenSkelLimb1Editor.cs
+  uploadId: 967198

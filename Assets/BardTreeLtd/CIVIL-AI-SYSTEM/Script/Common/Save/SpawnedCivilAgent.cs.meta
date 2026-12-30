@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7427f1fd3e1ae484b970c94905e0b368
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Common/Save/SpawnedCivilAgent.cs
+  uploadId: 1100450

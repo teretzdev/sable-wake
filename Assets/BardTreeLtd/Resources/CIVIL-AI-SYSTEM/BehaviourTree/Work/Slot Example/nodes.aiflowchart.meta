@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a2c625d30eb2d6a418402a278f81fa05
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Resources/CIVIL-AI-SYSTEM/BehaviourTree/Work/Slot
+    Example/nodes.aiflowchart
+  uploadId: 1100450

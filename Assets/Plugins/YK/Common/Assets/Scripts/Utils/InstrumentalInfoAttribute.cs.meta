@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 0dca06ac3e34435e869a9fc40401a0ee
+timeCreated: 1505558039
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Utils/InstrumentalInfoAttribute.cs
+  uploadId: 967198

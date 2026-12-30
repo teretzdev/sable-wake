@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 39d5dc76f3e7545159d9559f8241d7ea
+timeCreated: 1505332751
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Materials/blue.mat
+  uploadId: 967198

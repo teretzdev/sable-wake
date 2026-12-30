@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 3563b378ab1df9d488aedd5516e934fd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/CIVIL-AI-SYSTEM/Script/Behaviour/Data/Specific Types/V3/Editor/Utilities/Widget/RequirementWindow.cs
+  uploadId: 1100450

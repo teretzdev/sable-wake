@@ -1,0 +1,19 @@
+{
+    "name": "BardTreeLtd.Integrations.CivilAI.Save",
+    "rootNamespace": "",
+    "references": [
+        "BardTreeLtd.CivilAI",
+        "BardTreeLtd.Shared",
+        "BardTreeLtd.Save",
+        "BardTreeLtd.Integrations.Shared.Save"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,10 @@
+To make the demo work with Unity's optional Input System package:
+
+1. Use the Package Manager window to install the Input System package.
+
+2. Select menu item Tools > Pixel Crushers > Dialogue System > Welcome Window.
+   Tick the USE_NEW_INPUT checkbox.
+   
+The demo's Input Device Manager GameObject has an Input Action Registry component
+that registers Input System actions with Quest Machine as described in the PDF
+Plugins / Pixel Crushers / Common / Documentation / Input_Device_Manager_Manual.pdf.

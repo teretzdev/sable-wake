@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 9ea3696fbcb9f433c90dbc49c07d8705
+timeCreated: 1510562710
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/MoveEn/Prefabs/Effects/fire.mat
+  uploadId: 967198

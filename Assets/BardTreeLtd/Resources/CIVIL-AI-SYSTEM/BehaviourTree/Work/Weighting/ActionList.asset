@@ -1,0 +1,1257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebe1dfb0bfb2af46920106fe0238e4b, type: 3}
+  m_Name: ActionList
+  m_EditorClassIdentifier: 
+  nodes:
+    _keys:
+    - a5978c30-cead-4936-8639-a32182319942
+    - 362d8bb2-338c-41ef-99c4-bc017e71958d
+    - 8a3dfb82-63dd-42c8-bcec-e696587924b3
+    - 05f6c42b-ed0a-4af0-87e9-9e9f6ca5841c
+    - 0eaf7902-7327-4984-b397-0972ccfb5835
+    - ca7e8b62-b81c-4fbb-a6e5-7e90c3fcbc64
+    - 5ed5262d-7d8e-427c-8afd-d9858dc4a424
+    - f98eecf5-7b4e-48bb-a6eb-4ac4ec0daa8e
+    - c0702004-0670-4359-9caa-1025ca030267
+    - a74b9de8-1b0d-4e10-878a-8445c7711c30
+    - e0add983-b00f-405e-aae6-a0ea7bf2e035
+    - fb0fae8f-f375-4a92-bc7b-eab1cee8a904
+    - cf93778c-a602-463d-ba91-404771af69ec
+    - 6b75c7a2-7c6f-4ba5-a01f-80ab79688085
+    - a838e6a0-bb30-40bc-985f-2f910c7e3b65
+    - dbb03dca-7905-4c02-b2a9-c8f19a8c3a47
+    - b0ae9466-d229-4712-a8b6-6b9d1caa2faa
+    - 39575eb1-9ffe-4598-a2dd-dc01723a9e5d
+    - 1d385385-756f-42a5-8584-30b64f8711ab
+    - 86150bae-b203-458f-b260-1d9e8f46e1f1
+    - 776334b2-17a1-4d0b-9e12-d4c7ac1e1d3b
+    - 7f400e26-324a-4cba-b1ec-3f2f3301adf0
+    _values:
+    - id: a5978c30-cead-4936-8639-a32182319942
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438330
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 362d8bb2-338c-41ef-99c4-bc017e71958d
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 60
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 5539831331247536789, guid: eaacb81c08dbde546aebe9f709d91707, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 5539831331247536789, guid: eaacb81c08dbde546aebe9f709d91707, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438331
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 8a3dfb82-63dd-42c8-bcec-e696587924b3
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 4
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438332
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 05f6c42b-ed0a-4af0-87e9-9e9f6ca5841c
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 4
+      ownershipMode: 0
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 30
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438333
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 0eaf7902-7327-4984-b397-0972ccfb5835
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438334
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: ca7e8b62-b81c-4fbb-a6e5-7e90c3fcbc64
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438335
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 5ed5262d-7d8e-427c-8afd-d9858dc4a424
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 4
+      ownershipMode: 0
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 60
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438336
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: f98eecf5-7b4e-48bb-a6eb-4ac4ec0daa8e
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 6
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438337
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: c0702004-0670-4359-9caa-1025ca030267
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 3
+      ownershipMode: 0
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 30
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 5539831331247536789, guid: eaacb81c08dbde546aebe9f709d91707, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 5539831331247536789, guid: eaacb81c08dbde546aebe9f709d91707, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438338
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: a74b9de8-1b0d-4e10-878a-8445c7711c30
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 15
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438339
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: e0add983-b00f-405e-aae6-a0ea7bf2e035
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438340
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: fb0fae8f-f375-4a92-bc7b-eab1cee8a904
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 2
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438341
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: cf93778c-a602-463d-ba91-404771af69ec
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438342
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 6b75c7a2-7c6f-4ba5-a01f-80ab79688085
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 1
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 4
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438343
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: a838e6a0-bb30-40bc-985f-2f910c7e3b65
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 1
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438344
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: dbb03dca-7905-4c02-b2a9-c8f19a8c3a47
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 0
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 3
+      ownershipMode: 4
+      SetItemInUse: 1
+      SetItemReserved: 1
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 30
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 0}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: 0}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438345
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: b0ae9466-d229-4712-a8b6-6b9d1caa2faa
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438346
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 39575eb1-9ffe-4598-a2dd-dc01723a9e5d
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 2
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 1
+        lengthAim:
+        - 2
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 1
+          collections:
+          - start: {fileID: 0}
+            middle: {fileID: -3100369314251171874, guid: 2dca55f6a9f8fce40a4db401f2356035, type: 3}
+            end: {fileID: 0}
+      itemSearch:
+        rid: 2745904566308438347
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 1d385385-756f-42a5-8584-30b64f8711ab
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 9
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438348
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 86150bae-b203-458f-b260-1d9e8f46e1f1
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 1
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438349
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 776334b2-17a1-4d0b-9e12-d4c7ac1e1d3b
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 5
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 2
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438350
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+    - id: 7f400e26-324a-4cba-b1ec-3f2f3301adf0
+      nodeConnection: []
+      nodeConnectionData: []
+      iterator: -1
+      globalWeighting: 0.75
+      localWeighting: 0.75
+      ActionType: 2
+      itemsNeeded: 0
+      itemType: 0
+      itemOutput: {fileID: 0}
+      consumeActiveItem: 0
+      LookAt: 0
+      ownershipMode: 0
+      SetItemInUse: 0
+      SetItemReserved: 0
+      NoResetItemOnEnd: 0
+      UpdateEachLoop: 0
+      endpointBehaviour:
+        poiAction: 0
+        actionId: 0
+        lengthEnforcementMode: 0
+        lengthAim: []
+        dynamicAnimationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+        animationGroup:
+          clipSelectionMode: 0
+          rigidSets: 0
+          collections: []
+      itemSearch:
+        rid: 2745904566308438351
+      slotTypeRequired:
+        value: 0
+        hasValue: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 2745904566308438330
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 2
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438331
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438332
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 19
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438333
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438334
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 10
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438335
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 10
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438336
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438337
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 15
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438338
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438339
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438340
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 7
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438341
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 16
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438342
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 7
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438343
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 16
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438344
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 17
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438345
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 16
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438346
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 7
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438347
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 0
+          hasValue: 0
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438348
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 7
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438349
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 16
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438350
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 7
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0
+    - rid: 2745904566308438351
+      type: {class: ItemSearch, ns: BardTreeLtd.CivilAiSystem.Common.Inventory, asm: BardTreeLtd.CivilAI}
+      data:
+        NameKey:
+          value: 16
+          hasValue: 1
+        TypeKey:
+          value: 0
+          hasValue: 0
+        SizeKey:
+          value: 0
+          hasValue: 0
+        InUse:
+          value: 0
+          hasValue: 0
+        Reserved:
+          value: 0
+          hasValue: 0

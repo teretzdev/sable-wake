@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: ce0c57a8eb0240cf9bbab14b565fe8e2
+timeCreated: 1508082145
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Utils/GeoData.cs
+  uploadId: 967198

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 09e08fdf09e58d34db068c1e0bdc283b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/Integrations/CivilAI.Dialogue/ConversationCircleSlot.cs
+  uploadId: 1100450

@@ -1,0 +1,17 @@
+{
+    "name": "BardTreeLtd.Integrations.Shared.Save",
+    "rootNamespace": "",
+    "references": [
+        "BardTreeLtd.Shared",
+        "BardTreeLtd.Save"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

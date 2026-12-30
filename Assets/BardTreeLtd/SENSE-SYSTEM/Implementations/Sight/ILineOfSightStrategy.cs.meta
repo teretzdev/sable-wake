@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 051f9b6b7962322428d0584039238aab
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/SENSE-SYSTEM/Implementations/Sight/ILineOfSightStrategy.cs
+  uploadId: 1100450

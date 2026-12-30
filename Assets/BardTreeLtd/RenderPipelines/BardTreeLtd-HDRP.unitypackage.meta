@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6f3335f4391b4f1ba209b1043c85c8bb
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 231069
+  packageName: 'CIVIL-AI-SYSTEM: NPC AI and Daily Routines'
+  packageVersion: 0.15.2
+  assetPath: Assets/BardTreeLtd/RenderPipelines/BardTreeLtd-HDRP.unitypackage
+  uploadId: 1100450

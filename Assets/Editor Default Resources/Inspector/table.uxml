@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:MultiColumnListView fixed-item-height="20">
+        <!-- Columns and Column aren't Visual Elements or controls. They are considered attributes of MultiColumnListView. -->
+        <ui:Columns>
+            <ui:Column name="abc" title="" width="20" />
+            <ui:Column name="name" title="Name" width="160" />
+            <ui:Column name="type" title="Type" width="80" />
+            <ui:Column name="size" title="Size" width="80" />
+            <ui:Column name="quantity" title="Quantity" width="80" />
+            <ui:Column name="animator" title="Animator" width="80" />
+            <ui:Column name="poi" title="POI (Point of Intrests)" width="80" />
+            <ui:Column name="interactor" title="Interactors" width="80" />
+        </ui:Columns>
+    </ui:MultiColumnListView>
+</ui:UXML>

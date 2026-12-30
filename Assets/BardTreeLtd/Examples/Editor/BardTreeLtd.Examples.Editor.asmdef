@@ -1,0 +1,19 @@
+{
+    "name": "BardTreeLtd.Examples.Editor",
+    "rootNamespace": "",
+    "references": [
+        "BardTreeLtd.Shared",
+        "BardTreeLtd.Player"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

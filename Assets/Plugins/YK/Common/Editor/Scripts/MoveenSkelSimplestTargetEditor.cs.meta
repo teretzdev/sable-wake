@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 1263a41ca774489bbb14cb10977298e5
+timeCreated: 1513959282
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Editor/Scripts/MoveenSkelSimplestTargetEditor.cs
+  uploadId: 967198

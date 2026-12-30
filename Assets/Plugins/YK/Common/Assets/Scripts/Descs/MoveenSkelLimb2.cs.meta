@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 367e24348353c45859fe62bbcdc41bcd
+timeCreated: 1503245847
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 101452
+  packageName: Moveen
+  packageVersion: 0.85
+  assetPath: Assets/Plugins/YK/Common/Assets/Scripts/Descs/MoveenSkelLimb2.cs
+  uploadId: 967198
