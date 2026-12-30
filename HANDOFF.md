@@ -2,6 +2,20 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## Garage scene rebuilt with the Ironhold kit (30 Dec 2026)
+
+- Item 1 of the Ironhold handoff is finished on the PC: ran `Breachline > Build Garage Scene` in the open
+  editor. Log: `[Breachline] GARAGE SCENE BUILT Assets/Scenes/Garage.unity roster=46 kitParts=374`.
+- `Garage.unity` now holds `GarageRoot`, `GarageUI` and the `Ironhold Mech` child with `IronholdMechView`
+  (no `Box Mech`). It is saved clean and left open in the editor.
+- Checks: ran the five `GarageSelfTest` check groups (model, bench and blueprint, repair, test keys,
+  scene) in the editor: 0 failed, 0 console errors. The batch `GarageSelfTest.Run` entry point was
+  not run because it calls `EditorApplication.Exit`.
+- Not viewed: the Garage was not looked at in Play mode or in a screenshot. Open the Garage scene in
+  Play mode once to check the Ironhold mech and the roster picker.
+- Still open from the Ironhold handoff: item 2 (rigged Moveen `2 leg robot` + 460 attack loops), Union
+  Crawler hub, Ironhold ring level.
+
 ## MoveenSquad fixes: arms, knockback, facing, ladder climb (30 Dec 2026)
 
 - Bot arms: `BasicBotIdle` is rewritten to pose the bones in the bot-root right / up / forward frame.
