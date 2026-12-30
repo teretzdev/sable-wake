@@ -2,6 +2,27 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## MoveenSquad fixes: arms, knockback, facing, ladder climb (30 Dec 2026)
+
+- Bot arms: `BasicBotIdle` is rewritten to pose the bones in the bot-root right / up / forward frame.
+  The old code rotated about bone axes and `Arm0.L` local X points down, so the arms barely moved.
+  T-pose arms now lower to the sides (`armDownDegrees` 78), the arms swing while walking and the
+  head and chest sway. Climb mode raises the arms and alternates hand reach and knee lift
+  (`SetClimbing`, `ClimbBlend`, `HandL`).
+- Ladder climb: `PilotController.ClimbBot` pulls the bot up in 0.45 m steps with a short pause at the
+  end of each pull, and the bot faces the mech while it climbs.
+- Facing: the bot and the mech turn to face the move direction before they move; motion scales with
+  `Clamp01(dot(forward, move))`, so they never slide backwards or sideways. `mechTurnSpeed` is
+  220 deg/s and `[System.NonSerialized]`: the prefab stored a stale 80 that overrode the code value.
+- Knockback: on foot, when `MoveenUnit.BridgeHealth` drops, `PilotController` pushes the bot 2.5 m
+  over 0.25 s away from the enemy `MoveenUnit` that targets it (`IsKnockedBack`). Emerald AI knockback
+  is not used (`GuardMeleeAbility` has no knockback block).
+- Self-test: ladder spots set the bot facing the mech; two new climb checks (companion, enemy: climb
+  pose 1.00, hand moved 1.24-1.47 m, facing the mech 355/358 and 394/445 frames) and a knockback check
+  after the enemy attack (moved 2.3 m, away 2.3 m). Result: 31/31 ALL PASS, zero console errors
+  (`Temp/moveen-squad-result.txt`).
+- Not viewed: these are self-test numbers; the arm and climb poses were not looked at in play mode.
+
 ## MoveenSquad: all mechs boardable, NavMesh in the level (30 Dec 2026)
 
 - Every mech in `MoveenSquad.unity` is a parkable mech: the companion (`Mech_Lvl2`) and enemy (`Mech_Lvl3`) unit

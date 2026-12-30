@@ -2,15 +2,20 @@
 // mech and dismounting (Dec 30, 2026).
 //
 // On foot: WASD walks the bot (CharacterController), Space jumps, E boards the nearest parked
-// mech when the bot stands at its ladder. Boarding: the bot walks to the foot of the ladder,
-// climbs it, hops into the cockpit, hides and docks (parented to the mech); the mech then stands
-// up, closes the lid, retracts the ladder and is driven by the bot.
-// Piloting: WASD walks the mech (its CharacterController, MechBody plays Walk / Run), E parks
-// the mech (crouch, cockpit open, ladder out); the bot steps out onto the ladder top, climbs
-// down and stays visible the whole way.
+// mech when the bot stands at its ladder. The bot turns to face the way it walks, so it always
+// faces its movement. Boarding: the bot walks to the foot of the ladder, climbs it in
+// hand-over-hand steps (BasicBotIdle climb pose: arms reach up and legs step, facing the mech),
+// hops into the cockpit, hides and docks (parented to the mech); the mech then stands up, closes
+// the lid, retracts the ladder and is driven by the bot.
+// Piloting: WASD drives the mech (its CharacterController, MechBody plays Walk / Run). The mech
+// turns to face the drive direction before it rolls, so it never drives sideways or backwards.
+// E parks the mech (crouch, cockpit open, ladder out); the bot steps out onto the ladder top,
+// climbs down in steps and stays visible the whole way.
+// Knockback: when an Emerald AI enemy melee hit lands on the player bridge (health drops), the
+// bot is pushed back 2.5 m away from the enemy over 0.25 s (no input while it is pushed).
 // The camera follows the bot on foot and the mech while piloting.
 // Self-test and cut-scene hooks: Teleport, TryBoard, TryDismount, CanBoard, NearParkedMech,
-// externalMove and inputEnabled.
+// externalMove, inputEnabled, IsKnockedBack.
 
 using System.Collections;
 using UnityEngine;
@@ -32,7 +37,11 @@ namespace Breachline.Ai
 
         [Header("Piloting")]
         public float mechSpeed = 5f;
-        public float mechTurnSpeed = 80f;
+        [System.NonSerialized] public float mechTurnSpeed = 220f;   // quick pivot to face the drive direction; not serialized so the prefab keeps no stale value
+
+        [Header("Knockback")]
+        public float knockbackDistance = 2.5f;    // metres pushed back by a melee hit
+        public float knockbackDuration = 0.25f;   // seconds of the push
 
         [Header("Camera")]
         public Transform cameraTransform;
@@ -48,17 +57,25 @@ namespace Breachline.Ai
         public MechPilotable Mech { get; private set; }
         public bool IsOnFoot { get { return mode == Mode.OnFoot; } }
         public bool IsPiloting { get { return mode == Mode.Piloting; } }
+        public bool IsKnockedBack { get { return knockTime > 0f; } }
 
         Mode mode = Mode.OnFoot;
         CharacterController cc;
+        MoveenUnit unit;
+        BasicBotIdle botAnim;
         float vertical;
         bool busy;
         bool nearParked;
         GUIStyle promptStyle;
+        float lastHealth = -1f;
+        float knockTime;
+        Vector3 knockDir;
 
         void Awake()
         {
             cc = GetComponent<CharacterController>();
+            unit = GetComponent<MoveenUnit>();
+            botAnim = GetComponentInChildren<BasicBotIdle>(true);
         }
 
         // ----- public hooks -----
@@ -73,6 +90,7 @@ namespace Breachline.Ai
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             cc.enabled = was;
             vertical = 0f;
+            knockTime = 0f;
         }
 
         public bool CanBoard(MechPilotable mech)
@@ -99,6 +117,7 @@ namespace Breachline.Ai
             if (target.DistanceToLadder(transform.position) > ladderRange + 0.5f) return false;
             Mech = target;
             busy = true;
+            StopAllCoroutines();
             StartCoroutine(BoardRoutine(target));
             return true;
         }
@@ -129,9 +148,29 @@ namespace Breachline.Ai
 
         void UpdateFoot()
         {
+            // A melee hit on the Emerald AI player bridge knocks the bot back.
+            if (unit != null)
+            {
+                var h = unit.BridgeHealth;
+                if (lastHealth > 0f && h >= 0f && h < lastHealth - 0.05f && knockTime <= 0f) StartKnockback();
+                lastHealth = h;
+            }
+            if (knockTime > 0f)
+            {
+                knockTime -= Time.deltaTime;
+                if (cc.enabled)
+                    cc.Move((knockDir * (knockbackDistance / knockbackDuration) + Vector3.down * 2f) * Time.deltaTime);
+                return;
+            }
             var move = InputMove();
-            if (cc.enabled) Step(cc, move, moveSpeed, inputEnabled && Input.GetKeyDown(KeyCode.Space));
-            Face(transform, move, turnSpeed);
+            if (move.sqrMagnitude > 0.0001f)
+            {
+                // Turn to face the way the bot moves, then walk along that facing.
+                Face(transform, move, turnSpeed);
+                var align = Mathf.Clamp01(Vector3.Dot(transform.forward, move.normalized));
+                if (cc.enabled) Step(cc, transform.forward * (move.magnitude * align), moveSpeed, inputEnabled && Input.GetKeyDown(KeyCode.Space));
+            }
+            else if (cc.enabled) Step(cc, Vector3.zero, moveSpeed, inputEnabled && Input.GetKeyDown(KeyCode.Space));
             MechPilotable near;
             nearParked = NearParkedMech(out near);
             if (inputEnabled && Input.GetKeyDown(KeyCode.E) && near != null) TryBoard(near);
@@ -145,10 +184,29 @@ namespace Breachline.Ai
             var mcc = mech.GetComponent<CharacterController>();
             if (mcc != null && mcc.enabled)
             {
-                Step(mcc, move, mechSpeed, false);
+                // Turn the mech to face the way it drives, then drive along its facing.
                 Face(mech.transform, move, mechTurnSpeed);
+                var align = move.sqrMagnitude > 0.0001f ? Mathf.Clamp01(Vector3.Dot(mech.transform.forward, move.normalized)) : 1f;
+                Step(mcc, mech.transform.forward * (move.magnitude * align), mechSpeed, false);
             }
             if (inputEnabled && Input.GetKeyDown(KeyCode.E)) TryDismount();
+        }
+
+        // Push the bot back, away from the enemy that hit it, for knockbackDuration seconds.
+        void StartKnockback()
+        {
+            var away = -transform.forward;
+            foreach (var u in FindObjectsByType<MoveenUnit>(FindObjectsSortMode.None))
+            {
+                if (u.role != MoveenUnit.UnitRole.Enemy) continue;
+                if (u.CombatTarget != transform) continue;
+                away = transform.position - u.transform.position;
+                break;
+            }
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.0001f) away = -transform.forward;
+            knockDir = away.normalized;
+            knockTime = knockbackDuration;
         }
 
         /// <summary>Move a CharacterController for one frame: horizontal speed, gravity and the
@@ -199,6 +257,36 @@ namespace Breachline.Ai
             transform.rotation = face;
         }
 
+        // Climb the ladder in short rung-by-rung pulls. The bot faces the mech and BasicBotIdle
+        // plays the alternating arm reach and knee lift while it moves (no smooth glide).
+        IEnumerator ClimbBot(Vector3 to, Quaternion face)
+        {
+            var from = transform.position;
+            var dist = Vector3.Distance(from, to);
+            var steps = Mathf.Max(1, Mathf.CeilToInt(dist / 0.45f));
+            if (botAnim != null) botAnim.SetClimbing(true);
+            for (var s = 1; s <= steps; s++)
+            {
+                var a = Vector3.Lerp(from, to, (float)(s - 1) / steps);
+                var b = Vector3.Lerp(from, to, (float)s / steps);
+                var pull = Mathf.Max(0.08f, (b - a).magnitude / climbSpeed);
+                for (var t = 0f; t < pull; t += Time.deltaTime)
+                {
+                    var u = Mathf.Clamp01(t / pull);
+                    var e = u * u * (3f - 2f * u);
+                    transform.position = Vector3.Lerp(a, b, e);
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, face, 540f * Time.deltaTime);
+                    yield return null;
+                }
+                transform.position = b;
+                transform.rotation = face;
+                yield return null;   // a short pause: the hands move to the next rung
+            }
+            transform.position = to;
+            transform.rotation = face;
+            if (botAnim != null) botAnim.SetClimbing(false);
+        }
+
         IEnumerator BoardRoutine(MechPilotable target)
         {
             mode = Mode.Climbing;
@@ -209,12 +297,12 @@ namespace Breachline.Ai
             Quaternion faceMech;
             MechFront(target, out front, out faceMech);
 
-            // 1) Walk to the foot of the ladder, just in front of it. 2) Climb the ladder to the top,
-            //    hugging its outer side (the ladder leans forward). 3) Hop into the cockpit.
+            // 1) Walk to the foot of the ladder, just in front of it. 2) Climb the ladder to the top
+            //    in steps, hugging its outer side (the ladder leans forward). 3) Hop into the cockpit.
             var bottom = target.LadderBottom;
             yield return MoveBot(new Vector3(bottom.x, 0.15f, bottom.z) + front * 0.45f, 0.3f, faceMech);
             var ladderTop = target.LadderTop + front * 0.45f + Vector3.up * 0.2f;
-            yield return MoveBot(ladderTop, Mathf.Max(0.5f, Vector3.Distance(transform.position, ladderTop) / climbSpeed), faceMech);
+            yield return ClimbBot(ladderTop, faceMech);
             var cockpit = target.CockpitPoint;
             yield return MoveBot(cockpit, 0.35f, faceMech, 0.45f);
 
@@ -243,6 +331,7 @@ namespace Breachline.Ai
             transform.SetParent(null, true);
             SetBotVisible(true);
             transform.rotation = faceMech;
+            if (botAnim != null) botAnim.SetClimbing(true);
             mech.ReleasePilot();
             var guard = 0f;
             while (!mech.LadderOut && guard < 3f)
@@ -252,14 +341,15 @@ namespace Breachline.Ai
                 yield return null;
             }
 
-            // 2) Climb down the ladder to its foot. 3) Step clear of the parked mech's box.
+            // 2) Climb down the ladder to its foot in steps. 3) Step clear of the parked mech's box.
             var topPoint = mech.LadderTop + front * side + Vector3.up * 0.2f;
             var foot = mech.LadderBottom + front * side;
             foot.y = 0.15f;
-            yield return MoveBot(foot, Mathf.Max(0.4f, Vector3.Distance(topPoint, foot) / climbSpeed), faceMech);
+            yield return ClimbBot(foot, faceMech);
             var clear = foot + front * 0.35f;
             clear.y = 0.15f;
             yield return MoveBot(clear, 0.15f, faceMech);
+            if (botAnim != null) botAnim.SetClimbing(false);
 
             // 4) Back on foot. An AI mech (companion, enemy) parked while the bot climbed down;
             //    now its Emerald AI brain takes the mech back (the mech stands up and walks).

@@ -43,7 +43,9 @@ public class MoveenSquadSelfTest : MonoBehaviour
 
     // Take-over probe results (companion / enemy mech).
     bool takeClimbOk, takeDockOk, takeParkedOnBoard, takeStandOk, takeDriveOk, takeParkClimbOk, takeOnFootOk, takeWakeOk;
+    bool takeClimbMoveOk, takeClimbFacingOk;
     string takeDetail = "";
+    string climbDetail = "";
 
     void Report(string name, bool pass, string detail = "")
     {
@@ -113,18 +115,51 @@ public class MoveenSquadSelfTest : MonoBehaviour
     IEnumerator TakeOver(MechPilotable mech, MoveenUnit unit, bool drive)
     {
         takeClimbOk = takeDockOk = takeParkedOnBoard = takeStandOk = takeDriveOk = takeParkClimbOk = takeOnFootOk = takeWakeOk = false;
+        takeClimbMoveOk = takeClimbFacingOk = false;
         takeDetail = "";
+        climbDetail = "";
         var agent = unit.GetComponent<NavMeshAgent>();
 
         var ladderBottom = mech.LadderBottom;
         var fwd = mech.transform.forward; fwd.y = 0f; fwd.Normalize();
         var spot = new Vector3(ladderBottom.x, 0.15f, ladderBottom.z) + fwd * 1.5f;
-        pilot.Teleport(spot, 0f);
+        pilot.Teleport(spot, mech.transform.eulerAngles.y + 180f);   // face the ladder
         yield return null;
         yield return null;
         takeClimbOk = pilot.CanBoard(mech);
         var started = pilot.TryBoard(mech);
-        yield return WaitFor(() => pilot.IsPiloting, 10f);
+        // Watch the climb: the bot faces the mech, BasicBotIdle is in its climb pose and its hand
+        // bone moves (the old code glided the bot up the ladder with still arms).
+        var climbAnim = playerGo.GetComponentInChildren<BasicBotIdle>(true);
+        var climbHand = climbAnim != null ? climbAnim.HandL : null;
+        Vector3 hand0 = Vector3.zero; var haveHand = false;
+        var handMove = 0f; var climbBlendMax = 0f; var faceGood = 0; var samples = 0;
+        waitOk = false;
+        var climbT = 0f;
+        while (climbT < 10f && !pilot.IsPiloting)
+        {
+            if (climbAnim != null) climbBlendMax = Mathf.Max(climbBlendMax, climbAnim.ClimbBlend);
+            if (climbHand != null)
+            {
+                var rel = playerGo.transform.InverseTransformPoint(climbHand.position);
+                if (!haveHand) { hand0 = rel; haveHand = true; }
+                else handMove = Mathf.Max(handMove, Vector3.Distance(rel, hand0));
+            }
+            var toMech = mech.transform.position - playerGo.transform.position; toMech.y = 0f;
+            if (toMech.sqrMagnitude > 0.01f)
+            {
+                var bf = playerGo.transform.forward; bf.y = 0f;
+                if (Vector3.Dot(bf.normalized, toMech.normalized) > 0.5f) faceGood++;
+            }
+            samples++;
+            climbT += Time.deltaTime;
+            yield return null;
+        }
+        waitOk = pilot.IsPiloting;
+        takeClimbMoveOk = climbAnim != null && climbBlendMax > 0.5f && handMove > 0.08f;
+        takeClimbFacingOk = samples > 5 && faceGood >= samples * 0.6f;
+        climbDetail = "climb pose " + climbBlendMax.ToString("0.00") + ", hand moved " + handMove.ToString("0.00")
+            + " m, facing the mech " + faceGood + "/" + samples + " frames";
         takeDockOk = started && waitOk && pilot.IsPiloting && mech.IsPiloted && mech.PilotDocked && pilot.Mech == mech;
         takeParkedOnBoard = unit.AiSuspended && agent != null && !agent.enabled;
 
@@ -164,7 +199,8 @@ public class MoveenSquadSelfTest : MonoBehaviour
         takeWakeOk = !unit.AiSuspended && mech.state == MechPilotable.State.Active && agent != null && agent.enabled && agent.isOnNavMesh
             && wakePose != null && wakePose.crouch < 0.01f && wakeLadder != null && wakeLadder.Target < 0.01f && !mech.CockpitOpen;
         takeDetail += (takeDetail.Length > 0 ? "; " : "") + "parkedOnBoard=" + takeParkedOnBoard + " parkedDuringClimb=" + parkedDuringClimb
-            + " aiSuspended=" + unit.AiSuspended + " state=" + mech.state;
+            + " aiSuspended=" + unit.AiSuspended + " state=" + mech.state
+            + "; " + climbDetail;
     }
 
     IEnumerator Start()
@@ -251,7 +287,7 @@ public class MoveenSquadSelfTest : MonoBehaviour
         var ladderBottom = playerMech.LadderBottom;
         var mechFwd = playerMech.transform.forward; mechFwd.y = 0f; mechFwd.Normalize();
         var botSpot = new Vector3(ladderBottom.x, 0.15f, ladderBottom.z) + mechFwd * 1.5f;
-        pilot.Teleport(botSpot, 0f);
+        pilot.Teleport(botSpot, playerMech.transform.eulerAngles.y + 180f);   // face the ladder
         yield return null;
         yield return null;
         Report("the bot stands at the foot of the ladder and can board", pilot.CanBoard(playerMech),
@@ -322,6 +358,7 @@ public class MoveenSquadSelfTest : MonoBehaviour
         Report("the pilot drives the companion mech: it walks and plays the walk clip", takeStandOk && takeDriveOk, takeDetail);
         Report("the bot dismounts the companion mech: it parks while the bot climbs down, then the companion AI takes it back",
             takeOnFootOk && takeParkClimbOk && takeWakeOk, takeDetail);
+        Report("companion ladder climb: the bot faces the mech and climbs with moving arms", takeClimbMoveOk && takeClimbFacingOk, climbDetail);
         companionUnit.Warp(new Vector3(-26f, 0.1f, -26f), 0f); // away from the enemy
 
         // ----- 7. The bot takes over the enemy's mech (an AI mech) -----
@@ -331,6 +368,7 @@ public class MoveenSquadSelfTest : MonoBehaviour
             "climb=" + takeClimbOk + " docked=" + takeDockOk + " " + takeDetail);
         Report("the bot dismounts the enemy mech: it parks while the bot climbs down, then the enemy AI takes it back",
             takeOnFootOk && takeParkClimbOk && takeWakeOk, takeDetail);
+        Report("enemy ladder climb: the bot faces the mech and climbs with moving arms", takeClimbMoveOk && takeClimbFacingOk, climbDetail);
         pilot.Teleport(new Vector3(-10f, 0.15f, -12f), 0f); // out of the enemy's reach for the patrol check
         companionUnit.Warp(new Vector3(-26f, 0.1f, -26f), 0f);
 
@@ -350,6 +388,17 @@ public class MoveenSquadSelfTest : MonoBehaviour
         yield return WaitFor(() => playerUnit.BridgeHealth < hp0 - 0.5f, 20f);
         Report("enemy detects, chases and attacks the player bot (Emerald AI bridge damage)", waitOk,
             "health " + hp0.ToString("0") + "/" + hpStart.ToString("0") + " -> " + playerUnit.BridgeHealth.ToString("0") + "/" + hpStart.ToString("0"));
+
+        // ----- 9b. Knockback: the enemy melee hit pushes the player bot back -----
+        var hurtPos = playerGo.transform.position;
+        yield return new WaitForSeconds(0.5f);
+        var kbMove = Vector3.Distance(playerGo.transform.position, hurtPos);
+        var kbAway = hurtPos - enemyGo.transform.position; kbAway.y = 0f;
+        var kbMoved = playerGo.transform.position - hurtPos; kbMoved.y = 0f;
+        var kbDot = kbAway.sqrMagnitude > 0.01f ? Vector3.Dot(kbMoved, kbAway.normalized) : 0f;
+        Report("enemy melee knocks the player bot back (knockback push away from the enemy)",
+            kbMove > 1.5f && kbDot > 1.0f,
+            "moved " + kbMove.ToString("0.0") + " m, away " + kbDot.ToString("0.0") + " m");
 
         // ----- 10. Companion follows the player and steps its mech legs -----
         // Open ground far from the enemy: player at (-10, -12), companion 16 m north of the player.
