@@ -396,6 +396,20 @@ namespace Breachline.EditorTools
             Check("loadout: raid brings the picked Armory Card from the stash (1 card) and leaves the rest",
                 pickedCards == 1 && cardInv.Cards().Count == 1 && !save.stash.cards.Contains("armory-card")
                 && save.stash.cards.Contains("motor-pool-card"));
+
+            // Raid start applies the armor HP and the rig bag slots, and the gear leaves the stash.
+            SaveData full = SaveRules.NewGame();
+            full.stash.gear.AddRange(new[] { "backpack-rig-r", "armor-plate-e", "medkit-c" });
+            full.stash.loadout = "weapon=pistol;armor=armor-plate-e;rig=backpack-rig-r;bring=medkit-c";
+            var fullInv = new RaidInventory();
+            RaidStartState fullStart = RaidBringIn.BeginRaid(full, fullInv);
+            Check("loadout: raid start applies Armor Plate E (220 HP) and Rig R (12 bag slots)",
+                fullStart.maxHp == 220 && fullInv.bag.capacity == 12 && fullStart.gearBrought == 1
+                && fullStart.weaponKey == "pistol" && fullStart.rigKey == "backpack-rig-r");
+            Check("loadout: raid start takes Armor Plate E, Rig R, Medkit C and Pistol C out of the stash",
+                !full.stash.gear.Contains("armor-plate-e") && !full.stash.gear.Contains("backpack-rig-r")
+                && !full.stash.gear.Contains("medkit-c") && !full.stash.gear.Contains("pistol")
+                && full.stash.gear.Contains("armor-plate-c"));
         }
     }
 }

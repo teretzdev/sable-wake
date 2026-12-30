@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using Breachline.Data;
+using Breachline.Garage;
 using Breachline.Raid;
 using Breachline.Rules;
 using UnityEditor;
@@ -50,6 +51,7 @@ namespace Breachline.EditorTools
                 BagChecks();
                 BringInChecks();
                 SaveTransitionChecks();
+                LoadoutStartChecks();
             }
             catch (Exception e)
             {
@@ -537,6 +539,111 @@ namespace Breachline.EditorTools
             Check("loss: scrap and parts are lost, the stash is not touched, bag cleared",
                 keep.scrap == 40 && keep.stash.parts.Count == 1 && keep.stash.parts[0] == "core:common"
                 && keep.stash.cards.Count == 0 && lost.items.Count == 0 && lost.bag.used == 0);
+        }
+
+        // ----- Step 14: raid loadout at start (armor HP, rig bag slots, weapon in hand, brought gear leaves the stash) -----
+
+        static void LoadoutStartChecks()
+        {
+            // Design test 1: SMG, Grip U, Armor Plate U, Backpack Rig C, 2 cards, 1 Medkit C, 1 Ammo C.
+            SaveData save = SaveRules.NewGame(); // stash starts with Pistol C + Armor Plate C
+            save.stash.gear.AddRange(new[] { "smg", "grip-u", "armor-plate-u", "backpack-rig-c", "medkit-c", "ammo-c", "medkit-u", "grip-c" });
+            save.stash.cards.Add("armory-card");
+            save.stash.cards.Add("primary-vault-card");
+            var model = new LoadoutModel(save);
+            model.SelectWeapon("smg");
+            model.SelectAttachment("grip-u");
+            model.SelectArmor("armor-plate-u");
+            model.SelectRig("backpack-rig-c");
+            model.ToggleCard(0, out _);   // Armory Card
+            model.ToggleCard(3, out _);   // Primary Vault Card
+            model.ToggleBring("medkit-c", out _);
+            model.ToggleBring("ammo-c", out _);
+            model.SaveToStash();
+
+            var inv = new RaidInventory();
+            RaidStartState start = RaidBringIn.BeginRaid(save, inv);
+            Check("loadout start: Armor Plate U -> HP 150", start.maxHp == 150, "hp=" + start.maxHp);
+            Check("loadout start: Backpack Rig C -> bag 10 slots, 4 used (2 cards + medkit + ammo), 6 free",
+                start.bagCapacity == 10 && inv.bag.capacity == 10 && inv.bag.used == 4 && inv.bag.Free == 6,
+                "cap=" + inv.bag.capacity + " used=" + inv.bag.used);
+            Check("loadout start: SMG in hand with Grip U, reserve 5 (3 + Ammo C 2)",
+                start.weaponKey == "smg" && start.attachmentKey == "grip-u" && start.reserveMags == 5,
+                start.weaponKey + "/" + start.attachmentKey + "/" + start.reserveMags);
+            Check("loadout start: worn gear, 2 cards and 2 brought items leave the stash",
+                !save.stash.gear.Contains("smg") && !save.stash.gear.Contains("grip-u")
+                && !save.stash.gear.Contains("armor-plate-u") && !save.stash.gear.Contains("backpack-rig-c")
+                && !save.stash.gear.Contains("medkit-c") && !save.stash.gear.Contains("ammo-c")
+                && save.stash.cards.Count == 0 && start.cardsBrought == 2,
+                "gear=" + save.stash.gear.Count + " cards=" + save.stash.cards.Count);
+            Check("loadout start: the rest of the stash stays (Pistol C, Armor Plate C, Medkit U, Grip C)",
+                save.stash.gear.Count == 4 && save.stash.gear.Contains("pistol")
+                && save.stash.gear.Contains("armor-plate-c") && save.stash.gear.Contains("medkit-u")
+                && save.stash.gear.Contains("grip-c"));
+            Check("loadout start: medkit-c and ammo-c are carried, 4 keys are equipped",
+                start.gearBrought == 2 && start.carriedGear.Contains("medkit-c") && start.carriedGear.Contains("ammo-c")
+                && inv.equipped.Count == 4);
+
+            RaidBringIn.CommitExfil(save, inv);
+            Check("loadout exfil: equipped and brought gear and the 2 unused cards return to the stash",
+                save.stash.gear.Count == 10 && save.stash.cards.Count == 2
+                && save.stash.gear.Contains("smg") && save.stash.gear.Contains("armor-plate-u")
+                && inv.equipped.Count == 0 && inv.items.Count == 0 && inv.bag.used == 0,
+                "gear=" + save.stash.gear.Count + " cards=" + save.stash.cards.Count);
+
+            // Death: the equipped and brought gear is lost; the rest of the stash stays.
+            SaveData die = SaveRules.NewGame();
+            die.stash.gear.AddRange(new[] { "smg", "armor-plate-u", "backpack-rig-c", "medkit-c", "grip-c" });
+            var dieModel = new LoadoutModel(die);
+            dieModel.SelectWeapon("smg");
+            dieModel.SelectArmor("armor-plate-u");
+            dieModel.SelectRig("backpack-rig-c");
+            dieModel.ToggleBring("medkit-c", out _);
+            dieModel.SaveToStash();
+            var dieInv = new RaidInventory();
+            RaidBringIn.BeginRaid(die, dieInv);
+            RaidBringIn.CommitLoss(die, dieInv);
+            Check("loadout death: weapon, armor, rig and medkit are lost; Pistol C, Armor Plate C and Grip C stay",
+                die.stash.gear.Count == 3 && die.stash.gear.Contains("pistol")
+                && die.stash.gear.Contains("armor-plate-c") && die.stash.gear.Contains("grip-c"),
+                "gear=" + die.stash.gear.Count);
+
+            // New Game default: Pistol C + Armor Plate C, no rig, no brought gear.
+            SaveData fresh = SaveRules.NewGame();
+            fresh.stash.gear.Add("grip-c");
+            var freshInv = new RaidInventory();
+            RaidStartState freshStart = RaidBringIn.BeginRaid(fresh, freshInv);
+            Check("loadout start: New Game default brings Pistol C + Armor Plate C -> HP 125, bag 8, reserve 3",
+                freshStart.maxHp == 125 && freshStart.bagCapacity == 8 && freshInv.bag.capacity == 8
+                && freshStart.weaponKey == "pistol" && freshStart.armorKey == "armor-plate-c" && freshStart.reserveMags == 3
+                && fresh.stash.gear.Count == 1 && fresh.stash.gear[0] == "grip-c");
+
+            var empty = new RaidStartState();
+            Check("loadout start: no armor, no rig, no weapon -> HP 100, bag 8, nothing in hand",
+                empty.maxHp == 100 && empty.bagCapacity == 8 && !empty.HasWeapon && empty.reserveMags == 0);
+
+            // No weapon owned: nothing in hand, the armor still sets the HP.
+            SaveData unarmed = SaveRules.NewGame();
+            unarmed.stash.gear.Remove("pistol");
+            var unarmedInv = new RaidInventory();
+            RaidStartState unarmedStart = RaidBringIn.BeginRaid(unarmed, unarmedInv);
+            Check("loadout start: no weapon owned -> nothing in hand, Armor Plate C still gives HP 125",
+                !unarmedStart.HasWeapon && unarmedStart.weaponKey == "" && unarmedStart.reserveMags == 0
+                && unarmedStart.maxHp == 125);
+
+            // Melee weapon: no ammo, so Ammo C stays in the bag and reserve is 0.
+            SaveData melee = SaveRules.NewGame();
+            melee.stash.gear.AddRange(new[] { "siege-hammer", "ammo-c", "backpack-rig-c" });
+            var meleeModel = new LoadoutModel(melee);
+            meleeModel.SelectWeapon("siege-hammer");
+            meleeModel.SelectRig("backpack-rig-c");
+            meleeModel.ToggleBring("ammo-c", out _);
+            meleeModel.SaveToStash();
+            var meleeInv = new RaidInventory();
+            RaidStartState meleeStart = RaidBringIn.BeginRaid(melee, meleeInv);
+            Check("loadout start: Siege Hammer in hand, reserve 0, Ammo C still carried in the bag",
+                meleeStart.weaponKey == "siege-hammer" && meleeStart.reserveMags == 0
+                && meleeStart.carriedGear.Contains("ammo-c") && meleeInv.bag.used == 1 && meleeInv.bag.capacity == 10);
         }
     }
 }

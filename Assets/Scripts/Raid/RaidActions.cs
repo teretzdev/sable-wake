@@ -107,6 +107,8 @@ namespace Breachline.Raid
 
         public readonly Bag bag = new Bag();
         public readonly List<CarriedItem> items = new List<CarriedItem>();
+        // Worn and fitted loadout gear (weapon, attachment, armor, rig) that left the stash for this raid.
+        public readonly List<string> equipped = new List<string>();
         public int scrap;
 
         public int HeavyCount
@@ -182,8 +184,27 @@ namespace Breachline.Raid
         {
             items.Clear();
             bag.Clear();
+            equipped.Clear();
             scrap = 0;
         }
+    }
+
+    /// <summary>What the Garage loadout gives at raid start (Step 14): HP from the armor, bag slots from the rig,
+    /// the picked weapon in hand, the brought items in the bag.</summary>
+    public class RaidStartState
+    {
+        public int maxHp = GearCatalog.BaseHp;
+        public int bagCapacity = GearCatalog.BaseBag;
+        public string weaponKey = "";
+        public string attachmentKey = "";
+        public string armorKey = "";
+        public string rigKey = "";
+        public int reserveMags;                  // 3 magazines + 2 per Ammo C brought; 0 for melee
+        public int cardsBrought;
+        public int gearBrought;
+        public readonly List<string> carriedGear = new List<string>();
+
+        public bool HasWeapon => !string.IsNullOrEmpty(weaponKey);
     }
 
     /// <summary>Hold-to-open progress for one door (hold F). Release resets the hold.</summary>
@@ -612,9 +633,73 @@ namespace Breachline.Raid
         }
     }
 
-    /// <summary>Save transitions for a raid: entry, bring-in cards, exfil and loss (SaveSystem.md, Raid.md).</summary>
+    /// <summary>Save transitions for a raid: entry, loadout at start, bring-in cards, exfil and loss (SaveSystem.md, Raid.md).</summary>
     public static class RaidBringIn
     {
+        /// <summary>
+        /// Apply the Garage loadout at raid start (Step 14). The worn and fitted gear (weapon, attachment, armor,
+        /// rig) leaves the stash and is equipped; the rig sets the bag slots and the armor sets the max HP. The
+        /// picked cards and the brought items leave the stash and go in the bag. On exfil the equipped and carried
+        /// gear goes back to the stash; on death it is lost.
+        /// </summary>
+        public static RaidStartState BeginRaid(SaveData save, RaidInventory inv)
+        {
+            var state = new RaidStartState();
+            if (save == null || inv == null) return state;
+            if (save.stash == null) save.stash = new StashData();
+            if (save.stash.gear == null) save.stash.gear = new List<string>();
+            Loadout loadout = LoadoutModel.LoadFrom(save);
+
+            if (loadout.Weapon != null) state.weaponKey = Equip(save, inv, loadout.weaponKey);
+            GearDef attachment = GearCatalog.Find(loadout.attachmentKey);
+            if (attachment != null && attachment.slot == GearSlot.Attachment)
+                state.attachmentKey = Equip(save, inv, loadout.attachmentKey);
+            GearDef armor = GearCatalog.Find(loadout.armorKey);
+            if (armor != null && armor.slot == GearSlot.Armor)
+                state.armorKey = Equip(save, inv, loadout.armorKey);
+            GearDef rig = GearCatalog.Find(loadout.rigKey);
+            if (rig != null && rig.slot == GearSlot.Rig)
+                state.rigKey = Equip(save, inv, loadout.rigKey);
+
+            GearDef wornArmor = GearCatalog.Find(state.armorKey);
+            state.maxHp = wornArmor != null && wornArmor.armorHp > 0 ? wornArmor.armorHp : GearCatalog.BaseHp;
+            GearDef wornRig = GearCatalog.Find(state.rigKey);
+            state.bagCapacity = GearCatalog.BaseBag + (wornRig != null ? wornRig.rigSlots : 0);
+            inv.bag.capacity = state.bagCapacity;
+
+            state.cardsBrought = BringLoadoutCards(save, inv);
+
+            int ammoPacks = 0;
+            for (int i = 0; i < loadout.bring.Count && i < Loadout.MaxBring; i++)
+            {
+                string key = loadout.bring[i];
+                GearDef g = GearCatalog.Find(key);
+                if (g == null || g.slot != GearSlot.Consumable) continue;
+                if (state.carriedGear.Contains(key)) continue;
+                if (!save.stash.gear.Contains(key)) continue;
+                if (!inv.TryAdd(CarriedItem.Gear(key, g.name), out _)) continue;
+                save.stash.gear.Remove(key);
+                state.carriedGear.Add(key);
+                state.gearBrought++;
+                if (g.ammoMagazines > 0) ammoPacks++;
+            }
+
+            Breachline.Data.PersonalWeaponDef weapon = Breachline.Data.PersonalWeapons.Find(state.weaponKey);
+            state.reserveMags = weapon == null || weapon.NoAmmo
+                ? 0
+                : Breachline.Data.PersonalWeapons.ReserveMagazines + ammoPacks * Breachline.Data.PersonalWeapons.AmmoBagMagazines;
+            return state;
+        }
+
+        /// <summary>Move one worn or fitted gear key out of the stash into the equipped list. Returns the key, or empty.</summary>
+        static string Equip(SaveData save, RaidInventory inv, string key)
+        {
+            if (string.IsNullOrEmpty(key)) return "";
+            if (!save.stash.gear.Remove(key)) return "";
+            inv.equipped.Add(key);
+            return key;
+        }
+
         /// <summary>Spend 1 fuel cell and bring up to 2 cards from the stash into the bag.</summary>
         public static bool TryEnterRaid(SaveData save, RaidInventory inv, IList<CardType> bringCards, out string message)
         {
@@ -703,10 +788,12 @@ namespace Breachline.Raid
                         break;
                 }
             }
+            // Worn and fitted gear (weapon, attachment, armor, rig) comes back on exfil.
+            if (inv.equipped != null) haul.gear.AddRange(inv.equipped);
             return haul;
         }
 
-        /// <summary>Exfil: carried items, cards and scrap go to the stash; blueprints unlock; fuel is not refunded.</summary>
+        /// <summary>Exfil: carried items, cards, gear and scrap go to the stash; blueprints unlock; fuel is not refunded.</summary>
         public static void CommitExfil(SaveData save, RaidInventory inv)
         {
             Haul haul = BuildHaul(inv);

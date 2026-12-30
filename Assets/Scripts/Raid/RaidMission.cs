@@ -61,6 +61,7 @@ namespace Breachline.Raid
         public int seed;
         public bool chargeEntryOnLoad = true;
         public bool autoBringCardsOnStart = true;
+        public bool applyLoadoutOnStart = true;
         // RaidMaps key for the map trait. Empty = use RaidBootstrap.mapKey ("mecha-depot" in the
         // built Raid.unity scene; set "goblin-town" on the bootstrap for 2 trader stalls and the
         // low-risk exfil times).
@@ -73,6 +74,10 @@ namespace Breachline.Raid
         public RaidRoomRuntime[] Rooms => rooms;
         public bool Ended => ended;
         public bool Exfiltrated => exfiltrated;
+        public RaidStartState StartState => startState;
+        public int PlayerHp { get; private set; }
+        public int PlayerMaxHp { get; private set; }
+        public string WeaponInHand => weaponDef != null ? weaponDef.name : "";
         public string ResultTitle { get; private set; }
         public string ResultBody { get; private set; }
         public string BriefingText { get; private set; }
@@ -101,6 +106,9 @@ namespace Breachline.Raid
         TraderUI traderUi;
         RaidRoomRuntime traderRoom;
         RaidTraderBridge traderBridge;
+        RaidStartState startState;
+        PersonalWeaponDef weaponDef;
+        RaidWeapon weapon;
 
         class OpenContainer
         {
@@ -157,12 +165,17 @@ namespace Breachline.Raid
                 if (!GarageRules.TryEnterRaid(save))
                     Debug.LogWarning("[RaidMission] save cannot pay the entry (wrecked or no fuel cell); the raid starts without entry cost");
             }
-            if (autoBringCardsOnStart)
+            // Step 14: the rig sets the bag slots, the armor sets the HP, the picked weapon and attachment go in
+            // hand, and the worn gear, brought items and picked cards leave the stash for the raid.
+            startState = applyLoadoutOnStart ? RaidBringIn.BeginRaid(save, inventory) : new RaidStartState();
+            if (autoBringCardsOnStart && startState.cardsBrought == 0)
             {
-                // Cards picked in the Garage loadout come first; with no pick, bring the first cards in the stash.
-                int picked = RaidBringIn.BringLoadoutCards(save, inventory);
-                if (picked == 0) RaidBringIn.AutoBringCards(save, inventory);
+                // With no card picked in the Garage loadout, bring the first cards in the stash.
+                RaidBringIn.AutoBringCards(save, inventory);
             }
+            PlayerMaxHp = startState.maxHp;
+            PlayerHp = PlayerMaxHp;
+            SetupWeaponInHand(startState);
             WriteSave(save);
 
             roll = RaidMapRules.Roll(spots, rng);
@@ -185,12 +198,8 @@ namespace Breachline.Raid
             if (hud != null)
             {
                 hud.SetBriefingTitle(mapDef.name);
-                hud.SetClock(RaidRules.RaidSeconds);
-                hud.SetBag(0, inventory.bag.capacity);
-                hud.SetScrap(0);
-                hud.SetSpeed(DefaultSpeed);
-                hud.SetExfilStatus(BuildExfilStatus());
                 hud.ShowBriefing(BriefingText, OnContinueBriefing);
+                UpdateHud();
             }
             Debug.Log("[RaidMission] map=" + mapDef.key + " roll seed=" + useSeed + " primary=" + roll.primarySpot
                 + " secondary=" + roll.secondarySpots.Count + " armories=" + roll.armorySpots.Count
@@ -528,11 +537,48 @@ namespace Breachline.Raid
         {
             if (hud == null) return;
             hud.SetClock(clock.TimeLeft);
+            hud.SetHp(PlayerHp, PlayerMaxHp);
             hud.SetBag(inventory.bag.used, inventory.bag.capacity);
             hud.SetScrap(inventory.scrap);
             hud.SetSpeed(DefaultSpeed * inventory.SpeedMultiplier);
+            hud.SetWeapon(weaponDef != null ? weaponDef.name : "",
+                weapon != null && weapon.state != null ? weapon.state.magazine : 0,
+                weapon != null && weapon.state != null ? weapon.state.reserveMags : 0);
             hud.SetExfilStatus(BuildExfilStatus());
             if (mapVisible) hud.SetMap(true, BuildMapText());
+        }
+
+        // ----- Loadout at raid start (Step 14) -----
+
+        /// <summary>Put the picked personal weapon in the player's hand, with the fitted attachment and the start reserve.</summary>
+        void SetupWeaponInHand(RaidStartState start)
+        {
+            weaponDef = null;
+            weapon = null;
+            if (start == null || !start.HasWeapon) return;
+            PersonalWeaponDef def = PersonalWeapons.Get(start.weaponKey);
+            if (def == null) return;
+            weaponDef = WithAttachment(def, GearCatalog.Find(start.attachmentKey));
+            if (player == null) return;
+            weapon = player.GetComponent<RaidWeapon>();
+            if (weapon == null) weapon = player.gameObject.AddComponent<RaidWeapon>();
+            weapon.Setup(weaponDef);
+            if (weapon.state != null) weapon.state.reserveMags = start.reserveMags;
+        }
+
+        /// <summary>Copy of the weapon with the fitted attachment: Scope range bonus and Grip fire rate bonus.</summary>
+        static PersonalWeaponDef WithAttachment(PersonalWeaponDef d, GearDef attachment)
+        {
+            if (d == null || attachment == null || attachment.slot != GearSlot.Attachment) return d;
+            if (attachment.rangeBonus <= 0 && attachment.fireRateBonus <= 0) return d;
+            return new PersonalWeaponDef
+            {
+                key = d.key, name = d.name, tier = d.tier, damage = d.damage, pellets = d.pellets,
+                rate = attachment.fireRateBonus > 0 ? d.rate * (1.0 + attachment.fireRateBonus) : d.rate,
+                range = attachment.rangeBonus > 0 ? d.range * (1.0 + attachment.rangeBonus) : d.range,
+                magazine = d.magazine, spreadDeg = d.spreadDeg, melee = d.melee, chargeSeconds = d.chargeSeconds,
+                projectileSpeed = d.projectileSpeed, unlimitedAmmo = d.unlimitedAmmo, note = d.note,
+            };
         }
 
         Vector3 PlayerPos => player != null ? player.position : Vector3.zero;

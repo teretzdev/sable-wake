@@ -17,9 +17,11 @@ namespace Breachline.UI
         public const int ContainerRows = 8;
 
         public Text clockText;
+        public Text hpText;
         public Text bagText;
         public Text scrapText;
         public Text speedText;
+        public Text weaponText;
         public Text exfilText;
         public Text bannerText;
         public Text promptText;
@@ -68,14 +70,16 @@ namespace Breachline.UI
             // Top bar: clock, bag, scrap, speed and exfil status.
             GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -top), new Vector2(1280f, 56f), SablePalette.UiBar);
             SableUi.Panel(topBar.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
-            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 28, TextAnchor.MiddleLeft,
-                new Vector2(24f, -6f), new Vector2(220f, 42f), SablePalette.UiText, true);
-            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 22, TextAnchor.MiddleLeft,
-                new Vector2(254f, -8f), new Vector2(150f, 38f), SablePalette.UiText);
-            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 22, TextAnchor.MiddleLeft,
-                new Vector2(414f, -8f), new Vector2(170f, 38f), SablePalette.UiText);
-            speedText = SableUi.Label(topBar.transform, "Speed", "SPEED 5.0 m/s", 22, TextAnchor.MiddleLeft,
-                new Vector2(594f, -8f), new Vector2(230f, 38f), SablePalette.UiText);
+            clockText = SableUi.Label(topBar.transform, "Clock", "CLOCK 18:00", 26, TextAnchor.MiddleLeft,
+                new Vector2(24f, -6f), new Vector2(200f, 42f), SablePalette.UiText, true);
+            hpText = SableUi.Label(topBar.transform, "Hp", "HP 100/100", 20, TextAnchor.MiddleLeft,
+                new Vector2(232f, -8f), new Vector2(140f, 38f), SablePalette.UiText);
+            bagText = SableUi.Label(topBar.transform, "Bag", "BAG 0/8", 20, TextAnchor.MiddleLeft,
+                new Vector2(380f, -8f), new Vector2(126f, 38f), SablePalette.UiText);
+            scrapText = SableUi.Label(topBar.transform, "Scrap", "SCRAP 0", 20, TextAnchor.MiddleLeft,
+                new Vector2(512f, -8f), new Vector2(146f, 38f), SablePalette.UiText);
+            speedText = SableUi.Label(topBar.transform, "Speed", "SPEED 5.0 m/s", 20, TextAnchor.MiddleLeft,
+                new Vector2(664f, -8f), new Vector2(160f, 38f), SablePalette.UiText);
             exfilText = SableUi.Label(topBar.transform, "Exfil", "EXFIL", 18, TextAnchor.MiddleRight,
                 new Vector2(830f, -8f), new Vector2(426f, 38f), SablePalette.SignalAmber, true);
 
@@ -86,6 +90,8 @@ namespace Breachline.UI
                 new Vector2(24f, -(top + 112f)), new Vector2(900f, 32f), SablePalette.UiText);
             promptText = SableUi.Label(root, "Prompt", "", 22, TextAnchor.MiddleCenter,
                 new Vector2(240f, -540f), new Vector2(800f, 34f), SablePalette.SignalAmber, true);
+            weaponText = SableUi.Label(root, "Weapon", "", 20, TextAnchor.MiddleLeft,
+                new Vector2(24f, -600f), new Vector2(350f, 32f), SablePalette.UiText, true);
 
             // Hold bar near the bottom centre.
             progressRoot = SableUi.Panel(root, "Progress", new Vector2(390f, -620f), new Vector2(BarWidth, BarHeight), SablePalette.UiPanel);
@@ -164,6 +170,11 @@ namespace Breachline.UI
             if (clockText != null) clockText.text = "CLOCK " + ClockLabel(secondsLeft);
         }
 
+        public void SetHp(int hp, int maxHp)
+        {
+            if (hpText != null) hpText.text = "HP " + hp + "/" + maxHp;
+        }
+
         public void SetBag(int used, int capacity)
         {
             if (bagText != null) bagText.text = "BAG " + used + "/" + capacity;
@@ -177,6 +188,14 @@ namespace Breachline.UI
         public void SetSpeed(double metersPerSecond)
         {
             if (speedText != null) speedText.text = "SPEED " + metersPerSecond.ToString("0.0") + " m/s";
+        }
+
+        public void SetWeapon(string name, int magazine, int reserveMags)
+        {
+            if (weaponText == null) return;
+            weaponText.text = string.IsNullOrEmpty(name)
+                ? ""
+                : name.ToUpperInvariant() + "   MAG " + magazine + "   RESERVE " + reserveMags;
         }
 
         public void SetExfilStatus(string text)
