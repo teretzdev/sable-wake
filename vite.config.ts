@@ -1,5 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { activityPlugin } from './scripts/vite-activity-plugin';
+
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 const allowedHosts = [
   '9qh7iefcks-3000.agent37.app',
@@ -9,8 +12,10 @@ const allowedHosts = [
 ];
 
 // Two pages: index.html is the Sable-Wake task dashboard (the default page), demo.html is the
-// three.js Breachline demo slice.
+// three.js Breachline demo slice. The activity plugin adds the "where the work is" data from
+// git, the decisions log, the .ohmygame chats and the .session notes.
 export default defineConfig({
+  plugins: [activityPlugin(ROOT)],
   server: { host: '0.0.0.0', port: 3000, allowedHosts },
   preview: { host: '0.0.0.0', port: 3000, allowedHosts },
   build: {

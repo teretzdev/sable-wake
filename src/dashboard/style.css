@@ -355,6 +355,102 @@ details .list {
   color: var(--muted);
 }
 
+.tlast {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tlast.commit {
+  color: #9ad0ff;
+}
+
+.tlast.decision {
+  color: #c792ea;
+}
+
+.tlast.chat,
+.tlast.session {
+  color: #ffb347;
+}
+
+.conv {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #ffb347;
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.conv.session {
+  border-left-color: #ff8fab;
+}
+
+.conv-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.conv-kind {
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.conv-date {
+  color: var(--muted);
+}
+
+.conv-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.conv-det {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.conv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #9ad0ff;
+  border: 1px solid currentColor;
+}
+
+.conv-none {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.tip-work {
+  margin-top: 4px;
+  color: #9ad0ff;
+  font-size: 11px;
+}
+
 .hidden {
   display: none;
 }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import tasksMd from '../../TASKS.md?raw';
+import activity, { type Activity } from 'virtual:sable-activity';
 import './style.css';
 
 type StatusKind = 'done' | 'open' | 'claimed' | 'blocked';
@@ -20,6 +21,26 @@ const LABEL: Record<StatusKind, string> = { done: 'Done', open: 'Open', claimed:
 const COLOR: Record<StatusKind, number> = { done: 0x2f9c82, open: 0xf5a524, claimed: 0x4aa8ff, blocked: 0xe2554d };
 const HEIGHT: Record<StatusKind, number> = { done: 0.55, open: 1.9, claimed: 1.4, blocked: 1.4 };
 const ORDER: StatusKind[] = ['blocked', 'claimed', 'open', 'done'];
+const SRC_LABEL: Record<Activity['source'], string> = { commit: 'commit', decision: 'decision', chat: 'chat', session: 'session' };
+const SRC_COLOR: Record<Activity['source'], number> = { commit: 0x9ad0ff, decision: 0xc792ea, chat: 0xffb347, session: 0xff8fab };
+
+// Newest work per task ID, from git commits, the decisions log and the chat/session notes.
+const byTask = new Map<string, Activity[]>();
+for (const a of activity) {
+  for (const id of a.tasks) {
+    const list = byTask.get(id) ?? [];
+    list.push(a);
+    byTask.set(id, list);
+  }
+}
+
+function latestWork(id: string): Activity | undefined {
+  return byTask.get(id)?.[0];
+}
+
+function workLine(a: Activity): string {
+  return `${a.date} · ${SRC_LABEL[a.source]} ${a.ref} · ${a.title}`;
+}
 
 function plain(text: string): string {
   return text.replace(/`/g, '').replace(/\*\*/g, '').trim();
@@ -95,6 +116,13 @@ function makeRow(t: Task): HTMLElement {
   det.className = 'tdet';
   det.textContent = t.detail || t.phase;
   body.append(title, det);
+  const lw = latestWork(t.id);
+  if (lw) {
+    const last = document.createElement('span');
+    last.className = `tlast ${lw.source}`;
+    last.textContent = `Last: ${workLine(lw)}`;
+    body.append(last);
+  }
   const chip = document.createElement('span');
   chip.className = `chip ${t.kind}`;
   chip.textContent = LABEL[t.kind];
@@ -132,6 +160,59 @@ const remList = document.createElement('div');
 remList.className = 'list';
 for (const t of openTasks) remList.append(makeRow(t));
 panel.append(remList);
+
+function makeConv(c: Activity): HTMLElement {
+  const box = document.createElement('div');
+  box.className = `conv ${c.source}`;
+  const head = document.createElement('div');
+  head.className = 'conv-head';
+  const kind = document.createElement('span');
+  kind.className = 'conv-kind';
+  kind.textContent = c.source === 'chat' ? `Chat ${c.ref}` : `Session ${c.ref}`;
+  const date = document.createElement('span');
+  date.className = 'conv-date';
+  date.textContent = c.date || 'date unknown';
+  head.append(kind, date);
+  const title = document.createElement('div');
+  title.className = 'conv-title';
+  title.textContent = c.title;
+  box.append(head, title);
+  if (c.detail) {
+    const line = document.createElement('div');
+    line.className = 'conv-det';
+    line.textContent = c.detail;
+    box.append(line);
+  }
+  const tags = document.createElement('div');
+  tags.className = 'conv-tags';
+  if (c.tasks.length > 0) {
+    for (const id of c.tasks) {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = id;
+      tags.append(tag);
+    }
+  } else {
+    const none = document.createElement('span');
+    none.className = 'conv-none';
+    none.textContent = 'no task ID';
+    tags.append(none);
+  }
+  box.append(tags);
+  return box;
+}
+
+const convs = activity.filter((a) => a.source === 'chat' || a.source === 'session');
+if (convs.length > 0) {
+  const convTitle = document.createElement('h2');
+  convTitle.className = 'sec-title';
+  convTitle.textContent = `Conversations (${convs.length})`;
+  panel.append(convTitle);
+  const convList = document.createElement('div');
+  convList.className = 'list';
+  for (const c of convs) convList.append(makeConv(c));
+  panel.append(convList);
+}
 
 const doneTasks = tasks.filter((t) => t.kind === 'done');
 if (doneTasks.length > 0) {
@@ -228,6 +309,8 @@ scene.add(board);
 
 const blocks: THREE.Mesh[] = [];
 const boxGeo = new THREE.BoxGeometry(2.4, 1, 2.4);
+const beacons: THREE.Mesh[] = [];
+const beaconGeo = new THREE.OctahedronGeometry(0.28, 0);
 
 phases.forEach((phase, rowIndex) => {
   const row = byPhase.get(phase)!;
@@ -254,6 +337,20 @@ phases.forEach((phase, rowIndex) => {
     const idSprite = labelSprite(task.id, task.kind === 'done' ? '#8fe6d2' : '#ffffff', 92, 256, 128, [2.0, 1.0]);
     idSprite.position.set(x, h + 0.85, z);
     board.add(idSprite);
+
+    // A floating marker over remaining tasks that have work in the repo; its colour tells the source.
+    const lw = latestWork(task.id);
+    if (lw && task.kind !== 'done') {
+      const bc = SRC_COLOR[lw.source];
+      const beacon = new THREE.Mesh(
+        beaconGeo,
+        new THREE.MeshStandardMaterial({ color: bc, emissive: bc, emissiveIntensity: 0.95, roughness: 0.3, metalness: 0.1 }),
+      );
+      beacon.position.set(x, h + 1.95, z);
+      beacon.userData.baseY = h + 1.95;
+      board.add(beacon);
+      beacons.push(beacon);
+    }
   });
 
   // phase label: "Phase 0 — Repo baseline" shortened to the words before the dash.
@@ -283,6 +380,13 @@ function showTip(t: Task | null): void {
   const small = document.createElement('small');
   small.textContent = t.phase;
   tip.append(b, line, small);
+  const lw = latestWork(t.id);
+  if (lw) {
+    const work = document.createElement('div');
+    work.className = 'tip-work';
+    work.textContent = `Last work: ${workLine(lw)}`;
+    tip.append(work);
+  }
   tip.classList.remove('hidden');
 }
 
@@ -350,6 +454,11 @@ resize();
 function frame(): void {
   const time = performance.now() / 1000;
   controls.update();
+
+  for (const b of beacons) {
+    b.rotation.y = time * 1.6;
+    b.position.y = (b.userData.baseY as number) + Math.sin(time * 2 + b.position.x) * 0.12;
+  }
 
   if (pointerInside) {
     ray.setFromCamera(pointer, camera);
