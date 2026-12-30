@@ -1,5 +1,6 @@
 // Builds the Garage scene (Assets/Scenes/Garage.unity) from code.
-// The box mech uses WorldBuild.Part and the tier materials; GarageUI builds the uGUI screen at runtime.
+// The bay shows an Ironhold roster mech (IronholdMechView, built at run time from the 374-part kit);
+// GarageUI builds the uGUI screen at runtime with the 46-mech roster picker (decision row 82).
 // The bay set (hull walls, beams, lamps, bay plate, crates) dresses the 3D view. Look values come
 // from SableLookBuilder and SablePalette. Do not edit Garage.unity by hand; change this script and rebuild.
 //
@@ -9,7 +10,6 @@
 
 using System.IO;
 using Breachline.Garage;
-using Breachline.Rules;
 using Breachline.UI;
 using Breachline.World;
 using UnityEditor;
@@ -38,10 +38,6 @@ namespace Breachline.EditorTools
             Material crateMat = SableLookBuilder.Surface("GarageCrateMat.mat", SablePalette.Rust, 0.30f, 0.28f, 1.2f, 0.55f, 0.18f, 0.60f);
             Material lampMat = SableLookBuilder.Surface("GarageLampMat.mat", SablePalette.SignalAmber, 0.10f, 0.35f, 1f, 0.20f, 0.05f, 0.10f, SablePalette.LampGlow);
             Material hazardMat = SableLookBuilder.Hazard("GarageHazardMat.mat", SablePalette.SignalOrange, new Color(0.06f, 0.065f, 0.07f), SablePalette.HazardGlow * 2.0f, 1.4f);
-            Material common = SableLookBuilder.Surface("GarageCommonMat.mat", BoxMechView.ColorForTier(PartTier.Common), 0.45f, 0.52f, 1.0f, 0.50f, 0.14f, 0.22f);
-            Material uncommon = SableLookBuilder.Surface("GarageUncommonMat.mat", BoxMechView.ColorForTier(PartTier.Uncommon), 0.45f, 0.52f, 1.0f, 0.50f, 0.14f, 0.22f);
-            Material rare = SableLookBuilder.Surface("GarageRareMat.mat", BoxMechView.ColorForTier(PartTier.Rare), 0.45f, 0.52f, 1.0f, 0.50f, 0.14f, 0.22f);
-            Material epic = SableLookBuilder.Surface("GarageEpicMat.mat", BoxMechView.ColorForTier(PartTier.Epic), 0.45f, 0.52f, 1.0f, 0.50f, 0.14f, 0.22f);
             Material ribMat = SableLookBuilder.Surface("GarageRibMat.mat", SablePalette.HullDeep, 0.50f, 0.42f, 2f, 0.50f, 0.10f, 0.35f);
             Material pipeMat = SableLookBuilder.Surface("GaragePipeMat.mat", SablePalette.Rust, 0.55f, 0.38f, 1.2f, 0.45f, 0.14f, 0.55f);
             Material screenMat = SableLookBuilder.Surface("GarageScreenMat.mat", new Color(0.05f, 0.14f, 0.16f), 0.10f, 0.60f, 1f, 0.15f, 0.05f, 0.10f, SablePalette.TealGlow);
@@ -159,12 +155,15 @@ namespace Breachline.EditorTools
             SableLookBuilder.AddGrade(cam, SableLookBuilder.Grade());
 
             var root = new GameObject("GarageRoot");
-            var mechGo = new GameObject("Box Mech");
+            IronholdKit kit = IronholdKit.EnsureLoaded();
+            var mechGo = new GameObject("Ironhold Mech");
             mechGo.transform.SetParent(root.transform, false);
-            mechGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // face the camera, weapons forward
-            var view = mechGo.AddComponent<BoxMechView>();
-            view.tierMaterials = new[] { common, uncommon, rare, epic };
-            view.Build(SaveRules.StarterMech());
+            mechGo.transform.localPosition = new Vector3(0f, 0.04f, 0f);   // feet on the bay plate
+            mechGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // face the camera
+            var view = mechGo.AddComponent<IronholdMechView>();
+            view.baseScale = 0.85f;
+            view.referenceHeight = 3.6f;
+            view.shownIndex = 0;
 
             var ui = root.AddComponent<GarageUI>();
             ui.mechView = view;
@@ -172,7 +171,10 @@ namespace Breachline.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[Breachline] GARAGE SCENE BUILT " + ScenePath);
+            Debug.Log("[Breachline] GARAGE SCENE BUILT " + ScenePath
+                + " roster=" + (kit != null ? kit.Roster.Count : 0)
+                + " kitParts=" + (kit != null ? kit.Parts.Count : 0)
+                + (IronholdKit.Loaded ? "" : " kitLoadError=" + (kit != null ? kit.LoadError : "null")));
         }
     }
 }

@@ -31,16 +31,17 @@ It is not part of the build.
 | Path | What lives there |
 |---|---|
 | `Assets/Scripts/Rules/` | Sable-Wake core rules in plain C#: parts and mech, arena, junkyard, raid, loot, blueprints, garage, save (`saveVersion: 1`). |
-| `Assets/Scripts/Garage/` | Garage model and the box mech view (`GarageModel.cs`, `BoxMechView.cs`). |
+| `Assets/Scripts/Garage/` | Garage model (`GarageModel.cs`), the Ironhold mech kit view and roster catalog (`IronholdKit.cs`, `IronholdMechView.cs`, `RosterCatalog.cs`), and the box mech view (`BoxMechView.cs`, still used for the Junkyard pilot mech). |
 | `Assets/Scripts/UI/GarageUI.cs` | Garage screen (uGUI built from code at runtime). |
 | `Assets/Scripts/World/WorldBuild.cs` | Collider-first helpers: `Box`, `Cyl`, `Mesh`, `Part`, `Layers`. |
 | `Assets/Scripts/Starter/StarterPlayer.cs` | Small WASD starter player on a CharacterController. |
-| `Assets/Scripts/Data/`, `Assets/StreamingAssets/data/` | `SableData` loader (`Load` for Editor/desktop, `LoadRoutine` for WebGL) and 9 Sable-Wake JSON tables: parts, weapons, leagues, junkyard node tables, raid loot tables, blueprints, cards, raid maps, save defaults. |
+| `Assets/Scripts/Data/`, `Assets/StreamingAssets/data/` | `SableData` loader (`Load` for Editor/desktop, `LoadRoutine` for WebGL) and 9 Sable-Wake JSON tables: parts, weapons, leagues, junkyard node tables, raid loot tables, blueprints, cards, raid maps, save defaults. Also 2 Ironhold mech tables: `mech-kit.json` (374 kit parts) and `mech-roster.json` (46 roster mechs, 460 attacks), built by `scripts/export-unity-mech-kit.mjs`. |
 | `Assets/Editor/` | Scene builders (`StarterSceneBuilder`, `GarageSceneBuilder`) and self-tests (`RulesSelfTest`, `GarageSelfTest`, `DataSelfTest`). |
 | `Assets/Scenes/` | `Main.unity` (starter scene) and `Garage.unity` (Garage screen). |
 | `Packages/` | `manifest.json` (with `com.unity.pipeline` 1.2.0), `packages-lock.json`. |
 | `ProjectSettings/` | Unity settings and layers 8–16. |
 | `planning/` | The Sable-Wake spec and build records. |
+| `handoff/2026-12-29/` | Handoff bundle for the Ironhold Garage pass: conversation record, Ironhold data and generator sources, configurator code, and a link list with full URLs (`README.md`). Zip: `handoff/sable-wake-handoff-2026-12-29.zip`. |
 | `reference/web-starter/` | Old Vite + Three.js starter. Reference only. |
 | `AGENTS.md` | Rules for AI agents and helpers. Read it first. |
 | `TASKS.md` | Task board for parallel work. |
@@ -101,9 +102,12 @@ Direct Editor command (same as `unity run`, no CLI):
 ```
 
 The starter scene has a ground block, a camera, a sun, and a blue capsule player. Press Play and
-move with **W A S D**. The Garage scene has a floor, a camera, a light, a box mech and the Garage
-screen (rating, scrap, fuel cells, repair kits, league buttons, Part bench, Repair, New Game,
-stash). Press Play to use it.
+move with **W A S D**. The Garage scene has a floor, a camera, a light, the Ironhold mech (built at
+runtime from the kit data) and the Garage screen (rating, scrap, fuel cells, repair kits, league
+buttons, Part bench, Repair, New Game, stash, plus the roster picker with Prev / Next for the 46
+mechs). Press Play to use it. The committed `Garage.unity` still holds the old 8-box mech; rebuild
+it on the PC with **Breachline > Build Garage Scene** (or run `GarageSelfTest.Run`, which calls the
+builder first).
 
 ## Start here
 

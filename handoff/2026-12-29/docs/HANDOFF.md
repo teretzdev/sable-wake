@@ -1,0 +1,178 @@
+# Handoff — Sable-Wake (26 Dec 2026)
+
+Start here. This file tells the next person or agent where the work is and how to pick it up.
+
+## Ironhold mech kit and 46 roster mechs in the Garage (29 Dec 2026, chat `bcb045b224925db0a336b4ea`)
+
+- Item 1 of the reference docs: the Garage configurator now shows the Ironhold mech kit and a picker for the 46 roster mechs. Decision row 82; T11 and T51 updated; chat index row for `ironhold-3d-ring` set to Partly merged.
+- Data: [mech-kit.json](https://github.com/teretzdev/sable-wake/blob/main/Assets/StreamingAssets/data/mech-kit.json) (374 parts) and [mech-roster.json](https://github.com/teretzdev/sable-wake/blob/main/Assets/StreamingAssets/data/mech-roster.json) (46 roster mechs, 460 attacks), written by [export-unity-mech-kit.mjs](https://github.com/teretzdev/sable-wake/blob/main/scripts/export-unity-mech-kit.mjs).
+- Code: [IronholdKit.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/IronholdKit.cs), [IronholdMechView.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/IronholdMechView.cs), [RosterCatalog.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Garage/RosterCatalog.cs), [MiniJson.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/Data/MiniJson.cs), [GarageUI.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Scripts/UI/GarageUI.cs), [GarageSceneBuilder.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/GarageSceneBuilder.cs), [SceneCaptureTool.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/SceneCaptureTool.cs), [GarageSelfTest.cs](https://github.com/teretzdev/sable-wake/blob/main/Assets/Editor/GarageSelfTest.cs).
+- Checks run: `node scripts/export-unity-mech-kit.mjs` (10 export checks OK); dotnet 8 stub harness in `Temp/ironhold-check/` (not committed): 33 checks PASS, `IRONHOLD ALL PASS`, all 46 mechs build (1,296 to 6,760 vertices, 7 to 12 submeshes); `dotnet build -p:DefineConstants=UNITY_WEBGL` on the harness: 0 errors.
+- NOT checked: there is no Unity Editor in the VM and the PC Unity MCP was offline. Unity did not compile `GarageUI.cs`, `IronholdKit.cs`, `IronholdMechView.cs`, `RosterCatalog.cs`, `GarageSceneBuilder.cs`, `SceneCaptureTool.cs` or `GarageSelfTest.cs`. Nothing was viewed in Unity or in a browser. `Garage.unity` is still the old 8-box scene; rebuild it on the PC with **Breachline > Build Garage Scene**, or run `GarageSelfTest.Run` (it calls the builder first).
+- Handoff bundle (conversation record, data, generator sources, configurator code, link list): [handoff/2026-12-29/](https://github.com/teretzdev/sable-wake/tree/main/handoff/2026-12-29). Zip: [sable-wake-handoff-2026-12-29.zip](https://github.com/teretzdev/sable-wake/raw/main/handoff/sable-wake-handoff-2026-12-29.zip).
+- Next: item 2 (rigged Moveen `2 leg robot` in the configurator + 460 attack loops), then the Union Crawler hub, then the Ironhold ring level.
+
+## Scrapyard Circuit build pass (27 Dec 2026, chat `7f2dd0103870ed9a7877df8a`)
+
+- Design doc gaps closed in `docs/reference/scrapyard-circuit/design` (parts 1-8 + assembled, 1,396 lines): raid wording, quit rule, Variant 3 priority, `saveVersion: 1`, Esc pause menu.
+- New code: Arena (T13), Save store (T14), Raid loop (T21), Raid enemies (T22), 7 raid maps (T23), content depth T30-T34. See `planning/33-scrapyard-build-pass.md`.
+- Checks: dotnet 8 harness - RulesSelfTest 172 PASS, ArenaSelfTest 64 PASS, RaidLoopSelfTest 75 PASS, RaidMap and Content harness pass; economy simulation numbers recorded (decision row 67).
+- NOT compiled or run in Unity (no Editor here). Open gaps are listed in `planning/33-scrapyard-build-pass.md`.
+- Decisions rows 62-68 (renumbered in the merge into `main`; they were 56-62 on the branch).
+- Follow-up (same day): loose crates, exfil pad colours (rolled types) and Goblin Town trader stalls are wired in `RaidMission.cs` / `RaidActions.cs` / `TraderStall.cs` / `RaidBootstrap.cs`. Set `RaidBootstrap.mapKey = "goblin-town"` on the Raid scene to run the 2 trader stalls. Still not compiled or run in Unity.
+- Follow-up (28 Dec 2026): no-wager arena option (decision row 69). `CanEnter`, `TryEnterArena` and `ApplyArenaResult` take `wager = false`; `LeagueUI` passes its wager toggle into the entry; `ArenaSession.WagerOn` carries the choice to `ArenaMatch`; `GarageModel` takes the option. Harness: RulesSelfTest 177 PASS, ArenaSelfTest 74 PASS. Still not compiled or run in Unity; `LeagueUI` is not wired into a scene yet.
+- Follow-up (28 Dec 2026): Garage screens wired (decision row 70): `LeagueUI` (league buttons), `LoadoutUI` and `CraftUI` open over the Garage; `TraderUI` stays raid-only from Goblin Town stalls. New Garage raid button (`GarageModel.RaidBlock`, loads `Raid`); New Game adds Pistol C + Armor Plate C (`SaveRules.StarterGear`); the raid brings the loadout's picked cards (`RaidBringIn.BringLoadoutCards`). Harness: RulesSelfTest 179 PASS, ArenaSelfTest 74 PASS. Still not compiled or run in Unity.
+- Merged into `main` on 29 Dec 2026 (`a95a568`), together with the town guard paths, puddles and Junkyard fixes on `main`. Decision rows renumbered 62-70.
+- Follow-up (29 Dec 2026): raid loadout enters the raid (decision row 71). New `RaidLoadoutRules.Prepare` / `AddKitToHaul` in `RaidActions.cs`; `RaidMission` calls `Prepare` at start and `CommitExfil` now returns worn and fitted gear. Harness: 14 `LoadoutChecks` PASS (`RAID LOOP LOADOUT ALL PASS`). Not compiled or run in Unity; HP, weapon-in-hand, medkit, grenade and shield effects are still not wired into the raid view.
+
+- Merge (29 Dec 2026): `freebuff/unity-desktop` (`09e73dd`) merged into `main`. Unity side: the desktop raid slice moved to namespace `Breachline.Depot` (`DepotBootstrap`, `DepotRaidAi`, `RaidRules`, `RaidData`), plus `Depot.unity` / `RaidSelfTest`, the raid kit model, streaming data, `Breachline.Runtime.asmdef` and the web-build package. Web side: main web game kept; the desktop net/camp TS files are parked in `reference/unity-desktop-web/`. `npm run build` passes. Unity compile and tests are not run yet on the merged tree.
+
+## Links and ids
+
+- Repo: https://github.com/teretzdev/sable-wake
+- Main: https://github.com/teretzdev/sable-wake/tree/main — `origin/main` at `9eac211` (28 Dec 2026); Junkyard fix on `main`
+- Chat id: `653e47ef-87a6-422e-a5ee-21c323a37863`
+- Chat id (Ironhold Garage pass, 29 Dec 2026): `bcb045b224925db0a336b4ea`
+- Session note: `.session/sessions/s-20261226-1422-b7e4.md`
+- Session note (Ironhold Garage pass): `.session/sessions/s-20261229-2030-ironhold.md`
+- Unity: 6000.3.22f1, Built-in pipeline, Unity CLI 1.4.0
+
+## This conversation (26 Dec 2026)
+
+1. Saved account skill `sable-map-layout` and made it the default map layout skill for this
+   project (`AGENTS.md` section 2, decision row 38, commit `6dbe71a`).
+2. Planned the Mecha Depot raid (T20) with that skill and gave the six-axis scorecard:
+   Flow 4, Cover 4, Spacing 5, Risk/reward 3, Readability 4, Clock 5. Worst paper route about
+   2:11 inside 18:00. Plan is decision row 39 (`b703c96`).
+3. Built the T20 scene from the plan: `Assets/Editor/RaidSceneBuilder.cs`,
+   `Assets/Scripts/Raid/RaidBootstrap.cs`, `Assets/Scenes/Raid.unity`, 34 `Raid*Mat` materials,
+   runtime NavMesh with the built-in AI module (commit `8865c6b`).
+   - Headless rebuild check: `RAID SCENE CHECKS PASS bays=12 skins=60 minSpotGap=18.6 exfils=3
+     spawns=12 crates=10 gapCover=12 innerCover=12 wallCover=40`, then `RAID SCENE BUILT`,
+     then `Exiting batchmode successfully`.
+   - T20 set to `done` in `TASKS.md`; result logged as row 40.
+4. Switched back to `main`, rewrote this handoff, saved the handoff fields as a default for
+   every project (account skill `session-handoff`, rule row 55).
+
+## Junkyard fix (27-28 Dec 2026)
+
+### `2e7fcf3` on `main` (pushed by the previous agent; now under `26c54f5` and 8 commits later)
+
+`215a3d6` (the first Junkyard push) had 11 C# files, 8 mesh `.asset` files and 5 `.mat` files.
+`2e7fcf3` then fixed:
+
+- **Compile error:** `Assets/Junkyard/JunkyardSceneChain.cs` pointed at `ArenaMatchManager` and
+  `MatchPhase`, which do not exist. The chain now advances by ContextMenu (Junkyard to Garage
+  to Arena to Raids). `ArenaMatchManager`/`MatchPhase` have 0 refs.
+- **Pink materials:** the 5 `Assets/Materials/Junkyard/*.mat` files used the URP Lit shader.
+  All 5 now use the Built-in Standard shader (GUID `168f5226e495f434b900ae1c334b1369`).
+- **Orphan meta:** deleted `Assets/Junkyard/JunkyardApplyJunkMeshes.cs.meta` (no `.cs`).
+- **Scene:** `Assets/Scenes/Junkyard.unity` now holds the `LLMController.Junkyard` scene.
+  Added `Assets/Scenes/arena_a.unity` and `warehouse_garages.unity` (with metas) so the
+  chain scene names resolve.
+
+### `9eac211` on `main` (pushed 28 Dec 2026; `3711ff9` rebased onto `26c54f5`)
+
+Fix on top of `2e7fcf3`:
+
+- Removed the placeholder `AddBoxVerts(...)` stub in `Assets/Editor/JunkyardProceduralMeshes.cs`.
+  It duplicated the real helper and stopped compilation (error CS8635).
+- Changed `Assets/Editor/JunkyardMaterialSetup.cs` to load `Assets/Shaders/SableSurface.shader`
+  (Built-in) and rebuilt the 5 `Assets/Materials/Junkyard/*.mat` files with it.
+- Pointed `Assets/Junkyard/Editor/JunkyardSceneBuilder.cs` to
+  `Assets/Scenes/JunkyardPrototype.unity` and menu `LLM Controller/Build Junkyard Prototype Scene`,
+  so the prototype builder cannot overwrite the official scene.
+- Restored the official T12 scene `Assets/Scenes/Junkyard.unity`; `2e7fcf3` had replaced it
+  with the prototype scene. Generated `Assets/Scenes/JunkyardPrototype.unity` for the
+  `LLMController.Junkyard` runtime.
+- Added missing folder metas `Assets/Junkyard.meta` and `Assets/Materials/Junkyard.meta`.
+- Checks: headless run compiles with no `error CS` and ends `Exiting batchmode successfully`;
+  `Breachline.EditorTools.JunkyardSelfTest.Run` prints 105 PASS and `JUNKYARD ALL PASS`.
+- Choice (row 61): the official `Breachline.Junkyard` system is canonical
+  (`Assets/Scripts/Junkyard`, `Assets/Editor/JunkyardSceneBuilder.cs`,
+  `Assets/Scenes/Junkyard.unity` in Build Settings). The `LLMController.Junkyard` prototype
+  is kept only as `Assets/Scenes/JunkyardPrototype.unity` and is not in Build Settings.
+  Its `JunkyardSceneChain` stays with the prototype; it is not in the main flow.
+- Open: the two Junkyard systems still coexist in the code tree; `Assets/Scenes/arena_a.unity`
+  and `warehouse_garages.unity` are unused copies added by `2e7fcf3`; the prototype scene
+  was not played. Remove the prototype files later if the team wants one system only.
+- Counts: `215a3d6` added 8 mesh assets and 5 materials, not 48/48.
+- Unity compile of `3711ff9` was checked by headless run; `2e7fcf3` alone was checked by static
+  inspection only. The rebased commit `9eac211` was checked again by headless run.
+
+## Earlier in this chat (same session)
+
+- Graphics pass 1 and 2: `Sable/Sky`, `Sable/Grade`, `Sable/Surface`, `Sable/Hazard` shaders,
+  `SableLookBuilder` helpers, `SableAtmosphere`, reflection cubemap, new dressing in Garage,
+  Junkyard and MainMenu.
+- Junkyard cover layout with `sable-map-layout` (5 gap walls, 6 pad blocks), truck cab trim
+  fix, cover collision in `JunkyardModel.MovePlayer`, `JunkyardLayoutSelfTest`.
+- UI restyle, main menu, pause menu, confirm dialog, top nav bar, keyboard focus, Junkyard mech
+  mount, save fix (rows 31, 32, 44-53).
+- WebGL walk in headless Chrome (34 shots, 0 console exceptions); evidence in
+  `artifacts/unity-graphics/walk3/`.
+- `teretzdev/worldsmith-planner` copied in as reference only (row 54).
+
+## Task list (`TASKS.md`)
+
+Done: T00 baseline, T01 data, T02 core rules, T11 Garage, T12 Junkyard, T20 Mecha Depot scene,
+T41 HUD and menus.
+
+Next open tasks, in the order of the phases:
+
+- **T21** raid loop: mission roll, doors and cards, holds, vault alarm, loot tables, 8-slot bag,
+  3 exfil types, clock events, briefing, HUD. Owns `RaidMission.cs`, `RaidActions.cs`, `RaidHud.cs`.
+- **T22** raid enemies, AI and weapons (needs Emerald AI copied in after user confirm).
+- **T23** the other six raid maps and traits.
+- **T03** collider helpers and physics self-test (`WorldBuild` `Cyl`/`Mesh`/`Part`, `WorldPhysics`).
+- **T10** player controller and camera; **T13** Arena; **T14** save and load integration.
+- **T24** network and session flow; **T30-T34** content depth; **T40** WebGL build; **T42**
+  audio and minimap; **T50** playtests; **T51** licence check.
+
+## Resources
+
+- Rules and spec: `AGENTS.md`, `TASKS.md`, `planning/` (`Game_Overview.md`,
+  `Game Design Document.md`, `Raid.md`, `Maps.md`, `LootTables.md`, `SaveSystem.md`, ...).
+- Decisions: `planning/32-decisions-log.md` rows 1-56.
+- Raid scene: `Assets/Editor/RaidSceneBuilder.cs`, `Assets/Scripts/Raid/RaidBootstrap.cs`,
+  `Assets/Scenes/Raid.unity`, `Assets/StreamingAssets/data/raid-maps.json`.
+  Rebuild: `NODE_OPTIONS= unity run . -- -nographics -executeMethod
+  Breachline.EditorTools.RaidSceneBuilder.Build -logFile Temp/raid-build.log`.
+- Layout audit and walk evidence: `artifacts/unity-graphics/map-audit.md`,
+  `artifacts/unity-graphics/walk3/`, `artifacts/unity-graphics/final-evidence.md`.
+- Reference copies (reference only, no code used): `planning/reference/` including
+  `worldsmith-planner/` (upstream https://github.com/teretzdev/worldsmith-planner @ `a2166c30`).
+- Account skills: `sable-map-layout` (default map layout), `session-handoff` (default handoff
+  fields for every project).
+- Self-tests: `Assets/Editor/RulesSelfTest.cs`, `DataSelfTest.cs`, `GarageSelfTest.cs`,
+  `JunkyardSelfTest.cs`, `JunkyardLayoutSelfTest.cs`, `UISelfTest.cs`.
+
+## Checks run
+
+| Check | Command | Result |
+|---|---|---|
+| T20 scene rebuild | `NODE_OPTIONS= unity run . -- -nographics -executeMethod Breachline.EditorTools.RaidSceneBuilder.Build -logFile Temp/raid-build.log` | pass: `RAID SCENE CHECKS PASS ...`, `RAID SCENE BUILT`, `Exiting batchmode successfully`, exit 0 |
+| Self-tests after the `main` merge | `-executeMethod Breachline.EditorTools.<X>SelfTest.Run` | pass, 0 FAIL: Rules 172, Data 78, Garage 100, Junkyard 104, Layout 10, UI 116 PASS |
+| WebGL build (before merge) | `unity build --target WebGL --execute-method Breachline.EditorTools.BuildScript.BuildWebGL` | OK |
+| WebGL walk | `node walk3.mjs` | 34 shots, 0 console exceptions; open items below |
+| worldsmith-planner reference copy | `python -m pytest -q planning/reference/worldsmith-planner/tests` | 7 passed |
+
+## Not checked (open)
+
+- T20: not run in play mode or browser; runtime NavMesh bake (`RaidBootstrap.BakeNavMesh`) has
+  not run; no guards AI (T22), no raid loop (T21), no raycast cover check; `Raid.unity` is not
+  in Build Settings; player has no movement script (T10); camera is a fixed overview.
+- WebGL walk open items: mount not completed (pilot undershot the mech), New Game confirm not
+  reached, Garage pause / Quit confirm / leave confirm not tested, nav-confirm Enter-on-Cancel
+  bug not fixed (cause is a guess).
+- Rebuild WebGL from current HEAD before the next walk (T40).
+- Truck wheels C/D sit outside the body on the east side (left as-is).
+- Licence check for reference copies and Emerald AI (T51).
+- Not played by hand: UI and graphics looked at through captures only.
+
+## How to continue
+
+1. Read `AGENTS.md`, `TASKS.md`, and this file.
+2. Pick one open task (T21 is the suggested next step) and branch `agent/<task-id>-<short-name>`.
+3. After the work, update `TASKS.md`, add a decision row for any new choice, update this
+   handoff, and commit on the branch (do not push unless asked).

@@ -1,5 +1,7 @@
 // Garage screen (planning/Garage.md). The whole uGUI screen is built from code at runtime.
-// Scene objects: a GarageUI component and a BoxMechView reference (set by GarageSceneBuilder).
+// Scene objects: a GarageUI component and an IronholdMechView reference (set by GarageSceneBuilder).
+// The 3D bay shows one of the 46 Ironhold roster mechs, built from the 374-part kit; a picker panel
+// at the bottom centre steps through them with Prev / Next buttons (decision row 82).
 // Look: SableUi shared style (steel panels, amber accents, SablePalette colours, T41).
 // Esc opens the pause menu (PauseMenu, T41). Keyboard: arrows / Tab move through the usable
 // controls (nav bar shortcuts, Junkyard run, Raid, open leagues, Loadout, bench, Craft, Repair,
@@ -30,7 +32,7 @@ namespace Breachline.UI
         public const string RaidSceneName = "Raid";
 
         public GarageModel model;
-        public BoxMechView mechView;
+        public IronholdMechView mechView;
 
         // UI references (public for the editor self-test).
         public Text ratingText;
@@ -62,15 +64,28 @@ namespace Breachline.UI
         public CraftUI craftUi;      // blueprint craft screen, child of this object, built on first open
         public LoadoutUI loadoutUi;  // raid loadout screen, child of this object, built on first open
 
+        // Roster picker: 46 Ironhold roster mechs (decision row 82).
+        public GameObject rosterPanel;
+        public Button rosterPrevButton;
+        public Button rosterNextButton;
+        public Text rosterNameText;
+        public Text rosterCounterText;
+        public Text rosterRoleText;
+        public Text rosterDetailText;
+        public Text rosterDesignText;
+        public int rosterIndex;
+
         Canvas garageCanvas;
         GameObject overlayGo;        // the open content screen, or null
         Button overlayReturn;        // Garage button that gets the focus back when the screen closes
         bool built;
+        RosterCatalog roster;
+        bool rosterReady;
 
         void Awake()
         {
             if (model == null) model = new GarageModel(SaveStore.Load());
-            if (mechView == null) mechView = Object.FindFirstObjectByType<BoxMechView>();
+            if (mechView == null) mechView = Object.FindFirstObjectByType<IronholdMechView>();
             BuildUi();
             Refresh();
         }
@@ -99,6 +114,8 @@ namespace Breachline.UI
 
         void Update()
         {
+            // The kit can finish loading after the screen is built (WebGL loads it with UnityWebRequest).
+            if (rosterPanel != null && !rosterReady && IronholdKit.Loaded) RefreshRoster();
             if (PauseMenu.IsPaused || SableConfirm.IsOpen || SableNav.Focused || overlayGo != null) return; // a menu or screen owns the keyboard
             if (!PhaseATestKeys) return;
             if (Input.GetKeyDown(KeyCode.F1)) AddTestUncommonPart();
@@ -183,6 +200,28 @@ namespace Breachline.UI
             messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
                 new Vector2(14f, -4f), new Vector2(1220f, 34f), SablePalette.UiText);
 
+            // Roster picker at the bottom centre: steps through the 46 Ironhold roster mechs.
+            rosterPanel = SableUi.Panel(root, "RosterPanel", new Vector2(356f, -544f), new Vector2(560f, 96f),
+                SablePalette.UiPanelFloating, SablePalette.SignalAmber);
+            rosterPrevButton = SableUi.Button(rosterPanel.transform, "RosterPrev", "<", new Vector2(8f, -7f), new Vector2(42f, 32f),
+                OnRosterPrev, out _);
+            rosterNameText = SableUi.Label(rosterPanel.transform, "RosterName", "MECH ROSTER", 20, TextAnchor.MiddleLeft,
+                new Vector2(58f, -5f), new Vector2(290f, 34f), SablePalette.SignalAmber, true);
+            rosterCounterText = SableUi.Label(rosterPanel.transform, "RosterCounter", "LOADING", 13, TextAnchor.MiddleRight,
+                new Vector2(300f, -9f), new Vector2(190f, 26f), SablePalette.UiTextDim);
+            rosterNextButton = SableUi.Button(rosterPanel.transform, "RosterNext", ">", new Vector2(510f, -7f), new Vector2(42f, 32f),
+                OnRosterNext, out _);
+            rosterRoleText = SableUi.Label(rosterPanel.transform, "RosterRole", "", 12, TextAnchor.MiddleLeft,
+                new Vector2(12f, -41f), new Vector2(536f, 18f), SablePalette.UiText);
+            rosterDetailText = SableUi.Label(rosterPanel.transform, "RosterDetail", "", 12, TextAnchor.MiddleLeft,
+                new Vector2(12f, -59f), new Vector2(536f, 18f), SablePalette.UiTextDim);
+            rosterDesignText = SableUi.Label(rosterPanel.transform, "RosterDesign", "", 11, TextAnchor.MiddleLeft,
+                new Vector2(12f, -77f), new Vector2(536f, 17f), SablePalette.UiTextDim);
+            // Long role, weapon and design lines (up to 96 characters) shrink a little to stay in the panel.
+            FitLine(rosterRoleText, 10, 12);
+            FitLine(rosterDetailText, 10, 12);
+            FitLine(rosterDesignText, 9, 11);
+
             // Bench panel (on top, hidden until the Part bench button is pressed).
             benchPanel = SableUi.Panel(root, "BenchPanel", new Vector2(360f, -110f - SableNav.BarHeight), new Vector2(520f, 400f),
                 SablePalette.UiPanelFloating, SablePalette.SignalAmber);
@@ -253,18 +292,106 @@ namespace Breachline.UI
 
             RebuildStash();
 
-            if (mechView != null) mechView.Build(model.Mech);
+            RefreshRoster();
             RebuildMenu();
+        }
+
+        // ----- Roster picker (46 Ironhold roster mechs) -----
+
+        static void FitLine(Text label, int minSize, int maxSize)
+        {
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = minSize;
+            label.resizeTextMaxSize = maxSize;
+        }
+
+        /// <summary>Catalog over the loaded kit; null until the kit has loaded.</summary>
+        public RosterCatalog Roster
+        {
+            get
+            {
+                if (!IronholdKit.Loaded) return null;
+                if (roster == null || !ReferenceEquals(roster.Kit, IronholdKit.Instance))
+                    roster = new RosterCatalog(IronholdKit.Instance, rosterIndex);
+                rosterIndex = roster.Index;
+                return roster;
+            }
+        }
+
+        /// <summary>The roster mech index on screen (0-based; wraps through all 46).</summary>
+        public int RosterIndex => Roster != null ? Roster.Index : rosterIndex;
+
+        void RefreshRoster()
+        {
+            if (rosterPanel == null) return;
+            // In the Editor and desktop builds this loads the kit at once; on WebGL the view starts
+            // the UnityWebRequest fetch and Update fills the panel when it finishes.
+            if (!IronholdKit.Loaded && mechView != null) mechView.ShowRoster(rosterIndex);
+            RosterCatalog r = Roster;
+            if (r == null || !r.Ready)
+            {
+                rosterReady = false;
+                rosterNameText.text = "MECH ROSTER";
+                rosterCounterText.text = "LOADING";
+                rosterRoleText.text = "";
+                rosterDetailText.text = "";
+                rosterDesignText.text = "";
+                rosterPrevButton.interactable = false;
+                rosterNextButton.interactable = false;
+                return;
+            }
+            rosterReady = true;
+            rosterIndex = r.Index;
+            rosterNameText.text = r.Name;
+            rosterCounterText.text = r.Counter;
+            rosterRoleText.text = r.RoleLine;
+            rosterDetailText.text = r.DetailLine;
+            rosterDesignText.text = r.DesignLine;
+            rosterPrevButton.interactable = r.Count > 1;
+            rosterNextButton.interactable = r.Count > 1;
+            if (mechView != null) mechView.ShowRoster(r.Index);
+        }
+
+        /// <summary>Show roster mech by index; wraps through all 46.</summary>
+        public void SelectRoster(int index)
+        {
+            RosterCatalog r = Roster;
+            if (r == null)
+            {
+                rosterIndex = index;
+                return;
+            }
+            r.Select(index);
+            rosterIndex = r.Index;
+            RefreshRoster();
+        }
+
+        public void OnRosterPrev()
+        {
+            RosterCatalog r = Roster;
+            if (r == null) return;
+            r.Prev();
+            rosterIndex = r.Index;
+            RefreshRoster();
+        }
+
+        public void OnRosterNext()
+        {
+            RosterCatalog r = Roster;
+            if (r == null) return;
+            r.Next();
+            rosterIndex = r.Index;
+            RefreshRoster();
         }
 
         // ----- Keyboard list -----
 
         /// <summary>
         /// Lists the controls a keyboard player can use right now: the nav bar shortcuts on screen,
-        /// Junkyard run, Raid, open leagues, Loadout, Part bench, Craft, Repair, New Game and the stash
-        /// Equip buttons; while the bench panel is open, its slot buttons and the Part bench button (to
-        /// close it). Nothing is listed while a content screen is open. The selected control keeps the
-        /// focus when it is still in the list.
+        /// Junkyard run, Raid, open leagues, Loadout, Part bench, Craft, roster Prev / Next, Repair,
+        /// New Game and the stash Equip buttons; while the bench panel is open, its slot buttons and
+        /// the Part bench button (to close it). Nothing is listed while a content screen is open. The
+        /// selected control keeps the focus when it is still in the list.
         /// </summary>
         void RebuildMenu()
         {
@@ -292,6 +419,8 @@ namespace Breachline.UI
                 if (loadoutButton != null) list.Add(loadoutButton);
                 if (benchButton != null && benchButton.interactable) list.Add(benchButton);
                 if (craftButton != null) list.Add(craftButton);
+                if (rosterPrevButton != null && rosterPrevButton.interactable) list.Add(rosterPrevButton);
+                if (rosterNextButton != null && rosterNextButton.interactable) list.Add(rosterNextButton);
                 if (repairButton != null && repairButton.gameObject.activeSelf && repairButton.interactable) list.Add(repairButton);
                 if (newGameButton != null && newGameButton.gameObject.activeSelf && newGameButton.interactable) list.Add(newGameButton);
                 for (int i = 0; i < stashEquipButtons.Count; i++)
