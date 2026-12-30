@@ -537,6 +537,11 @@ namespace Breachline.EditorTools
                 ui.loadoutUi != null && ui.loadoutUi.gameObject.activeSelf && ui.loadoutUi.state == ui.model.State
                 && ui.loadoutUi.model.loadout.weaponKey == "pistol" && ui.loadoutUi.model.loadout.armorKey == "armor-plate-c"
                 && !ui.menu.enabled);
+            Check("ui loadout: keyboard list holds the owned Pistol, Armor Plate C and Save and close",
+                ui.loadoutUi.menu != null && ui.loadoutUi.menu.buttons.Length == 3
+                && ui.loadoutUi.menu.buttons[0] == ui.loadoutUi.weaponButtons[0]
+                && ui.loadoutUi.menu.buttons[1] == ui.loadoutUi.armorButtons[0]
+                && ui.loadoutUi.menu.buttons[2] == ui.loadoutUi.closeButton);
             ui.loadoutUi.SaveAndClose();
             Check("ui loadout: Save and close writes the loadout, closes the screen and restores the menu",
                 !ui.loadoutUi.gameObject.activeSelf && ui.menu.enabled
@@ -547,16 +552,22 @@ namespace Breachline.EditorTools
             Check("ui craft: button opens CraftUI with no blueprint rows and a Close button",
                 ui.craftUi != null && ui.craftUi.gameObject.activeSelf && ui.craftUi.state == ui.model.State
                 && ui.craftUi.rows.Count == 0 && ui.craftUi.closeButton != null && !ui.menu.enabled);
+            Check("ui craft: no blueprints shows the Empty note and only Close in the keyboard list",
+                ui.craftUi.emptyText.gameObject.activeSelf && ui.craftUi.menu != null
+                && ui.craftUi.menu.buttons.Length == 1 && ui.craftUi.menu.buttons[0] == ui.craftUi.closeButton);
             ui.model.State.stash.blueprints.Add(BlueprintRules.Id(PartTier.Rare, "legs"));
             ui.model.AddScrap(250);
             ui.craftUi.Refresh();
             Check("ui craft: one unlocked blueprint shows one craft row for the target slot",
                 ui.craftUi.rows.Count == 1 && ui.craftUi.rows[0].entry.slot == PartSlot.Legs
-                && ui.craftUi.rows[0].button.interactable);
+                && ui.craftUi.rows[0].button.interactable && !ui.craftUi.emptyText.gameObject.activeSelf
+                && ui.craftUi.menu.buttons.Length == 2 && ui.craftUi.menu.buttons[0] == ui.craftUi.rows[0].button
+                && ui.craftUi.menu.buttons[1] == ui.craftUi.closeButton);
             ui.craftUi.rows[0].button.onClick.Invoke();
             Check("ui craft: CRAFT takes 250 scrap, adds Rare Legs to the stash and saves",
                 ui.model.Scrap == 0 && ui.model.State.stash.parts.Contains("legs:rare")
-                && ui.scrapText.text == "SCRAP 0" && ui.craftUi.messageText.text.Contains("Crafted"));
+                && ui.scrapText.text == "SCRAP 0" && ui.craftUi.messageText.text.Contains("Crafted")
+                && ui.craftUi.menu.buttons.Length == 1 && ui.craftUi.menu.buttons[0] == ui.craftUi.closeButton);
             ui.craftUi.closeButton.onClick.Invoke();
             Check("ui craft: Close hides CraftUI and restores the Garage menu",
                 !ui.craftUi.gameObject.activeSelf && ui.menu.enabled);
@@ -575,7 +586,8 @@ namespace Breachline.EditorTools
             Check("ui league screen: league button opens LeagueUI for Junkyard Bouts and pays nothing yet",
                 ui.leagueUi != null && ui.leagueUi.gameObject.activeSelf && ui.leagueUi.league == 0
                 && ui.leagueUi.state == ui.model.State && !ui.menu.enabled
-                && ui.model.FuelCells == 3 && ui.model.Scrap == 1000 && ui.model.Rating == 12);
+                && ui.model.FuelCells == 3 && ui.model.Scrap == 1000 && ui.model.Rating == 12
+                && ui.leagueUi.menu != null && ui.leagueUi.menu.buttons[0] == ui.leagueUi.leagueButtons[0]);
             ui.leagueUi.backButton.onClick.Invoke();
             Check("ui league screen: Back closes it and the Garage menu is back",
                 !ui.leagueUi.gameObject.activeSelf && ui.menu.enabled && ui.model.FuelCells == 3 && ui.model.Scrap == 1000);

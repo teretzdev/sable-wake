@@ -5,10 +5,10 @@
 // controls (nav bar shortcuts, Junkyard run, Raid, open leagues, Loadout, bench, Craft, Repair,
 // New Game, stash Equip buttons, bench slots while the bench panel is open), Enter chooses.
 // New Game asks for confirm first (SableConfirm). The league buttons open LeagueUI (fight setup),
-// Loadout opens LoadoutUI, Craft opens CraftUI; those screens sit over the Garage and the Garage
-// menu is off while one is open. The raid button loads the Raid scene (the Raid scene charges the
-// fuel cell and brings the loadout cards). The test keys and the menu do nothing while a screen,
-// a confirm or the nav bar owns the keyboard.
+// Loadout opens LoadoutUI, Craft opens CraftUI; those screens sit over the Garage with their own
+// SableMenu and the Garage menu is off while one is open. The raid button loads the Raid scene (the
+// Raid scene charges the fuel cell and brings the loadout cards). The test keys and the menu do
+// nothing while a screen, a confirm or the nav bar owns the keyboard.
 
 using System.Collections.Generic;
 using Breachline.Arena;
@@ -62,7 +62,6 @@ namespace Breachline.UI
         public CraftUI craftUi;      // blueprint craft screen, child of this object, built on first open
         public LoadoutUI loadoutUi;  // raid loadout screen, child of this object, built on first open
 
-        Canvas garageCanvas;
         GameObject overlayGo;        // the open content screen, or null
         Button overlayReturn;        // Garage button that gets the focus back when the screen closes
         bool built;
@@ -116,7 +115,6 @@ namespace Breachline.UI
             SableUi.EnsureEventSystem();
 
             Transform root = SableUi.MakeCanvas(transform, "Garage Canvas").transform;
-            garageCanvas = root.GetComponent<Canvas>();
 
             // Top bar: rating, scrap, fuel, kits and the screen name. It sits below the top nav bar.
             GameObject topBar = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 58f), SablePalette.UiBar);
@@ -227,11 +225,8 @@ namespace Breachline.UI
             }
 
             string raidBlock = model.RaidBlock();
-            if (raidText != null)
-                raidText.text = raidBlock.Length > 0
-                    ? "Raid: " + raidBlock
-                    : "Raid (" + RaidRules.EntryFuelCells + " fuel cell" + (RaidRules.EntryFuelCells == 1 ? "" : "s") + ")";
-            if (raidButton != null) raidButton.interactable = raidBlock.Length == 0;
+            raidText.text = raidBlock.Length > 0 ? "Raid: " + raidBlock : "Raid (1 fuel cell)";
+            raidButton.interactable = raidBlock.Length == 0;
 
             benchButton.interactable = model.BenchEnabled;
             benchButton.GetComponentInChildren<Text>().color = model.BenchEnabled ? SablePalette.UiText : SablePalette.UiTextDim;
@@ -342,7 +337,6 @@ namespace Breachline.UI
             if (block.Length > 0)
             {
                 messageText.text = block;
-                Refresh();
                 return;
             }
             SaveStore.Save(model.State);
@@ -363,7 +357,6 @@ namespace Breachline.UI
             OpenOverlay(ui.gameObject, leagueButtons[index]);
             ui.BuildUi(); // no-op in play mode (Awake built it); needed when an edit-mode self-test opens it
             ui.Refresh();
-            SelectFirstButton(ui.gameObject);
         }
 
         /// <summary>Opens the raid loadout screen over the Garage.</summary>
@@ -377,7 +370,6 @@ namespace Breachline.UI
             ui.BuildUi();
             ui.messageText.text = "";
             ui.Refresh();
-            SelectFirstButton(ui.gameObject);
         }
 
         /// <summary>Opens the blueprint craft screen over the Garage.</summary>
@@ -390,7 +382,6 @@ namespace Breachline.UI
             ui.BuildUi();
             ui.messageText.text = "";
             ui.Refresh();
-            SelectFirstButton(ui.gameObject);
         }
 
         // ----- Content screens over the Garage (League, Loadout, Craft) -----
@@ -469,8 +460,7 @@ namespace Breachline.UI
             overlayGo = go;
             overlayReturn = returnButton;
             if (benchPanel != null) benchPanel.SetActive(false);
-            if (menu != null) menu.enabled = false;
-            LockGarageNavigation();
+            if (menu != null) menu.enabled = false; // the open screen has its own SableMenu
             SableUi.ClearSelection();
             go.SetActive(true);
         }
@@ -487,32 +477,6 @@ namespace Breachline.UI
             if (overlayReturn != null && overlayReturn.gameObject.activeInHierarchy && overlayReturn.interactable)
                 SableUi.Select(overlayReturn.gameObject);
             if (menu != null) menu.Sync();
-        }
-
-        static void SelectFirstButton(GameObject root)
-        {
-            if (root == null) return;
-            Button[] buttons = root.GetComponentsInChildren<Button>(false);
-            for (int i = 0; i < buttons.Length; i++)
-                if (buttons[i] != null && buttons[i].interactable)
-                {
-                    SableUi.Select(buttons[i].gameObject);
-                    return;
-                }
-        }
-
-        /// <summary>Stops the hidden Garage buttons from taking arrow-key focus while a content screen is open.</summary>
-        void LockGarageNavigation()
-        {
-            if (garageCanvas == null) return;
-            Button[] buttons = garageCanvas.GetComponentsInChildren<Button>(true);
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                if (buttons[i] == null) continue;
-                Navigation nav = buttons[i].navigation;
-                nav.mode = Navigation.Mode.None;
-                buttons[i].navigation = nav;
-            }
         }
 
         void Persist()

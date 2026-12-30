@@ -34,8 +34,10 @@ namespace Breachline.UI
         public Text titleText;
         public Text scrapText;
         public Text messageText;
+        public Text emptyText;
         public RectTransform listRoot;
         public Button closeButton;
+        public SableMenu menu;
         public readonly List<CraftRow> rows = new List<CraftRow>();
 
         public class CraftRow
@@ -62,6 +64,12 @@ namespace Breachline.UI
             SableUi.EnsureEventSystem();
             Transform root = SableUi.MakeCanvas(transform, "Craft Canvas").transform;
 
+            // Full-screen dim; it also takes the clicks so the Garage buttons behind the screen cannot be pressed.
+            Color dim = SablePalette.UiPanel;
+            dim.a = 0.62f;
+            GameObject backdrop = SableUi.Panel(root, "Dim", Vector2.zero, SableUi.RefResolution, dim);
+            backdrop.GetComponent<Image>().raycastTarget = true;
+
             GameObject top = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 56f), SablePalette.UiBar);
             SableUi.Panel(top.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             titleText = SableUi.Label(top.transform, "Title", "PART BENCH // BLUEPRINTS", 26, TextAnchor.MiddleLeft,
@@ -72,6 +80,9 @@ namespace Breachline.UI
             GameObject panel = SableUi.Panel(root, "CraftPanel", new Vector2(180f, -78f - SableNav.BarHeight), new Vector2(920f, 520f),
                 SablePalette.UiPanel, SablePalette.SignalAmber);
             listRoot = SableUi.Rect("List", panel.transform, new Vector2(20f, -66f), new Vector2(880f, 380f));
+            emptyText = SableUi.Label(listRoot, "Empty", "No unlocked blueprints. Find one in a vault or an office safe, then exfil.", 18, TextAnchor.MiddleLeft,
+                new Vector2(0f, 0f), new Vector2(860f, 32f), SablePalette.UiTextDim);
+            emptyText.gameObject.SetActive(false);
             SableUi.Label(panel.transform, "ListTitle", "CRAFTABLE PARTS (RARE / EPIC NEED THE BLUEPRINT)", 18, TextAnchor.MiddleLeft,
                 new Vector2(20f, -16f), new Vector2(880f, 30f), SablePalette.UiTextDim, true);
 
@@ -80,6 +91,9 @@ namespace Breachline.UI
                 new Vector2(14f, -4f), new Vector2(920f, 36f), SablePalette.UiText);
             closeButton = SableUi.Button(bottom.transform, "Close", "Close", new Vector2(1010f, -3f), new Vector2(220f, 38f),
                 Close, out _);
+
+            // The keyboard list is filled by Refresh, once the rows are known.
+            menu = SableMenu.Wire(gameObject, new Button[0], null);
         }
 
         public void Close()
@@ -183,29 +197,28 @@ namespace Breachline.UI
             rows.Clear();
 
             List<CraftEntry> entries = BuildEntries(state);
-            if (entries.Count == 0)
-            {
-                if (listRoot.Find("Empty") == null)
-                    SableUi.Label(listRoot, "Empty", "No unlocked blueprints. Find one in a vault or an office safe, then exfil.", 18, TextAnchor.MiddleLeft,
-                        new Vector2(0f, 0f), new Vector2(860f, 32f), SablePalette.UiTextDim);
-                return;
-            }
+            emptyText.gameObject.SetActive(entries.Count == 0);
             for (int i = 0; i < entries.Count && i < 8; i++)
             {
                 CraftEntry entry = entries[i];
                 var row = new CraftRow { entry = entry };
-                row.root = SableUi.Panel(listRoot, "Row" + i, new Vector2(0f, -i * 46f), new Vector2(880f, 42f), SablePalette.UiBar).gameObject;
+                row.root = SableUi.Panel(listRoot, "Row" + i, new Vector2(0f, -i * 46f), new Vector2(880f, 42f), SablePalette.UiBar);
                 bool ok = entry.block == CraftBlock.None;
                 string status = ok ? "Craft (" + entry.cost + " scrap)" : entry.reason;
                 row.label = SableUi.Label(row.root.transform, "Label", entry.label + " — " + status, 18, TextAnchor.MiddleLeft,
                     new Vector2(12f, -4f), new Vector2(680f, 34f), ok ? SablePalette.UiText : SablePalette.UiTextDim);
-                CraftEntry captured = entry;
                 row.button = SableUi.Button(row.root.transform, "Craft", "CRAFT", new Vector2(700f, -3f), new Vector2(168f, 36f),
-                    () => Craft(captured.blueprintId, captured.slot), out Text craftText, true);
+                    () => Craft(entry.blueprintId, entry.slot), out Text craftText, true);
                 row.button.interactable = ok;
                 craftText.color = ok ? SablePalette.UiText : SablePalette.UiTextDim;
                 rows.Add(row);
             }
+
+            // Keyboard list: the rows that can be crafted now, then Close.
+            var list = new List<Button>();
+            for (int i = 0; i < rows.Count; i++) if (rows[i].button.interactable) list.Add(rows[i].button);
+            list.Add(closeButton);
+            if (menu != null) menu.SetButtons(list.ToArray(), true);
         }
 
         /// <summary>Craft the blueprint part for the slot. Sets the message text and refreshes.</summary>

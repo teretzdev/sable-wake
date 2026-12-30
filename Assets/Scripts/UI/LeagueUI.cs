@@ -59,6 +59,12 @@ namespace Breachline.UI
             SableUi.EnsureEventSystem();
             Transform root = SableUi.MakeCanvas(transform, "League Canvas").transform;
 
+            // Full-screen dim; it also takes the clicks so the Garage buttons behind the screen cannot be pressed.
+            Color dim = SablePalette.UiPanel;
+            dim.a = 0.62f;
+            GameObject backdrop = SableUi.Panel(root, "Dim", Vector2.zero, SableUi.RefResolution, dim);
+            backdrop.GetComponent<Image>().raycastTarget = true;
+
             GameObject top = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 56f), SablePalette.UiBar);
             SableUi.Panel(top.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             headerText = SableUi.Label(top.transform, "Title", "ARENA // LEAGUES", 26, TextAnchor.MiddleLeft,
@@ -106,6 +112,9 @@ namespace Breachline.UI
             GameObject bottom = SableUi.Panel(root, "MessageBar", new Vector2(16f, -640f), new Vector2(1248f, 44f), SablePalette.UiBar);
             messageText = SableUi.Label(bottom.transform, "Message", "", 18, TextAnchor.MiddleLeft,
                 new Vector2(14f, -4f), new Vector2(1220f, 36f), SablePalette.UiText);
+
+            // The keyboard list is filled by Refresh, once the buttons are known.
+            menu = SableMenu.Wire(gameObject, new Button[0], null);
         }
 
         public void SelectLeague(int index)
@@ -160,7 +169,6 @@ namespace Breachline.UI
                 return;
             }
             LeagueDef lg = ArenaRules.League(league);
-            ArenaSession.WagerOn = wagerOn;
             string vs = string.IsNullOrEmpty(rivalName) ? "Random" : rivalName;
             messageText.text = "Enter " + lg.name + " vs " + vs + (wagerOn ? "" : " (no wager)");
             Refresh();
@@ -176,10 +184,7 @@ namespace Breachline.UI
                 return;
             }
             int cost = GarageRules.RepairCost(state);
-            if (GarageRules.TryRepair(state))
-                messageText.text = state.repairKits >= 0 ? "Mech repaired" : "Mech repaired";
-            else
-                messageText.text = "Need " + cost + " scrap";
+            messageText.text = GarageRules.TryRepair(state) ? "Mech repaired" : "Need " + cost + " scrap";
             Refresh();
         }
 
@@ -234,9 +239,17 @@ namespace Breachline.UI
             if (state.wrecked)
                 repairText.text = state.repairKits > 0 ? "Repair (1 kit)" : "Repair: " + GarageRules.RepairCost(state) + " scrap";
 
-            // The selected league's rival stats.
-            RivalDefinition shown = string.IsNullOrEmpty(rivalName) ? null : RivalRoster.Find(rivalName);
-            if (shown != null && shown.league != league) shown = null;
+            // Keyboard list: the usable controls in reading order (left column, then the rival list).
+            var list = new List<Button>();
+            for (int i = 0; i < leagueButtons.Length; i++) if (leagueButtons[i].interactable) list.Add(leagueButtons[i]);
+            if (repairButton.gameObject.activeSelf) list.Add(repairButton);
+            list.Add(wagerButton);
+            list.Add(overdriveButton);
+            if (enterButton.interactable) list.Add(enterButton);
+            list.Add(backButton);
+            for (int i = 0; i < rivalButtons.Length; i++)
+                if (rivalButtons[i].gameObject.activeSelf) list.Add(rivalButtons[i]);
+            if (menu != null) menu.SetButtons(list.ToArray(), true);
         }
     }
 }

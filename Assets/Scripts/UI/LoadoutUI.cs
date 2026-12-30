@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using Breachline.Data;
+using Breachline.Garage;
 using Breachline.Rules;
 using Breachline.World;
 using UnityEngine;
@@ -23,6 +24,7 @@ namespace Breachline.UI
         public Text statusText;
         public Text messageText;
         public Button closeButton;
+        public SableMenu menu;
         public Button[] weaponButtons = new Button[0];
         public Text[] weaponTexts = new Text[0];
         public Button[] attachmentButtons = new Button[0];
@@ -53,6 +55,12 @@ namespace Breachline.UI
             SableUi.EnsureEventSystem();
             Transform root = SableUi.MakeCanvas(transform, "Loadout Canvas").transform;
 
+            // Full-screen dim; it also takes the clicks so the Garage buttons behind the screen cannot be pressed.
+            Color dim = SablePalette.UiPanel;
+            dim.a = 0.62f;
+            GameObject backdrop = SableUi.Panel(root, "Dim", Vector2.zero, SableUi.RefResolution, dim);
+            backdrop.GetComponent<Image>().raycastTarget = true;
+
             GameObject top = SableUi.Panel(root, "TopBar", new Vector2(0f, -SableNav.BarHeight), new Vector2(1280f, 56f), SablePalette.UiBar);
             SableUi.Panel(top.transform, "Line", new Vector2(0f, -54f), new Vector2(1280f, 2f), SablePalette.SignalAmber);
             SableUi.Label(top.transform, "Title", "RAID LOADOUT", 26, TextAnchor.MiddleLeft,
@@ -76,43 +84,46 @@ namespace Breachline.UI
             // Attachments.
             col = SableUi.Panel(root, "Attachments", new Vector2(330f, topY), new Vector2(width, 520f), SablePalette.UiPanel, SablePalette.UiLine).transform;
             SableUi.Label(col, "AttachTitle", "ATTACHMENT", 18, TextAnchor.MiddleLeft, new Vector2(12f, -10f), new Vector2(270f, 28f), SablePalette.UiText, true);
-            attachmentButtons = new Button[9];
-            attachmentTexts = new Text[9];
+            GearDef[] attachments = AttachmentDefs();
+            attachmentButtons = new Button[attachments.Length];
+            attachmentTexts = new Text[attachments.Length];
             for (int i = 0; i < attachmentButtons.Length; i++)
             {
                 int index = i;
-                attachmentButtons[i] = SableUi.Button(col, "Attachment" + i, "", new Vector2(12f, -44f - i * 34f),
+                attachmentButtons[i] = SableUi.Button(col, "Attachment" + i, attachments[i].name, new Vector2(12f, -44f - i * 34f),
                     new Vector2(278f, 30f), () => PickAttachment(index), out attachmentTexts[i]);
             }
             // Armor and rigs.
             col = SableUi.Panel(root, "ArmorRig", new Vector2(644f, topY), new Vector2(width, 520f), SablePalette.UiPanel, SablePalette.UiLine).transform;
             SableUi.Label(col, "ArmorTitle", "ARMOR", 18, TextAnchor.MiddleLeft, new Vector2(12f, -10f), new Vector2(270f, 28f), SablePalette.UiText, true);
-            armorButtons = new Button[4];
-            armorTexts = new Text[4];
+            GearDef[] armors = SlotDefs(GearSlot.Armor);
+            armorButtons = new Button[armors.Length];
+            armorTexts = new Text[armors.Length];
             for (int i = 0; i < armorButtons.Length; i++)
             {
                 int index = i;
-                armorButtons[i] = SableUi.Button(col, "Armor" + i, "", new Vector2(12f, -44f - i * 34f),
+                armorButtons[i] = SableUi.Button(col, "Armor" + i, armors[i].name, new Vector2(12f, -44f - i * 34f),
                     new Vector2(278f, 30f), () => PickArmor(index), out armorTexts[i]);
             }
             SableUi.Label(col, "RigTitle", "BACKPACK RIG", 18, TextAnchor.MiddleLeft, new Vector2(12f, -196f), new Vector2(270f, 28f), SablePalette.UiText, true);
-            rigButtons = new Button[3];
-            rigTexts = new Text[3];
+            GearDef[] rigs = SlotDefs(GearSlot.Rig);
+            rigButtons = new Button[rigs.Length];
+            rigTexts = new Text[rigs.Length];
             for (int i = 0; i < rigButtons.Length; i++)
             {
                 int index = i;
-                rigButtons[i] = SableUi.Button(col, "Rig" + i, "", new Vector2(12f, -230f - i * 34f),
+                rigButtons[i] = SableUi.Button(col, "Rig" + i, rigs[i].name, new Vector2(12f, -230f - i * 34f),
                     new Vector2(278f, 30f), () => PickRig(index), out rigTexts[i]);
             }
             // Cards and bring list.
             col = SableUi.Panel(root, "CardsBring", new Vector2(958f, topY), new Vector2(width, 520f), SablePalette.UiPanel, SablePalette.UiLine).transform;
             SableUi.Label(col, "CardsTitle", "CARDS (UP TO 2)", 18, TextAnchor.MiddleLeft, new Vector2(12f, -10f), new Vector2(270f, 28f), SablePalette.UiText, true);
-            cardButtons = new Button[4];
-            cardTexts = new Text[4];
+            cardButtons = new Button[LoadoutModel.CardKeys.Length];
+            cardTexts = new Text[LoadoutModel.CardKeys.Length];
             for (int i = 0; i < cardButtons.Length; i++)
             {
                 int index = i;
-                cardButtons[i] = SableUi.Button(col, "Card" + i, "", new Vector2(12f, -44f - i * 34f),
+                cardButtons[i] = SableUi.Button(col, "Card" + i, LoadoutModel.CardNames[i], new Vector2(12f, -44f - i * 34f),
                     new Vector2(278f, 30f), () => PickCard(index), out cardTexts[i]);
             }
             SableUi.Label(col, "BringTitle", "BRING", 18, TextAnchor.MiddleLeft, new Vector2(12f, -196f), new Vector2(270f, 28f), SablePalette.UiText, true);
@@ -130,6 +141,9 @@ namespace Breachline.UI
                 new Vector2(14f, -4f), new Vector2(920f, 36f), SablePalette.UiText);
             closeButton = SableUi.Button(bottom.transform, "Close", "Save and close", new Vector2(960f, -3f), new Vector2(270f, 38f),
                 SaveAndClose, out _);
+
+            // The keyboard list is filled by Refresh, once the buttons are known.
+            menu = SableMenu.Wire(gameObject, new Button[0], null);
         }
 
         static GearDef[] AttachmentDefs()
@@ -212,12 +226,6 @@ namespace Breachline.UI
             if (onClose != null) onClose();
         }
 
-        public void Close()
-        {
-            gameObject.SetActive(false);
-            if (onClose != null) onClose();
-        }
-
         public void Refresh()
         {
             if (!built) return;
@@ -236,7 +244,7 @@ namespace Breachline.UI
             }
 
             GearDef[] attachments = AttachmentDefs();
-            for (int i = 0; i < attachmentTexts.Length && i < attachments.Length; i++)
+            for (int i = 0; i < attachments.Length; i++)
             {
                 bool owned = model.OwnedAttachments().Contains(attachments[i].key);
                 bool selected = l.attachmentKey == attachments[i].key;
@@ -246,7 +254,7 @@ namespace Breachline.UI
             }
 
             GearDef[] armors = SlotDefs(GearSlot.Armor);
-            for (int i = 0; i < armorTexts.Length && i < armors.Length; i++)
+            for (int i = 0; i < armors.Length; i++)
             {
                 bool owned = model.OwnedArmor().Contains(armors[i].key);
                 bool selected = l.armorKey == armors[i].key;
@@ -256,7 +264,7 @@ namespace Breachline.UI
             }
 
             GearDef[] rigs = SlotDefs(GearSlot.Rig);
-            for (int i = 0; i < rigTexts.Length && i < rigs.Length; i++)
+            for (int i = 0; i < rigs.Length; i++)
             {
                 bool owned = model.OwnedRigs().Contains(rigs[i].key);
                 bool selected = l.rigKey == rigs[i].key;
@@ -287,6 +295,23 @@ namespace Breachline.UI
                 bringTexts[i].color = selected ? SablePalette.SignalAmber : (owned ? SablePalette.UiText : SablePalette.UiTextDim);
                 bringButtons[i].interactable = owned || selected;
             }
+
+            // Keyboard list: every control that can be used now, then Save and close.
+            var list = new List<Button>();
+            AddUsable(list, weaponButtons);
+            AddUsable(list, attachmentButtons);
+            AddUsable(list, armorButtons);
+            AddUsable(list, rigButtons);
+            AddUsable(list, cardButtons);
+            AddUsable(list, bringButtons);
+            list.Add(closeButton);
+            if (menu != null) menu.SetButtons(list.ToArray(), true);
+        }
+
+        static void AddUsable(List<Button> list, Button[] buttons)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+                if (buttons[i] != null && buttons[i].interactable) list.Add(buttons[i]);
         }
     }
 }
