@@ -1,7 +1,9 @@
 {
     "name": "Breachline.Runtime",
     "rootNamespace": "Breachline",
-    "references": [],
+    "references": [
+        "glTFast"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

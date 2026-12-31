@@ -56,6 +56,7 @@ namespace Breachline.EditorTools
 
             var ring = BuildRingRobot();
             var mech = BuildMech();
+            BuildImportedMech();
             var pilot = BuildPilot();
             var cam = BuildCamera();
 
@@ -120,9 +121,10 @@ namespace Breachline.EditorTools
             mVisor = SableLookBuilder.Surface("RefitBayVisorMat.mat", new Color(0.06f, 0.14f, 0.18f), 0.55f, 0.82f, 1f, 0.10f, 0.03f, 0.08f, SablePalette.TealGlow * 0.9f);
             mGlass = SableLookBuilder.Surface("RefitBayGlassMat.mat", new Color(0.12f, 0.18f, 0.22f), 0.55f, 0.85f, 1f, 0.10f, 0.03f, 0.08f, new Color(0.10f, 0.25f, 0.32f));
             mHazard = SableLookBuilder.Hazard("RefitBayHazardMat.mat", SablePalette.SignalOrange, new Color(0.06f, 0.065f, 0.07f), SablePalette.HazardGlow * 2.0f, 1.4f);
-            mConcrete = SableLookBuilder.Surface("RefitBayConcreteMat.mat", new Color(0.34f, 0.36f, 0.38f), 0.06f, 0.22f, 0.55f, 0.65f, 0.10f, 0.45f);
-            mPaintYellow = SableLookBuilder.Surface("RefitBayPaintMat.mat", Hex(0xE0A82A), 0.10f, 0.30f, 1f, 0.25f, 0.06f, 0.30f, SablePalette.HazardGlow * 0.8f);
-            mPaintWhite = SableLookBuilder.Surface("RefitBayPaintWhiteMat.mat", Hex(0xD8DEE2), 0.10f, 0.30f, 1f, 0.25f, 0.06f, 0.35f);
+            // Yard concrete and paint are mid-dark: the SableGrade pass lifts exposure and bloom.
+            mConcrete = SableLookBuilder.Surface("RefitBayConcreteMat.mat", new Color(0.20f, 0.215f, 0.235f), 0.05f, 0.20f, 0.55f, 0.65f, 0.10f, 0.50f);
+            mPaintYellow = SableLookBuilder.Surface("RefitBayPaintMat.mat", Hex(0xC2922A), 0.10f, 0.30f, 1f, 0.25f, 0.06f, 0.30f, SablePalette.HazardGlow * 0.35f);
+            mPaintWhite = SableLookBuilder.Surface("RefitBayPaintWhiteMat.mat", Hex(0xB9C0C5), 0.10f, 0.30f, 1f, 0.25f, 0.06f, 0.35f);
             mContBlue = SableLookBuilder.Surface("RefitBayContainerBlueMat.mat", Hex(0x2A5670), 0.30f, 0.35f, 0.9f, 0.50f, 0.12f, 0.50f);
             mContRed = SableLookBuilder.Surface("RefitBayContainerRedMat.mat", Hex(0x7A2E28), 0.30f, 0.35f, 0.9f, 0.50f, 0.12f, 0.50f);
             mContSteel = SableLookBuilder.Surface("RefitBayContainerSteelMat.mat", Hex(0x5C6874), 0.45f, 0.40f, 0.9f, 0.50f, 0.12f, 0.50f);
@@ -275,6 +277,25 @@ namespace Breachline.EditorTools
             return new MechRefs { root = rootGo.transform, legL = legL, legR = legR };
         }
 
+        // Imported Mech Forge GLB mech (MECH_VANGUARD_01) used as a display model.
+        // Loaded from the imported GLB assets in Assets/MechForgeCheck/Models/.
+        static void BuildImportedMech()
+        {
+            const string glbPath = "Assets/MechForgeCheck/Models/MECH_VANGUARD_01.glb";
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(glbPath);
+            if (prefab == null)
+            {
+                Debug.LogWarning("[RefitBay] Imported mech GLB not found at " + glbPath);
+                return;
+            }
+            GameObject go = Object.Instantiate(prefab);
+            go.name = "Imported Mech (GLB)";
+            go.transform.SetPositionAndRotation(new Vector3(-4.6f, 0f, 14f), Quaternion.Euler(0f, 180f, 0f));
+            // Mark as display only (no collider).
+            foreach (var col in go.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(col);
+        }
+
         // Leg local frame: hip pivot at (0, 0, 0); ground is local y -2.75.
         static void BuildMechLeg(Transform leg, float s)
         {
@@ -382,7 +403,7 @@ namespace Breachline.EditorTools
             {
                 float lx = 0.60f + (i % 2) * 0.34f;
                 float ly = 5.26f + (i / 2) * 0.30f;
-                Cyl(rig, "Tube", mDark, new Vector3(lx, ly, -0.02f), 0.11f, 12f, 'z');
+                Cyl(rig, "Tube", mDark, new Vector3(lx, ly, -0.02f), 0.11f, 0.12f, 'z');
                 Cyl(rig, "Tube Glow", mAmber, new Vector3(lx, ly, 0.045f), 0.055f, 0.03f, 'z');
             }
 
