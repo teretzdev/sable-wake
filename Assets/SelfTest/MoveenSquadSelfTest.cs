@@ -17,6 +17,9 @@
 // and steps its legs; the companion fights the enemy.
 // The level carries its own NavMesh (NavMeshSurface + baked MoveenSquad_NavMesh.asset);
 // MoveenNavMesh.Ensure is only a fallback when the level has none.
+// The test runs only on purpose: tick Run On Start on the Squad SelfTest object before Play, or
+// pass -moveenSquadSelfTest on the command line. A normal Play leaves the squad alone, so all
+// three mechs boot parked with the companion and enemy AI paused.
 // Result is written to Temp/moveen-squad-result.txt and the log lines start with [MoveenSquad].
 
 using System;
@@ -30,6 +33,11 @@ using UnityEngine.AI;
 
 public class MoveenSquadSelfTest : MonoBehaviour
 {
+    // Run gate: off by default. A normal Play does not start the test, so the squad boots parked.
+    // Tick this in the Inspector (or pass -moveenSquadSelfTest) to run the self-test.
+    [Tooltip("Off: a normal Play leaves the squad alone. On: press Play to run the squad self-test.")]
+    public bool runOnStart;
+
     readonly StringBuilder result = new StringBuilder();
     int failed;
     bool waitOk;
@@ -203,8 +211,21 @@ public class MoveenSquadSelfTest : MonoBehaviour
             + "; " + climbDetail;
     }
 
+    static bool RunRequestedOnCommandLine()
+    {
+        foreach (var arg in Environment.GetCommandLineArgs())
+            if (string.Equals(arg, "-moveenSquadSelfTest", StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
+    }
+
     IEnumerator Start()
     {
+        if (!runOnStart && !RunRequestedOnCommandLine())
+        {
+            Debug.Log("[MoveenSquad] self-test gated (off): tick Run On Start on Squad SelfTest, or pass -moveenSquadSelfTest, to run it");
+            enabled = false;
+            yield break;
+        }
         BuildNavMesh();
         yield return null;
 

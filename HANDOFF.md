@@ -2,6 +2,24 @@
 
 Start here. This file tells the next person or agent where the work is and how to pick it up.
 
+## MoveenSquad self-test runs only on purpose (31 Dec 2026)
+
+- `MoveenSquad.unity` ran `MoveenSquadSelfTest` on every Play. The test takes over the squad and its
+  last step teleports the bot behind the enemy and lets the enemy patrol, so a normal Play looked
+  like the companion and enemy were not parked at boot.
+- Gate: `MoveenSquadSelfTest` has a new switch `runOnStart` (Inspector: **Run On Start** on the
+  `Squad SelfTest` object). It is off by default. Without it (or `-moveenSquadSelfTest` on the
+  command line) `Start` logs `[MoveenSquad] self-test gated (off)`, disables the component and
+  stops, so a normal Play boots all three mechs parked with the companion and enemy AI paused.
+- To run the test: open `MoveenSquad.unity`, select `Squad SelfTest`, tick **Run On Start**, press
+  Play. Result as before in `Temp/moveen-squad-result.txt` (`ALL PASS` or `N FAILED`). Press Stop
+  to drop the tick again; do not save the scene with it on.
+- The scene YAML and prefabs are unchanged (AGENTS.md: scenes are rebuilt by `MoveenEmeraldBuilder`,
+  never hand-edited). A rebuilt scene adds the same component, which defaults to gated.
+- Check: script syntax parse only. Not run in Unity Play mode here (no Editor or CLI in the VM).
+  To check on the PC: Play with **Run On Start** off -> the console shows the gated line and all
+  three mechs stay parked; tick it and Play -> the self-test runs to ALL PASS.
+
 ## Reference intake: Sci-Fi Frontier catalog + Salvage Union chassis 3D viewer (30 Dec 2026)
 
 - Conversation: chat `Sci-Fi Frontier Catalog + Salvage Union Mechs`, thread
