@@ -386,3 +386,12 @@ Next open tasks, in the order of the phases:
 2. Pick one open task (T21 is the suggested next step) and branch `agent/<task-id>-<short-name>`.
 3. After the work, update `TASKS.md`, add a decision row for any new choice, update this
    handoff, and commit on the branch (do not push unless asked).
+
+## MechForge GLB import and runtime mech loader (31 Dec 2026)
+
+- GLB format verified: all 150 MechForge assets ship as `.glb` (glTF 2.0 binary).
+- Import check: `Breachline/Check Mech Forge Import` against `MECH_VANGUARD_01`, `MOD_GAUNTLET_04`, `ATT_BACKPACK_01`, `FX_SHIELD_01` — all loaded and rendered; `report.json` and render tiles in `Screenshots/mechforge-check/`.
+- RefitBay scene: `BuildImportedMech()` in `Assets/Editor/RefitBaySceneBuilder.cs` instantiates `MECH_VANGUARD_01.glb` as a display model at (-4.6, 0, 14), rotated 180°, colliders stripped. Scene rebuilt: 1363 objects, 0 errors. Self-test: `REFIT BAY ALL PASS 41/41`.
+- Runtime loader: new `Assets/Scripts/RefitBay/MechLoader.cs` uses glTFast (`com.unity.cloud.gltfast`) for runtime GLB loading and swapping. `Breachline.Runtime.asmdef` updated to reference `glTFast`.
+- GLBs stored at: `Assets/MechForgeCheck/Models/` (5 verified: `MECH_VANGUARD_01.glb`, `MOD_GAUNTLET_04.glb`, `ATT_BACKPACK_01.glb`, `FX_SHIELD_01.glb`, `constructor_bot.glb`).
+- Repo: https://github.com/teretzdev/sable-wake (main, latest commit includes MechLoader + asmdef + scene builder changes).
