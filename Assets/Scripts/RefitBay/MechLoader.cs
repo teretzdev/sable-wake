@@ -52,7 +52,8 @@ namespace Breachline.RefitBay
 
                 if (request.result != UnityWebRequest.Result.Success)
                 {
-                    Debug.LogWarning("[MechLoader] Could not load GLB from " + fullPath + ": " + request.error);
+                    string errorMsg = request.error ?? "unknown error";
+                    Debug.LogWarning("[MechLoader] Could not load GLB from " + fullPath + ": " + errorMsg);
 
                     // Fallback: try direct File.ReadAllBytes in editor
 #if UNITY_EDITOR
@@ -71,7 +72,15 @@ namespace Breachline.RefitBay
                 }
                 else
                 {
-                    data = request.downloadHandler.data;
+                    if (request.downloadHandler != null)
+                    {
+                        data = request.downloadHandler.data;
+                    }
+                    else
+                    {
+                        Debug.LogError("[MechLoader] No download handler available for " + fullPath);
+                        return null;
+                    }
                 }
             }
 
@@ -104,7 +113,23 @@ namespace Breachline.RefitBay
             var go = new GameObject("Loaded Mech (GLB)");
             go.transform.SetParent(transform, false);
             go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-            await gltf.InstantiateMainSceneAsync(go.transform);
+
+            try
+            {
+                var sceneResult = await gltf.InstantiateMainSceneAsync(go.transform);
+                if (!sceneResult)
+                {
+                    Debug.LogError("[MechLoader] Failed to instantiate GLB scene from " + uri);
+                    Destroy(go);
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError("[MechLoader] Exception during scene instantiation: " + ex.Message);
+                Destroy(go);
+                return null;
+            }
 
             if (stripColliders)
             {
