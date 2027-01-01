@@ -2,7 +2,9 @@
 
 ## Source
 
-Copied read-only from the local checkout at `C:\Users\Shadow\worldsmith_planner` (remote `https://github.com/teretzdev/worldsmith-planner.git`). The folder keeps the original relative paths under `cyberpunk_city/glb`, `nightshade_mile/glb`, `tiddy_mountains/glb` and `saved_items/*/glb`. The 30 GLBs include 15 files in the working sets and 15 duplicate copies under `saved_items`.
+Copied read-only from the local checkout at `C:\Users\Shadow\worldsmith_planner` (remote `https://github.com/teretzdev/worldsmith-planner.git`). The folder keeps the original relative paths under `cyberpunk_city/glb`, `nightshade_mile/glb` and `tiddy_mountains/glb`.
+
+The 15 `saved_items/*/glb` copies were identical by SHA-256 to the working set and were removed on January 1, 2027. The folder now holds **15 unique GLB files**, one copy of each model.
 
 ## GDD job
 
@@ -12,4 +14,4 @@ Copied read-only from the local checkout at `C:\Users\Shadow\worldsmith_planner`
 
 ## Import state
 
-30 static GLB files. All 30 pass Khronos glTF validation with 0 errors. Unity Editor import, duplicate cleanup and prefab setup are not done yet.
+15 static GLB files. All 15 pass Khronos glTF validation with 0 errors. Unity Editor import and prefab setup are not done yet.
