@@ -12,7 +12,7 @@
 
 using UnityEngine;
 
-namespace Breachline.Ai
+namespace SableWake.Ai
 {
     public class BasicBotIdle : MonoBehaviour
     {
@@ -50,13 +50,24 @@ namespace Breachline.Ai
             legR = Find(all, "Leg0.R") ?? Find(all, "LegJoint.R");
             cc = GetComponentInParent<CharacterController>();
             root = cc != null ? cc.transform : transform;
-            if (chest != null) chestBase = chest.localRotation;
-            if (head != null) headBase = head.localRotation;
-            if (armL != null) armLBase = armL.localRotation;
-            if (armR != null) armRBase = armR.localRotation;
-            if (legL != null) legLBase = legL.localRotation;
-            if (legR != null) legRBase = legR.localRotation;
+            // The rig is stored in a T-pose with mixed bone axes: every parent bone (Pelvis,
+            // ShoulderBlade) has its own large rotation, so a bone's local rotation is not its
+            // pose. Store the rest rotation in the bot's own frame (relative to the root) and
+            // rebuild the pose from that, or the bones snap to wrong directions (legs up).
+            chestBase = RestRel(chest);
+            headBase = RestRel(head);
+            armLBase = RestRel(armL);
+            armRBase = RestRel(armR);
+            legLBase = RestRel(legL);
+            legRBase = RestRel(legR);
             time = phase;
+        }
+
+        // Rest rotation of a bone in the bot root's frame.
+        Quaternion RestRel(Transform bone)
+        {
+            if (bone == null) return Quaternion.identity;
+            return Quaternion.Inverse(root.rotation) * bone.rotation;
         }
 
         static Transform Find(Transform[] all, string name)
@@ -71,7 +82,8 @@ namespace Breachline.Ai
             climbing = on;
         }
 
-        // A rotation in the bot's own frame (right / up / forward) applied over the bone rest pose.
+        // A rotation in the bot's own frame (right / up / forward) applied over the bone rest pose
+        // (rest is the rest rotation relative to the bot root, see RestRel).
         static Quaternion Turn(Quaternion rootRot, Quaternion rest, Vector3 right, Vector3 up, Vector3 forward, float pitchRight, float yawUp, float rollForward)
         {
             var r = Quaternion.identity;
@@ -124,15 +136,14 @@ namespace Breachline.Ai
             if (armL != null)
             {
                 var walk = Quaternion.AngleAxis(swing, right) * Quaternion.AngleAxis(armDownDegrees, fwd);
-                var reach = -(90f + 32f * Mathf.Sin(climbPhase));
-                var climb = Quaternion.AngleAxis(reach, right) * Quaternion.AngleAxis(armDownDegrees * 0.85f, fwd);
+                // Reach up in front: raise the T-pose arm about the forward axis (negative for the left).
+                var climb = Quaternion.AngleAxis(-18f, right) * Quaternion.AngleAxis(-(105f + 32f * Mathf.Sin(climbPhase)), fwd);
                 armL.rotation = Quaternion.Slerp(walk, climb, climbBlend) * (rootRot * armLBase);
             }
             if (armR != null)
             {
                 var walk = Quaternion.AngleAxis(-swing, right) * Quaternion.AngleAxis(-armDownDegrees, fwd);
-                var reach = -(90f - 32f * Mathf.Sin(climbPhase));
-                var climb = Quaternion.AngleAxis(reach, right) * Quaternion.AngleAxis(-armDownDegrees * 0.85f, fwd);
+                var climb = Quaternion.AngleAxis(-18f, right) * Quaternion.AngleAxis(105f - 32f * Mathf.Sin(climbPhase), fwd);
                 armR.rotation = Quaternion.Slerp(walk, climb, climbBlend) * (rootRot * armRBase);
             }
 
