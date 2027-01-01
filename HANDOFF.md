@@ -395,3 +395,51 @@ Next open tasks, in the order of the phases:
 - Runtime loader: new `Assets/Scripts/RefitBay/MechLoader.cs` uses glTFast (`com.unity.cloud.gltfast`) for runtime GLB loading and swapping. `Breachline.Runtime.asmdef` updated to reference `glTFast`.
 - GLBs stored at: `Assets/MechForgeCheck/Models/` (5 verified: `MECH_VANGUARD_01.glb`, `MOD_GAUNTLET_04.glb`, `ATT_BACKPACK_01.glb`, `FX_SHIELD_01.glb`, `constructor_bot.glb`).
 - Repo: https://github.com/teretzdev/sable-wake (main, latest commit includes MechLoader + asmdef + scene builder changes).
+
+## Refit Bay walk-around scene in Unity (31 Dec 2026)
+
+- New scene `Assets/Scenes/RefitBay.unity` remakes the upgraded web Refit bay walk-around
+  (`mech-kit.html`) in Unity. Rebuild: `Sable-Wake > Build Refit Bay Scene`
+  (`Assets/Editor/RefitBaySceneBuilder.cs` plus `RefitBayKit.cs`, `RefitBayYard.cs`, `RefitBayBay.cs`,
+  `RefitBayProps.cs`, `RefitBayPropsEast.cs`, `RefitBayTruck.cs`). It holds the yard, the IRONHOLD
+  MECHA DEPOT facade, open bay 01 with racks, lockers, bench and service pad, hauler 04, containers,
+  drums, barriers and the ring robot on its overhead track.
+- Runtime `Assets/Scripts/RefitBay/RefitBayWalk.cs` on `Pilot`: W A S D walk, Shift run, left-drag
+  look, wheel zoom, gait swing. The bay mech walks from the hauler to the service pad and turns to
+  the bay door. The ring trolley circles the track and its saw spins. OnGUI HUD: title plate, hint
+  pill, bay card in the bay zone, hauler card near the truck.
+- The HUD starts 52 px from the top so the 40 px `SableNav` bar does not cover it.
+- Signs use `Assets/Shaders/SableSign.shader` (`Sable/Sign`, material `RefitBaySignMat.mat`): it is
+  depth-tested, so walls and props hide signs behind them.
+- Yard concrete, marking paint and glow emission are tuned for the `SableGrade` pass: the edit-mode
+  camera view has no grade, so the Play mode look is the one that counts.
+- Fixed `WorldBuild.Cylinder()`: vertex and normal arrays were `ring * 4` and threw
+  IndexOutOfRangeException on every `WorldBuild.Cyl` call; now `ring * 6`.
+- Checks run: `Sable-Wake > Run Refit Bay Self Test` -> `REFIT BAY ALL PASS 41/41`. Play mode: walk
+  speed, wall and rack collisions, mech walk incoming -> atBay, ring trolley and saw motion, camera
+  collision, HUD seen at start and in the bay zone (screenshots in `Screenshots/refitbay/`).
+- Not checked by hand: mouse drag, wheel and real key presses (moved with the `externalMove` /
+  `externalRun` hooks). The hauler card was not captured on screen. A new HUD capture after the 52 px
+  shift was not taken: another session had the editor on the MoveenSquad scene at that time.
+
+## Freebuff conversation data extracted to repo (01 Jan 2027)
+
+- Full conversation content extracted from four Freebuff Desktop databases on this machine and added
+  to `planning/freebuff-conversations/`:
+  - `README.md` — overview of the four conversation databases
+  - `scan-summary.md` — scan of all 78 databases (4 with data, 74 without)
+  - `mechassembly-conversations.md` — 16 threads, 156 messages
+  - `tiddy-mountains-conversations.md` — 7 threads, 98 messages
+  - `union-walker-conversations.md` — 5 threads, 252 messages
+  - `ae35dac9-conversations.md` — 19 threads, 10 messages
+- Total: 47 threads, 516 messages across 4 databases.
+- Source: `C:/Users/Shadow/.config/freebuff-desktop/projects/<uuid>/desktop-v2.db`
+- Local app data only — persists across account switches, but nothing is readable for accounts whose
+  conversation data hasn't been written to disk yet.
+- Caveats: empty `parts_json` (`[]`) messages appear as `[no text content]`; timestamps are in
+  milliseconds since epoch converted to local time; some threads have zero messages.
+- Database UUIDs:
+  - MechAssembly: `ca678635-9c5c-4985-86b0-9b1a47e079ba-0a4df48f-02bf-448d-8ec3-e9de2dc84a8d`
+  - Tiddy Mountains: `4aa38c16-d90e-4ccb-9ac6-d406fb351dc7-7c56cae4-e1e0-4241-bd13-a04acf11ba61`
+  - Union Walker: `3ae54dee65b7f49db611c3c6bc52d46df8b7d7407ec14d5e-a2286b72-a719-4650-9fc8-650ed879b7cd`
+  - ae35dac9: `ae35dac9c061b139450a10574c4dddcf6e5ecaf8be1a7f57-dc2ef5ee-b47f-4a10-aed2-9d0d66330522`
